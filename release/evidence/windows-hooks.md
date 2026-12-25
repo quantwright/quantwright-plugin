@@ -1,7 +1,7 @@
 ```gate-evidence
 gate: windows_hooks
-commit: 1a24d617bb77ba8c5615edadfe9d27322b10142f
-files_sha256: a52ba59039e669cdf73d0c7441ef9c6f6989414a6e40b40f7dbd3b6b086ba3e3
+commit: 7e90abff227b5cb87d1de82659ef4daa6de95fdd
+files_sha256: a11d4044a2472a29cdebf9480978dec168b6ad626f6acca959c197870a063ed2
 date: 2026-12-25
 result: pass
 check windows-git-bash: pass
@@ -12,7 +12,7 @@ check linux-bash: pass
 # The kit's hooks on Windows and Linux
 
 One run of `.github/workflows/windows-hooks.yml`, started by hand on 25 December 2026 on the commit above:
-[run 51827466233](https://github.com/quantwright/quantwright-plugin/actions/runs/51827466233). Read from the jobs' logs and the log files the run keeps.
+[run 51832465216](https://github.com/quantwright/quantwright-plugin/actions/runs/51832465216). Read from the jobs' logs and the log files the run keeps.
 
 | | windows-git-bash | windows-no-git-bash | linux-bash |
 |---|---|---|---|
