@@ -58,11 +58,11 @@ def wheel(tmp_path_factory):
 
 def _qwk(site, tmp, argv, stdin="", env=None):
     """qwk from the extracted wheel only, run away from the checkout, with HOME in a temp dir."""
-    code = ("import sys; sys.path.insert(0, sys.argv[1]); from quantwright.cli import main; "
-            "sys.exit(main(sys.argv[2:]))")
+    code = ("import sys; sys.path.insert(0, sys.argv.pop(1)); from quantwright.cli import main; "
+            "sys.exit(main())")  # as the `qwk` program starts it: with its output in UTF-8
     env = env or {"PATH": os.environ["PATH"], "HOME": str(tmp), "USERPROFILE": str(tmp), "QWK_HOME": str(tmp / "qh")}
     return subprocess.run([sys.executable, "-c", code, str(site), *argv], cwd=tmp, env=env, input=stdin,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8")
 
 
 def test_wheel_contains_the_kit_folders(wheel):

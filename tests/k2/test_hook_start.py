@@ -231,6 +231,8 @@ def by_shell(cmd, ev, env, cwd, timeout):
 @pytest.mark.parametrize("side", ["claude", "codex"])
 @pytest.mark.parametrize("extra,installed,sub", SESSIONS)
 def test_every_hook_does_its_work_with_the_kit_s_own_programs(tmp_path, side, extra, installed, sub):
+    if not POSIX and side == "claude" and not installed and sys.prefix != sys.base_prefix:
+        pytest.skip("on Windows uv starts the base Python, and here only a venv has the package; .github/workflows/windows-hooks.yml has it in both")
     every_hook(tmp_path, side, extra, installed, sub, hostcmd.run)
 
 
