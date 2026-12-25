@@ -89,7 +89,7 @@ def test_at_1b_29_twenty_fixtures_give_the_same_findings_in_process_and_from_qwk
         text = (ROOT / "lens" / c["input"]).read_bytes().decode("utf-8")
         res = L.lint_text(text, "pine", RULES)
         f = tmp_path / (c["name"] + ".pine")
-        f.write_text(text)
+        f.write_bytes(text.encode("utf-8"))
         code, out = run_lint([str(f)])
         assert code == (2 if res["status"] == "not_checked" else (1 if res["findings"] else 0)), c["name"]
         assert code == 2 or f"found {len(res['findings'])}" in out or "found none" in out, c["name"]

@@ -39,7 +39,8 @@ def _norm(b: bytes) -> bytes:
 def skill_hash(skill_dir: Path) -> str:
     """The skill's text: every file under its folder except `evals/`, by relative path, line endings normalised."""
     h = hashlib.sha256()
-    for p in sorted(q for q in skill_dir.rglob("*") if q.is_file() and "evals" not in q.relative_to(skill_dir).parts[:1]):
+    files = (q for q in skill_dir.rglob("*") if q.is_file() and "evals" not in q.relative_to(skill_dir).parts[:1])
+    for p in sorted(files, key=lambda q: q.relative_to(skill_dir).parts):  # by name as written; Windows sorts paths without case
         h.update(p.relative_to(skill_dir).as_posix().encode() + b"\0" + _norm(p.read_bytes()) + b"\0")
     return h.hexdigest()
 

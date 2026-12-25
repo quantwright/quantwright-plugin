@@ -245,6 +245,7 @@ def _review_repo(tmp_path, committed: dict[str, str]):
     return r.returncode, r.stdout + r.stderr
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the workflow runs on Linux, in bash")
 def test_at_1b_202_the_workflow_grep_fails_on_a_tradingview_export_and_a_raw_vendor_file_and_passes_clean(tmp_path):
     """The workflow's grep step is run on a temporary git repo, not read as text."""
     code, out = _review_repo(tmp_path / "clean", {})
