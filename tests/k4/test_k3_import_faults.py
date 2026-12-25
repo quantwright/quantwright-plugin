@@ -260,7 +260,8 @@ def test_B55_a_set_QWK_HOME_is_never_replaced(tmp_path, monkeypatch):
 
 def test_B55_a_writable_home_is_used_as_before(tmp_path, monkeypatch):
     monkeypatch.delenv("QWK_HOME", raising=False)
-    monkeypatch.setenv("HOME", str(tmp_path))
+    for name in ("HOME", "USERPROFILE"):  # Windows takes the second
+        monkeypatch.setenv(name, str(tmp_path))
     assert util.qwk_home() == tmp_path / ".qwk"
 
 

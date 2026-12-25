@@ -21,6 +21,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tests" / "k2"))
 sys.path.insert(0, str(ROOT / "tests" / "codex"))
 
+import hostcmd  # noqa: E402
 from k2_fixtures import call, decision, env_for, make_lab, vendor_file  # noqa: E402
 from quantwright import cli  # noqa: E402
 from quantwright.lab import cli as lab_cli  # noqa: E402
@@ -85,7 +86,7 @@ def test_the_same_command_code_and_data_is_not_a_new_try_and_changed_code_is(tmp
 def test_with_nothing_after_the_dashes_it_runs_the_labs_runner(tmp_path):
     lab = lab_with_runner(tmp_path)
     (lab / ".quant" / "lab.toml").write_text((lab / ".quant" / "lab.toml").read_text().replace(
-        'runner = "python bt.py"', f'runner = "{PY} bt.py"'), encoding="utf-8")
+        'runner = "python bt.py"', f'runner = "{Path(PY).as_posix()} bt.py"'), encoding="utf-8")
     code, out, _ = qwk(lab, "run")
     assert code == 0 and facts(out).startswith("qwk run: version 1 of study 'default'")
 
@@ -249,8 +250,7 @@ def test_the_codex_command_gives_the_note_as_context(tmp_path):
            "CLAUDE_PLUGIN_DATA": str(tmp_path / "pd"), "QWK_HOME": str(tmp_path / "qh")}
     ev = {"session_id": "c1", "cwd": str(lab), "hook_event_name": "PreToolUse", "tool_name": "Bash",
           "tool_input": {"command": "python bt.py 10"}}
-    r = subprocess.run(["/bin/sh", "-c", cmd], input=json.dumps(ev), capture_output=True, text=True, env=env,
-                       cwd=str(lab), timeout=60)
+    r = hostcmd.run(cmd, ev, env, lab)
     hso = json.loads(r.stdout)["hookSpecificOutput"]
     assert r.returncode == 0 and "permissionDecision" not in hso and hso["additionalContext"].startswith("Not logged:")
 

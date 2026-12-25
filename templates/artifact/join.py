@@ -58,12 +58,12 @@ def main(argv: list[str]) -> int:
         lab = args[i + 1]
         del args[i:i + 2]
     tpl, foot, card, out = (Path(a) for a in args[:4])
-    prev = Path(args[4]).read_text() if len(args) > 4 else ""
-    card_text = card.read_text()
+    prev = Path(args[4]).read_text(encoding="utf-8") if len(args) > 4 else ""
+    card_text = card.read_text(encoding="utf-8")
     art = _artifact()
     tries = art.tries_tree(lab) if art else None
     verify = art.verify_line(json.loads(card_text), out.name) if art else ""
-    Path(out).write_text(join(tpl.read_text(), foot.read_text(), card_text, prev, tries, verify), encoding="utf-8")
+    Path(out).write_text(join(tpl.read_text(encoding="utf-8"), foot.read_text(encoding="utf-8"), card_text, prev, tries, verify), encoding="utf-8")
     return 0
 
 

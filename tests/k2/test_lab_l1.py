@@ -7,6 +7,7 @@ import datetime as dt
 import importlib.util
 import io
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -17,6 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests" / "k2"))
 
+import hostcmd  # noqa: E402
 from k2_fixtures import PINE, TV, call, env_for, make_lab  # noqa: E402
 from quantwright.lab import band, cli as lab_cli, graph, hooks  # noqa: E402
 from quantwright.lab.common import read_lab  # noqa: E402
@@ -156,9 +158,9 @@ def test_10_lockbox_in_a_temp_root_writes_the_managed_codex_hooks_file(tmp_path)
     ev = call(TV, lab, {"source": PINE}, permission_mode="bypassPermissions")
     py = tmp_path / "bin"
     py.mkdir()
-    (py / "python3").symlink_to(sys.executable)
-    run = subprocess.run(["/bin/sh", "-c", cmd], input=ev, capture_output=True, text=True, timeout=60,
-                         env={"PATH": f"{py}:/usr/bin:/bin", "HOME": str(tmp_path), **env_for(tmp_path)})
+    if hostcmd.POSIX:
+        (py / "python3").symlink_to(sys.executable)
+    run = hostcmd.run(cmd, json.loads(ev), {"PATH": os.pathsep.join([str(py), "/usr/bin", "/bin"]), "HOME": str(tmp_path), **env_for(tmp_path)}, lab)
     assert run.returncode == 0 and "without approvals" in run.stderr  # a Codex deny exits 0, the JSON says deny
     assert json.loads(run.stdout)["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert shlex.split(cmd)[4].endswith("quantwright/lab/hookrun.py")

@@ -37,6 +37,7 @@ def _failing_run(stderr: str):
     return run
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_a_probe_stopped_by_the_sandbox_says_it_cannot_check_and_names_the_users_own_terminal(tmp_path):
     env = {"PATH": str(_fake_uv(tmp_path)), "HOME": str(tmp_path)}
     label, ok, nxt = hookgate.check(env, run=_failing_run(LOCK_ERR))

@@ -42,7 +42,8 @@ dependencies = [
 [project.optional-dependencies]
 data = ["databento>=0.93,<0.94", "edgartools>=6.7,<7", "polars>=2.2,<3"]
 methods = ["statsmodels>=0.15,<0.16", "hmmlearn>=0.3.3,<0.4", "scikit-learn>=1.9.1,<2", "ruptures>=1.1.10,<2"]
-dev = ["pytest>=9.1.1,<10", "cyclonedx-bom>=9.0.2,<10", "build>=1.6.1,<2"]
+dev = ["pytest>=9.1.1,<10", "cyclonedx-bom>=9.0.2,<10", "build>=1.6.1,<2",
+       "setuptools>=77.0.3,<85", "pip>=25,<27"]  # the tests build a wheel offline, and use pip's launcher on Windows
 
 [project.scripts]
 qwk = "quantwright.cli:main"          # the entry point

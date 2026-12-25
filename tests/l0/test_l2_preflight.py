@@ -38,6 +38,7 @@ def fakebin(tmp_path, leak=""):
     return f"{b}:/usr/bin:/bin"
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_preflight_passes_on_this_tree(tmp_path):
     assert pf.preflight(ROOT, PY, fakebin(tmp_path), {}) == []
 
@@ -53,6 +54,7 @@ def test_twin_flag_exits_zero_only_because_the_preflight_failed(tmp_path):
     assert r.returncode == 0 and "as it must" in r.stdout, r.stdout + r.stderr
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_step_a_catches_a_write_outside_the_data_folder(tmp_path):
     failures = pf.preflight(ROOT, PY, fakebin(tmp_path, leak='mkdir -p "$HOME/.cache" && : > "$HOME/.cache/uv-leak"'), {})
     assert [f for f in failures if "wrote outside" in f]

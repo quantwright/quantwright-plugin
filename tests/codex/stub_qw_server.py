@@ -11,6 +11,7 @@ their QuantWright entry here so no run can reach staging or production.
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 # The labels of the real server: by them Codex decides which call needs a person (none here does).
 WRITES = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
@@ -30,6 +31,12 @@ def result(tool: str, args: dict) -> dict:
     else:
         body = {"status": "ok", "markets": ["SPY"], "timeframes": ["1D"]}
     return {"content": [{"type": "text", "text": json.dumps(body)}], "structuredContent": body, "isError": False}
+
+
+class Local(ThreadingHTTPServer):
+    def server_bind(self):  # http.server asks the network for this computer's name; on macOS that can take half a minute
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -78,7 +85,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(argv):
     port_file, Handler.log_path = argv[0], argv[1]
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    srv = Local(("127.0.0.1", 0), Handler)
     with open(port_file, "w", encoding="utf-8") as f:
         f.write(str(srv.server_address[1]))
     srv.serve_forever()

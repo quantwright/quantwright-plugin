@@ -44,16 +44,17 @@ def test_no_env_file_or_one_that_cannot_be_written_is_silent(tmp_path):
 
 def test_the_status_line_names_the_plugin_s_own_qwk_when_none_is_installed(tmp_path, monkeypatch):
     import quantwright.kitroot as kr
+    clear = "PYTHONPATH= " if os.name == "posix" else ""  # a sh word; Claude Code may start a status line without a shell on Windows
     own = tmp_path / "kit dir" / "scripts" / "qwk"
     own.parent.mkdir(parents=True)
     own.write_text("#!/bin/sh\n")
     own.chmod(0o755)
     monkeypatch.setattr(kr, "KIT_ROOT", tmp_path / "kit dir")
     monkeypatch.setenv("PATH", "/usr/bin" + os.pathsep + str(own.parent))  # the agent's shell, after the session start
-    assert band.status_line()["command"] == f"PYTHONPATH= '{own.as_posix()}' lab band"
-    other = tmp_path / "bin" / "qwk"
+    assert band.status_line()["command"] == f"{clear}'{own.as_posix()}' lab band"
+    other = tmp_path / "bin" / ("qwk" if os.name == "posix" else "qwk.exe")
     other.parent.mkdir()
     other.write_text("#!/bin/sh\n")
     other.chmod(0o755)
     monkeypatch.setenv("PATH", str(other.parent))
-    assert band.status_line()["command"] == "PYTHONPATH= qwk lab band"
+    assert band.status_line()["command"] == f"{clear}qwk lab band"

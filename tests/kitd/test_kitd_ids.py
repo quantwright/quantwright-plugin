@@ -27,6 +27,7 @@ def test_at_1b_135_crlf_ninjatrader_file_gives_the_same_report_as_lf(tmp_path):
     lf_dir.mkdir()
     crlf_dir.mkdir()
     lf, _, symbol = F.ninjatrader_bars(lf_dir, "plain")
+    lf.write_bytes(lf.read_bytes().replace(b"\r\n", b"\n"))  # Windows wrote it with its own line ends
     crlf = crlf_dir / lf.name
     crlf.write_bytes(lf.read_bytes().replace(b"\n", b"\r\n"))
     assert b"\r\n" in crlf.read_bytes() and b"\r\n" not in lf.read_bytes()

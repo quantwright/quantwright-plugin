@@ -6,10 +6,13 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
 import pytest
+
+import quantwright
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -71,3 +74,16 @@ def test_the_build_tool_is_bounded_for_users_and_pinned_with_a_hash_for_the_rele
     text = (ROOT / "release" / "build-constraints.txt").read_text(encoding="utf-8")
     [pin] = re.findall(r"^setuptools==([0-9.]+) \\$", text, re.M)
     assert ver(low) <= ver(pin) < ver(high) and len(re.findall(r"--hash=sha256:[0-9a-f]{64}", text)) == 2
+
+
+def test_every_file_reads_on_the_oldest_python_we_name():
+    """A line only a newer Python can read stops a command, and no test on that newer Python sees it."""
+    oldest = PROJECT["project"]["requires-python"].removeprefix(">=")
+    exe = sys.executable if f"3.{sys.version_info.minor}" == oldest else shutil.which(f"python{oldest}")
+    if not exe:
+        pytest.skip(f"no Python {oldest} on this computer; the release runs every test on it")
+    code = ("import pathlib, sys\nfor f in sorted(f for d in sys.argv[1:] for f in pathlib.Path(d).rglob('*.py')):\n"
+            "    try: compile(f.read_bytes(), str(f), 'exec')\n    except SyntaxError as e: print(f'{f}:{e.lineno}: {e.msg}')")
+    r = subprocess.run([exe, "-I", "-c", code, str(Path(quantwright.__file__).parent),
+                        *(str(ROOT / d) for d in ("hooks", "lockbox", "release", "packaging", "lens", "pine", "futures", "tests"))], capture_output=True, text=True)
+    assert (r.returncode, r.stdout) == (0, ""), r.stdout + r.stderr

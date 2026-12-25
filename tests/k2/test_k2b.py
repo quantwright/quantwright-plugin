@@ -7,6 +7,7 @@ a network call: the learn sender is a stub, and uv is a fake that only creates t
 """
 from __future__ import annotations
 
+import os
 import io
 import json
 import re
@@ -326,6 +327,7 @@ def session(box, ensure=plugin_venv.ensure, root=None):
     return ensure(box["env"], root or box["root"], box["uv"])
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_first_session_builds_under_plugin_data_and_nowhere_else(box):
     before = outside_data(box)
     code, out, err = session(box)
@@ -345,6 +347,7 @@ def builds_without_downloading_python(box, ensure=plugin_venv.ensure) -> bool:
     return bool(venv_calls) and all("--no-python-downloads" in a for a in venv_calls)
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_uv_never_downloads_a_python(box):
     """Only PyPI hosts are declared, so uv must not fetch a Python."""
     assert builds_without_downloading_python(box)
@@ -358,6 +361,7 @@ def test_a_planted_build_that_may_download_python_fails(box):
     assert not builds_without_downloading_python(box, planted)
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_no_python_311_says_what_to_install_in_one_line(box):
     box["uv"].fail = "venv"
     code, out, err = session(box)
@@ -383,6 +387,7 @@ def second_session_is_quiet(box, ensure=plugin_venv.ensure) -> bool:
     return session(box, ensure) == (0, "", "") and len(box["uv"].calls) == n
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_a_second_session_reuses_it_and_says_nothing(box):
     assert second_session_is_quiet(box)
 
@@ -394,6 +399,7 @@ def test_a_planted_hook_that_always_reinstalls_fails(box):
     assert not second_session_is_quiet(box, planted)
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_a_plugin_upgrade_keeps_the_venv(box):
     session(box)
     py = plugin_venv.venv_python(box["data"] / "venv")
@@ -411,6 +417,7 @@ def test_a_plugin_upgrade_keeps_the_venv(box):
     assert box["uv"].steps()[n:] == ["install"] and py.stat().st_ino == inode
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_a_broken_interpreter_is_rebuilt(box):
     session(box)
     py = plugin_venv.venv_python(box["data"] / "venv")
@@ -429,6 +436,7 @@ def test_no_plugin_data_does_nothing_and_no_uv_says_one_line(box):
     assert snapshot(box["tmp"]) == before
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake uv is a sh script")
 def test_a_failed_install_fails_open_and_is_tried_again_after_the_back_off(box):
     box["uv"].fail = "pip"
     code, out, err = session(box)

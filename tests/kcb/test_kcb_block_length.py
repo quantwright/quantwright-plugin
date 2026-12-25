@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from helpers import same_result
 from quantwright import card, court, courtintake, fillscourt, freeze, records, vectors
 from quantwright.util import Refused
 
@@ -89,7 +90,7 @@ def test_one_week_blocks_are_byte_identical_on_every_shipped_court_fixture():
         else:
             got = vectors.compute(v["statistic"], inp)
         got = {k: got[k] for k in v["expected"]}
-        assert json.dumps(got, sort_keys=True) == json.dumps(v["expected"], sort_keys=True), p.name
+        assert same_result(json.dumps(got, sort_keys=True), json.dumps(v["expected"], sort_keys=True)), p.name
 
 
 # ---------- b > 1: the freeze, the ledger and the intake use b-week blocks ----------

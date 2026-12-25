@@ -15,6 +15,7 @@ import os
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 D = sys.argv[1] if __name__ == "__main__" else ""
 lock = threading.Lock()
@@ -78,8 +79,14 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+class Local(ThreadingHTTPServer):
+    def server_bind(self):  # http.server asks the network for this computer's name; on macOS that can take half a minute
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
+
+
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    srv = Local(("127.0.0.1", 0), H)
     with open(os.path.join(D, "port"), "w") as f:
         f.write(str(srv.server_address[1]))
     srv.serve_forever()

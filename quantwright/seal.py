@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import http.client
 import json
 import re
 import shutil
@@ -70,7 +71,9 @@ ALREADY_SEALED = "Study {study} already has hidden years from {date}. Nothing wa
 NO_SEAL = "No sealed download for study {study} on this machine. Nothing was opened."
 PENDING = ("pending_confirmation: confirm with your passkey at\n{url}\nthen run `qwk unseal {study}` again. "
            "Nothing was decrypted.")
-UNREACHABLE_OPEN = "Our server is unreachable. Nothing was opened, and nothing was spent."
+UNREACHABLE_OPEN = "Our server didn't answer, so nothing was decrypted here. Run `qwk unseal {study}` again: it says whether these years were opened."
+KEY_NOT_HERE = ("Our server opened these hidden years on {opened}, but the key never reached this computer. Run `qwk unseal {study}` again with the "
+                "same --code files as that time. If it says this again, write to support@quantwright.com: we still hold the key.")
 RELEASED_BAD = ("The sealed file doesn't match the key QuantWright released. Nothing was opened; the release is recorded "
                 "on our server.")
 FETCHED = ("Downloaded {symbol} (${cost}). Bars before {date}: added as {ds} v{v}. Bars from {date} on: {sealed}, in "
@@ -368,14 +371,14 @@ def unseal(a, deps) -> int:
         raise Refused(DIFFERS.format(which=" and ".join(which)))
     try:
         res = _server(deps).open(study, data_commitment(salt, root, rec["sealed_sha256"]), code)
-    except OSError:
-        raise Refused(UNREACHABLE_OPEN)
+    except (OSError, http.client.HTTPException):  # the second: an answer cut off in the middle
+        raise Refused(UNREACHABLE_OPEN.format(study=study))
     st = res.get("status")
     if st == "pending_confirmation":
         print(PENDING.format(url=res.get("url"), study=study), file=deps.out)
         return NOT_CHECKED
     if st == "already_released":
-        raise Refused(ALREADY_RELEASED.format(opened=str(res.get("released_at") or "")[:10], end=rec["end"]))
+        raise Refused(KEY_NOT_HERE.format(opened=str(res.get("released_at") or "")[:10], study=study))  # opened here: said above, from the record
     if st in ("commitment_mismatch", "code_mismatch"):  # the server's two checks, (a) the data and (b) the code
         raise Refused(DIFFERS.format(which="data" if st == "commitment_mismatch" else "code"))
     if st != "released":

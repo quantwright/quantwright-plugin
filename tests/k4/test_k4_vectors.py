@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 
+from helpers import same_result
 from quantwright import vectors
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,7 +17,7 @@ def test_shipped_vectors_match_and_regenerate_identically(tmp_path):
     assert vectors.check_dir(SHIPPED) == []
     vectors.generate(tmp_path)
     for p in tmp_path.glob("*.json"):
-        assert p.read_text() == (SHIPPED / p.name).read_text(), p.name
+        assert same_result(p.read_text(), (SHIPPED / p.name).read_text()), p.name
 
 
 def test_a_vector_edited_by_1e_6_fails_naming_the_statistic(tmp_path):

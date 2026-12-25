@@ -94,7 +94,7 @@ def test_red_a_file_for_another_commit(gate, ev, own):
     """The evidence was right for the commit before; then the files it speaks for changed."""
     old = good(own, gate)
     for f in (*FILES, LENS):
-        (own / f).write_text((own / f).read_text() + "changed\n")
+        (own / f).write_text((own / f).read_text() + "changed\n", newline="\n")
     commit(own)
     write_all_good(own, ev)
     assert fails(gate, ev, own, old)
@@ -105,7 +105,7 @@ def test_red_a_file_for_another_commit(gate, ev, own):
 def test_red_a_file_that_names_this_hash_but_another_commit(gate, ev, own):
     first = check_gates.Kit(own).commit
     for f in FILES:
-        (own / f).write_text("changed\n")
+        (own / f).write_text("changed\n", newline="\n")
     now = commit(own)
     write_all_good(own, ev)
     assert fails(gate, ev, own, good(own, gate).replace(now, first))

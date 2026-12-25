@@ -58,7 +58,8 @@ def test_a_hand_typed_costs_path_gives_the_same_fingerprint_from_two_folders(tmp
     import os
     home = tmp_path / "home"
     home.mkdir()
-    monkeypatch.setenv("HOME", str(home))
+    for name in ("HOME", "USERPROFILE"):  # Windows takes the second
+        monkeypatch.setenv(name, str(home))
     lab = tmp_path / "lab"
     lab.mkdir()
     costs = {"lab": lab / "my-costs.toml", "home": home / "shared" / "costs.toml",

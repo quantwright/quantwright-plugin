@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
+import http.client
 import io
 import json
 import struct
@@ -338,7 +339,7 @@ def test_at_1b_104_no_post_seal_value_on_disk_no_key_kept_one_decrypt_then_alrea
     rec = seal.load("S1", r.home)
     seal._save(dict(rec, status="sealed"), r.home)
     code, text = r.run(["unseal", "S1"])
-    assert code == 2 and "You opened these hidden years on 2026-12-03." in text and len(r.server.holdout_spends) == 1
+    assert code == 2 and "Our server opened these hidden years on 2026-12-03, but the key never reached this computer." in text and len(r.server.holdout_spends) == 1
 
 
 def test_tampered_ciphertext_gives_the_decryption_line_and_nothing_is_spent(tmp_path):
@@ -414,6 +415,23 @@ def test_different_data_at_open_is_refused_and_spends_nothing(tmp_path):
     code, text = r.run(["unseal", "S1"])
     assert code == 2 and seal.DIFFERS.format(which="data") in text and len(r.server.requests) == sent + 1
     assert r.server.holdout_spends == [] and "S1" not in r.server.released
+
+
+def test_an_answer_lost_on_the_way_is_never_called_nothing_spent(tmp_path, monkeypatch):
+    r = Rig(tmp_path)
+    r.sealed_fetch()
+    r.server.passkey_confirm("S1")
+    real = seal.HttpSealServer.open
+
+    def lost(self, *a):
+        real(self, *a)  # our server did it
+        raise http.client.IncompleteRead(b"{")
+    monkeypatch.setattr(seal.HttpSealServer, "open", lost)
+    code, text = r.run(["unseal", "S1"])
+    assert code == 2 and seal.UNREACHABLE_OPEN.format(study="S1") in text and "spent" not in text
+    monkeypatch.setattr(seal.HttpSealServer, "open", real)
+    code, text = r.run(["unseal", "S1"])
+    assert code == 2 and "but the key never reached this computer" in text and "They stay open" not in text
 
 
 def test_unreachable_at_fetch_saves_nothing_after_the_seal(tmp_path):

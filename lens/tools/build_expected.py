@@ -42,7 +42,7 @@ def build():
         out[name] = data
         index["cases"].append({
             "name": c["name"],
-            "input": str(src_path.relative_to(LENS)),
+            "input": src_path.relative_to(LENS).as_posix(),
             "options": opts,
             "status": res["status"],
             "message": res["message"],

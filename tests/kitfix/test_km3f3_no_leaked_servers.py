@@ -5,6 +5,7 @@ AppServer failed to start (16 Dec: a kit-venv python on 127.0.0.1 under launchd 
 followed at once by a try whose finally stops it, and AppServer stops its own codex process when it can't start."""
 from __future__ import annotations
 
+import os
 import ast
 import subprocess
 import sys
@@ -48,6 +49,7 @@ def test_every_started_server_is_stopped_by_the_try_right_after_it():
     assert found == 2  # test_11's stub and the guard test's scripted provider
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake codex is a sh script")
 def test_an_app_server_that_cannot_start_stops_its_codex_process(tmp_path, monkeypatch):
     fake = tmp_path / "codex"
     fake.write_text("#!/bin/sh\nexec sleep 30\n", encoding="utf-8")

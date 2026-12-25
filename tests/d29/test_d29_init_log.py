@@ -237,7 +237,7 @@ def test_at_1b_70_deleting_a_raw_line_still_fails_verify(tmp_path):
     p = graph.events_path(tmp_path)
     lines = p.read_text(encoding="utf-8").splitlines()
     del lines[4]
-    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     code, msg = graph.verify(tmp_path)
     assert code == 1 and msg[0].startswith("Your local log changed at line 5 (chain broken).")
 
@@ -250,10 +250,10 @@ def test_at_1b_70_a_tombstone_that_keeps_content_or_a_salt_fails_verify(tmp_path
     lines = p.read_text(encoding="utf-8").splitlines()
     for extra in ({"content_hash": "x"}, {"line_salt": "ab" * 16}, {"type": "idea"}):
         lines[1] = graph.canonical(dict(tomb, **extra))
-        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         assert graph.verify(tmp_path)[0] == 1
     lines[1] = graph.canonical(dict(tomb, hash="0" * 64))  # a made-up hash breaks the next line's link
-    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     assert graph.verify(tmp_path)[0] == 1
 
 
@@ -262,7 +262,7 @@ def test_at_1b_70_what_is_built_today_an_edit_still_fails(tmp_path):
     for i in range(3):
         graph.append(tmp_path, "version", {"content_hash": f"{i:064x}"})
     p = graph.events_path(tmp_path)
-    p.write_text(p.read_text().replace("0000000000000001", "0000000000000009", 1))
+    p.write_text(p.read_text().replace("0000000000000001", "0000000000000009", 1), newline="\n")
     assert graph.verify(tmp_path)[0] == 1
     with pytest.raises(graph.LogError) as e:
         graph.erase(tmp_path, 2)  # erasing the changed line would hide the change
@@ -327,7 +327,7 @@ def test_a_v1_log_then_a_migration_then_v2_lines_then_an_erase(tmp_path, monkeyp
         ev["hash"] = graph.sha256_hex(graph.canonical(ev))
         prev = ev["hash"]
         v1.append(graph.canonical(ev))
-    p.write_text("\n".join(v1) + "\n", encoding="utf-8")
+    p.write_text("\n".join(v1) + "\n", encoding="utf-8", newline="\n")
     for i in range(3):
         graph.append(lab, "version", {"content_hash": f"v2-secret-{i}"})
     lines = p.read_text(encoding="utf-8").splitlines()

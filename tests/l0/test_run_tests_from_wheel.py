@@ -2,6 +2,7 @@
 """The file-copy and argument logic of release/run_tests_from_wheel.py. A run on a real wheel is done by the release workflow."""
 from __future__ import annotations
 
+import os
 import importlib.util
 from pathlib import Path
 
@@ -51,6 +52,7 @@ def _fake_python(tmp_path, version, where):
     return py
 
 
+@pytest.mark.skipif(os.name != "posix", reason="the fake Python is a sh script")
 def test_installed_check_wants_the_wheels_version_and_a_path_under_the_venv(tmp_path):
     venv = tmp_path / "venv"
     (venv / "lib").mkdir(parents=True)

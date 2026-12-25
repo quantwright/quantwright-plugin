@@ -67,7 +67,7 @@ def test_a_file_the_user_changed_is_kept_and_the_kits_copy_goes_beside_it(tmp_pa
 def test_an_unedited_file_from_an_older_kit_is_updated(tmp_path):
     init(tmp_path, "--apply")
     lab_md = tmp_path / ".quant" / "LAB.md"
-    lab_md.write_text("old kit text\n", encoding="utf-8")
+    lab_md.write_text("old kit text\n", encoding="utf-8", newline="\n")
     toml = tmp_path / ".quant" / "lab.toml"
     import hashlib
     old = hashlib.sha256(b"old kit text\n").hexdigest()

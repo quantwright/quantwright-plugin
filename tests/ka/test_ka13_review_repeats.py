@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 import ka_fixtures as ka
 from quantwright import records, runner
@@ -46,7 +47,7 @@ def test_a_repeat_takes_the_corrected_account_and_bars(tmp_path, monkeypatch):
     out = go(tmp_path, "--bars", "bars.csv")
     assert "not a new try" in out and "bars bars.csv (were other.csv)" in out and records.logged_tries("s", root) == 1
     ev = records.find("latest", root)
-    assert ev["capital"] == 100000 and ev["result"]["bars"]["path"].endswith("/bars.csv")
+    assert ev["capital"] == 100000 and Path(ev["result"]["bars"]["path"]).name == "bars.csv"
     c = ka.card(["latest"], tmp_path)
     assert c["metrics"]["buy_hold_return"] is None or c["drawdown_basis"] != "from closed trades only; the real drawdown is deeper"
     assert "was" not in go(tmp_path, "--capital", "100000", "--bars", "bars.csv").split("not a new try")[1]
@@ -119,7 +120,7 @@ def test_a_line_taken_out_of_the_log_is_said_with_the_count(tmp_path, monkeypatc
     path = graph.events_path(root)
     assert "changed by hand" not in band.band(root) and "changed by hand" not in ka.card(["latest"], tmp_path)["report"][0]
     lines = path.read_text().splitlines(keepends=True)
-    path.write_text("".join(lines[:1] + lines[2:]))
+    path.write_text("".join(lines[:1] + lines[2:]), newline="\n")
     assert "the log was changed by hand" in band.band(root)
     said = ka.card(["latest"], tmp_path)["report"][0]
     assert "2 logged in this study on your machine" in said and "changed by hand at line 2" in said and "too low" in said

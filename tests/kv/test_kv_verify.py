@@ -217,7 +217,7 @@ def _bundle(tmp: Path, edit=None) -> tuple[Path, Path]:
     t.write_text("entry_ts,exit_ts,side,qty,entry_price,exit_price\n" + "".join(
         f"2024-01-{d:02d}T15:00:00,2024-01-{d:02d}T16:00:00,long,1,100,{100 + (d % 3) - 1}\n" for d in range(2, 25)))
     code = tmp / "rule.py"
-    code.write_text("x = 1\n")
+    code.write_text("x = 1\n", newline="\n")
     data = _bars_csv(tmp / "bars.csv")
     rid = records.record("v1", "s", trades=t, capital=1e4, mode=3, lab=tmp)
     cd = card.from_record(rid, lab=tmp)

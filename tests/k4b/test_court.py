@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from helpers import same_result
 from quantwright import card, court, records, validate, vectors
 from quantwright.util import Refused
 
@@ -248,7 +249,7 @@ def test_court_vectors_match_and_regenerate_identically(tmp_path):
     assert len(shipped) >= 20
     vectors.generate(tmp_path)
     for p in shipped:
-        assert (tmp_path / "court" / p.name).read_text() == p.read_text(), p.name
+        assert same_result((tmp_path / "court" / p.name).read_text(), p.read_text()), p.name
     k = json.loads((SHIPPED / "court/kernel.json").read_text())["expected"]
     assert round(k["log_mix"][0], 6) == 0.310336 and round(k["rho"][0], 6) == 19.475922
     states = {r["state"] for p in shipped if p.name.startswith("ledger-")

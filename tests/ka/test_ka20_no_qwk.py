@@ -26,9 +26,10 @@ def without(tmp_path):
 
 
 def launch(host, hook, ev, env, cwd):
-    """As hooks.json starts it: a Python with no packages of its own (`-S -E`), so the package beside the launcher is all there is."""
+    """As hooks.json starts it: a Python with no packages of its own (`-S -E`, and not the tests' venv, whose packages Windows finds even
+    so), so the package beside the launcher is all there is."""
     extra = ["--codex"] if host == "codex" else []
-    r = subprocess.run([os.path.realpath(sys.executable), "-S", "-E", str(LAUNCHERS[host][0]), hook, *extra], input=json.dumps(ev),
+    r = subprocess.run([os.path.realpath(sys._base_executable), "-S", "-E", str(LAUNCHERS[host][0]), hook, *extra], input=json.dumps(ev),
                        capture_output=True, text=True, env=env, cwd=cwd, timeout=60)
     assert r.returncode == 0, r
     return r

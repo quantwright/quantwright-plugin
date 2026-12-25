@@ -10,6 +10,7 @@ import pytest
 
 from quantwright.lab import hooks
 
+import hostcmd
 from k2_fixtures import ROOT, PINE, TV, QW, call, env_for, make_lab
 
 HOOKS_JSON = ROOT / "hooks" / "hooks.json"
@@ -47,9 +48,8 @@ def gate(tmp_path, tool, cwd=None, hook="h1-pre+h12", tv_server=None):
     bindir.mkdir(exist_ok=True)
     log = tmp_path / "launches.log"
     log.write_text("")
-    qwk = bindir / "qwk"
-    qwk.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\ncat > /dev/null\necho LAUNCHED\n')
-    qwk.chmod(0o755)
+    hostcmd.fake_qwk(bindir, f'echo "$*" >> "{log}"\ncat > /dev/null\necho LAUNCHED',
+                     f"import sys\nwith open({str(log)!r}, 'a') as f: f.write(' '.join(sys.argv[1:]) + '\\n')\nsys.stdin.read()\nprint('LAUNCHED')\n")
     cwd = cwd or tmp_path / "plain"
     cwd.mkdir(exist_ok=True)
     if tv_server:
@@ -58,7 +58,7 @@ def gate(tmp_path, tool, cwd=None, hook="h1-pre+h12", tv_server=None):
     raw = json.dumps({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {}, "cwd": str(cwd)})
     t0 = time.perf_counter()
     r = subprocess.run([sys.executable, "-S", "-E", str(plugin / "qw_gate.py"), hook], input=raw, text=True, capture_output=True,
-                       timeout=20, env={"PATH": f"{bindir}:/usr/bin:/bin", "HOME": str(tmp_path)})
+                       timeout=20, env=hostcmd.host_env({"PATH": os.pathsep.join([str(bindir), "/usr/bin", "/bin"]), "HOME": str(tmp_path)}))
     dt_ = time.perf_counter() - t0
     assert r.returncode == 0
     return log.read_text().strip().splitlines(), r.stdout, dt_

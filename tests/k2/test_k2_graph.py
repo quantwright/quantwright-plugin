@@ -33,7 +33,7 @@ def test_1000_events_verify_and_one_changed_byte_names_its_line(tmp_path):
 def test_a_whitespace_byte_is_caught_too(tmp_path):
     graph.append(tmp_path, "version", {"content_hash": "a"})
     p = graph.events_path(tmp_path)
-    p.write_text(p.read_text().replace('{"', '{ "', 1))
+    p.write_text(p.read_text().replace('{"', '{ "', 1), newline="\n")
     assert graph.verify(tmp_path)[0] == 1
 
 
@@ -46,7 +46,7 @@ def test_every_event_carries_the_schema_fields_and_a_newer_line_is_read_with_a_w
              "type": "version", "content_hash": "b", "a_field_from_the_future": {"x": 1}, "line_salt": "ab" * 16}
     newer["hash"] = sha256_hex(newer["line_salt"] + canonical({k: v for k, v in newer.items()
                                                                if k not in ("hash", "line_salt")}))
-    with open(graph.events_path(tmp_path), "a") as f:
+    with open(graph.events_path(tmp_path), "a", newline="\n") as f:
         f.write(canonical(newer) + "\n")
     code, msg = graph.verify(tmp_path)
     assert code == 0 and any("made by a newer kit" in m for m in msg)
@@ -103,7 +103,7 @@ def write_v1_log(lab, n):
         ev["hash"] = sha256_hex(canonical(ev))
         prev = ev["hash"]
         out.append(canonical(ev))
-    p.write_text("\n".join(out) + "\n", encoding="utf-8")
+    p.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
 def test_kept_tradingview_notes_are_counted_never_shown(tmp_path, monkeypatch):

@@ -153,9 +153,10 @@ def band_line(week: list, worst_day: float, pool: list, max_loss=None, daily_los
         b = drawn_band(pool, len(week) if trades is None else trades, seed, resamples)
         single = dd if apart is None else drawdown_of(apart)
         inside = b["lo"] - EPS <= single <= b["hi"] + EPS
+        whose = "The drawdown of this file" if long else "This week's drawdown"
         how, more = (" with every trade counted on its own", " " + APART_TEXT) if abs(single - dd) > EPS else ("", "")
         return {"kind": "drawn", "inside": inside,
-                "text": f"{'The drawdown of this file' if long else "This week's drawdown"}{how}, {_money(single)}, is {'inside your band' if inside else 'outside your band'} "
+                "text": f"{whose}{how}, {_money(single)}, is {'inside your band' if inside else 'outside your band'} "
                         f"({_money(b['lo'])} to {_money(b['hi'])}, from {resamples:,} resamples of your own trades).{more}"}
     return {"kind": "none", "inside": None, "text": NO_BAND_TEXT}
 

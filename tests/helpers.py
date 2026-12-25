@@ -143,3 +143,22 @@ def no_wheel_builder(reason: str = "no Python with setuptools to build a wheel o
     if in_ci_or_gate():
         pytest.fail(reason + " (CI=true: a wheel test may not skip)")
     pytest.skip(reason)
+
+
+def same_result(got: str, want: str) -> bool:
+    """Two JSON texts byte for byte. Python 3.11 adds floats without 3.12's correction and Windows has another maths library, so
+    there the last digits may differ and each number has to agree to nine digits; everything else is still equal."""
+    import math
+    import sys
+    if got == want or (sys.version_info >= (3, 12) and sys.platform != "win32"):
+        return got == want
+
+    def same(a, b):
+        if isinstance(a, float) or isinstance(b, float):
+            return isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+        if isinstance(a, dict) and isinstance(b, dict):
+            return list(a) == list(b) and all(same(a[k], b[k]) for k in a)
+        if isinstance(a, list) and isinstance(b, list):
+            return len(a) == len(b) and all(map(same, a, b))
+        return type(a) is type(b) and a == b
+    return same(json.loads(got), json.loads(want))

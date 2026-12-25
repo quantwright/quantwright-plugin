@@ -202,6 +202,7 @@ def test_script_warns_before_writing():
         assert must in text
 
 
+@pytest.mark.skipif(os.name != "posix", reason="who owns a file is asked on macOS and Linux only")
 def test_status_label_exact_and_a_user_owned_file_is_not_installed(tmp_path):
     mine = tmp_path / "quantwright.json"
     mine.write_text("{}")

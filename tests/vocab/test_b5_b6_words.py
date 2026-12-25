@@ -86,7 +86,7 @@ def _hits(path: Path) -> list[str]:
 
 
 def test_freeze_frozen_lock_appear_only_on_the_named_surfaces():
-    found = [h for p in SCANNED if p.is_file() and str(p.relative_to(ROOT)) not in ALLOWED for h in _hits(p)]
+    found = [h for p in SCANNED if p.is_file() and p.relative_to(ROOT).as_posix() not in ALLOWED for h in _hits(p)]
     assert found == [], "B6: 'freeze', 'frozen' and 'lock' are the court freeze's words; say register, committed or track elsewhere"
 
 

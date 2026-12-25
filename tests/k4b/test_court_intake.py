@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from helpers import same_result
 from quantwright import cli, courtintake, vectors
 from quantwright.util import Refused
 
@@ -106,7 +107,7 @@ def test_intake_vectors_match_regenerate_identically_and_reach_several_states(tm
     shipped = ROOT / "vectors/court-intake/intake.json"
     assert vectors.check_dir(ROOT / "vectors") == []
     vectors.generate(tmp_path)
-    assert (tmp_path / "court-intake/intake.json").read_text() == shipped.read_text()
+    assert same_result((tmp_path / "court-intake/intake.json").read_text(), shipped.read_text())
     exp = json.loads(shipped.read_text())["expected"]
     sc = exp["scenarios"]
     assert len({s["state"] for s in sc}) >= 3
