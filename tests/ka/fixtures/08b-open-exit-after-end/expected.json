@@ -1,0 +1,81 @@
+{
+ "id": "08b-open-exit-after-end",
+ "why": "As 08a, but the file goes on and the trade closes at a profit after the tested end: nothing after the end may be read.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-15",
+  "sessions": 5
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 10000.0,
+  "2024-03-12": 11000.0,
+  "2024-03-13": 11000.0,
+  "2024-03-14": 12000.0,
+  "2024-03-15": 9600.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.2,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.2
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": -0.23918135065615506,
+   "tolerance": 0.0001,
+   "old_wrong": 7.0992957397195395,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": -0.9136643851522572,
+    "first_tested_day_gives_no_return": -0.2589305919289563,
+    "log_returns": -1.0081037821987424
+   },
+   "wrong_readings": {
+    "population_deviation": -0.2674128795086883,
+    "root_365": -0.2878548000730318,
+    "flat_days_left_out": -0.23918135065615506
+   },
+   "old_wrong_over_every_bar_in_the_file": 8.444116738211164,
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": -0.04,
+   "tolerance": 1e-06,
+   "old_wrong": 0.35,
+   "tells_old_from_new": true
+  },
+  "buy_hold_return": {
+   "value": -0.09,
+   "tolerance": 1e-06,
+   "old_wrong": 0.3,
+   "tells_old_from_new": true
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 2,
+   "other_readings": {
+    "open_trade_counted": 2
+   },
+   "note": "1 round trip closed inside the tested dates; 1 open, and the card should say so",
+   "tells_old_from_new": true
+  },
+  "open_at_end": {
+   "value": 1,
+   "tolerance": 0,
+   "unrealised_pnl": -1400.0,
+   "note": "105 to 91 on 100 shares, in the last day's equity"
+  }
+ }
+}

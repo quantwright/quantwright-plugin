@@ -1,0 +1,62 @@
+{
+ "qualified": true,
+ "rule": "Published the day after, linked to the day before, and the same root on /ledger and /api/ledger. The hashes of the records inside a day aren't public, so a root itself isn't recomputed here.",
+ "prod_sha": "ab2f64b6fd91c68a95b2e538865dbc5750759d02",
+ "fetched_at": "2026-12-24T21:23:32Z",
+ "sources": [
+  "https://quantwright.com/api/ledger",
+  "https://quantwright.com/ledger",
+  "https://quantwright.com/api/health"
+ ],
+ "window_days": [
+  {
+   "day": "2026-12-17",
+   "root": "f8ee29f6776094ddf7b5fd9254285ba4f96a564fc872d7bec3db5781c4d0bbbd",
+   "links_to_previous": true,
+   "published_at": "2026-12-18T05:14:12.480Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-18",
+   "root": "d87a4c421a29e76c1a6b6c522ae6bb41904f141a32c6f470e9a84402b8da739f",
+   "links_to_previous": true,
+   "published_at": "2026-12-19T05:03:39.069Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-19",
+   "root": "2493c70f81b5e647a31121dd67a9d55a80164274bc5e8856762feef03a23dfdf",
+   "links_to_previous": true,
+   "published_at": "2026-12-20T04:54:09.868Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-20",
+   "root": "e0a4a660d6cc6072fe85582bf04826024cd94d2e038d10a0078b8355eecbcd79",
+   "links_to_previous": true,
+   "published_at": "2026-12-21T05:29:45.010Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-21",
+   "root": "e21c2017094e0a438f20b131491fc8b89d7f44b5eafce192e7d4dd54a9e8eda1",
+   "links_to_previous": true,
+   "published_at": "2026-12-22T06:40:05.710Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-22",
+   "root": "cdba0895c86c8f761bc68c4b38e9e21322d3a7973a20ff09aad16f4b7a839972",
+   "links_to_previous": true,
+   "published_at": "2026-12-23T05:54:51.809Z",
+   "qualifies": true
+  },
+  {
+   "day": "2026-12-23",
+   "root": "65bcdb2544b605d994c060e0ed1ebc0f1880a7966bf9cbe8f20b1541be48db2a",
+   "links_to_previous": true,
+   "published_at": "2026-12-24T05:58:22.843Z",
+   "qualifies": true
+  }
+ ]
+}

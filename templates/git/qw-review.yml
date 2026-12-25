@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Review in git: lints, record check and the leak fixture on Sim. Copy to .github/workflows/qw-review.yml.
+name: qw-review
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install quantwright
+      - name: No TradingView export or raw vendor file in the change
+        run: |
+          set -eu
+          files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          bad=$(echo "$files" | grep -Ei '(\.tvexport\.|tradingview.*\.(csv|xlsx)$|(^|/)data/raw/|\.(dbn|dbn\.zst)$)' || true)
+          if [ -n "$bad" ]; then echo "These files must not be committed:"; echo "$bad"; exit 1; fi
+      - name: Lints
+        run: qwk lint .
+      - name: Records
+        run: qwk verify .quant
+      - name: Leak fixture on Sim is caught
+        run: qwk sim --leak --check

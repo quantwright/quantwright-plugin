@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: footprint delta and point of control per bar.
+// request.* calls used: 1 of 40 (64 on Ultimate). Lite: 1.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// Your plan decides on which timeframes it runs: a daily chart worked on a plan below Plus; on 15 minutes TradingView asked for
+// Plus or higher.
+//@version=6
+indicator("QW footprint delta and POC (template)", overlay = false)
+
+ticksPerRow = input.int(100, "Ticks per row", minval = 1)
+
+footprint fp = request.footprint(ticksPerRow)
+barDelta = na(fp) ? na : fp.delta()
+volume_row pocRow = na(fp) ? na : fp.poc()
+pocPrice = na(pocRow) ? na : (pocRow.up_price() + pocRow.down_price()) / 2
+
+plot(barDelta, "Bar delta", style = plot.style_columns)
+plot(pocPrice, "POC price (middle of its row)", color = color.orange, force_overlay = true)

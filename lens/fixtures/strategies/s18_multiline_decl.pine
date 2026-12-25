@@ -1,0 +1,13 @@
+//@version=6
+strategy(
+     "S18 multi-line declaration",
+     overlay = true,
+     initial_capital = 20000,
+     slippage = 1,
+     process_orders_on_close = false)
+breakout = close > ta.highest(high, 55)[1]
+breakdown = close < ta.lowest(low, 20)[1]
+if breakout
+    strategy.entry("L", strategy.long)
+if breakdown
+    strategy.close("L")

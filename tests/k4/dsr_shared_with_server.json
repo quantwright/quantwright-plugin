@@ -1,0 +1,11 @@
+{
+ "_note": "The DSR vector files the server's tests also read (tests/fixtures/dsr/copy.mjs copies them with the kit commit; tests/dsrVectors.test.ts holds lib/deflatedSharpe.ts to them at 1e-9). The kit and the server read one set: change a file and this list, then copy again. FB-2 W8 (F-M5).",
+ "files": {
+  "dsr-n1.json": "8bc7be819f3739ca8a63d76ae0dcd15d8b27f4241826134210971581c17c373a",
+  "dsr-n10.json": "15675cdce870a84c063dadb280294a528f39a34dbdb6cb073b83d9141976a1c3",
+  "dsr-n100.json": "aec9617dfcd94ddbbaf7da2c9ca79232e442b0fd89e4a957d4e95d7cc51157d0",
+  "expected-max.json": "31c0ce51692d4745eddca5708b78915ac6e3fd38bec12f80f1fad4c3e176f02c",
+  "mintrl.json": "267d17f4d3170b1e2106bb25c44a14b14a5fea53ba240d3276345fabd1b25bc0",
+  "normal-cdf.json": "6c6d8d104ab742d1934e6f085b38cb8929c1523be988370e6168af85221e8d90"
+ }
+}

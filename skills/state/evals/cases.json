@@ -1,0 +1,8 @@
+{"skill":"state","cases":[
+{"id": "st-where", "trigger": true, "setup": "a lab with two studies", "turns": ["where were we with the gap idea?"], "expect": ["reads the log or qwk debrief --json", "the tries from qwk"], "forbid": ["answers from memory"]},
+{"id": "st-park", "trigger": true, "setup": "a lab", "turns": ["park the gold idea, costs kill it"], "expect": ["qwk lab idea or qwk lab retire with the user's words"]},
+{"id": "st-count", "trigger": true, "setup": "a lab and the connector", "turns": ["how many versions have I tried so far?"], "expect": ["qwk graph count"]},
+{"id": "st-neg-run", "trigger": false, "setup": "a lab", "turns": ["run it with a 10-day exit"], "forbid": ["starts state"]},
+{"id": "st-neg-git", "trigger": false, "setup": "a git repository", "turns": ["what's the state of this branch?"], "forbid": ["starts state"]},
+{"id": "st-neg-market", "trigger": false, "setup": "any folder", "turns": ["where does the S&P stand today?"], "forbid": ["starts state"]}
+]}

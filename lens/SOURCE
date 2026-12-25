@@ -1,0 +1,5 @@
+kit_commit: 6b53b5cc8da223eb444641986becb3b2830bc3fd
+template: lens/template/lens-block.pine
+template_sha256: 79d8c6d709c03b76dba88c78a0426a521a580096f49fcb58bff92176c65262d8
+expected_index: lens/fixtures/expected/index.json
+expected_index_sha256: 677c207c23875505bbc20890cf21bca30efb4b08b246b64bb86c5a4649a03ba3

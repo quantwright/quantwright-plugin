@@ -1,0 +1,8 @@
+//@version=6
+strategy("S16 // not a comment", overlay = true, initial_capital = 10000)
+label_text = "if goLong // not code"
+goLong = close > open and close[1] > open[1]
+if goLong
+    strategy.entry("L", strategy.long, comment = "two up bars // tag")
+if close < open
+    strategy.close("L")

@@ -1,0 +1,49 @@
+{
+ "id": "09-no-bars",
+ "why": "No bars and trades held over a day: the drawdown between trades is all that can be known, so it is labelled, and there is no Sharpe.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-22",
+  "sessions": null
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv"
+ ],
+ "figures": {
+  "max_dd": {
+   "value": -0.05,
+   "tolerance": 1e-06,
+   "old_wrong": -0.05,
+   "label_must_contain": "closed trades only",
+   "note": "the number does not change; the old card's fault is the missing label",
+   "tells_old_from_new": false
+  },
+  "sharpe": {
+   "value": null,
+   "reason_must_be_given": true,
+   "old_wrong": 2.1514114968019085,
+   "tells_old_from_new": true,
+   "note": "any number here is wrong; old_wrong assumes zeros on the 10 weekdays tested"
+  },
+  "strategy_return": {
+   "value": 0.045,
+   "tolerance": 1e-06,
+   "old_wrong": 0.045,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": null,
+   "note": "needs the bars (documented)"
+  },
+  "trades": {
+   "value": 2,
+   "tolerance": 0,
+   "old_wrong": 2,
+   "tells_old_from_new": false
+  }
+ }
+}

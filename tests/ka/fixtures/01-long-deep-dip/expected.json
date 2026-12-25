@@ -1,0 +1,72 @@
+{
+ "id": "01-long-deep-dip",
+ "why": "One long held through a deep dip and closed in profit: exit-day booking shows no drawdown at all.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-18",
+  "sessions": 6
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 10000.0,
+  "2024-03-12": 9000.0,
+  "2024-03-13": 8000.0,
+  "2024-03-14": 9000.0,
+  "2024-03-15": 10000.0,
+  "2024-03-18": 11000.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.2,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.2,
+    "trough_at_the_days_worst_price": -0.21
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": 3.0782951118285786,
+   "tolerance": 0.0001,
+   "old_wrong": 6.48074069840786,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 2.6909811055347133,
+    "first_tested_day_gives_no_return": 3.3189833227685814,
+    "log_returns": 2.351114231033607
+   },
+   "wrong_readings": {
+    "population_deviation": 3.372103342812801,
+    "root_365": 3.704728740557448,
+    "flat_days_left_out": 3.0782951118285786
+   },
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.1,
+   "tolerance": 1e-06,
+   "old_wrong": 0.1,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.1,
+   "tolerance": 1e-06,
+   "old_wrong": 0.1,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 1,
+   "tells_old_from_new": false
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "_why": "Files that stay in the private kit repository and never enter the public one. release/check_public_tree.py removes them from the public list and refuses a public commit that holds one; release/kitid.py leaves them out of the kit's identity, so evidence made on the private commit still names the public one. A rule whose last part has no * keeps that file name out of every folder. `holds` is text that only the left-out file has: a public file or a packed one that holds it is refused under any name.",
+  "leave_out": [
+    { "path": "K*-SCOPE.md", "from": "6 Dec 2026 list", "why": "internal scope notes that quote the private build spec" },
+    { "path": "tests/skills7/gen_prop_fixtures.ts", "from": "6 Dec 2026 list", "why": "a generator that runs only inside the private app repository; the fixture it writes stays" },
+    { "path": "release/evidence/measure/*", "from": "22 Dec 2026", "why": "raw measurement logs with home paths" },
+    { "path": "quantwright/flexpull.py", "holds": "FlexWebService", "from": "23 Dec 2026", "why": "not part of the public kit; no command reaches it" },
+    { "path": "tests/kb/test_kb_fills_pull.py", "from": "23 Dec 2026", "why": "tests of quantwright/flexpull.py" },
+    { "path": "docs/seal-contract.md", "holds": "the kit-to-server contract", "from": "23 Dec 2026", "why": "the interface notes between the kit and our server; not part of the public kit" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__TV_SERVER_NAME__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "qwk guard tv-codex",
+            "statusMessage": "QuantWright: checking the TradingView call (best-effort)"
+          }
+        ]
+      }
+    ]
+  }
+}

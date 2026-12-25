@@ -1,0 +1,22 @@
+{
+  "session_id": "01a24c32-542e-7c53-98a4-8b712be589ca",
+  "turn_id": "01a24c32-5498-7b62-b01a-97cacf29bece",
+  "transcript_path": null,
+  "cwd": "<LAB>",
+  "hook_event_name": "PostToolUse",
+  "model": "mock-model",
+  "permission_mode": "default",
+  "tool_name": "mcp__tradingview__run_pine_backtest",
+  "tool_input": {
+    "source": "x"
+  },
+  "tool_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "stub result"
+      }
+    ]
+  },
+  "tool_use_id": "c1_0"
+}

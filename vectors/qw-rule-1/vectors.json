@@ -1,0 +1,2498 @@
+{
+ "note": "Written by quantwright/typedvectors.py from definitions.json; never edit by hand.",
+ "schema": "qw.rule/1",
+ "valid": [
+  {
+   "id": "p1-01-ma-cross",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0001\"}},\"indicators\":{\"sma_long\":{\"args\":{\"len\":{\"param\":\"long_sma_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"},\"sma_short\":{\"args\":{\"len\":{\"param\":\"short_sma_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"meta\":{\"name\":\"SpyGoldenCross\",\"note\":\"ta.trend.sma_indicator typed as sma: the same pandas rolling mean\",\"source\":\"tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode\"},\"params\":{\"long_sma_period\":{\"t\":\"int\",\"v\":\"200\"},\"position_fraction\":{\"t\":\"float\",\"v\":\"0.999999\"},\"short_sma_period\":{\"t\":\"int\",\"v\":\"50\"}},\"rules\":{\"entry\":{\"size\":{\"param\":\"position_fraction\"},\"when\":{\"crossover\":[{\"ind\":\"sma_short\"},{\"ind\":\"sma_long\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"sma_long\"},{\"ind\":\"sma_short\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"sma_long\":{\"args\":{\"len\":{\"param\":\"long_sma_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"},\"sma_short\":{\"args\":{\"len\":{\"param\":\"short_sma_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"kind\":\"structure\",\"param_types\":{\"long_sma_period\":\"int\",\"position_fraction\":\"float\",\"short_sma_period\":\"int\"},\"rules\":{\"entry\":{\"size\":{\"param\":\"position_fraction\"},\"when\":{\"crossover\":[{\"ind\":\"sma_short\"},{\"ind\":\"sma_long\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"sma_long\"},{\"ind\":\"sma_short\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"long_sma_period\":{\"t\":\"int\",\"v\":\"200\"},\"position_fraction\":{\"t\":\"float\",\"v\":\"0.999999\"},\"short_sma_period\":{\"t\":\"int\",\"v\":\"50\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "35b95697aa9e0a1dd63dcdc81a3d078191df0be46efeb94ef99a9c0e9b3153d7",
+   "params_hash": "4efc4bf282e7295ea7224db40272df9fe1534443d4a796701b34aa0ad5628809",
+   "definition_sha256": "40dad608d628a8aa7eb6c895c7ce94625b0a05df7d54079a59c9d6ba5f3380d1",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7InNtYV9sb25nIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibG9uZ19zbWFfcGVyaW9kIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJzbWEifSwic21hX3Nob3J0Ijp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoic2hvcnRfc21hX3BlcmlvZCJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoic21hIn19LCJtZXRhIjp7Im5hbWUiOiJTcHlHb2xkZW5Dcm9zcyIsIm5vdGUiOiJ0YS50cmVuZC5zbWFfaW5kaWNhdG9yIHR5cGVkIGFzIHNtYTogdGhlIHNhbWUgcGFuZGFzIHJvbGxpbmcgbWVhbiIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9rMC9nb2xkZW4tY3Jvc3Mtc3B5LTFkLXRpaW5nby10d28tdHJhZGVzLmpzb24gLnN0b3JlZFsxXS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7Imxvbmdfc21hX3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjIwMCJ9LCJwb3NpdGlvbl9mcmFjdGlvbiI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC45OTk5OTkifSwic2hvcnRfc21hX3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjUwIn19LCJydWxlcyI6eyJlbnRyeSI6eyJzaXplIjp7InBhcmFtIjoicG9zaXRpb25fZnJhY3Rpb24ifSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6InNtYV9zaG9ydCJ9LHsiaW5kIjoic21hX2xvbmcifV19fSwiZXhpdCI6eyJ3aGVuIjp7ImNyb3Nzb3ZlciI6W3siaW5kIjoic21hX2xvbmcifSx7ImluZCI6InNtYV9zaG9ydCJ9XX19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7InNtYV9sb25nIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibG9uZ19zbWFfcGVyaW9kIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJzbWEifSwic21hX3Nob3J0Ijp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoic2hvcnRfc21hX3BlcmlvZCJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoic21hIn19LCJtZXRhIjp7Im5hbWUiOiJTcHlHb2xkZW5Dcm9zcyIsIm5vdGUiOiJ0YS50cmVuZC5zbWFfaW5kaWNhdG9yIHR5cGVkIGFzIHNtYTogdGhlIHNhbWUgcGFuZGFzIHJvbGxpbmcgbWVhbiIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9rMC9nb2xkZW4tY3Jvc3Mtc3B5LTFkLXRpaW5nby10d28tdHJhZGVzLmpzb24gLnN0b3JlZFsxXS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7Imxvbmdfc21hX3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjIwMCJ9LCJwb3NpdGlvbl9mcmFjdGlvbiI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC45OTk5OTkifSwic2hvcnRfc21hX3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjUwIn19LCJydWxlcyI6eyJlbnRyeSI6eyJzaXplIjp7InBhcmFtIjoicG9zaXRpb25fZnJhY3Rpb24ifSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6InNtYV9zaG9ydCJ9LHsiaW5kIjoic21hX2xvbmcifV19fSwiZXhpdCI6eyJ3aGVuIjp7ImNyb3Nzb3ZlciI6W3siaW5kIjoic21hX2xvbmcifSx7ImluZCI6InNtYV9zaG9ydCJ9XX19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\n\n\nclass TypedRule(Strategy):\n    long_sma_period = 200\n    position_fraction = 0.999999\n    short_sma_period = 50\n\n    def init(self):\n        v_sma_long = pd.Series(self.data.Close).rolling(self.long_sma_period).mean().to_numpy()\n        v_sma_short = pd.Series(self.data.Close).rolling(self.short_sma_period).mean().to_numpy()\n        self.sma_long = self.I(lambda: v_sma_long, name='sma_long')\n        self.sma_short = self.I(lambda: v_sma_short, name='sma_short')\n\n    def next(self):\n        if self.position:\n            if crossover(self.sma_long, self.sma_short):\n                self.position.close()\n        else:\n            if crossover(self.sma_short, self.sma_long):\n                self.buy(size=self.position_fraction)\n"
+  },
+  {
+   "id": "p1-02-rsi",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0001\"}},\"indicators\":{\"RSI\":{\"args\":{\"len\":{\"param\":\"rsi_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.rsi\"}},\"meta\":{\"name\":\"SPYRSI\",\"note\":\"indicator id is the original's I(name='RSI'); the original attribute was self.rsi\",\"source\":\"tests/golden/api-beta-off/baseline.json .scenario.artifacts[4].data.generatedCode\"},\"params\":{\"overbought_threshold\":{\"t\":\"int\",\"v\":\"70\"},\"oversold_threshold\":{\"t\":\"int\",\"v\":\"30\"},\"rsi_period\":{\"t\":\"int\",\"v\":\"14\"}},\"rules\":{\"entry\":{\"when\":{\"lt\":[{\"ind\":\"RSI\"},{\"param\":\"oversold_threshold\"}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"RSI\"},{\"param\":\"overbought_threshold\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"RSI\":{\"args\":{\"len\":{\"param\":\"rsi_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.rsi\"}},\"kind\":\"structure\",\"param_types\":{\"overbought_threshold\":\"int\",\"oversold_threshold\":\"int\",\"rsi_period\":\"int\"},\"rules\":{\"entry\":{\"when\":{\"lt\":[{\"ind\":\"RSI\"},{\"param\":\"oversold_threshold\"}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"RSI\"},{\"param\":\"overbought_threshold\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"overbought_threshold\":{\"t\":\"int\",\"v\":\"70\"},\"oversold_threshold\":{\"t\":\"int\",\"v\":\"30\"},\"rsi_period\":{\"t\":\"int\",\"v\":\"14\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "74a262612a6ad38d61a76d94e519fd86960a0dff31ed085b646efcd39a5fd083",
+   "params_hash": "6ea75e4409245330e2923e7b95355825504e08e3761f975520ed03d077694d01",
+   "definition_sha256": "6d6bc0761f7ce1afb99cf006de99876c59ffaf09285e199401e42778a664b4ea",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7IlJTSSI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InJzaV9wZXJpb2QifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InRhLnJzaSJ9fSwibWV0YSI6eyJuYW1lIjoiU1BZUlNJIiwibm90ZSI6ImluZGljYXRvciBpZCBpcyB0aGUgb3JpZ2luYWwncyBJKG5hbWU9J1JTSScpOyB0aGUgb3JpZ2luYWwgYXR0cmlidXRlIHdhcyBzZWxmLnJzaSIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9hcGktYmV0YS1vZmYvYmFzZWxpbmUuanNvbiAuc2NlbmFyaW8uYXJ0aWZhY3RzWzRdLmRhdGEuZ2VuZXJhdGVkQ29kZSJ9LCJwYXJhbXMiOnsib3ZlcmJvdWdodF90aHJlc2hvbGQiOnsidCI6ImludCIsInYiOiI3MCJ9LCJvdmVyc29sZF90aHJlc2hvbGQiOnsidCI6ImludCIsInYiOiIzMCJ9LCJyc2lfcGVyaW9kIjp7InQiOiJpbnQiLCJ2IjoiMTQifX0sInJ1bGVzIjp7ImVudHJ5Ijp7IndoZW4iOnsibHQiOlt7ImluZCI6IlJTSSJ9LHsicGFyYW0iOiJvdmVyc29sZF90aHJlc2hvbGQifV19fSwiZXhpdCI6eyJ3aGVuIjp7Imd0IjpbeyJpbmQiOiJSU0kifSx7InBhcmFtIjoib3ZlcmJvdWdodF90aHJlc2hvbGQifV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7IlJTSSI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InJzaV9wZXJpb2QifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InRhLnJzaSJ9fSwibWV0YSI6eyJuYW1lIjoiU1BZUlNJIiwibm90ZSI6ImluZGljYXRvciBpZCBpcyB0aGUgb3JpZ2luYWwncyBJKG5hbWU9J1JTSScpOyB0aGUgb3JpZ2luYWwgYXR0cmlidXRlIHdhcyBzZWxmLnJzaSIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9hcGktYmV0YS1vZmYvYmFzZWxpbmUuanNvbiAuc2NlbmFyaW8uYXJ0aWZhY3RzWzRdLmRhdGEuZ2VuZXJhdGVkQ29kZSJ9LCJwYXJhbXMiOnsib3ZlcmJvdWdodF90aHJlc2hvbGQiOnsidCI6ImludCIsInYiOiI3MCJ9LCJvdmVyc29sZF90aHJlc2hvbGQiOnsidCI6ImludCIsInYiOiIzMCJ9LCJyc2lfcGVyaW9kIjp7InQiOiJpbnQiLCJ2IjoiMTQifX0sInJ1bGVzIjp7ImVudHJ5Ijp7IndoZW4iOnsibHQiOlt7ImluZCI6IlJTSSJ9LHsicGFyYW0iOiJvdmVyc29sZF90aHJlc2hvbGQifV19fSwiZXhpdCI6eyJ3aGVuIjp7Imd0IjpbeyJpbmQiOiJSU0kifSx7InBhcmFtIjoib3ZlcmJvdWdodF90aHJlc2hvbGQifV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "code": "import numpy as np\nimport pandas as pd\nimport ta\nfrom backtesting import Strategy\n\n\nclass TypedRule(Strategy):\n    overbought_threshold = 70\n    oversold_threshold = 30\n    rsi_period = 14\n\n    def init(self):\n        v_RSI = ta.momentum.rsi(pd.Series(self.data.Close), window=self.rsi_period).to_numpy()\n        self.RSI = self.I(lambda: v_RSI, name='RSI')\n\n    def next(self):\n        if self.position:\n            if (self.RSI[-1] > self.overbought_threshold):\n                self.position.close()\n        else:\n            if (self.RSI[-1] < self.oversold_threshold):\n                self.buy()\n"
+  },
+  {
+   "id": "p1-03-breakout",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.000011770547882220955\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.000036782962131940485\"}},\"indicators\":{\"hh\":{\"args\":{\"len\":{\"param\":\"ENTRY_LOOKBACK\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"high\"}},\"fn\":\"rolling_max\"},\"ll\":{\"args\":{\"len\":{\"param\":\"EXIT_LOOKBACK\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"low\"}},\"fn\":\"rolling_min\"}},\"meta\":{\"name\":\"DonchianES\",\"note\":\"module-level constants lifted to params (the engine did not see them as params before)\",\"source\":\"tests/fixtures/cards/r40_p2.json .card.generatedCode\"},\"params\":{\"ENTRY_LOOKBACK\":{\"t\":\"int\",\"v\":\"100\"},\"EXIT_LOOKBACK\":{\"t\":\"int\",\"v\":\"20\"}},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"when\":{\"gt\":[{\"src\":\"close\"},{\"ind\":\"hh\"}]}},\"exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"ll\"}]}},\"gate\":{\"ge\":[{\"bar_index\":\"0\"},{\"param\":\"ENTRY_LOOKBACK\"}]},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"hh\":{\"args\":{\"len\":{\"param\":\"ENTRY_LOOKBACK\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"high\"}},\"fn\":\"rolling_max\"},\"ll\":{\"args\":{\"len\":{\"param\":\"EXIT_LOOKBACK\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"low\"}},\"fn\":\"rolling_min\"}},\"kind\":\"structure\",\"param_types\":{\"ENTRY_LOOKBACK\":\"int\",\"EXIT_LOOKBACK\":\"int\"},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"when\":{\"gt\":[{\"src\":\"close\"},{\"ind\":\"hh\"}]}},\"exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"ll\"}]}},\"gate\":{\"ge\":[{\"bar_index\":\"0\"},{\"param\":\"ENTRY_LOOKBACK\"}]},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"ENTRY_LOOKBACK\":{\"t\":\"int\",\"v\":\"100\"},\"EXIT_LOOKBACK\":{\"t\":\"int\",\"v\":\"20\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "f86bab2c85268f2307c02a50ce99e5a1683a9488c6d4b2f995c3eb288cb6dbda",
+   "params_hash": "42099691586ac317af8d725d7f7d281ed33650dea881af28ce2a8a44df50b9ec",
+   "definition_sha256": "a7abf17bb0d21674964b7885831bfd5ce8703828b874a7b8ed7dad22712e9792",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDAxMTc3MDU0Nzg4MjIyMDk1NSJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwMDM2NzgyOTYyMTMxOTQwNDg1In19LCJpbmRpY2F0b3JzIjp7ImhoIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiRU5UUllfTE9PS0JBQ0sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImhpZ2gifX0sImZuIjoicm9sbGluZ19tYXgifSwibGwiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJFWElUX0xPT0tCQUNLIn0sInNoaWZ0Ijp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjEifX0sInNyYyI6eyJzcmMiOiJsb3cifX0sImZuIjoicm9sbGluZ19taW4ifX0sIm1ldGEiOnsibmFtZSI6IkRvbmNoaWFuRVMiLCJub3RlIjoibW9kdWxlLWxldmVsIGNvbnN0YW50cyBsaWZ0ZWQgdG8gcGFyYW1zICh0aGUgZW5naW5lIGRpZCBub3Qgc2VlIHRoZW0gYXMgcGFyYW1zIGJlZm9yZSkiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9jYXJkcy9yNDBfcDIuanNvbiAuY2FyZC5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJFTlRSWV9MT09LQkFDSyI6eyJ0IjoiaW50IiwidiI6IjEwMCJ9LCJFWElUX0xPT0tCQUNLIjp7InQiOiJpbnQiLCJ2IjoiMjAifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwid2hlbiI6eyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImhoIn1dfX0sImV4aXQiOnsid2hlbiI6eyJsdCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImxsIn1dfX0sImdhdGUiOnsiZ2UiOlt7ImJhcl9pbmRleCI6IjAifSx7InBhcmFtIjoiRU5UUllfTE9PS0JBQ0sifV19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDAxMTc3MDU0Nzg4MjIyMDk1NSJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwMDM2NzgyOTYyMTMxOTQwNDg1In19LCJpbmRpY2F0b3JzIjp7ImhoIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiRU5UUllfTE9PS0JBQ0sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImhpZ2gifX0sImZuIjoicm9sbGluZ19tYXgifSwibGwiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJFWElUX0xPT0tCQUNLIn0sInNoaWZ0Ijp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjEifX0sInNyYyI6eyJzcmMiOiJsb3cifX0sImZuIjoicm9sbGluZ19taW4ifX0sIm1ldGEiOnsibmFtZSI6IkRvbmNoaWFuRVMiLCJub3RlIjoibW9kdWxlLWxldmVsIGNvbnN0YW50cyBsaWZ0ZWQgdG8gcGFyYW1zICh0aGUgZW5naW5lIGRpZCBub3Qgc2VlIHRoZW0gYXMgcGFyYW1zIGJlZm9yZSkiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9jYXJkcy9yNDBfcDIuanNvbiAuY2FyZC5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJFTlRSWV9MT09LQkFDSyI6eyJ0IjoiaW50IiwidiI6IjEwMCJ9LCJFWElUX0xPT0tCQUNLIjp7InQiOiJpbnQiLCJ2IjoiMjAifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwid2hlbiI6eyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImhoIn1dfX0sImV4aXQiOnsid2hlbiI6eyJsdCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImxsIn1dfX0sImdhdGUiOnsiZ2UiOlt7ImJhcl9pbmRleCI6IjAifSx7InBhcmFtIjoiRU5UUllfTE9PS0JBQ0sifV19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\n\n\nclass TypedRule(Strategy):\n    ENTRY_LOOKBACK = 100\n    EXIT_LOOKBACK = 20\n\n    def init(self):\n        v_hh = pd.Series(self.data.High).rolling(self.ENTRY_LOOKBACK).max().shift(1).to_numpy()\n        v_ll = pd.Series(self.data.Low).rolling(self.EXIT_LOOKBACK).min().shift(1).to_numpy()\n        self.hh = self.I(lambda: v_hh, name='hh')\n        self.ll = self.I(lambda: v_ll, name='ll')\n\n    def next(self):\n        if not ((len(self.data) - 1) >= self.ENTRY_LOOKBACK):\n            return\n        if self.position:\n            if (self.data.Close[-1] < self.ll[-1]):\n                self.position.close()\n        else:\n            if (self.data.Close[-1] > self.hh[-1]):\n                self.buy(size=1)\n"
+  },
+  {
+   "id": "p1-04-date-gated",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0001\"}},\"indicators\":{\"roc50\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"50\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"roc\"},\"sma200\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"200\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"meta\":{\"name\":\"SPYSMA200ROC50\",\"note\":\"no named params in the original: 200, 50 and the dates are inline, so structure\",\"source\":\"tests/fixtures/export_date_gate_cards.json .cards[5].generatedCode\"},\"params\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"when\":{\"and\":[{\"le\":[{\"ts\":\"2005-01-03T00:00:00Z\"},{\"bar_time\":\"utc\"}]},{\"le\":[{\"bar_time\":\"utc\"},{\"ts\":\"2024-09-30T00:00:00Z\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"sma200\"}]},{\"le\":[{\"ago\":\"1\",\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]},{\"gt\":[{\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}]}},\"exit\":{\"when\":{\"or\":[{\"lt\":[{\"src\":\"close\"},{\"ind\":\"sma200\"}]},{\"lt\":[{\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"roc50\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"50\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"roc\"},\"sma200\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"200\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"kind\":\"structure\",\"param_types\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"when\":{\"and\":[{\"le\":[{\"ts\":\"2005-01-03T00:00:00Z\"},{\"bar_time\":\"utc\"}]},{\"le\":[{\"bar_time\":\"utc\"},{\"ts\":\"2024-09-30T00:00:00Z\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"sma200\"}]},{\"le\":[{\"ago\":\"1\",\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]},{\"gt\":[{\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}]}},\"exit\":{\"when\":{\"or\":[{\"lt\":[{\"src\":\"close\"},{\"ind\":\"sma200\"}]},{\"lt\":[{\"ind\":\"roc50\"},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "9c10ff8b6825f57796304975c0a8b42ae230bdb4509f540ca21eda0589ebba6e",
+   "params_hash": "77cc3cb8ee9830f87ceb644d87309b82ca918406bef5aedc9cea3a14913e3584",
+   "definition_sha256": "47aa6409ca9509647aeb312d012a1c9a5e4d62d34a48ef4a9993e27c194f761d",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7InJvYzUwIjp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUwIn19LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicm9jIn0sInNtYTIwMCI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIyMDAifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJzbWEifX0sIm1ldGEiOnsibmFtZSI6IlNQWVNNQTIwMFJPQzUwIiwibm90ZSI6Im5vIG5hbWVkIHBhcmFtcyBpbiB0aGUgb3JpZ2luYWw6IDIwMCwgNTAgYW5kIHRoZSBkYXRlcyBhcmUgaW5saW5lLCBzbyBzdHJ1Y3R1cmUiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9leHBvcnRfZGF0ZV9nYXRlX2NhcmRzLmpzb24gLmNhcmRzWzVdLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxIn19LCJ3aGVuIjp7ImFuZCI6W3sibGUiOlt7InRzIjoiMjAwNS0wMS0wM1QwMDowMDowMFoifSx7ImJhcl90aW1lIjoidXRjIn1dfSx7ImxlIjpbeyJiYXJfdGltZSI6InV0YyJ9LHsidHMiOiIyMDI0LTA5LTMwVDAwOjAwOjAwWiJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InNtYTIwMCJ9XX0seyJsZSI6W3siYWdvIjoiMSIsImluZCI6InJvYzUwIn0seyJsaXQiOnsidCI6ImludCIsInYiOiIwIn19XX0seyJndCI6W3siaW5kIjoicm9jNTAifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfV19fSwiZXhpdCI6eyJ3aGVuIjp7Im9yIjpbeyJsdCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InNtYTIwMCJ9XX0seyJsdCI6W3siaW5kIjoicm9jNTAifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAxIn19LCJpbmRpY2F0b3JzIjp7InJvYzUwIjp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUwIn19LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicm9jIn0sInNtYTIwMCI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIyMDAifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJzbWEifX0sIm1ldGEiOnsibmFtZSI6IlNQWVNNQTIwMFJPQzUwIiwibm90ZSI6Im5vIG5hbWVkIHBhcmFtcyBpbiB0aGUgb3JpZ2luYWw6IDIwMCwgNTAgYW5kIHRoZSBkYXRlcyBhcmUgaW5saW5lLCBzbyBzdHJ1Y3R1cmUiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9leHBvcnRfZGF0ZV9nYXRlX2NhcmRzLmpzb24gLmNhcmRzWzVdLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxIn19LCJ3aGVuIjp7ImFuZCI6W3sibGUiOlt7InRzIjoiMjAwNS0wMS0wM1QwMDowMDowMFoifSx7ImJhcl90aW1lIjoidXRjIn1dfSx7ImxlIjpbeyJiYXJfdGltZSI6InV0YyJ9LHsidHMiOiIyMDI0LTA5LTMwVDAwOjAwOjAwWiJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InNtYTIwMCJ9XX0seyJsZSI6W3siYWdvIjoiMSIsImluZCI6InJvYzUwIn0seyJsaXQiOnsidCI6ImludCIsInYiOiIwIn19XX0seyJndCI6W3siaW5kIjoicm9jNTAifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfV19fSwiZXhpdCI6eyJ3aGVuIjp7Im9yIjpbeyJsdCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InNtYTIwMCJ9XX0seyJsdCI6W3siaW5kIjoicm9jNTAifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\n\n\nclass TypedRule(Strategy):\n\n    def init(self):\n        v_roc50 = (pd.Series(self.data.Close) / pd.Series(self.data.Close).shift(50) - 1.0).to_numpy()\n        v_sma200 = pd.Series(self.data.Close).rolling(200).mean().to_numpy()\n        self.roc50 = self.I(lambda: v_roc50, name='roc50')\n        self.sma200 = self.I(lambda: v_sma200, name='sma200')\n\n    def next(self):\n        if self.position:\n            if ((self.data.Close[-1] < self.sma200[-1]) or (self.roc50[-1] < 0)):\n                self.position.close()\n        else:\n            if ((pd.Timestamp('2005-01-03T00:00:00Z') <= self.data.index[-1]) and (self.data.index[-1] <= pd.Timestamp('2024-09-30T00:00:00Z')) and (self.data.Close[-1] > self.sma200[-1]) and (self.roc50[-2] <= 0) and (self.roc50[-1] > 0)):\n                self.buy(size=1)\n"
+  },
+  {
+   "id": "p1-05-stops-targets",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.002\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0005\"}},\"indicators\":{\"ATR\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_len\"},\"low\":{\"src\":\"low\"}},\"fn\":\"ta.atr\"},\"EMA\":{\"args\":{\"len\":{\"param\":\"ema_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"},\"RSI\":{\"args\":{\"len\":{\"param\":\"rsi_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.rsi\"}},\"meta\":{\"name\":\"PineEmaPullback\",\"source\":\"tests/fixtures/r103/p7.json .messages[9].artifacts[3].data.generatedCode\"},\"params\":{\"atr_len\":{\"t\":\"int\",\"v\":\"14\"},\"ema_len\":{\"t\":\"int\",\"v\":\"50\"},\"rsi_len\":{\"t\":\"int\",\"v\":\"14\"},\"rsi_level\":{\"t\":\"int\",\"v\":\"45\"},\"sl_mult\":{\"t\":\"float\",\"v\":\"2\"},\"tp_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.99\"}},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"sl_mult\"},{\"ind\":\"ATR\"}]}]},\"target\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"tp_mult\"},{\"ind\":\"ATR\"}]}]},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"EMA\"}]},{\"le\":[{\"ago\":\"1\",\"ind\":\"RSI\"},{\"param\":\"rsi_level\"}]},{\"gt\":[{\"ind\":\"RSI\"},{\"param\":\"rsi_level\"}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"ATR\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_len\"},\"low\":{\"src\":\"low\"}},\"fn\":\"ta.atr\"},\"EMA\":{\"args\":{\"len\":{\"param\":\"ema_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"},\"RSI\":{\"args\":{\"len\":{\"param\":\"rsi_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.rsi\"}},\"kind\":\"structure\",\"param_types\":{\"atr_len\":\"int\",\"ema_len\":\"int\",\"rsi_len\":\"int\",\"rsi_level\":\"int\",\"sl_mult\":\"float\",\"tp_mult\":\"float\"},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.99\"}},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"sl_mult\"},{\"ind\":\"ATR\"}]}]},\"target\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"tp_mult\"},{\"ind\":\"ATR\"}]}]},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"EMA\"}]},{\"le\":[{\"ago\":\"1\",\"ind\":\"RSI\"},{\"param\":\"rsi_level\"}]},{\"gt\":[{\"ind\":\"RSI\"},{\"param\":\"rsi_level\"}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"atr_len\":{\"t\":\"int\",\"v\":\"14\"},\"ema_len\":{\"t\":\"int\",\"v\":\"50\"},\"rsi_len\":{\"t\":\"int\",\"v\":\"14\"},\"rsi_level\":{\"t\":\"int\",\"v\":\"45\"},\"sl_mult\":{\"t\":\"float\",\"v\":\"2\"},\"tp_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "c475f667feed66240b90c3438210fb6e25241801be1436f773c4f172c2e076ca",
+   "params_hash": "7d69657db22ed2a9b2ecf7bd17102a26e1a2cd638d6bfb119120dd3cb7a90b21",
+   "definition_sha256": "bfc614c7eadba267d7b9ade6b09b36f4126385000991499cb9585308fe8dc190",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJBVFIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7InBhcmFtIjoiYXRyX2xlbiJ9LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InRhLmF0ciJ9LCJFTUEiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfbGVuIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJ0YS5lbWEifSwiUlNJIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoicnNpX2xlbiJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoidGEucnNpIn19LCJtZXRhIjp7Im5hbWUiOiJQaW5lRW1hUHVsbGJhY2siLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9yMTAzL3A3Lmpzb24gLm1lc3NhZ2VzWzldLmFydGlmYWN0c1szXS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7ImF0cl9sZW4iOnsidCI6ImludCIsInYiOiIxNCJ9LCJlbWFfbGVuIjp7InQiOiJpbnQiLCJ2IjoiNTAifSwicnNpX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sInJzaV9sZXZlbCI6eyJ0IjoiaW50IiwidiI6IjQ1In0sInNsX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjIifSwidHBfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjk5In19LCJzdG9wIjp7InN1YiI6W3sic3JjIjoiY2xvc2UifSx7Im11bCI6W3sicGFyYW0iOiJzbF9tdWx0In0seyJpbmQiOiJBVFIifV19XX0sInRhcmdldCI6eyJhZGQiOlt7InNyYyI6ImNsb3NlIn0seyJtdWwiOlt7InBhcmFtIjoidHBfbXVsdCJ9LHsiaW5kIjoiQVRSIn1dfV19LCJ3aGVuIjp7ImFuZCI6W3siZ3QiOlt7InNyYyI6ImNsb3NlIn0seyJpbmQiOiJFTUEifV19LHsibGUiOlt7ImFnbyI6IjEiLCJpbmQiOiJSU0kifSx7InBhcmFtIjoicnNpX2xldmVsIn1dfSx7Imd0IjpbeyJpbmQiOiJSU0kifSx7InBhcmFtIjoicnNpX2xldmVsIn1dfV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJBVFIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7InBhcmFtIjoiYXRyX2xlbiJ9LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InRhLmF0ciJ9LCJFTUEiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfbGVuIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJ0YS5lbWEifSwiUlNJIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoicnNpX2xlbiJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoidGEucnNpIn19LCJtZXRhIjp7Im5hbWUiOiJQaW5lRW1hUHVsbGJhY2siLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9yMTAzL3A3Lmpzb24gLm1lc3NhZ2VzWzldLmFydGlmYWN0c1szXS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7ImF0cl9sZW4iOnsidCI6ImludCIsInYiOiIxNCJ9LCJlbWFfbGVuIjp7InQiOiJpbnQiLCJ2IjoiNTAifSwicnNpX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sInJzaV9sZXZlbCI6eyJ0IjoiaW50IiwidiI6IjQ1In0sInNsX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjIifSwidHBfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjk5In19LCJzdG9wIjp7InN1YiI6W3sic3JjIjoiY2xvc2UifSx7Im11bCI6W3sicGFyYW0iOiJzbF9tdWx0In0seyJpbmQiOiJBVFIifV19XX0sInRhcmdldCI6eyJhZGQiOlt7InNyYyI6ImNsb3NlIn0seyJtdWwiOlt7InBhcmFtIjoidHBfbXVsdCJ9LHsiaW5kIjoiQVRSIn1dfV19LCJ3aGVuIjp7ImFuZCI6W3siZ3QiOlt7InNyYyI6ImNsb3NlIn0seyJpbmQiOiJFTUEifV19LHsibGUiOlt7ImFnbyI6IjEiLCJpbmQiOiJSU0kifSx7InBhcmFtIjoicnNpX2xldmVsIn1dfSx7Imd0IjpbeyJpbmQiOiJSU0kifSx7InBhcmFtIjoicnNpX2xldmVsIn1dfV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "code": "import numpy as np\nimport pandas as pd\nimport ta\nfrom backtesting import Strategy\n\n\nclass TypedRule(Strategy):\n    atr_len = 14\n    ema_len = 50\n    rsi_len = 14\n    rsi_level = 45\n    sl_mult = 2.0\n    tp_mult = 3.0\n\n    def init(self):\n        v_ATR = ta.volatility.average_true_range(pd.Series(self.data.High), pd.Series(self.data.Low), pd.Series(self.data.Close), window=self.atr_len).to_numpy()\n        v_EMA = ta.trend.ema_indicator(pd.Series(self.data.Close), window=self.ema_len).to_numpy()\n        v_RSI = ta.momentum.rsi(pd.Series(self.data.Close), window=self.rsi_len).to_numpy()\n        self.ATR = self.I(lambda: v_ATR, name='ATR')\n        self.EMA = self.I(lambda: v_EMA, name='EMA')\n        self.RSI = self.I(lambda: v_RSI, name='RSI')\n\n    def next(self):\n        if self.position:\n            return\n        else:\n            if ((self.data.Close[-1] > self.EMA[-1]) and (self.RSI[-2] <= self.rsi_level) and (self.RSI[-1] > self.rsi_level)):\n                self.buy(size=0.99, sl=(self.data.Close[-1] - (self.sl_mult * self.ATR[-1])), tp=(self.data.Close[-1] + (self.tp_mult * self.ATR[-1])))\n"
+  },
+  {
+   "id": "p1-06-pine-derived",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0\"}},\"indicators\":{\"direction\":{\"args\":{\"atr_period\":{\"param\":\"atr_length\"},\"close\":{\"src\":\"close\"},\"factor\":{\"param\":\"factor\"},\"high\":{\"src\":\"high\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.supertrend\",\"out\":\"direction\"},\"supertrend\":{\"args\":{\"atr_period\":{\"param\":\"atr_length\"},\"close\":{\"src\":\"close\"},\"factor\":{\"param\":\"factor\"},\"high\":{\"src\":\"high\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.supertrend\",\"out\":\"line\"}},\"meta\":{\"name\":\"BTCsupertrendLongOnly\",\"note\":\"the supertrend line is registered but never read; it stays (it can move the warm-up start)\",\"source\":\"tests/fixtures/runs/r85_pine_family.json .p12.stV1Card.generatedCode\"},\"params\":{\"atr_length\":{\"t\":\"int\",\"v\":\"10\"},\"factor\":{\"t\":\"float\",\"v\":\"3\"}},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9999\"}},\"when\":{\"lt\":[{\"sub\":[{\"ind\":\"direction\"},{\"ago\":\"1\",\"ind\":\"direction\"}]},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}},\"exit\":{\"when\":{\"gt\":[{\"sub\":[{\"ind\":\"direction\"},{\"ago\":\"1\",\"ind\":\"direction\"}]},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}},\"gate\":{\"and\":[{\"not\":{\"isnan\":{\"ind\":\"direction\"}}},{\"not\":{\"isnan\":{\"ago\":\"1\",\"ind\":\"direction\"}}}]},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"direction\":{\"args\":{\"atr_period\":{\"param\":\"atr_length\"},\"close\":{\"src\":\"close\"},\"factor\":{\"param\":\"factor\"},\"high\":{\"src\":\"high\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.supertrend\",\"out\":\"direction\"},\"supertrend\":{\"args\":{\"atr_period\":{\"param\":\"atr_length\"},\"close\":{\"src\":\"close\"},\"factor\":{\"param\":\"factor\"},\"high\":{\"src\":\"high\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.supertrend\",\"out\":\"line\"}},\"kind\":\"structure\",\"param_types\":{\"atr_length\":\"int\",\"factor\":\"float\"},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9999\"}},\"when\":{\"lt\":[{\"sub\":[{\"ind\":\"direction\"},{\"ago\":\"1\",\"ind\":\"direction\"}]},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}},\"exit\":{\"when\":{\"gt\":[{\"sub\":[{\"ind\":\"direction\"},{\"ago\":\"1\",\"ind\":\"direction\"}]},{\"lit\":{\"t\":\"int\",\"v\":\"0\"}}]}},\"gate\":{\"and\":[{\"not\":{\"isnan\":{\"ind\":\"direction\"}}},{\"not\":{\"isnan\":{\"ago\":\"1\",\"ind\":\"direction\"}}}]},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"atr_length\":{\"t\":\"int\",\"v\":\"10\"},\"factor\":{\"t\":\"float\",\"v\":\"3\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "e59b66405a7cee1e714100ced41852068ed1209610255881b43c4344049fc733",
+   "params_hash": "e6577c24a52ff9866e82aa1fb26a2fe70f013220e8956d07a34176df6360ba58",
+   "definition_sha256": "2e34e790472d7666444295da4d045bb14dcffc33cda9aa9914366fda0360de0e",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwIn0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMCJ9fSwiaW5kaWNhdG9ycyI6eyJkaXJlY3Rpb24iOnsiYXJncyI6eyJhdHJfcGVyaW9kIjp7InBhcmFtIjoiYXRyX2xlbmd0aCJ9LCJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJmYWN0b3IiOnsicGFyYW0iOiJmYWN0b3IifSwiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5zdXBlcnRyZW5kIiwib3V0IjoiZGlyZWN0aW9uIn0sInN1cGVydHJlbmQiOnsiYXJncyI6eyJhdHJfcGVyaW9kIjp7InBhcmFtIjoiYXRyX2xlbmd0aCJ9LCJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJmYWN0b3IiOnsicGFyYW0iOiJmYWN0b3IifSwiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5zdXBlcnRyZW5kIiwib3V0IjoibGluZSJ9fSwibWV0YSI6eyJuYW1lIjoiQlRDc3VwZXJ0cmVuZExvbmdPbmx5Iiwibm90ZSI6InRoZSBzdXBlcnRyZW5kIGxpbmUgaXMgcmVnaXN0ZXJlZCBidXQgbmV2ZXIgcmVhZDsgaXQgc3RheXMgKGl0IGNhbiBtb3ZlIHRoZSB3YXJtLXVwIHN0YXJ0KSIsInNvdXJjZSI6InRlc3RzL2ZpeHR1cmVzL3J1bnMvcjg1X3BpbmVfZmFtaWx5Lmpzb24gLnAxMi5zdFYxQ2FyZC5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJhdHJfbGVuZ3RoIjp7InQiOiJpbnQiLCJ2IjoiMTAifSwiZmFjdG9yIjp7InQiOiJmbG9hdCIsInYiOiIzIn19LCJydWxlcyI6eyJlbnRyeSI6eyJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC45OTk5In19LCJ3aGVuIjp7Imx0IjpbeyJzdWIiOlt7ImluZCI6ImRpcmVjdGlvbiJ9LHsiYWdvIjoiMSIsImluZCI6ImRpcmVjdGlvbiJ9XX0seyJsaXQiOnsidCI6ImludCIsInYiOiIwIn19XX19LCJleGl0Ijp7IndoZW4iOnsiZ3QiOlt7InN1YiI6W3siaW5kIjoiZGlyZWN0aW9uIn0seyJhZ28iOiIxIiwiaW5kIjoiZGlyZWN0aW9uIn1dfSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfX0sImdhdGUiOnsiYW5kIjpbeyJub3QiOnsiaXNuYW4iOnsiaW5kIjoiZGlyZWN0aW9uIn19fSx7Im5vdCI6eyJpc25hbiI6eyJhZ28iOiIxIiwiaW5kIjoiZGlyZWN0aW9uIn19fV19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwIn0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMCJ9fSwiaW5kaWNhdG9ycyI6eyJkaXJlY3Rpb24iOnsiYXJncyI6eyJhdHJfcGVyaW9kIjp7InBhcmFtIjoiYXRyX2xlbmd0aCJ9LCJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJmYWN0b3IiOnsicGFyYW0iOiJmYWN0b3IifSwiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5zdXBlcnRyZW5kIiwib3V0IjoiZGlyZWN0aW9uIn0sInN1cGVydHJlbmQiOnsiYXJncyI6eyJhdHJfcGVyaW9kIjp7InBhcmFtIjoiYXRyX2xlbmd0aCJ9LCJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJmYWN0b3IiOnsicGFyYW0iOiJmYWN0b3IifSwiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5zdXBlcnRyZW5kIiwib3V0IjoibGluZSJ9fSwibWV0YSI6eyJuYW1lIjoiQlRDc3VwZXJ0cmVuZExvbmdPbmx5Iiwibm90ZSI6InRoZSBzdXBlcnRyZW5kIGxpbmUgaXMgcmVnaXN0ZXJlZCBidXQgbmV2ZXIgcmVhZDsgaXQgc3RheXMgKGl0IGNhbiBtb3ZlIHRoZSB3YXJtLXVwIHN0YXJ0KSIsInNvdXJjZSI6InRlc3RzL2ZpeHR1cmVzL3J1bnMvcjg1X3BpbmVfZmFtaWx5Lmpzb24gLnAxMi5zdFYxQ2FyZC5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJhdHJfbGVuZ3RoIjp7InQiOiJpbnQiLCJ2IjoiMTAifSwiZmFjdG9yIjp7InQiOiJmbG9hdCIsInYiOiIzIn19LCJydWxlcyI6eyJlbnRyeSI6eyJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC45OTk5In19LCJ3aGVuIjp7Imx0IjpbeyJzdWIiOlt7ImluZCI6ImRpcmVjdGlvbiJ9LHsiYWdvIjoiMSIsImluZCI6ImRpcmVjdGlvbiJ9XX0seyJsaXQiOnsidCI6ImludCIsInYiOiIwIn19XX19LCJleGl0Ijp7IndoZW4iOnsiZ3QiOlt7InN1YiI6W3siaW5kIjoiZGlyZWN0aW9uIn0seyJhZ28iOiIxIiwiaW5kIjoiZGlyZWN0aW9uIn1dfSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjAifX1dfX0sImdhdGUiOnsiYW5kIjpbeyJub3QiOnsiaXNuYW4iOnsiaW5kIjoiZGlyZWN0aW9uIn19fSx7Im5vdCI6eyJpc25hbiI6eyJhZ28iOiIxIiwiaW5kIjoiZGlyZWN0aW9uIn19fV19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    atr_length = 10\n    factor = 3.0\n\n    def init(self):\n        t_direction = pine.supertrend(self.data.High, self.data.Low, self.data.Close, self.factor, self.atr_length)\n        v_direction = t_direction[1]\n        v_supertrend = t_direction[0]\n        self.direction = self.I(lambda: v_direction, name='direction')\n        self.supertrend = self.I(lambda: v_supertrend, name='supertrend')\n\n    def next(self):\n        if not ((not np.isnan(self.direction[-1])) and (not np.isnan(self.direction[-2]))):\n            return\n        if self.position:\n            if ((self.direction[-1] - self.direction[-2]) > 0):\n                self.position.close()\n        else:\n            if ((self.direction[-1] - self.direction[-2]) < 0):\n                self.buy(size=0.9999)\n"
+  },
+  {
+   "id": "p1-07-intraday",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0002\"}},\"indicators\":{\"ema_fast\":{\"args\":{\"len\":{\"param\":\"ema_fast_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"param\":\"ema_slow_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"}},\"meta\":{\"name\":\"TeslaEmaCrossIntraday\",\"note\":\"16 * 60 folded to 960\",\"source\":\"tests/golden/k0/ema-tsla-15m-tiingo-iex.json .stored[2].data.generatedCode\"},\"params\":{\"ema_fast_period\":{\"t\":\"int\",\"v\":\"9\"},\"ema_slow_period\":{\"t\":\"int\",\"v\":\"21\"},\"flat_minutes_before_close\":{\"t\":\"int\",\"v\":\"30\"}},\"rules\":{\"entry\":{\"when\":{\"and\":[{\"not\":{\"ge\":[{\"clock\":\"minute_of_day\",\"tz\":\"America/New_York\"},{\"sub\":[{\"lit\":{\"t\":\"int\",\"v\":\"960\"}},{\"param\":\"flat_minutes_before_close\"}]}]}},{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]}]}},\"exit\":{\"when\":{\"or\":[{\"ge\":[{\"clock\":\"minute_of_day\",\"tz\":\"America/New_York\"},{\"sub\":[{\"lit\":{\"t\":\"int\",\"v\":\"960\"}},{\"param\":\"flat_minutes_before_close\"}]}]},{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"ema_fast\":{\"args\":{\"len\":{\"param\":\"ema_fast_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"param\":\"ema_slow_period\"},\"src\":{\"src\":\"close\"}},\"fn\":\"ta.ema\"}},\"kind\":\"structure\",\"param_types\":{\"ema_fast_period\":\"int\",\"ema_slow_period\":\"int\",\"flat_minutes_before_close\":\"int\"},\"rules\":{\"entry\":{\"when\":{\"and\":[{\"not\":{\"ge\":[{\"clock\":\"minute_of_day\",\"tz\":\"America/New_York\"},{\"sub\":[{\"lit\":{\"t\":\"int\",\"v\":\"960\"}},{\"param\":\"flat_minutes_before_close\"}]}]}},{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]}]}},\"exit\":{\"when\":{\"or\":[{\"ge\":[{\"clock\":\"minute_of_day\",\"tz\":\"America/New_York\"},{\"sub\":[{\"lit\":{\"t\":\"int\",\"v\":\"960\"}},{\"param\":\"flat_minutes_before_close\"}]}]},{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"ema_fast_period\":{\"t\":\"int\",\"v\":\"9\"},\"ema_slow_period\":{\"t\":\"int\",\"v\":\"21\"},\"flat_minutes_before_close\":{\"t\":\"int\",\"v\":\"30\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "72b80b4bb3e755aeee4d07fee3ad2af7541a5a0409a760e2e972ca512c6e4ac7",
+   "params_hash": "fafe13dd89c63f8b9a7d2653c429d99a66a390ce822d15785c097bdee59a42bf",
+   "definition_sha256": "d59bafe370394cd80d3a7b8261f299be9a311085f9446f931102b453a633d219",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7ImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiZW1hX2Zhc3RfcGVyaW9kIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJ0YS5lbWEifSwiZW1hX3Nsb3ciOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfc2xvd19wZXJpb2QifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InRhLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiVGVzbGFFbWFDcm9zc0ludHJhZGF5Iiwibm90ZSI6IjE2ICogNjAgZm9sZGVkIHRvIDk2MCIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9rMC9lbWEtdHNsYS0xNW0tdGlpbmdvLWlleC5qc29uIC5zdG9yZWRbMl0uZGF0YS5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJlbWFfZmFzdF9wZXJpb2QiOnsidCI6ImludCIsInYiOiI5In0sImVtYV9zbG93X3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjIxIn0sImZsYXRfbWludXRlc19iZWZvcmVfY2xvc2UiOnsidCI6ImludCIsInYiOiIzMCJ9fSwicnVsZXMiOnsiZW50cnkiOnsid2hlbiI6eyJhbmQiOlt7Im5vdCI6eyJnZSI6W3siY2xvY2siOiJtaW51dGVfb2ZfZGF5IiwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0seyJzdWIiOlt7ImxpdCI6eyJ0IjoiaW50IiwidiI6Ijk2MCJ9fSx7InBhcmFtIjoiZmxhdF9taW51dGVzX2JlZm9yZV9jbG9zZSJ9XX1dfX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9mYXN0In0seyJpbmQiOiJlbWFfc2xvdyJ9XX1dfX0sImV4aXQiOnsid2hlbiI6eyJvciI6W3siZ2UiOlt7ImNsb2NrIjoibWludXRlX29mX2RheSIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LHsic3ViIjpbeyJsaXQiOnsidCI6ImludCIsInYiOiI5NjAifX0seyJwYXJhbSI6ImZsYXRfbWludXRlc19iZWZvcmVfY2xvc2UifV19XX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9zbG93In0seyJpbmQiOiJlbWFfZmFzdCJ9XX1dfX0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7ImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiZW1hX2Zhc3RfcGVyaW9kIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJ0YS5lbWEifSwiZW1hX3Nsb3ciOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfc2xvd19wZXJpb2QifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InRhLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiVGVzbGFFbWFDcm9zc0ludHJhZGF5Iiwibm90ZSI6IjE2ICogNjAgZm9sZGVkIHRvIDk2MCIsInNvdXJjZSI6InRlc3RzL2dvbGRlbi9rMC9lbWEtdHNsYS0xNW0tdGlpbmdvLWlleC5qc29uIC5zdG9yZWRbMl0uZGF0YS5nZW5lcmF0ZWRDb2RlIn0sInBhcmFtcyI6eyJlbWFfZmFzdF9wZXJpb2QiOnsidCI6ImludCIsInYiOiI5In0sImVtYV9zbG93X3BlcmlvZCI6eyJ0IjoiaW50IiwidiI6IjIxIn0sImZsYXRfbWludXRlc19iZWZvcmVfY2xvc2UiOnsidCI6ImludCIsInYiOiIzMCJ9fSwicnVsZXMiOnsiZW50cnkiOnsid2hlbiI6eyJhbmQiOlt7Im5vdCI6eyJnZSI6W3siY2xvY2siOiJtaW51dGVfb2ZfZGF5IiwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0seyJzdWIiOlt7ImxpdCI6eyJ0IjoiaW50IiwidiI6Ijk2MCJ9fSx7InBhcmFtIjoiZmxhdF9taW51dGVzX2JlZm9yZV9jbG9zZSJ9XX1dfX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9mYXN0In0seyJpbmQiOiJlbWFfc2xvdyJ9XX1dfX0sImV4aXQiOnsid2hlbiI6eyJvciI6W3siZ2UiOlt7ImNsb2NrIjoibWludXRlX29mX2RheSIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LHsic3ViIjpbeyJsaXQiOnsidCI6ImludCIsInYiOiI5NjAifX0seyJwYXJhbSI6ImZsYXRfbWludXRlc19iZWZvcmVfY2xvc2UifV19XX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9zbG93In0seyJpbmQiOiJlbWFfZmFzdCJ9XX1dfX0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nimport ta\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\n\n\nclass TypedRule(Strategy):\n    ema_fast_period = 9\n    ema_slow_period = 21\n    flat_minutes_before_close = 30\n\n    def init(self):\n        v_ema_fast = ta.trend.ema_indicator(pd.Series(self.data.Close), window=self.ema_fast_period).to_numpy()\n        v_ema_slow = ta.trend.ema_indicator(pd.Series(self.data.Close), window=self.ema_slow_period).to_numpy()\n        self.ema_fast = self.I(lambda: v_ema_fast, name='ema_fast')\n        self.ema_slow = self.I(lambda: v_ema_slow, name='ema_slow')\n\n    def next(self):\n        if self.position:\n            if (((self.data.index[-1].tz_convert('America/New_York').hour * 60 + self.data.index[-1].tz_convert('America/New_York').minute) >= (960 - self.flat_minutes_before_close)) or crossover(self.ema_slow, self.ema_fast)):\n                self.position.close()\n        else:\n            if ((not ((self.data.index[-1].tz_convert('America/New_York').hour * 60 + self.data.index[-1].tz_convert('America/New_York').minute) >= (960 - self.flat_minutes_before_close))) and crossover(self.ema_fast, self.ema_slow)):\n                self.buy()\n"
+  },
+  {
+   "id": "p1-08-multi-condition",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.002\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0005\"}},\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_len\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"rsi\":{\"args\":{\"len\":{\"param\":\"rsi_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.rsi\"},\"rsi_cross\":{\"args\":{\"a\":{\"ind\":\"rsi\"},\"b\":{\"param\":\"rsi_level\"}},\"fn\":\"pine.crossover\"},\"trend\":{\"args\":{\"len\":{\"param\":\"ema_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"meta\":{\"name\":\"Btc4hEmaPullback\",\"note\":\"the original's indicator names were trend/rsi/atr/rsi_cross; brackets are set on trades after the fill\",\"source\":\"tests/fixtures/r94_a7/b3_code_tab.json .cards[0].generatedCode\"},\"params\":{\"atr_len\":{\"t\":\"int\",\"v\":\"14\"},\"ema_len\":{\"t\":\"int\",\"v\":\"50\"},\"order_size\":{\"t\":\"float\",\"v\":\"0.9999\"},\"rsi_len\":{\"t\":\"int\",\"v\":\"14\"},\"rsi_level\":{\"t\":\"int\",\"v\":\"40\"},\"sl_mult\":{\"t\":\"float\",\"v\":\"2\"},\"tp_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"rules\":{\"entry\":{\"brackets\":\"after_fill\",\"size\":{\"param\":\"order_size\"},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"sl_mult\"},{\"ind\":\"atr\"}]}]},\"target\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"tp_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"and\":[{\"not\":{\"isnan\":{\"ind\":\"trend\"}}},{\"not\":{\"isnan\":{\"ind\":\"rsi_cross\"}}},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"trend\"}]},{\"eq\":[{\"ind\":\"rsi_cross\"},{\"lit\":{\"t\":\"float\",\"v\":\"1\"}}]},{\"not\":{\"isnan\":{\"ind\":\"atr\"}}}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_len\"},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"rsi\":{\"args\":{\"len\":{\"param\":\"rsi_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.rsi\"},\"rsi_cross\":{\"args\":{\"a\":{\"ind\":\"rsi\"},\"b\":{\"param\":\"rsi_level\"}},\"fn\":\"pine.crossover\"},\"trend\":{\"args\":{\"len\":{\"param\":\"ema_len\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"kind\":\"structure\",\"param_types\":{\"atr_len\":\"int\",\"ema_len\":\"int\",\"order_size\":\"float\",\"rsi_len\":\"int\",\"rsi_level\":\"int\",\"sl_mult\":\"float\",\"tp_mult\":\"float\"},\"rules\":{\"entry\":{\"brackets\":\"after_fill\",\"size\":{\"param\":\"order_size\"},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"sl_mult\"},{\"ind\":\"atr\"}]}]},\"target\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"tp_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"and\":[{\"not\":{\"isnan\":{\"ind\":\"trend\"}}},{\"not\":{\"isnan\":{\"ind\":\"rsi_cross\"}}},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"trend\"}]},{\"eq\":[{\"ind\":\"rsi_cross\"},{\"lit\":{\"t\":\"float\",\"v\":\"1\"}}]},{\"not\":{\"isnan\":{\"ind\":\"atr\"}}}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"atr_len\":{\"t\":\"int\",\"v\":\"14\"},\"ema_len\":{\"t\":\"int\",\"v\":\"50\"},\"order_size\":{\"t\":\"float\",\"v\":\"0.9999\"},\"rsi_len\":{\"t\":\"int\",\"v\":\"14\"},\"rsi_level\":{\"t\":\"int\",\"v\":\"40\"},\"sl_mult\":{\"t\":\"float\",\"v\":\"2\"},\"tp_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "425f266f1ba8bf52f093ded4e0c457b3a9934c1860cc099e479a32bc5cf1ad7e",
+   "params_hash": "3f19f5eaffe72dd9e0606becee1f166605d8d43eb6397ae523226c2e92ee2adf",
+   "definition_sha256": "6830cfa0c34ec467db5554630bfae8ce4eb3bc03fb7a06ab621702f4c2b68355",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJhdHIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7InBhcmFtIjoiYXRyX2xlbiJ9LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InBpbmUuYXRyIn0sInJzaSI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InJzaV9sZW4ifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUucnNpIn0sInJzaV9jcm9zcyI6eyJhcmdzIjp7ImEiOnsiaW5kIjoicnNpIn0sImIiOnsicGFyYW0iOiJyc2lfbGV2ZWwifX0sImZuIjoicGluZS5jcm9zc292ZXIifSwidHJlbmQiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfbGVuIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiQnRjNGhFbWFQdWxsYmFjayIsIm5vdGUiOiJ0aGUgb3JpZ2luYWwncyBpbmRpY2F0b3IgbmFtZXMgd2VyZSB0cmVuZC9yc2kvYXRyL3JzaV9jcm9zczsgYnJhY2tldHMgYXJlIHNldCBvbiB0cmFkZXMgYWZ0ZXIgdGhlIGZpbGwiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9yOTRfYTcvYjNfY29kZV90YWIuanNvbiAuY2FyZHNbMF0uZ2VuZXJhdGVkQ29kZSJ9LCJwYXJhbXMiOnsiYXRyX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sImVtYV9sZW4iOnsidCI6ImludCIsInYiOiI1MCJ9LCJvcmRlcl9zaXplIjp7InQiOiJmbG9hdCIsInYiOiIwLjk5OTkifSwicnNpX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sInJzaV9sZXZlbCI6eyJ0IjoiaW50IiwidiI6IjQwIn0sInNsX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjIifSwidHBfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJhZnRlcl9maWxsIiwic2l6ZSI6eyJwYXJhbSI6Im9yZGVyX3NpemUifSwic3RvcCI6eyJzdWIiOlt7InNyYyI6ImNsb3NlIn0seyJtdWwiOlt7InBhcmFtIjoic2xfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfV19LCJ0YXJnZXQiOnsiYWRkIjpbeyJzcmMiOiJjbG9zZSJ9LHsibXVsIjpbeyJwYXJhbSI6InRwX211bHQifSx7ImluZCI6ImF0ciJ9XX1dfSwid2hlbiI6eyJhbmQiOlt7Im5vdCI6eyJpc25hbiI6eyJpbmQiOiJ0cmVuZCJ9fX0seyJub3QiOnsiaXNuYW4iOnsiaW5kIjoicnNpX2Nyb3NzIn19fSx7Imd0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidHJlbmQifV19LHsiZXEiOlt7ImluZCI6InJzaV9jcm9zcyJ9LHsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIxIn19XX0seyJub3QiOnsiaXNuYW4iOnsiaW5kIjoiYXRyIn19fV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJhdHIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7InBhcmFtIjoiYXRyX2xlbiJ9LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InBpbmUuYXRyIn0sInJzaSI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InJzaV9sZW4ifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUucnNpIn0sInJzaV9jcm9zcyI6eyJhcmdzIjp7ImEiOnsiaW5kIjoicnNpIn0sImIiOnsicGFyYW0iOiJyc2lfbGV2ZWwifX0sImZuIjoicGluZS5jcm9zc292ZXIifSwidHJlbmQiOnsiYXJncyI6eyJsZW4iOnsicGFyYW0iOiJlbWFfbGVuIn0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiQnRjNGhFbWFQdWxsYmFjayIsIm5vdGUiOiJ0aGUgb3JpZ2luYWwncyBpbmRpY2F0b3IgbmFtZXMgd2VyZSB0cmVuZC9yc2kvYXRyL3JzaV9jcm9zczsgYnJhY2tldHMgYXJlIHNldCBvbiB0cmFkZXMgYWZ0ZXIgdGhlIGZpbGwiLCJzb3VyY2UiOiJ0ZXN0cy9maXh0dXJlcy9yOTRfYTcvYjNfY29kZV90YWIuanNvbiAuY2FyZHNbMF0uZ2VuZXJhdGVkQ29kZSJ9LCJwYXJhbXMiOnsiYXRyX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sImVtYV9sZW4iOnsidCI6ImludCIsInYiOiI1MCJ9LCJvcmRlcl9zaXplIjp7InQiOiJmbG9hdCIsInYiOiIwLjk5OTkifSwicnNpX2xlbiI6eyJ0IjoiaW50IiwidiI6IjE0In0sInJzaV9sZXZlbCI6eyJ0IjoiaW50IiwidiI6IjQwIn0sInNsX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjIifSwidHBfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJhZnRlcl9maWxsIiwic2l6ZSI6eyJwYXJhbSI6Im9yZGVyX3NpemUifSwic3RvcCI6eyJzdWIiOlt7InNyYyI6ImNsb3NlIn0seyJtdWwiOlt7InBhcmFtIjoic2xfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfV19LCJ0YXJnZXQiOnsiYWRkIjpbeyJzcmMiOiJjbG9zZSJ9LHsibXVsIjpbeyJwYXJhbSI6InRwX211bHQifSx7ImluZCI6ImF0ciJ9XX1dfSwid2hlbiI6eyJhbmQiOlt7Im5vdCI6eyJpc25hbiI6eyJpbmQiOiJ0cmVuZCJ9fX0seyJub3QiOnsiaXNuYW4iOnsiaW5kIjoicnNpX2Nyb3NzIn19fSx7Imd0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidHJlbmQifV19LHsiZXEiOlt7ImluZCI6InJzaV9jcm9zcyJ9LHsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIxIn19XX0seyJub3QiOnsiaXNuYW4iOnsiaW5kIjoiYXRyIn19fV19fSwic2lkZSI6ImxvbmcifSwic2NoZW1hIjoicXcucnVsZS8xIn0",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    atr_len = 14\n    ema_len = 50\n    order_size = 0.9999\n    rsi_len = 14\n    rsi_level = 40\n    sl_mult = 2.0\n    tp_mult = 3.0\n\n    def init(self):\n        v_atr = pine.atr(self.data.High, self.data.Low, self.data.Close, self.atr_len)\n        v_rsi = pine.rsi(self.data.Close, self.rsi_len)\n        v_rsi_cross = pine.crossover(v_rsi, self.rsi_level)\n        v_trend = pine.ema(self.data.Close, self.ema_len)\n        self.atr = self.I(lambda: v_atr, name='atr')\n        self.rsi = self.I(lambda: v_rsi, name='rsi')\n        self.rsi_cross = self.I(lambda: v_rsi_cross, name='rsi_cross')\n        self.trend = self.I(lambda: v_trend, name='trend')\n        self.rule_sl = np.nan\n        self.rule_tp = np.nan\n\n    def next(self):\n        if self.position:\n            if not np.isnan(self.rule_sl) and not np.isnan(self.rule_tp):\n                for trade in self.trades:\n                    trade.tp = self.rule_tp\n                    trade.sl = self.rule_sl\n        else:\n            if ((not np.isnan(self.trend[-1])) and (not np.isnan(self.rsi_cross[-1])) and (self.data.Close[-1] > self.trend[-1]) and (self.rsi_cross[-1] == 1.0) and (not np.isnan(self.atr[-1]))):\n                self.rule_sl = (self.data.Close[-1] - (self.sl_mult * self.atr[-1]))\n                self.rule_tp = (self.data.Close[-1] + (self.tp_mult * self.atr[-1]))\n                self.buy(size=self.order_size)\n"
+  },
+  {
+   "id": "p1-09-costs-per-share",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0\"},\"spread_per_fill\":{\"t\":\"float\",\"v\":\"0.015\"}},\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_period\"},\"low\":{\"src\":\"low\"}},\"fn\":\"wilder_atr_ewm\"},\"highest_high\":{\"args\":{\"len\":{\"param\":\"entry_lookback\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"high\"}},\"fn\":\"rolling_max\"},\"lowest_low\":{\"args\":{\"len\":{\"param\":\"exit_lookback\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"low\"}},\"fn\":\"rolling_min\"},\"sma_fast\":{\"args\":{\"len\":{\"param\":\"fast_ma\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"},\"sma_slow\":{\"args\":{\"len\":{\"param\":\"slow_ma\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"meta\":{\"name\":\"SpyBreakoutAtrStop\",\"note\":\"per-share commission and slippage are run arguments (spreadPerFill), not part of the rule\",\"source\":\"tests/fixtures/r99_p5_dates_and_drawdown.json .cards.v1.data.generatedCode\"},\"params\":{\"atr_mult\":{\"t\":\"int\",\"v\":\"2\"},\"atr_period\":{\"t\":\"int\",\"v\":\"14\"},\"entry_lookback\":{\"t\":\"int\",\"v\":\"20\"},\"exit_lookback\":{\"t\":\"int\",\"v\":\"10\"},\"fast_ma\":{\"t\":\"int\",\"v\":\"50\"},\"slow_ma\":{\"t\":\"int\",\"v\":\"200\"}},\"rules\":{\"entry\":{\"size\":{\"risk_units\":{\"distance\":{\"mul\":[{\"param\":\"atr_mult\"},{\"ind\":\"atr\"}]},\"reanchor\":\"fill_next_bar\",\"risk\":{\"lit\":{\"t\":\"float\",\"v\":\"0.01\"}}}},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"highest_high\"}]},{\"gt\":[{\"ind\":\"sma_fast\"},{\"ind\":\"sma_slow\"}]}]}},\"exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"lowest_low\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"param\":\"atr_period\"},\"low\":{\"src\":\"low\"}},\"fn\":\"wilder_atr_ewm\"},\"highest_high\":{\"args\":{\"len\":{\"param\":\"entry_lookback\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"high\"}},\"fn\":\"rolling_max\"},\"lowest_low\":{\"args\":{\"len\":{\"param\":\"exit_lookback\"},\"shift\":{\"lit\":{\"t\":\"int\",\"v\":\"1\"}},\"src\":{\"src\":\"low\"}},\"fn\":\"rolling_min\"},\"sma_fast\":{\"args\":{\"len\":{\"param\":\"fast_ma\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"},\"sma_slow\":{\"args\":{\"len\":{\"param\":\"slow_ma\"},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\"}},\"kind\":\"structure\",\"param_types\":{\"atr_mult\":\"int\",\"atr_period\":\"int\",\"entry_lookback\":\"int\",\"exit_lookback\":\"int\",\"fast_ma\":\"int\",\"slow_ma\":\"int\"},\"rules\":{\"entry\":{\"size\":{\"risk_units\":{\"distance\":{\"mul\":[{\"param\":\"atr_mult\"},{\"ind\":\"atr\"}]},\"reanchor\":\"fill_next_bar\",\"risk\":{\"lit\":{\"t\":\"float\",\"v\":\"0.01\"}}}},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"highest_high\"}]},{\"gt\":[{\"ind\":\"sma_fast\"},{\"ind\":\"sma_slow\"}]}]}},\"exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"lowest_low\"}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"atr_mult\":{\"t\":\"int\",\"v\":\"2\"},\"atr_period\":{\"t\":\"int\",\"v\":\"14\"},\"entry_lookback\":{\"t\":\"int\",\"v\":\"20\"},\"exit_lookback\":{\"t\":\"int\",\"v\":\"10\"},\"fast_ma\":{\"t\":\"int\",\"v\":\"50\"},\"slow_ma\":{\"t\":\"int\",\"v\":\"200\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "bb4ebae2ebb0d9f28dda33ab87e01fddced8a28cae907720e08f1af9961703fa",
+   "params_hash": "46f2a58e4d629fd00f92c7a60525254695798cb4867a92b508007fcbc9cb1aed",
+   "definition_sha256": "6490724c4f23e5bf44b64b1ca619b8c545da169925041e9d83dc524799ada3bd",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwIn0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMCJ9LCJzcHJlYWRfcGVyX2ZpbGwiOnsidCI6ImZsb2F0IiwidiI6IjAuMDE1In19LCJpbmRpY2F0b3JzIjp7ImF0ciI6eyJhcmdzIjp7ImNsb3NlIjp7InNyYyI6ImNsb3NlIn0sImhpZ2giOnsic3JjIjoiaGlnaCJ9LCJsZW4iOnsicGFyYW0iOiJhdHJfcGVyaW9kIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoid2lsZGVyX2F0cl9ld20ifSwiaGlnaGVzdF9oaWdoIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiZW50cnlfbG9va2JhY2sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImhpZ2gifX0sImZuIjoicm9sbGluZ19tYXgifSwibG93ZXN0X2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6ImV4aXRfbG9va2JhY2sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImxvdyJ9fSwiZm4iOiJyb2xsaW5nX21pbiJ9LCJzbWFfZmFzdCI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6ImZhc3RfbWEifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSJ9LCJzbWFfc2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InNsb3dfbWEifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSJ9fSwibWV0YSI6eyJuYW1lIjoiU3B5QnJlYWtvdXRBdHJTdG9wIiwibm90ZSI6InBlci1zaGFyZSBjb21taXNzaW9uIGFuZCBzbGlwcGFnZSBhcmUgcnVuIGFyZ3VtZW50cyAoc3ByZWFkUGVyRmlsbCksIG5vdCBwYXJ0IG9mIHRoZSBydWxlIiwic291cmNlIjoidGVzdHMvZml4dHVyZXMvcjk5X3A1X2RhdGVzX2FuZF9kcmF3ZG93bi5qc29uIC5jYXJkcy52MS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7ImF0cl9tdWx0Ijp7InQiOiJpbnQiLCJ2IjoiMiJ9LCJhdHJfcGVyaW9kIjp7InQiOiJpbnQiLCJ2IjoiMTQifSwiZW50cnlfbG9va2JhY2siOnsidCI6ImludCIsInYiOiIyMCJ9LCJleGl0X2xvb2tiYWNrIjp7InQiOiJpbnQiLCJ2IjoiMTAifSwiZmFzdF9tYSI6eyJ0IjoiaW50IiwidiI6IjUwIn0sInNsb3dfbWEiOnsidCI6ImludCIsInYiOiIyMDAifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsicmlza191bml0cyI6eyJkaXN0YW5jZSI6eyJtdWwiOlt7InBhcmFtIjoiYXRyX211bHQifSx7ImluZCI6ImF0ciJ9XX0sInJlYW5jaG9yIjoiZmlsbF9uZXh0X2JhciIsInJpc2siOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjAxIn19fX0sIndoZW4iOnsiYW5kIjpbeyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImhpZ2hlc3RfaGlnaCJ9XX0seyJndCI6W3siaW5kIjoic21hX2Zhc3QifSx7ImluZCI6InNtYV9zbG93In1dfV19fSwiZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoibG93ZXN0X2xvdyJ9XX19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwIn0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMCJ9LCJzcHJlYWRfcGVyX2ZpbGwiOnsidCI6ImZsb2F0IiwidiI6IjAuMDE1In19LCJpbmRpY2F0b3JzIjp7ImF0ciI6eyJhcmdzIjp7ImNsb3NlIjp7InNyYyI6ImNsb3NlIn0sImhpZ2giOnsic3JjIjoiaGlnaCJ9LCJsZW4iOnsicGFyYW0iOiJhdHJfcGVyaW9kIn0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoid2lsZGVyX2F0cl9ld20ifSwiaGlnaGVzdF9oaWdoIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoiZW50cnlfbG9va2JhY2sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImhpZ2gifX0sImZuIjoicm9sbGluZ19tYXgifSwibG93ZXN0X2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6ImV4aXRfbG9va2JhY2sifSwic2hpZnQiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMSJ9fSwic3JjIjp7InNyYyI6ImxvdyJ9fSwiZm4iOiJyb2xsaW5nX21pbiJ9LCJzbWFfZmFzdCI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6ImZhc3RfbWEifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSJ9LCJzbWFfc2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJwYXJhbSI6InNsb3dfbWEifSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSJ9fSwibWV0YSI6eyJuYW1lIjoiU3B5QnJlYWtvdXRBdHJTdG9wIiwibm90ZSI6InBlci1zaGFyZSBjb21taXNzaW9uIGFuZCBzbGlwcGFnZSBhcmUgcnVuIGFyZ3VtZW50cyAoc3ByZWFkUGVyRmlsbCksIG5vdCBwYXJ0IG9mIHRoZSBydWxlIiwic291cmNlIjoidGVzdHMvZml4dHVyZXMvcjk5X3A1X2RhdGVzX2FuZF9kcmF3ZG93bi5qc29uIC5jYXJkcy52MS5kYXRhLmdlbmVyYXRlZENvZGUifSwicGFyYW1zIjp7ImF0cl9tdWx0Ijp7InQiOiJpbnQiLCJ2IjoiMiJ9LCJhdHJfcGVyaW9kIjp7InQiOiJpbnQiLCJ2IjoiMTQifSwiZW50cnlfbG9va2JhY2siOnsidCI6ImludCIsInYiOiIyMCJ9LCJleGl0X2xvb2tiYWNrIjp7InQiOiJpbnQiLCJ2IjoiMTAifSwiZmFzdF9tYSI6eyJ0IjoiaW50IiwidiI6IjUwIn0sInNsb3dfbWEiOnsidCI6ImludCIsInYiOiIyMDAifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsicmlza191bml0cyI6eyJkaXN0YW5jZSI6eyJtdWwiOlt7InBhcmFtIjoiYXRyX211bHQifSx7ImluZCI6ImF0ciJ9XX0sInJlYW5jaG9yIjoiZmlsbF9uZXh0X2JhciIsInJpc2siOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjAxIn19fX0sIndoZW4iOnsiYW5kIjpbeyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImhpZ2hlc3RfaGlnaCJ9XX0seyJndCI6W3siaW5kIjoic21hX2Zhc3QifSx7ImluZCI6InNtYV9zbG93In1dfV19fSwiZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoibG93ZXN0X2xvdyJ9XX19LCJzaWRlIjoibG9uZyJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\n\n\ndef qw_wilder_atr(high, low, close, period):\n    h = pd.Series(high)\n    l = pd.Series(low)\n    c = pd.Series(close)\n    prev_c = c.shift(1)\n    tr = pd.concat([h - l, (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)\n    return tr.ewm(alpha=1.0 / period, adjust=False).mean().to_numpy()\n\n\nclass TypedRule(Strategy):\n    atr_mult = 2\n    atr_period = 14\n    entry_lookback = 20\n    exit_lookback = 10\n    fast_ma = 50\n    slow_ma = 200\n\n    def init(self):\n        v_atr = qw_wilder_atr(self.data.High, self.data.Low, self.data.Close, self.atr_period)\n        v_highest_high = pd.Series(self.data.High).rolling(self.entry_lookback).max().shift(1).to_numpy()\n        v_lowest_low = pd.Series(self.data.Low).rolling(self.exit_lookback).min().shift(1).to_numpy()\n        v_sma_fast = pd.Series(self.data.Close).rolling(self.fast_ma).mean().to_numpy()\n        v_sma_slow = pd.Series(self.data.Close).rolling(self.slow_ma).mean().to_numpy()\n        self.atr = self.I(lambda: v_atr, name='atr')\n        self.highest_high = self.I(lambda: v_highest_high, name='highest_high')\n        self.lowest_low = self.I(lambda: v_lowest_low, name='lowest_low')\n        self.sma_fast = self.I(lambda: v_sma_fast, name='sma_fast')\n        self.sma_slow = self.I(lambda: v_sma_slow, name='sma_slow')\n        self.rule_stop_dist = 0.0\n        self.rule_anchor = False\n\n    def next(self):\n        if self.position:\n            if self.rule_anchor and self.trades:\n                t = self.trades[-1]\n                t.sl = t.entry_price - self.rule_stop_dist\n                self.rule_anchor = False\n            if (self.data.Close[-1] < self.lowest_low[-1]):\n                self.position.close()\n        else:\n            if ((self.data.Close[-1] > self.highest_high[-1]) and (self.sma_fast[-1] > self.sma_slow[-1])):\n                stop_dist = (self.atr_mult * self.atr[-1])\n                if np.isnan(stop_dist) or stop_dist <= 0:\n                    return\n                units = int(self.equity * 0.01 / stop_dist)\n                units = min(units, int(self.equity / self.data.Close[-1]))\n                if units < 1:\n                    return\n                self.rule_stop_dist = stop_dist\n                self.rule_anchor = True\n                self.buy(size=units, sl=self.data.Close[-1] - stop_dist)\n"
+  },
+  {
+   "id": "b01-short-bollinger-time-exit",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.0005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0001\"}},\"indicators\":{\"bb_mid\":{\"args\":{\"len\":{\"param\":\"n\"},\"mult\":{\"param\":\"k\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.bb\",\"out\":\"basis\"},\"bb_up\":{\"args\":{\"len\":{\"param\":\"n\"},\"mult\":{\"param\":\"k\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.bb\",\"out\":\"upper\"}},\"meta\":{\"name\":\"b01-short-bollinger-time-exit\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{\"k\":{\"t\":\"float\",\"v\":\"2\"},\"n\":{\"t\":\"int\",\"v\":\"20\"}},\"rules\":{\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"gt\":[{\"src\":\"close\"},{\"ind\":\"bb_up\"}]}},\"short_exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"bb_mid\"}]}},\"side\":\"short\",\"time_exit\":{\"bars\":{\"lit\":{\"t\":\"int\",\"v\":\"10\"}}}},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"bb_mid\":{\"args\":{\"len\":{\"param\":\"n\"},\"mult\":{\"param\":\"k\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.bb\",\"out\":\"basis\"},\"bb_up\":{\"args\":{\"len\":{\"param\":\"n\"},\"mult\":{\"param\":\"k\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.bb\",\"out\":\"upper\"}},\"kind\":\"structure\",\"param_types\":{\"k\":\"float\",\"n\":\"int\"},\"rules\":{\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"gt\":[{\"src\":\"close\"},{\"ind\":\"bb_up\"}]}},\"short_exit\":{\"when\":{\"lt\":[{\"src\":\"close\"},{\"ind\":\"bb_mid\"}]}},\"side\":\"short\",\"time_exit\":{\"bars\":{\"lit\":{\"t\":\"int\",\"v\":\"10\"}}}},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"k\":{\"t\":\"float\",\"v\":\"2\"},\"n\":{\"t\":\"int\",\"v\":\"20\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "b94d575cff179fd45c6a90ccdb188f169a05bbd5ea4835261888ef2e05f39d01",
+   "params_hash": "1bb501e58b9b8bcee17848712d804a8d016c8781c7ff6ed0c2d6e8e554c1cdb3",
+   "definition_sha256": "7d8cce819993a992e5db6ade04303647b016c6973c386d30ce818a8a04d024c5",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDUifSwibW9kZSI6InN0YXRlZCIsInNsaXBwYWdlIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDEifX0sImluZGljYXRvcnMiOnsiYmJfbWlkIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibiJ9LCJtdWx0Ijp7InBhcmFtIjoiayJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5iYiIsIm91dCI6ImJhc2lzIn0sImJiX3VwIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibiJ9LCJtdWx0Ijp7InBhcmFtIjoiayJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5iYiIsIm91dCI6InVwcGVyIn19LCJtZXRhIjp7Im5hbWUiOiJiMDEtc2hvcnQtYm9sbGluZ2VyLXRpbWUtZXhpdCIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7ImsiOnsidCI6ImZsb2F0IiwidiI6IjIifSwibiI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJydWxlcyI6eyJzaG9ydF9lbnRyeSI6eyJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC41In19LCJ3aGVuIjp7Imd0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoiYmJfdXAifV19fSwic2hvcnRfZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoiYmJfbWlkIn1dfX0sInNpZGUiOiJzaG9ydCIsInRpbWVfZXhpdCI6eyJiYXJzIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjEwIn19fX0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDUifSwibW9kZSI6InN0YXRlZCIsInNsaXBwYWdlIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDEifX0sImluZGljYXRvcnMiOnsiYmJfbWlkIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibiJ9LCJtdWx0Ijp7InBhcmFtIjoiayJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5iYiIsIm91dCI6ImJhc2lzIn0sImJiX3VwIjp7ImFyZ3MiOnsibGVuIjp7InBhcmFtIjoibiJ9LCJtdWx0Ijp7InBhcmFtIjoiayJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5iYiIsIm91dCI6InVwcGVyIn19LCJtZXRhIjp7Im5hbWUiOiJiMDEtc2hvcnQtYm9sbGluZ2VyLXRpbWUtZXhpdCIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7ImsiOnsidCI6ImZsb2F0IiwidiI6IjIifSwibiI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJydWxlcyI6eyJzaG9ydF9lbnRyeSI6eyJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC41In19LCJ3aGVuIjp7Imd0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoiYmJfdXAifV19fSwic2hvcnRfZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoiYmJfbWlkIn1dfX0sInNpZGUiOiJzaG9ydCIsInRpbWVfZXhpdCI6eyJiYXJzIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjEwIn19fX0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    k = 2.0\n    n = 20\n\n    def init(self):\n        t_bb_mid = pine.bb(self.data.Close, self.n, self.k)\n        v_bb_mid = t_bb_mid[0]\n        v_bb_up = t_bb_mid[1]\n        self.bb_mid = self.I(lambda: v_bb_mid, name='bb_mid')\n        self.bb_up = self.I(lambda: v_bb_up, name='bb_up')\n\n    def next(self):\n        if self.position:\n            if self.trades and len(self.data) - 1 - self.trades[-1].entry_bar >= int(10):\n                self.position.close()\n                return\n            if (self.data.Close[-1] < self.bb_mid[-1]):\n                self.position.close()\n        else:\n            if (self.data.Close[-1] > self.bb_up[-1]):\n                self.sell(size=0.5)\n"
+  },
+  {
+   "id": "b02-both-macd-weekdays",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.002\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0005\"}},\"indicators\":{\"macd\":{\"args\":{\"fast\":{\"lit\":{\"t\":\"int\",\"v\":\"12\"}},\"signal\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"slow\":{\"lit\":{\"t\":\"int\",\"v\":\"26\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.macd\",\"out\":\"macd\"},\"macd_signal\":{\"args\":{\"fast\":{\"lit\":{\"t\":\"int\",\"v\":\"12\"}},\"signal\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"slow\":{\"lit\":{\"t\":\"int\",\"v\":\"26\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.macd\",\"out\":\"signal\"}},\"meta\":{\"name\":\"b02-both-macd-weekdays\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"crossover\":[{\"ind\":\"macd\"},{\"ind\":\"macd_signal\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"macd_signal\"},{\"ind\":\"macd\"}]}},\"gate\":{\"lt\":[{\"clock\":\"day_of_week\",\"tz\":\"UTC\"},{\"lit\":{\"t\":\"int\",\"v\":\"5\"}}]},\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"crossover\":[{\"ind\":\"macd_signal\"},{\"ind\":\"macd\"}]}},\"short_exit\":{\"when\":{\"crossover\":[{\"ind\":\"macd\"},{\"ind\":\"macd_signal\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"macd\":{\"args\":{\"fast\":{\"lit\":{\"t\":\"int\",\"v\":\"12\"}},\"signal\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"slow\":{\"lit\":{\"t\":\"int\",\"v\":\"26\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.macd\",\"out\":\"macd\"},\"macd_signal\":{\"args\":{\"fast\":{\"lit\":{\"t\":\"int\",\"v\":\"12\"}},\"signal\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"slow\":{\"lit\":{\"t\":\"int\",\"v\":\"26\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.macd\",\"out\":\"signal\"}},\"kind\":\"structure\",\"param_types\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"crossover\":[{\"ind\":\"macd\"},{\"ind\":\"macd_signal\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"macd_signal\"},{\"ind\":\"macd\"}]}},\"gate\":{\"lt\":[{\"clock\":\"day_of_week\",\"tz\":\"UTC\"},{\"lit\":{\"t\":\"int\",\"v\":\"5\"}}]},\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"when\":{\"crossover\":[{\"ind\":\"macd_signal\"},{\"ind\":\"macd\"}]}},\"short_exit\":{\"when\":{\"crossover\":[{\"ind\":\"macd\"},{\"ind\":\"macd_signal\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "1dabc651579feed75568cc1bfba380d8e61d8cf89d9d740cde9b4b0bcf5fa7dc",
+   "params_hash": "77cc3cb8ee9830f87ceb644d87309b82ca918406bef5aedc9cea3a14913e3584",
+   "definition_sha256": "36a509ea071b1c397efbf469201abf4075fbd52cf18dabc4cf570a9a05ddf1b4",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJtYWNkIjp7ImFyZ3MiOnsiZmFzdCI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMiJ9fSwic2lnbmFsIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNsb3ciOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMjYifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLm1hY2QiLCJvdXQiOiJtYWNkIn0sIm1hY2Rfc2lnbmFsIjp7ImFyZ3MiOnsiZmFzdCI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMiJ9fSwic2lnbmFsIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNsb3ciOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMjYifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLm1hY2QiLCJvdXQiOiJzaWduYWwifX0sIm1ldGEiOnsibmFtZSI6ImIwMi1ib3RoLW1hY2Qtd2Vla2RheXMiLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6e30sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjUifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJtYWNkIn0seyJpbmQiOiJtYWNkX3NpZ25hbCJ9XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJtYWNkX3NpZ25hbCJ9LHsiaW5kIjoibWFjZCJ9XX19LCJnYXRlIjp7Imx0IjpbeyJjbG9jayI6ImRheV9vZl93ZWVrIiwidHoiOiJVVEMifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUifX1dfSwic2hvcnRfZW50cnkiOnsic2l6ZSI6eyJsaXQiOnsidCI6ImZsb2F0IiwidiI6IjAuNSJ9fSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6Im1hY2Rfc2lnbmFsIn0seyJpbmQiOiJtYWNkIn1dfX0sInNob3J0X2V4aXQiOnsid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6Im1hY2QifSx7ImluZCI6Im1hY2Rfc2lnbmFsIn1dfX0sInNpZGUiOiJib3RoIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJtYWNkIjp7ImFyZ3MiOnsiZmFzdCI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMiJ9fSwic2lnbmFsIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNsb3ciOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMjYifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLm1hY2QiLCJvdXQiOiJtYWNkIn0sIm1hY2Rfc2lnbmFsIjp7ImFyZ3MiOnsiZmFzdCI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMiJ9fSwic2lnbmFsIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNsb3ciOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMjYifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLm1hY2QiLCJvdXQiOiJzaWduYWwifX0sIm1ldGEiOnsibmFtZSI6ImIwMi1ib3RoLW1hY2Qtd2Vla2RheXMiLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6e30sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjUifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJtYWNkIn0seyJpbmQiOiJtYWNkX3NpZ25hbCJ9XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJtYWNkX3NpZ25hbCJ9LHsiaW5kIjoibWFjZCJ9XX19LCJnYXRlIjp7Imx0IjpbeyJjbG9jayI6ImRheV9vZl93ZWVrIiwidHoiOiJVVEMifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUifX1dfSwic2hvcnRfZW50cnkiOnsic2l6ZSI6eyJsaXQiOnsidCI6ImZsb2F0IiwidiI6IjAuNSJ9fSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6Im1hY2Rfc2lnbmFsIn0seyJpbmQiOiJtYWNkIn1dfX0sInNob3J0X2V4aXQiOnsid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6Im1hY2QifSx7ImluZCI6Im1hY2Rfc2lnbmFsIn1dfX0sInNpZGUiOiJib3RoIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n\n    def init(self):\n        t_macd = pine.macd(self.data.Close, 12, 26, 9)\n        v_macd = t_macd[0]\n        v_macd_signal = t_macd[1]\n        self.macd = self.I(lambda: v_macd, name='macd')\n        self.macd_signal = self.I(lambda: v_macd_signal, name='macd_signal')\n\n    def next(self):\n        if not (self.data.index[-1].tz_convert('UTC').dayofweek < 5):\n            return\n        if self.position:\n            if self.position.is_long:\n                if crossover(self.macd_signal, self.macd):\n                    self.position.close()\n            else:\n                if crossover(self.macd, self.macd_signal):\n                    self.position.close()\n        else:\n            if crossover(self.macd, self.macd_signal):\n                self.buy(size=0.5)\n            elif crossover(self.macd_signal, self.macd):\n                self.sell(size=0.5)\n"
+  },
+  {
+   "id": "b03-stoch-volume-within",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.0005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0001\"}},\"indicators\":{\"d\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"3\"}},\"src\":{\"ind\":\"k\"}},\"fn\":\"sma\"},\"k\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"3\"}},\"src\":{\"ind\":\"k_raw\"}},\"fn\":\"sma\"},\"k_raw\":{\"args\":{\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.stoch\"},\"vol_avg\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"20\"}},\"src\":{\"src\":\"volume\"}},\"fn\":\"sma\"}},\"meta\":{\"name\":\"b03-stoch-volume-within\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{\"lookback\":{\"t\":\"int\",\"v\":\"5\"}},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.95\"}},\"when\":{\"and\":[{\"within\":{\"bars\":{\"param\":\"lookback\"},\"cond\":{\"lt\":[{\"ind\":\"k\"},{\"lit\":{\"t\":\"int\",\"v\":\"20\"}}]}}},{\"crossover\":[{\"ind\":\"k\"},{\"ind\":\"d\"}]},{\"gt\":[{\"src\":\"volume\"},{\"ind\":\"vol_avg\"}]}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"k\"},{\"lit\":{\"t\":\"int\",\"v\":\"80\"}}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"d\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"3\"}},\"src\":{\"ind\":\"k\"}},\"fn\":\"sma\"},\"k\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"3\"}},\"src\":{\"ind\":\"k_raw\"}},\"fn\":\"sma\"},\"k_raw\":{\"args\":{\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.stoch\"},\"vol_avg\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"20\"}},\"src\":{\"src\":\"volume\"}},\"fn\":\"sma\"}},\"kind\":\"structure\",\"param_types\":{\"lookback\":\"int\"},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.95\"}},\"when\":{\"and\":[{\"within\":{\"bars\":{\"param\":\"lookback\"},\"cond\":{\"lt\":[{\"ind\":\"k\"},{\"lit\":{\"t\":\"int\",\"v\":\"20\"}}]}}},{\"crossover\":[{\"ind\":\"k\"},{\"ind\":\"d\"}]},{\"gt\":[{\"src\":\"volume\"},{\"ind\":\"vol_avg\"}]}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"k\"},{\"lit\":{\"t\":\"int\",\"v\":\"80\"}}]}},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"lookback\":{\"t\":\"int\",\"v\":\"5\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "fb52c9ae8d44e4af7badcbddbd3a21ba1e4ab19bb068a9513ddffbbb293e9761",
+   "params_hash": "5e8ca69e73fd912c52490a3deb93638f3f32c950d38812d2465fc843c8c7f01e",
+   "definition_sha256": "d7e86b247bebdd51d904e5ee3574c4314a9a4a5a1cb2a15b0ae910af9d18f1cd",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDUifSwibW9kZSI6InN0YXRlZCIsInNsaXBwYWdlIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDEifX0sImluZGljYXRvcnMiOnsiZCI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIzIn19LCJzcmMiOnsiaW5kIjoiayJ9fSwiZm4iOiJzbWEifSwiayI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIzIn19LCJzcmMiOnsiaW5kIjoia19yYXcifX0sImZuIjoic21hIn0sImtfcmF3Ijp7ImFyZ3MiOnsiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxNCJ9fSwibG93Ijp7InNyYyI6ImxvdyJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5zdG9jaCJ9LCJ2b2xfYXZnIjp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJzcmMiOnsic3JjIjoidm9sdW1lIn19LCJmbiI6InNtYSJ9fSwibWV0YSI6eyJuYW1lIjoiYjAzLXN0b2NoLXZvbHVtZS13aXRoaW4iLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6eyJsb29rYmFjayI6eyJ0IjoiaW50IiwidiI6IjUifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjk1In19LCJ3aGVuIjp7ImFuZCI6W3sid2l0aGluIjp7ImJhcnMiOnsicGFyYW0iOiJsb29rYmFjayJ9LCJjb25kIjp7Imx0IjpbeyJpbmQiOiJrIn0seyJsaXQiOnsidCI6ImludCIsInYiOiIyMCJ9fV19fX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImsifSx7ImluZCI6ImQifV19LHsiZ3QiOlt7InNyYyI6InZvbHVtZSJ9LHsiaW5kIjoidm9sX2F2ZyJ9XX1dfX0sImV4aXQiOnsid2hlbiI6eyJndCI6W3siaW5kIjoiayJ9LHsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiODAifX1dfX0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDUifSwibW9kZSI6InN0YXRlZCIsInNsaXBwYWdlIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDEifX0sImluZGljYXRvcnMiOnsiZCI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIzIn19LCJzcmMiOnsiaW5kIjoiayJ9fSwiZm4iOiJzbWEifSwiayI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIzIn19LCJzcmMiOnsiaW5kIjoia19yYXcifX0sImZuIjoic21hIn0sImtfcmF3Ijp7ImFyZ3MiOnsiaGlnaCI6eyJzcmMiOiJoaWdoIn0sImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxNCJ9fSwibG93Ijp7InNyYyI6ImxvdyJ9LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5zdG9jaCJ9LCJ2b2xfYXZnIjp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJzcmMiOnsic3JjIjoidm9sdW1lIn19LCJmbiI6InNtYSJ9fSwibWV0YSI6eyJuYW1lIjoiYjAzLXN0b2NoLXZvbHVtZS13aXRoaW4iLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6eyJsb29rYmFjayI6eyJ0IjoiaW50IiwidiI6IjUifX0sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjk1In19LCJ3aGVuIjp7ImFuZCI6W3sid2l0aGluIjp7ImJhcnMiOnsicGFyYW0iOiJsb29rYmFjayJ9LCJjb25kIjp7Imx0IjpbeyJpbmQiOiJrIn0seyJsaXQiOnsidCI6ImludCIsInYiOiIyMCJ9fV19fX0seyJjcm9zc292ZXIiOlt7ImluZCI6ImsifSx7ImluZCI6ImQifV19LHsiZ3QiOlt7InNyYyI6InZvbHVtZSJ9LHsiaW5kIjoidm9sX2F2ZyJ9XX1dfX0sImV4aXQiOnsid2hlbiI6eyJndCI6W3siaW5kIjoiayJ9LHsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiODAifX1dfX0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    lookback = 5\n\n    def init(self):\n        v_k_raw = pine.stoch(self.data.Close, self.data.High, self.data.Low, 14)\n        v_k = pd.Series(v_k_raw).rolling(3).mean().to_numpy()\n        v_d = pd.Series(v_k).rolling(3).mean().to_numpy()\n        v_vol_avg = pd.Series(self.data.Volume).rolling(20).mean().to_numpy()\n        self.d = self.I(lambda: v_d, name='d')\n        self.k = self.I(lambda: v_k, name='k')\n        self.k_raw = self.I(lambda: v_k_raw, name='k_raw')\n        self.vol_avg = self.I(lambda: v_vol_avg, name='vol_avg')\n        self.within0 = []\n\n    def next(self):\n        self.within0.append(bool((self.k[-1] < 20)))\n        if self.position:\n            if (self.k[-1] > 80):\n                self.position.close()\n        else:\n            if (any(self.within0[-int(self.lookback):]) and crossover(self.k, self.d) and (self.data.Volume[-1] > self.vol_avg[-1])):\n                self.buy(size=0.95)\n"
+  },
+  {
+   "id": "b04-vwap-flat-by-max-trades",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0002\"}},\"indicators\":{\"vwap\":{\"args\":{},\"fn\":\"qw.session_vwap\",\"opts\":{\"tz\":\"America/New_York\"}}},\"meta\":{\"name\":\"b04-vwap-flat-by-max-trades\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"when\":{\"crossover\":[{\"src\":\"close\"},{\"ind\":\"vwap\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"vwap\"},{\"src\":\"close\"}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"limits\":{\"max_trades_per_day\":{\"t\":\"int\",\"v\":\"2\"},\"tz\":\"America/New_York\"},\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"when\":{\"crossover\":[{\"ind\":\"vwap\"},{\"src\":\"close\"}]}},\"short_exit\":{\"when\":{\"crossover\":[{\"src\":\"close\"},{\"ind\":\"vwap\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"vwap\":{\"args\":{},\"fn\":\"qw.session_vwap\",\"opts\":{\"tz\":\"America/New_York\"}}},\"kind\":\"structure\",\"param_types\":{},\"rules\":{\"entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"when\":{\"crossover\":[{\"src\":\"close\"},{\"ind\":\"vwap\"}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"vwap\"},{\"src\":\"close\"}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"limits\":{\"max_trades_per_day\":{\"t\":\"int\",\"v\":\"2\"},\"tz\":\"America/New_York\"},\"short_entry\":{\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"when\":{\"crossover\":[{\"ind\":\"vwap\"},{\"src\":\"close\"}]}},\"short_exit\":{\"when\":{\"crossover\":[{\"src\":\"close\"},{\"ind\":\"vwap\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "640a63da0c141916c919f5cc53baa5be959ac806b9bc654a4dd397988a474646",
+   "params_hash": "77cc3cb8ee9830f87ceb644d87309b82ca918406bef5aedc9cea3a14913e3584",
+   "definition_sha256": "822f8d2a80f59dc112d9d789bc3d4f33545feae8ff6807450e15bcf19aa4b38b",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7InZ3YXAiOnsiYXJncyI6e30sImZuIjoicXcuc2Vzc2lvbl92d2FwIiwib3B0cyI6eyJ0eiI6IkFtZXJpY2EvTmV3X1lvcmsifX19LCJtZXRhIjp7Im5hbWUiOiJiMDQtdndhcC1mbGF0LWJ5LW1heC10cmFkZXMiLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6e30sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidndhcCJ9XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJ2d2FwIn0seyJzcmMiOiJjbG9zZSJ9XX19LCJmbGF0X2J5Ijp7ImF0IjoiMTU6NDUiLCJ0eiI6IkFtZXJpY2EvTmV3X1lvcmsifSwibGltaXRzIjp7Im1heF90cmFkZXNfcGVyX2RheSI6eyJ0IjoiaW50IiwidiI6IjIifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNob3J0X2VudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJ2d2FwIn0seyJzcmMiOiJjbG9zZSJ9XX19LCJzaG9ydF9leGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidndhcCJ9XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7InZ3YXAiOnsiYXJncyI6e30sImZuIjoicXcuc2Vzc2lvbl92d2FwIiwib3B0cyI6eyJ0eiI6IkFtZXJpY2EvTmV3X1lvcmsifX19LCJtZXRhIjp7Im5hbWUiOiJiMDQtdndhcC1mbGF0LWJ5LW1heC10cmFkZXMiLCJzb3VyY2UiOiJoYW5kLXR5cGVkIGJsb2NrIGNhc2UgKEJMRDEpIn0sInBhcmFtcyI6e30sInJ1bGVzIjp7ImVudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidndhcCJ9XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJ2d2FwIn0seyJzcmMiOiJjbG9zZSJ9XX19LCJmbGF0X2J5Ijp7ImF0IjoiMTU6NDUiLCJ0eiI6IkFtZXJpY2EvTmV3X1lvcmsifSwibGltaXRzIjp7Im1heF90cmFkZXNfcGVyX2RheSI6eyJ0IjoiaW50IiwidiI6IjIifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNob3J0X2VudHJ5Ijp7InNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sIndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJ2d2FwIn0seyJzcmMiOiJjbG9zZSJ9XX19LCJzaG9ydF9leGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJzcmMiOiJjbG9zZSJ9LHsiaW5kIjoidndhcCJ9XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\n\n\ndef qw_session_vwap(index, high, low, close, volume, tz):\n    # Anchored at each calendar day of the zone: cumulative (high + low + close) / 3 x volume over cumulative volume.\n    key = index.tz_convert(tz).date\n    v = np.asarray(volume, dtype=float)\n    tp = (np.asarray(high, dtype=float) + np.asarray(low, dtype=float) + np.asarray(close, dtype=float)) / 3.0\n    pv = pd.Series(tp * v).groupby(key).cumsum().to_numpy()\n    vv = pd.Series(v).groupby(key).cumsum().to_numpy()\n    return np.where(vv > 0, pv / np.where(vv > 0, vv, 1.0), np.nan)\n\n\nclass TypedRule(Strategy):\n\n    def init(self):\n        v_vwap = qw_session_vwap(self.data.index, self.data.High, self.data.Low, self.data.Close, self.data.Volume, 'America/New_York')\n        self.vwap = self.I(lambda: v_vwap, name='vwap')\n\n    def next(self):\n        now = self.data.index[-1].tz_convert('America/New_York')\n        if now.hour * 60 + now.minute >= 945:\n            if self.position:\n                self.position.close()\n            return\n        if self.position:\n            if self.position.is_long:\n                if crossover(self.vwap, self.data.Close):\n                    self.position.close()\n            else:\n                if crossover(self.data.Close, self.vwap):\n                    self.position.close()\n        else:\n            today = self.data.index[-1].tz_convert('America/New_York').date()\n            entries = 0\n            for trade in self.closed_trades:\n                if trade.entry_time.tz_convert('America/New_York').date() == today:\n                    entries = entries + 1\n            if entries >= 2:\n                return\n            if crossover(self.data.Close, self.vwap):\n                self.buy(size=0.9)\n            elif crossover(self.vwap, self.data.Close):\n                self.sell(size=0.9)\n"
+  },
+  {
+   "id": "b05-orb-prior-day-loss-usd",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0002\"}},\"indicators\":{\"orb_hi\":{\"args\":{\"minutes\":{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}},\"fn\":\"qw.orb\",\"opts\":{\"start\":\"09:30\",\"tz\":\"America/New_York\"},\"out\":\"high\"},\"orb_lo\":{\"args\":{\"minutes\":{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}},\"fn\":\"qw.orb\",\"opts\":{\"start\":\"09:30\",\"tz\":\"America/New_York\"},\"out\":\"low\"},\"pdc\":{\"args\":{},\"fn\":\"qw.prior_day\",\"opts\":{\"tz\":\"America/New_York\"},\"out\":\"close\"}},\"meta\":{\"name\":\"b05-orb-prior-day-loss-usd\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"stop\":{\"ind\":\"orb_lo\"},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"orb_hi\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"pdc\"}]}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"limits\":{\"daily_loss_usd\":{\"t\":\"int\",\"v\":\"300\"},\"tz\":\"America/New_York\"},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"orb_hi\":{\"args\":{\"minutes\":{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}},\"fn\":\"qw.orb\",\"opts\":{\"start\":\"09:30\",\"tz\":\"America/New_York\"},\"out\":\"high\"},\"orb_lo\":{\"args\":{\"minutes\":{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}},\"fn\":\"qw.orb\",\"opts\":{\"start\":\"09:30\",\"tz\":\"America/New_York\"},\"out\":\"low\"},\"pdc\":{\"args\":{},\"fn\":\"qw.prior_day\",\"opts\":{\"tz\":\"America/New_York\"},\"out\":\"close\"}},\"kind\":\"structure\",\"param_types\":{},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.9\"}},\"stop\":{\"ind\":\"orb_lo\"},\"when\":{\"and\":[{\"gt\":[{\"src\":\"close\"},{\"ind\":\"orb_hi\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"pdc\"}]}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"limits\":{\"daily_loss_usd\":{\"t\":\"int\",\"v\":\"300\"},\"tz\":\"America/New_York\"},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "ef07c4b2d623562b3337a2facf971cee67d06fc3fe75b665b909d82629874aeb",
+   "params_hash": "77cc3cb8ee9830f87ceb644d87309b82ca918406bef5aedc9cea3a14913e3584",
+   "definition_sha256": "805f96032fc0c353753ba8c1b11708a6fafd4a5486f1337bc5fc86936cfe3bbe",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7Im9yYl9oaSI6eyJhcmdzIjp7Im1pbnV0ZXMiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMzAifX19LCJmbiI6InF3Lm9yYiIsIm9wdHMiOnsic3RhcnQiOiIwOTozMCIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJvdXQiOiJoaWdoIn0sIm9yYl9sbyI6eyJhcmdzIjp7Im1pbnV0ZXMiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMzAifX19LCJmbiI6InF3Lm9yYiIsIm9wdHMiOnsic3RhcnQiOiIwOTozMCIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJvdXQiOiJsb3cifSwicGRjIjp7ImFyZ3MiOnt9LCJmbiI6InF3LnByaW9yX2RheSIsIm9wdHMiOnsidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sIm91dCI6ImNsb3NlIn19LCJtZXRhIjp7Im5hbWUiOiJiMDUtb3JiLXByaW9yLWRheS1sb3NzLXVzZCIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sInN0b3AiOnsiaW5kIjoib3JiX2xvIn0sIndoZW4iOnsiYW5kIjpbeyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6Im9yYl9oaSJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InBkYyJ9XX1dfX0sImZsYXRfYnkiOnsiYXQiOiIxNTo0NSIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJsaW1pdHMiOnsiZGFpbHlfbG9zc191c2QiOnsidCI6ImludCIsInYiOiIzMDAifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7Im9yYl9oaSI6eyJhcmdzIjp7Im1pbnV0ZXMiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMzAifX19LCJmbiI6InF3Lm9yYiIsIm9wdHMiOnsic3RhcnQiOiIwOTozMCIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJvdXQiOiJoaWdoIn0sIm9yYl9sbyI6eyJhcmdzIjp7Im1pbnV0ZXMiOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMzAifX19LCJmbiI6InF3Lm9yYiIsIm9wdHMiOnsic3RhcnQiOiIwOTozMCIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJvdXQiOiJsb3cifSwicGRjIjp7ImFyZ3MiOnt9LCJmbiI6InF3LnByaW9yX2RheSIsIm9wdHMiOnsidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sIm91dCI6ImNsb3NlIn19LCJtZXRhIjp7Im5hbWUiOiJiMDUtb3JiLXByaW9yLWRheS1sb3NzLXVzZCIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjkifX0sInN0b3AiOnsiaW5kIjoib3JiX2xvIn0sIndoZW4iOnsiYW5kIjpbeyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6Im9yYl9oaSJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6InBkYyJ9XX1dfX0sImZsYXRfYnkiOnsiYXQiOiIxNTo0NSIsInR6IjoiQW1lcmljYS9OZXdfWW9yayJ9LCJsaW1pdHMiOnsiZGFpbHlfbG9zc191c2QiOnsidCI6ImludCIsInYiOiIzMDAifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\n\n\ndef qw_prior_day(index, values, tz, which):\n    # The previous calendar day (of the zone) that had bars: its high, low or last close. Every bar of a day reads the\n    # day before it, which closed before the day began.\n    key = index.tz_convert(tz).date\n    g = pd.Series(np.asarray(values, dtype=float)).groupby(key)\n    if which == 'high':\n        agg = g.max()\n    elif which == 'low':\n        agg = g.min()\n    else:\n        agg = g.last()\n    return agg.shift(1).reindex(key).to_numpy()\n\n\ndef qw_orb(index, high, low, tz, start, minutes, which):\n    # The opening range: the high (or low) of the bars that open in [start, start + minutes) on the zone's clock, read\n    # only from bars that open at start + minutes or later that day.\n    loc = index.tz_convert(tz)\n    mod = np.asarray(loc.hour * 60 + loc.minute)\n    key = loc.date\n    inside = (mod >= start) & (mod < start + minutes)\n    if which == 'high':\n        agg = pd.Series(np.where(inside, np.asarray(high, dtype=float), np.nan)).groupby(key).max()\n    else:\n        agg = pd.Series(np.where(inside, np.asarray(low, dtype=float), np.nan)).groupby(key).min()\n    return np.where(mod >= start + minutes, agg.reindex(key).to_numpy(), np.nan)\n\n\nclass TypedRule(Strategy):\n\n    def init(self):\n        v_orb_hi = qw_orb(self.data.index, self.data.High, self.data.Low, 'America/New_York', 570, 30, 'high')\n        v_orb_lo = qw_orb(self.data.index, self.data.High, self.data.Low, 'America/New_York', 570, 30, 'low')\n        v_pdc = qw_prior_day(self.data.index, self.data.Close, 'America/New_York', 'close')\n        self.orb_hi = self.I(lambda: v_orb_hi, name='orb_hi')\n        self.orb_lo = self.I(lambda: v_orb_lo, name='orb_lo')\n        self.pdc = self.I(lambda: v_pdc, name='pdc')\n\n    def next(self):\n        now = self.data.index[-1].tz_convert('America/New_York')\n        if now.hour * 60 + now.minute >= 945:\n            if self.position:\n                self.position.close()\n            return\n        if self.position:\n            return\n        else:\n            today = self.data.index[-1].tz_convert('America/New_York').date()\n            realized = 0.0\n            for trade in self.closed_trades:\n                if trade.exit_time.tz_convert('America/New_York').date() == today:\n                    realized = realized + trade.pl\n            if realized <= -300:\n                return\n            if ((self.data.Close[-1] > self.orb_hi[-1]) and (self.data.Close[-1] > self.pdc[-1])):\n                self.buy(size=0.9, sl=self.orb_lo[-1])\n"
+  },
+  {
+   "id": "b06-trail-breakeven",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.002\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0005\"}},\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"ema_fast\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"20\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"50\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"meta\":{\"name\":\"b06-trail-breakeven\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{\"be_mult\":{\"t\":\"float\",\"v\":\"1.5\"},\"stop_mult\":{\"t\":\"float\",\"v\":\"3\"},\"trail_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"stop_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]}},\"manage\":{\"breakeven\":{\"trigger\":{\"mul\":[{\"param\":\"be_mult\"},{\"ind\":\"atr\"}]}},\"trail\":{\"distance\":{\"mul\":[{\"param\":\"trail_mult\"},{\"ind\":\"atr\"}]}}},\"short_entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"stop\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"stop_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"ema_fast\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"20\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"50\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"kind\":\"structure\",\"param_types\":{\"be_mult\":\"float\",\"stop_mult\":\"float\",\"trail_mult\":\"float\"},\"rules\":{\"entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"stop\":{\"sub\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"stop_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]}},\"manage\":{\"breakeven\":{\"trigger\":{\"mul\":[{\"param\":\"be_mult\"},{\"ind\":\"atr\"}]}},\"trail\":{\"distance\":{\"mul\":[{\"param\":\"trail_mult\"},{\"ind\":\"atr\"}]}}},\"short_entry\":{\"brackets\":\"on_order\",\"size\":{\"lit\":{\"t\":\"float\",\"v\":\"0.5\"}},\"stop\":{\"add\":[{\"src\":\"close\"},{\"mul\":[{\"param\":\"stop_mult\"},{\"ind\":\"atr\"}]}]},\"when\":{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"be_mult\":{\"t\":\"float\",\"v\":\"1.5\"},\"stop_mult\":{\"t\":\"float\",\"v\":\"3\"},\"trail_mult\":{\"t\":\"float\",\"v\":\"3\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "5517cc383eca2f1fad0e36a3f754f9b5fefbde6294c0eef96a5ced0292ae19bd",
+   "params_hash": "14cabf9d2ad12cbf475279fd9fa6da81734b82589888ee793c7d183053be97f5",
+   "definition_sha256": "48cc8b89adc870406065ab8df1dbee11bed7e66c098adb6bc33f50da73d49834",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJhdHIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjE0In19LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InBpbmUuYXRyIn0sImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5lbWEifSwiZW1hX3Nsb3ciOnsiYXJncyI6eyJsZW4iOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiNTAifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiYjA2LXRyYWlsLWJyZWFrZXZlbiIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7ImJlX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjEuNSJ9LCJzdG9wX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjMifSwidHJhaWxfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjUifX0sInN0b3AiOnsic3ViIjpbeyJzcmMiOiJjbG9zZSJ9LHsibXVsIjpbeyJwYXJhbSI6InN0b3BfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfV19LCJ3aGVuIjp7ImNyb3Nzb3ZlciI6W3siaW5kIjoiZW1hX2Zhc3QifSx7ImluZCI6ImVtYV9zbG93In1dfX0sIm1hbmFnZSI6eyJicmVha2V2ZW4iOnsidHJpZ2dlciI6eyJtdWwiOlt7InBhcmFtIjoiYmVfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfX0sInRyYWlsIjp7ImRpc3RhbmNlIjp7Im11bCI6W3sicGFyYW0iOiJ0cmFpbF9tdWx0In0seyJpbmQiOiJhdHIifV19fX0sInNob3J0X2VudHJ5Ijp7ImJyYWNrZXRzIjoib25fb3JkZXIiLCJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC41In19LCJzdG9wIjp7ImFkZCI6W3sic3JjIjoiY2xvc2UifSx7Im11bCI6W3sicGFyYW0iOiJzdG9wX211bHQifSx7ImluZCI6ImF0ciJ9XX1dfSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9zbG93In0seyJpbmQiOiJlbWFfZmFzdCJ9XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMiJ9LCJtb2RlIjoic3RhdGVkIiwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwNSJ9fSwiaW5kaWNhdG9ycyI6eyJhdHIiOnsiYXJncyI6eyJjbG9zZSI6eyJzcmMiOiJjbG9zZSJ9LCJoaWdoIjp7InNyYyI6ImhpZ2gifSwibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjE0In19LCJsb3ciOnsic3JjIjoibG93In19LCJmbiI6InBpbmUuYXRyIn0sImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjIwIn19LCJzcmMiOnsic3JjIjoiY2xvc2UifX0sImZuIjoicGluZS5lbWEifSwiZW1hX3Nsb3ciOnsiYXJncyI6eyJsZW4iOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiNTAifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9fSwibWV0YSI6eyJuYW1lIjoiYjA2LXRyYWlsLWJyZWFrZXZlbiIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7ImJlX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjEuNSJ9LCJzdG9wX211bHQiOnsidCI6ImZsb2F0IiwidiI6IjMifSwidHJhaWxfbXVsdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMyJ9fSwicnVsZXMiOnsiZW50cnkiOnsiYnJhY2tldHMiOiJvbl9vcmRlciIsInNpemUiOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjUifX0sInN0b3AiOnsic3ViIjpbeyJzcmMiOiJjbG9zZSJ9LHsibXVsIjpbeyJwYXJhbSI6InN0b3BfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfV19LCJ3aGVuIjp7ImNyb3Nzb3ZlciI6W3siaW5kIjoiZW1hX2Zhc3QifSx7ImluZCI6ImVtYV9zbG93In1dfX0sIm1hbmFnZSI6eyJicmVha2V2ZW4iOnsidHJpZ2dlciI6eyJtdWwiOlt7InBhcmFtIjoiYmVfbXVsdCJ9LHsiaW5kIjoiYXRyIn1dfX0sInRyYWlsIjp7ImRpc3RhbmNlIjp7Im11bCI6W3sicGFyYW0iOiJ0cmFpbF9tdWx0In0seyJpbmQiOiJhdHIifV19fX0sInNob3J0X2VudHJ5Ijp7ImJyYWNrZXRzIjoib25fb3JkZXIiLCJzaXplIjp7ImxpdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC41In19LCJzdG9wIjp7ImFkZCI6W3sic3JjIjoiY2xvc2UifSx7Im11bCI6W3sicGFyYW0iOiJzdG9wX211bHQifSx7ImluZCI6ImF0ciJ9XX1dfSwid2hlbiI6eyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9zbG93In0seyJpbmQiOiJlbWFfZmFzdCJ9XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    be_mult = 1.5\n    stop_mult = 3.0\n    trail_mult = 3.0\n\n    def init(self):\n        v_atr = pine.atr(self.data.High, self.data.Low, self.data.Close, 14)\n        v_ema_fast = pine.ema(self.data.Close, 20)\n        v_ema_slow = pine.ema(self.data.Close, 50)\n        self.atr = self.I(lambda: v_atr, name='atr')\n        self.ema_fast = self.I(lambda: v_ema_fast, name='ema_fast')\n        self.ema_slow = self.I(lambda: v_ema_slow, name='ema_slow')\n\n    def next(self):\n        if self.position:\n            dist = (self.trail_mult * self.atr[-1])\n            if not np.isnan(dist):\n                for trade in self.trades:\n                    if trade.is_long:\n                        level = self.data.Close[-1] - dist\n                        if trade.sl is None or level > trade.sl:\n                            trade.sl = level\n                    else:\n                        level = self.data.Close[-1] + dist\n                        if trade.sl is None or level < trade.sl:\n                            trade.sl = level\n            trigger = (self.be_mult * self.atr[-1])\n            for trade in self.trades:\n                if trade.is_long and self.data.Close[-1] - trade.entry_price >= trigger:\n                    if trade.sl is None or trade.sl < trade.entry_price:\n                        trade.sl = trade.entry_price\n                if (not trade.is_long) and trade.entry_price - self.data.Close[-1] >= trigger:\n                    if trade.sl is None or trade.sl > trade.entry_price:\n                        trade.sl = trade.entry_price\n        else:\n            if crossover(self.ema_fast, self.ema_slow):\n                self.buy(size=0.5, sl=(self.data.Close[-1] - (self.stop_mult * self.atr[-1])))\n            elif crossover(self.ema_slow, self.ema_fast):\n                self.sell(size=0.5, sl=(self.data.Close[-1] + (self.stop_mult * self.atr[-1])))\n"
+  },
+  {
+   "id": "b07-htf-daily-filter",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.00005\"},\"mode\":\"stated\",\"slippage\":{\"t\":\"float\",\"v\":\"0.0002\"}},\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"day_sma\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"10\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\",\"htf\":\"1d\"},\"ema_fast\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"21\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"meta\":{\"name\":\"b07-htf-daily-filter\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{},\"rules\":{\"entry\":{\"size\":{\"risk_units\":{\"distance\":{\"mul\":[{\"lit\":{\"t\":\"int\",\"v\":\"2\"}},{\"ind\":\"atr\"}]},\"reanchor\":\"none\",\"risk\":{\"lit\":{\"t\":\"float\",\"v\":\"0.01\"}}}},\"when\":{\"and\":[{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"day_sma\"}]}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"atr\":{\"args\":{\"close\":{\"src\":\"close\"},\"high\":{\"src\":\"high\"},\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"low\":{\"src\":\"low\"}},\"fn\":\"pine.atr\"},\"day_sma\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"10\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"sma\",\"htf\":\"1d\"},\"ema_fast\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"9\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"},\"ema_slow\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"21\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.ema\"}},\"kind\":\"structure\",\"param_types\":{},\"rules\":{\"entry\":{\"size\":{\"risk_units\":{\"distance\":{\"mul\":[{\"lit\":{\"t\":\"int\",\"v\":\"2\"}},{\"ind\":\"atr\"}]},\"reanchor\":\"none\",\"risk\":{\"lit\":{\"t\":\"float\",\"v\":\"0.01\"}}}},\"when\":{\"and\":[{\"crossover\":[{\"ind\":\"ema_fast\"},{\"ind\":\"ema_slow\"}]},{\"gt\":[{\"src\":\"close\"},{\"ind\":\"day_sma\"}]}]}},\"exit\":{\"when\":{\"crossover\":[{\"ind\":\"ema_slow\"},{\"ind\":\"ema_fast\"}]}},\"flat_by\":{\"at\":\"15:45\",\"tz\":\"America/New_York\"},\"side\":\"long\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "7b7627f588304c280dccc054d0d6252d8e099e3fcacfde908a465d6fd0bd64f2",
+   "params_hash": "77cc3cb8ee9830f87ceb644d87309b82ca918406bef5aedc9cea3a14913e3584",
+   "definition_sha256": "ab1a4d4a427521dc7748cf56e9396d651a62b2e0a8cdf316c762be073fe22352",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7ImF0ciI6eyJhcmdzIjp7ImNsb3NlIjp7InNyYyI6ImNsb3NlIn0sImhpZ2giOnsic3JjIjoiaGlnaCJ9LCJsZW4iOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMTQifX0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5hdHIifSwiZGF5X3NtYSI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMCJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSIsImh0ZiI6IjFkIn0sImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9LCJlbWFfc2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIyMSJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUuZW1hIn19LCJtZXRhIjp7Im5hbWUiOiJiMDctaHRmLWRhaWx5LWZpbHRlciIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJyaXNrX3VuaXRzIjp7ImRpc3RhbmNlIjp7Im11bCI6W3sibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMiJ9fSx7ImluZCI6ImF0ciJ9XX0sInJlYW5jaG9yIjoibm9uZSIsInJpc2siOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjAxIn19fX0sIndoZW4iOnsiYW5kIjpbeyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9mYXN0In0seyJpbmQiOiJlbWFfc2xvdyJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImRheV9zbWEifV19XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJlbWFfc2xvdyJ9LHsiaW5kIjoiZW1hX2Zhc3QifV19fSwiZmxhdF9ieSI6eyJhdCI6IjE1OjQ1IiwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDA1In0sIm1vZGUiOiJzdGF0ZWQiLCJzbGlwcGFnZSI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4wMDAyIn19LCJpbmRpY2F0b3JzIjp7ImF0ciI6eyJhcmdzIjp7ImNsb3NlIjp7InNyYyI6ImNsb3NlIn0sImhpZ2giOnsic3JjIjoiaGlnaCJ9LCJsZW4iOnsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMTQifX0sImxvdyI6eyJzcmMiOiJsb3cifX0sImZuIjoicGluZS5hdHIifSwiZGF5X3NtYSI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxMCJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InNtYSIsImh0ZiI6IjFkIn0sImVtYV9mYXN0Ijp7ImFyZ3MiOnsibGVuIjp7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjkifX0sInNyYyI6eyJzcmMiOiJjbG9zZSJ9fSwiZm4iOiJwaW5lLmVtYSJ9LCJlbWFfc2xvdyI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIyMSJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUuZW1hIn19LCJtZXRhIjp7Im5hbWUiOiJiMDctaHRmLWRhaWx5LWZpbHRlciIsInNvdXJjZSI6ImhhbmQtdHlwZWQgYmxvY2sgY2FzZSAoQkxEMSkifSwicGFyYW1zIjp7fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJyaXNrX3VuaXRzIjp7ImRpc3RhbmNlIjp7Im11bCI6W3sibGl0Ijp7InQiOiJpbnQiLCJ2IjoiMiJ9fSx7ImluZCI6ImF0ciJ9XX0sInJlYW5jaG9yIjoibm9uZSIsInJpc2siOnsibGl0Ijp7InQiOiJmbG9hdCIsInYiOiIwLjAxIn19fX0sIndoZW4iOnsiYW5kIjpbeyJjcm9zc292ZXIiOlt7ImluZCI6ImVtYV9mYXN0In0seyJpbmQiOiJlbWFfc2xvdyJ9XX0seyJndCI6W3sic3JjIjoiY2xvc2UifSx7ImluZCI6ImRheV9zbWEifV19XX19LCJleGl0Ijp7IndoZW4iOnsiY3Jvc3NvdmVyIjpbeyJpbmQiOiJlbWFfc2xvdyJ9LHsiaW5kIjoiZW1hX2Zhc3QifV19fSwiZmxhdF9ieSI6eyJhdCI6IjE1OjQ1IiwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNpZGUiOiJsb25nIn0sInNjaGVtYSI6InF3LnJ1bGUvMSJ9",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom backtesting.lib import crossover\nfrom qw_features import pine\nfrom qw_features import mtf\n\n\nclass TypedRule(Strategy):\n\n    def init(self):\n        h_1d = mtf.resample_ohlc(self.data.df, '1d')\n        v_atr = pine.atr(self.data.High, self.data.Low, self.data.Close, 14)\n        v_day_sma = mtf.align_to_base(pd.Series(np.asarray(pd.Series(h_1d['Close'].to_numpy()).rolling(10).mean().to_numpy(), dtype=float), index=h_1d.index), self.data.index, '1d').to_numpy()\n        v_ema_fast = pine.ema(self.data.Close, 9)\n        v_ema_slow = pine.ema(self.data.Close, 21)\n        self.atr = self.I(lambda: v_atr, name='atr')\n        self.day_sma = self.I(lambda: v_day_sma, name='day_sma')\n        self.ema_fast = self.I(lambda: v_ema_fast, name='ema_fast')\n        self.ema_slow = self.I(lambda: v_ema_slow, name='ema_slow')\n\n    def next(self):\n        now = self.data.index[-1].tz_convert('America/New_York')\n        if now.hour * 60 + now.minute >= 945:\n            if self.position:\n                self.position.close()\n            return\n        if self.position:\n            if crossover(self.ema_slow, self.ema_fast):\n                self.position.close()\n        else:\n            if (crossover(self.ema_fast, self.ema_slow) and (self.data.Close[-1] > self.day_sma[-1])):\n                stop_dist = (2 * self.atr[-1])\n                if np.isnan(stop_dist) or stop_dist <= 0:\n                    return\n                units = int(self.equity * 0.01 / stop_dist)\n                units = min(units, int(self.equity / self.data.Close[-1]))\n                if units < 1:\n                    return\n                self.buy(size=units, sl=self.data.Close[-1] - stop_dist)\n"
+  },
+  {
+   "id": "b08-futures-limits-pct",
+   "canonical": "{\"costs\":{\"commission\":{\"t\":\"float\",\"v\":\"0.000012\"},\"mode\":\"stated\",\"per_fill_usd\":{\"t\":\"float\",\"v\":\"2.5\"},\"slippage\":{\"t\":\"float\",\"v\":\"0.000037\"}},\"indicators\":{\"rsi\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.rsi\"}},\"meta\":{\"name\":\"b08-futures-limits-pct\",\"source\":\"hand-typed block case (BLD1)\"},\"params\":{\"contracts\":{\"t\":\"int\",\"v\":\"5\"}},\"rules\":{\"entry\":{\"size\":{\"param\":\"contracts\"},\"when\":{\"lt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"50\"}}]}},\"limits\":{\"daily_loss_pct\":{\"t\":\"float\",\"v\":\"0.2\"},\"max_trades_per_day\":{\"t\":\"int\",\"v\":\"3\"},\"tz\":\"America/New_York\"},\"short_entry\":{\"size\":{\"param\":\"contracts\"},\"when\":{\"gt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"70\"}}]}},\"short_exit\":{\"when\":{\"lt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"50\"}}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "structure_canonical": "{\"indicators\":{\"rsi\":{\"args\":{\"len\":{\"lit\":{\"t\":\"int\",\"v\":\"14\"}},\"src\":{\"src\":\"close\"}},\"fn\":\"pine.rsi\"}},\"kind\":\"structure\",\"param_types\":{\"contracts\":\"int\"},\"rules\":{\"entry\":{\"size\":{\"param\":\"contracts\"},\"when\":{\"lt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"30\"}}]}},\"exit\":{\"when\":{\"gt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"50\"}}]}},\"limits\":{\"daily_loss_pct\":{\"t\":\"float\",\"v\":\"0.2\"},\"max_trades_per_day\":{\"t\":\"int\",\"v\":\"3\"},\"tz\":\"America/New_York\"},\"short_entry\":{\"size\":{\"param\":\"contracts\"},\"when\":{\"gt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"70\"}}]}},\"short_exit\":{\"when\":{\"lt\":[{\"ind\":\"rsi\"},{\"lit\":{\"t\":\"int\",\"v\":\"50\"}}]}},\"side\":\"both\"},\"schema\":\"qw.rule/1\"}",
+   "params_canonical": "{\"kind\":\"params\",\"params\":{\"contracts\":{\"t\":\"int\",\"v\":\"5\"}},\"schema\":\"qw.rule/1\"}",
+   "structure_hash": "4a522e648057139cd5fc5f45b66e31f4843861899a74cddb9092f08e86753542",
+   "params_hash": "d98d673a6dfb3da65f8162123c14ab57f315fb282a709771429f74e603c5b1ae",
+   "definition_sha256": "f326e9ac30f47899ebb9f8dfaebc2723365bd9e60b3ff43d7d4555a89a2908f4",
+   "fragment": "def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDAxMiJ9LCJtb2RlIjoic3RhdGVkIiwicGVyX2ZpbGxfdXNkIjp7InQiOiJmbG9hdCIsInYiOiIyLjUifSwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwMDM3In19LCJpbmRpY2F0b3JzIjp7InJzaSI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxNCJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUucnNpIn19LCJtZXRhIjp7Im5hbWUiOiJiMDgtZnV0dXJlcy1saW1pdHMtcGN0Iiwic291cmNlIjoiaGFuZC10eXBlZCBibG9jayBjYXNlIChCTEQxKSJ9LCJwYXJhbXMiOnsiY29udHJhY3RzIjp7InQiOiJpbnQiLCJ2IjoiNSJ9fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJwYXJhbSI6ImNvbnRyYWN0cyJ9LCJ3aGVuIjp7Imx0IjpbeyJpbmQiOiJyc2kifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjMwIn19XX19LCJleGl0Ijp7IndoZW4iOnsiZ3QiOlt7ImluZCI6InJzaSJ9LHsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiNTAifX1dfX0sImxpbWl0cyI6eyJkYWlseV9sb3NzX3BjdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4yIn0sIm1heF90cmFkZXNfcGVyX2RheSI6eyJ0IjoiaW50IiwidiI6IjMifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNob3J0X2VudHJ5Ijp7InNpemUiOnsicGFyYW0iOiJjb250cmFjdHMifSwid2hlbiI6eyJndCI6W3siaW5kIjoicnNpIn0seyJsaXQiOnsidCI6ImludCIsInYiOiI3MCJ9fV19fSwic2hvcnRfZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJpbmQiOiJyc2kifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUwIn19XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "command": "/quantwright:typed-rule def=eyJjb3N0cyI6eyJjb21taXNzaW9uIjp7InQiOiJmbG9hdCIsInYiOiIwLjAwMDAxMiJ9LCJtb2RlIjoic3RhdGVkIiwicGVyX2ZpbGxfdXNkIjp7InQiOiJmbG9hdCIsInYiOiIyLjUifSwic2xpcHBhZ2UiOnsidCI6ImZsb2F0IiwidiI6IjAuMDAwMDM3In19LCJpbmRpY2F0b3JzIjp7InJzaSI6eyJhcmdzIjp7ImxlbiI6eyJsaXQiOnsidCI6ImludCIsInYiOiIxNCJ9fSwic3JjIjp7InNyYyI6ImNsb3NlIn19LCJmbiI6InBpbmUucnNpIn19LCJtZXRhIjp7Im5hbWUiOiJiMDgtZnV0dXJlcy1saW1pdHMtcGN0Iiwic291cmNlIjoiaGFuZC10eXBlZCBibG9jayBjYXNlIChCTEQxKSJ9LCJwYXJhbXMiOnsiY29udHJhY3RzIjp7InQiOiJpbnQiLCJ2IjoiNSJ9fSwicnVsZXMiOnsiZW50cnkiOnsic2l6ZSI6eyJwYXJhbSI6ImNvbnRyYWN0cyJ9LCJ3aGVuIjp7Imx0IjpbeyJpbmQiOiJyc2kifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjMwIn19XX19LCJleGl0Ijp7IndoZW4iOnsiZ3QiOlt7ImluZCI6InJzaSJ9LHsibGl0Ijp7InQiOiJpbnQiLCJ2IjoiNTAifX1dfX0sImxpbWl0cyI6eyJkYWlseV9sb3NzX3BjdCI6eyJ0IjoiZmxvYXQiLCJ2IjoiMC4yIn0sIm1heF90cmFkZXNfcGVyX2RheSI6eyJ0IjoiaW50IiwidiI6IjMifSwidHoiOiJBbWVyaWNhL05ld19Zb3JrIn0sInNob3J0X2VudHJ5Ijp7InNpemUiOnsicGFyYW0iOiJjb250cmFjdHMifSwid2hlbiI6eyJndCI6W3siaW5kIjoicnNpIn0seyJsaXQiOnsidCI6ImludCIsInYiOiI3MCJ9fV19fSwic2hvcnRfZXhpdCI6eyJ3aGVuIjp7Imx0IjpbeyJpbmQiOiJyc2kifSx7ImxpdCI6eyJ0IjoiaW50IiwidiI6IjUwIn19XX19LCJzaWRlIjoiYm90aCJ9LCJzY2hlbWEiOiJxdy5ydWxlLzEifQ",
+   "code": "import numpy as np\nimport pandas as pd\nfrom backtesting import Strategy\nfrom qw_features import pine\n\n\nclass TypedRule(Strategy):\n    contracts = 5\n\n    def init(self):\n        v_rsi = pine.rsi(self.data.Close, 14)\n        self.rsi = self.I(lambda: v_rsi, name='rsi')\n        self.qw_day = None\n        self.qw_day_equity = 0.0\n\n    def next(self):\n        today = self.data.index[-1].tz_convert('America/New_York').date()\n        if self.qw_day != today:\n            self.qw_day = today\n            self.qw_day_equity = self.equity\n        if self.position:\n            if self.position.is_long:\n                if (self.rsi[-1] > 50):\n                    self.position.close()\n            else:\n                if (self.rsi[-1] < 50):\n                    self.position.close()\n        else:\n            entries = 0\n            realized = 0.0\n            for trade in self.closed_trades:\n                if trade.entry_time.tz_convert('America/New_York').date() == today:\n                    entries = entries + 1\n                if trade.exit_time.tz_convert('America/New_York').date() == today:\n                    realized = realized + trade.pl\n            if entries >= 3:\n                return\n            if realized <= -(0.2 / 100.0) * self.qw_day_equity:\n                return\n            if (self.rsi[-1] < 30):\n                self.buy(size=self.contracts)\n            elif (self.rsi[-1] > 70):\n                self.sell(size=self.contracts)\n"
+  }
+ ],
+ "invalid": [
+  {
+   "id": "not-an-object",
+   "errors": [
+    {
+     "path": "$",
+     "message": "a definition is a JSON object"
+    }
+   ]
+  },
+  {
+   "id": "missing-parts",
+   "errors": [
+    {
+     "path": "params",
+     "message": "required"
+    },
+    {
+     "path": "indicators",
+     "message": "required"
+    },
+    {
+     "path": "rules",
+     "message": "required"
+    }
+   ]
+  },
+  {
+   "id": "schema-v0",
+   "errors": [
+    {
+     "path": "schema",
+     "message": "a qw.rule/0 definition becomes qw.rule/1 by changing schema (fromV0)"
+    }
+   ]
+  },
+  {
+   "id": "unknown-top-field",
+   "errors": [
+    {
+     "path": "extra",
+     "message": "unknown field"
+    }
+   ]
+  },
+  {
+   "id": "json-number",
+   "errors": [
+    {
+     "path": "params.short_sma_period",
+     "message": "numbers are typed strings {t, v}; no JSON numbers, booleans or nulls"
+    }
+   ]
+  },
+  {
+   "id": "non-ascii-text",
+   "errors": [
+    {
+     "path": "rules.flat_by.tz",
+     "message": "text here is printable ASCII"
+    }
+   ]
+  },
+  {
+   "id": "float-not-canonical",
+   "errors": [
+    {
+     "path": "params.k",
+     "message": "\"2.0\" is not in canonical form (it is written \"2\")"
+    }
+   ]
+  },
+  {
+   "id": "int-not-canonical",
+   "errors": [
+    {
+     "path": "params.n",
+     "message": "\"020\" is not an integer in canonical form"
+    }
+   ]
+  },
+  {
+   "id": "bad-param-name",
+   "errors": [
+    {
+     "path": "params.qw_x",
+     "message": "'qw_x' cannot name a param (letters, digits and single underscores; not a name the code uses)"
+    },
+    {
+     "path": "params.2x",
+     "message": "'2x' cannot name a param (letters, digits and single underscores; not a name the code uses)"
+    }
+   ]
+  },
+  {
+   "id": "unknown-indicator-ref",
+   "errors": [
+    {
+     "path": "rules.entry.when.lt[0].ind",
+     "message": "unknown indicator 'NOPE'"
+    }
+   ]
+  },
+  {
+   "id": "unknown-param-ref",
+   "errors": [
+    {
+     "path": "indicators.sma_long.args.len.param",
+     "message": "unknown param 'nope'"
+    }
+   ]
+  },
+  {
+   "id": "float-window",
+   "errors": [
+    {
+     "path": "indicators.sma_long.args.len",
+     "message": "len is a whole number of 1 or more"
+    }
+   ]
+  },
+  {
+   "id": "unknown-function",
+   "errors": [
+    {
+     "path": "indicators.sma_long.fn",
+     "message": "unknown function 'hma'"
+    }
+   ]
+  },
+  {
+   "id": "wrong-args-and-out",
+   "errors": [
+    {
+     "path": "indicators.sma_long.args",
+     "message": "sma takes len, src"
+    },
+    {
+     "path": "indicators.sma_long.out",
+     "message": "sma has one output"
+    }
+   ]
+  },
+  {
+   "id": "multi-output-unnamed",
+   "errors": [
+    {
+     "path": "indicators.bb_up.out",
+     "message": "pine.bb has outputs basis, upper, lower: name one"
+    }
+   ]
+  },
+  {
+   "id": "opts-bad",
+   "errors": [
+    {
+     "path": "indicators.orb_hi.opts.tz",
+     "message": "tz is a clock zone such as America/New_York or UTC"
+    },
+    {
+     "path": "indicators.orb_hi.opts.start",
+     "message": "start is a time \"HH:MM\""
+    }
+   ]
+  },
+  {
+   "id": "htf-reads-indicator",
+   "errors": [
+    {
+     "path": "indicators.sma_long.args.src",
+     "message": "a higher-timeframe indicator reads sources, params and literals only"
+    }
+   ]
+  },
+  {
+   "id": "htf-not-allowed",
+   "errors": [
+    {
+     "path": "indicators.pdc.htf",
+     "message": "qw.prior_day cannot run on a higher timeframe"
+    }
+   ]
+  },
+  {
+   "id": "indicator-cycle",
+   "errors": [
+    {
+     "path": "indicators.sma_long",
+     "message": "indicators read each other in a cycle at 'sma_long'"
+    }
+   ]
+  },
+  {
+   "id": "ago-in-indicator-arg",
+   "errors": [
+    {
+     "path": "indicators.sma_long.args.src.ago",
+     "message": "an indicator's argument is a whole series (no ago)"
+    }
+   ]
+  },
+  {
+   "id": "side-wrong",
+   "errors": [
+    {
+     "path": "rules.side",
+     "message": "side is long, short or both"
+    },
+    {
+     "path": "rules.entry",
+     "message": "side flat has no long entry or exit"
+    }
+   ]
+  },
+  {
+   "id": "side-short-with-long-entry",
+   "errors": [
+    {
+     "path": "rules.short_entry",
+     "message": "side short needs a short_entry"
+    },
+    {
+     "path": "rules.entry",
+     "message": "side short has no long entry or exit"
+    }
+   ]
+  },
+  {
+   "id": "brackets-missing",
+   "errors": [
+    {
+     "path": "rules.entry.brackets",
+     "message": "brackets is given exactly when a stop or target is"
+    }
+   ]
+  },
+  {
+   "id": "after-fill-one-level",
+   "errors": [
+    {
+     "path": "rules.entry.brackets",
+     "message": "after_fill brackets need both a stop and a target"
+    }
+   ]
+  },
+  {
+   "id": "risk-units-with-stop",
+   "errors": [
+    {
+     "path": "rules.entry",
+     "message": "with risk_units the stop comes from the distance: no stop or target"
+    }
+   ]
+  },
+  {
+   "id": "crossover-with-ago",
+   "errors": [
+    {
+     "path": "rules.entry.when.crossover[0]",
+     "message": "crossover takes a whole series (no ago), a param or a literal"
+    }
+   ]
+  },
+  {
+   "id": "within-nested",
+   "errors": [
+    {
+     "path": "rules.entry.when.within.cond",
+     "message": "within cannot hold another within"
+    }
+   ]
+  },
+  {
+   "id": "within-zero-bars",
+   "errors": [
+    {
+     "path": "rules.entry.when.within.bars",
+     "message": "the number of bars is a whole number of 1 or more"
+    }
+   ]
+  },
+  {
+   "id": "and-one-condition",
+   "errors": [
+    {
+     "path": "rules.exit.when.and",
+     "message": "and takes two or more conditions"
+    }
+   ]
+  },
+  {
+   "id": "two-keys-node",
+   "errors": [
+    {
+     "path": "rules.exit.when",
+     "message": "one key per node, got gt, lt"
+    }
+   ]
+  },
+  {
+   "id": "unknown-operator",
+   "errors": [
+    {
+     "path": "rules.exit.when",
+     "message": "unknown operator 'xor'"
+    }
+   ]
+  },
+  {
+   "id": "bad-clock-ts-bar",
+   "errors": [
+    {
+     "path": "rules.gate.and[0].gt[0].clock",
+     "message": "a clock is minute_of_day or day_of_week"
+    },
+    {
+     "path": "rules.gate.and[1].gt[0].ts",
+     "message": "ts is an instant like 2024-09-30T00:00:00Z"
+    },
+    {
+     "path": "rules.gate.and[1].gt[1].bar_time",
+     "message": "bar_time is \"utc\""
+    },
+    {
+     "path": "rules.gate.and[2].gt[0].bar_index",
+     "message": "bar_index is \"0\""
+    },
+    {
+     "path": "rules.gate.and[2].gt[1].src",
+     "message": "unknown source 'vwap' (open, high, low, close or volume)"
+    }
+   ]
+  },
+  {
+   "id": "manage-and-after-fill",
+   "errors": [
+    {
+     "path": "rules.entry.brackets",
+     "message": "after_fill brackets reset the stop every bar: they cannot be combined with manage"
+    }
+   ]
+  },
+  {
+   "id": "bad-manage-time-exit",
+   "errors": [
+    {
+     "path": "rules.manage",
+     "message": "manage is {trail?, breakeven?}"
+    },
+    {
+     "path": "rules.time_exit.bars",
+     "message": "the number of bars is a whole number: param 'position_fraction' must be an int"
+    }
+   ]
+  },
+  {
+   "id": "bad-flat-by",
+   "errors": [
+    {
+     "path": "rules.flat_by.at",
+     "message": "at is a time \"HH:MM\""
+    },
+    {
+     "path": "rules.flat_by.tz",
+     "message": "tz is a clock zone such as America/New_York or UTC"
+    }
+   ]
+  },
+  {
+   "id": "limits-both-and-bad",
+   "errors": [
+    {
+     "path": "rules.limits",
+     "message": "a daily loss limit is in dollars or in percent, not both"
+    },
+    {
+     "path": "rules.limits.max_trades_per_day",
+     "message": "the most trades a day is a whole number of 1 or more"
+    },
+    {
+     "path": "rules.limits.daily_loss_usd",
+     "message": "a daily loss limit is above 0"
+    },
+    {
+     "path": "rules.limits.daily_loss_pct",
+     "message": "a daily loss limit in percent is below 100"
+    }
+   ]
+  },
+  {
+   "id": "limits-too-few",
+   "errors": [
+    {
+     "path": "rules.limits",
+     "message": "limits is {tz, max_trades_per_day?, daily_loss_usd? or daily_loss_pct?}"
+    }
+   ]
+  },
+  {
+   "id": "costs-stated-bad",
+   "errors": [
+    {
+     "path": "costs.fee",
+     "message": "unknown field"
+    },
+    {
+     "path": "costs.slippage",
+     "message": "stated costs give the slippage (0 is a figure)"
+    },
+    {
+     "path": "costs.commission",
+     "message": "a cost is 0 or more"
+    },
+    {
+     "path": "costs.borrow_rate_per_year",
+     "message": "`borrow_rate_per_year` is below 1, which is 100% a year: 1 or more reads as a percent typed as a whole number. Write 0.035 for 3.5% a year."
+    }
+   ]
+  },
+  {
+   "id": "costs-default-with-figures",
+   "errors": [
+    {
+     "path": "costs",
+     "message": "market_default takes no figures"
+    }
+   ]
+  },
+  {
+   "id": "costs-unknown-mode",
+   "errors": [
+    {
+     "path": "costs.mode",
+     "message": "mode is market_default or stated"
+    }
+   ]
+  },
+  {
+   "id": "meta-not-object",
+   "errors": [
+    {
+     "path": "meta",
+     "message": "meta is an object"
+    }
+   ]
+  },
+  {
+   "id": "expression-empty",
+   "errors": [
+    {
+     "path": "rules.exit.when",
+     "message": "an expression is a one-key object"
+    }
+   ]
+  },
+  {
+   "id": "series-src-and-ind",
+   "errors": [
+    {
+     "path": "rules.exit.when.gt[0]",
+     "message": "a series is {src} or {ind}, with an optional ago"
+    },
+    {
+     "path": "rules.exit.when.gt[1].ago",
+     "message": "ago is a digit string"
+    }
+   ]
+  },
+  {
+   "id": "arith-three-args",
+   "errors": [
+    {
+     "path": "rules.exit.when.gt[0].add",
+     "message": "add takes two arguments"
+    }
+   ]
+  },
+  {
+   "id": "exit-shape",
+   "errors": [
+    {
+     "path": "rules.exit",
+     "message": "exit is {when}"
+    }
+   ]
+  },
+  {
+   "id": "entry-unknown-field",
+   "errors": [
+    {
+     "path": "rules.entry.qty",
+     "message": "unknown field"
+    }
+   ]
+  },
+  {
+   "id": "risk-units-shape",
+   "errors": [
+    {
+     "path": "rules.entry.size.risk_units",
+     "message": "risk_units is {risk, distance, reanchor?}"
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "x": 0.1,
+   "v": "0.1"
+  },
+  {
+   "x": 0.2,
+   "v": "0.2"
+  },
+  {
+   "x": 0.3,
+   "v": "0.3"
+  },
+  {
+   "x": 0.3333333333333333,
+   "v": "0.3333333333333333"
+  },
+  {
+   "x": 2,
+   "v": "2"
+  },
+  {
+   "x": 2.5,
+   "v": "2.5"
+  },
+  {
+   "x": -2.5,
+   "v": "-2.5"
+  },
+  {
+   "x": 100,
+   "v": "100"
+  },
+  {
+   "x": 1e-06,
+   "v": "0.000001"
+  },
+  {
+   "x": 1e-07,
+   "v": "0.0000001"
+  },
+  {
+   "x": 1.5e-07,
+   "v": "0.00000015"
+  },
+  {
+   "x": 5e-05,
+   "v": "0.00005"
+  },
+  {
+   "x": 1.2e-05,
+   "v": "0.000012"
+  },
+  {
+   "x": 3.6782962131940485e-05,
+   "v": "0.000036782962131940485"
+  },
+  {
+   "x": 0.999999,
+   "v": "0.999999"
+  },
+  {
+   "x": 0.9999,
+   "v": "0.9999"
+  },
+  {
+   "x": 1000000000000000,
+   "v": "1000000000000000"
+  },
+  {
+   "x": 10000000000000000,
+   "v": "10000000000000000"
+  },
+  {
+   "x": 15000000000000000,
+   "v": "15000000000000000"
+  },
+  {
+   "x": 100000000000000000000,
+   "v": "100000000000000000000"
+  },
+  {
+   "x": 123456789012345680000,
+   "v": "123456789012345680000"
+  },
+  {
+   "x": 1e+21,
+   "v": "1000000000000000000000"
+  },
+  {
+   "x": 1e+22,
+   "v": "10000000000000000000000"
+  },
+  {
+   "x": 5e-324,
+   "v": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005"
+  },
+  {
+   "x": 2.2250738585072014e-308,
+   "v": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022250738585072014"
+  },
+  {
+   "x": 1.7976931348623157e+308,
+   "v": "179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "x": -1e-300,
+   "v": "-0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "x": 0.015,
+   "v": "0.015"
+  },
+  {
+   "x": 1.1770547882220955e-05,
+   "v": "0.000011770547882220955"
+  },
+  {
+   "x": 5.3126881714e-20,
+   "v": "0.000000000000000000053126881714"
+  },
+  {
+   "x": 1.8e+24,
+   "v": "1800000000000000000000000"
+  },
+  {
+   "x": 7.5499649e-16,
+   "v": "0.00000000000000075499649"
+  },
+  {
+   "x": 11308685640000000,
+   "v": "11308685640000000"
+  },
+  {
+   "x": 1.467315191403e-25,
+   "v": "0.0000000000000000000000001467315191403"
+  },
+  {
+   "x": 7e-15,
+   "v": "0.000000000000007"
+  },
+  {
+   "x": 4.626034e-27,
+   "v": "0.000000000000000000000000004626034"
+  },
+  {
+   "x": 5.2650700719e-29,
+   "v": "0.000000000000000000000000000052650700719"
+  },
+  {
+   "x": 1.96364053059369e-29,
+   "v": "0.0000000000000000000000000000196364053059369"
+  },
+  {
+   "x": 1.0813624854e-21,
+   "v": "0.0000000000000000000010813624854"
+  },
+  {
+   "x": 7.47795825e+26,
+   "v": "747795825000000000000000000"
+  },
+  {
+   "x": 6.931766651105136e-19,
+   "v": "0.0000000000000000006931766651105136"
+  },
+  {
+   "x": 5972430000000000000,
+   "v": "5972430000000000000"
+  },
+  {
+   "x": -1.96992e-30,
+   "v": "-0.00000000000000000000000000000196992"
+  },
+  {
+   "x": 3.4777e-07,
+   "v": "0.00000034777"
+  },
+  {
+   "x": 926047375193000,
+   "v": "926047375193000"
+  },
+  {
+   "x": 544928357470000000,
+   "v": "544928357470000000"
+  },
+  {
+   "x": 6.31703882711,
+   "v": "6.31703882711"
+  },
+  {
+   "x": 3.381158e+24,
+   "v": "3381158000000000000000000"
+  },
+  {
+   "x": 1.943780616857112e-22,
+   "v": "0.0000000000000000000001943780616857112"
+  },
+  {
+   "x": 8.39526541997e-11,
+   "v": "0.0000000000839526541997"
+  },
+  {
+   "x": -1.5473e+22,
+   "v": "-15473000000000000000000"
+  },
+  {
+   "x": -78000000000000000000,
+   "v": "-78000000000000000000"
+  },
+  {
+   "x": -1089.31362,
+   "v": "-1089.31362"
+  },
+  {
+   "x": 0.68316,
+   "v": "0.68316"
+  },
+  {
+   "x": -4.47e-17,
+   "v": "-0.0000000000000000447"
+  },
+  {
+   "x": 7047361060000,
+   "v": "7047361060000"
+  },
+  {
+   "x": 7602100000000,
+   "v": "7602100000000"
+  },
+  {
+   "x": 3.536501359194517e+22,
+   "v": "35365013591945170000000"
+  },
+  {
+   "x": 447.10198,
+   "v": "447.10198"
+  },
+  {
+   "x": -2.2e-19,
+   "v": "-0.00000000000000000022"
+  },
+  {
+   "x": 8.646895946003497e-26,
+   "v": "0.00000000000000000000000008646895946003497"
+  },
+  {
+   "x": 76757.061015815,
+   "v": "76757.061015815"
+  },
+  {
+   "x": -5e-22,
+   "v": "-0.0000000000000000000005"
+  },
+  {
+   "x": 5e-10,
+   "v": "0.0000000005"
+  },
+  {
+   "x": 90000000000000,
+   "v": "90000000000000"
+  },
+  {
+   "x": 4554345.68,
+   "v": "4554345.68"
+  },
+  {
+   "x": 0.27122024,
+   "v": "0.27122024"
+  },
+  {
+   "x": 314.9865,
+   "v": "314.9865"
+  },
+  {
+   "x": 7.617498957552e-07,
+   "v": "0.0000007617498957552"
+  },
+  {
+   "x": -9.465945384e-17,
+   "v": "-0.00000000000000009465945384"
+  },
+  {
+   "x": 1.807559e-10,
+   "v": "0.0000000001807559"
+  },
+  {
+   "x": -5.3630985296e+27,
+   "v": "-5363098529600000000000000000"
+  },
+  {
+   "x": 494.7337,
+   "v": "494.7337"
+  },
+  {
+   "x": 87215.37394449115,
+   "v": "87215.37394449115"
+  },
+  {
+   "x": 7.92400986e+26,
+   "v": "792400986000000000000000000"
+  },
+  {
+   "x": -4.51439e-16,
+   "v": "-0.000000000000000451439"
+  },
+  {
+   "x": 450000000000,
+   "v": "450000000000"
+  },
+  {
+   "x": 85500000000000,
+   "v": "85500000000000"
+  },
+  {
+   "x": -7.739075578284e-14,
+   "v": "-0.00000000000007739075578284"
+  },
+  {
+   "x": 8.75104e-24,
+   "v": "0.00000000000000000000000875104"
+  },
+  {
+   "x": 3.979133947286754e-23,
+   "v": "0.00000000000000000000003979133947286754"
+  },
+  {
+   "x": 434.631,
+   "v": "434.631"
+  },
+  {
+   "x": 6.77995348349e-22,
+   "v": "0.000000000000000000000677995348349"
+  },
+  {
+   "x": -38694.336405,
+   "v": "-38694.336405"
+  },
+  {
+   "x": -9.767106943764e-31,
+   "v": "-0.0000000000000000000000000000009767106943764"
+  },
+  {
+   "x": 1.9450661e-18,
+   "v": "0.0000000000000000019450661"
+  },
+  {
+   "x": 300,
+   "v": "300"
+  },
+  {
+   "x": 7.878e-06,
+   "v": "0.000007878"
+  },
+  {
+   "x": 213.105849,
+   "v": "213.105849"
+  },
+  {
+   "x": 8000,
+   "v": "8000"
+  },
+  {
+   "x": -8e-09,
+   "v": "-0.000000008"
+  },
+  {
+   "x": 7.353308e+28,
+   "v": "73533080000000000000000000000"
+  },
+  {
+   "x": -440,
+   "v": "-440"
+  },
+  {
+   "x": -1.65781731018797e-09,
+   "v": "-0.00000000165781731018797"
+  },
+  {
+   "x": 77152.94,
+   "v": "77152.94"
+  },
+  {
+   "x": -106228441232820,
+   "v": "-106228441232820"
+  },
+  {
+   "x": 6.650860738e-06,
+   "v": "0.000006650860738"
+  },
+  {
+   "x": 280676273396.2387,
+   "v": "280676273396.2387"
+  },
+  {
+   "x": 8.5352019849233e-08,
+   "v": "0.000000085352019849233"
+  },
+  {
+   "x": -38845674670000000000,
+   "v": "-38845674670000000000"
+  },
+  {
+   "x": 70789429000000000,
+   "v": "70789429000000000"
+  },
+  {
+   "x": -1.45101e-23,
+   "v": "-0.0000000000000000000000145101"
+  },
+  {
+   "x": 9329056000000000,
+   "v": "9329056000000000"
+  },
+  {
+   "x": 1.4423335203901e+24,
+   "v": "1442333520390100000000000"
+  },
+  {
+   "x": -7.3735768721e+21,
+   "v": "-7373576872100000000000"
+  },
+  {
+   "x": 1.28336001188e-18,
+   "v": "0.00000000000000000128336001188"
+  },
+  {
+   "x": -2.7e-22,
+   "v": "-0.00000000000000000000027"
+  },
+  {
+   "x": 6.5542732389e-14,
+   "v": "0.000000000000065542732389"
+  },
+  {
+   "x": 1.92e-10,
+   "v": "0.000000000192"
+  },
+  {
+   "x": -8.108e-27,
+   "v": "-0.000000000000000000000000008108"
+  },
+  {
+   "x": 79900973,
+   "v": "79900973"
+  },
+  {
+   "x": 7.29772645747e+28,
+   "v": "72977264574700000000000000000"
+  },
+  {
+   "x": -5.18101e-27,
+   "v": "-0.00000000000000000000000000518101"
+  },
+  {
+   "x": 9000000,
+   "v": "9000000"
+  },
+  {
+   "x": 511983860000000,
+   "v": "511983860000000"
+  },
+  {
+   "x": 6.351557737216354e-29,
+   "v": "0.00000000000000000000000000006351557737216354"
+  },
+  {
+   "x": 3.23e-16,
+   "v": "0.000000000000000323"
+  },
+  {
+   "x": -1e-18,
+   "v": "-0.000000000000000001"
+  },
+  {
+   "x": 2.09e-09,
+   "v": "0.00000000209"
+  },
+  {
+   "x": 3e+27,
+   "v": "3000000000000000000000000000"
+  },
+  {
+   "x": 31606000000000000,
+   "v": "31606000000000000"
+  },
+  {
+   "x": -2.470498734619e+22,
+   "v": "-24704987346190000000000"
+  },
+  {
+   "x": 920000000000000000000,
+   "v": "920000000000000000000"
+  },
+  {
+   "x": 452160000,
+   "v": "452160000"
+  },
+  {
+   "x": 6.6688015e-08,
+   "v": "0.000000066688015"
+  },
+  {
+   "x": 3000000,
+   "v": "3000000"
+  },
+  {
+   "x": -3.515585013665259e-08,
+   "v": "-0.00000003515585013665259"
+  },
+  {
+   "x": 8.40499161277e-17,
+   "v": "0.0000000000000000840499161277"
+  },
+  {
+   "x": 5e-14,
+   "v": "0.00000000000005"
+  },
+  {
+   "x": 5000000000,
+   "v": "5000000000"
+  },
+  {
+   "x": 6.83682614e+24,
+   "v": "6836826140000000000000000"
+  },
+  {
+   "x": 8659154642400,
+   "v": "8659154642400"
+  },
+  {
+   "x": -5e+22,
+   "v": "-50000000000000000000000"
+  },
+  {
+   "x": 95870.35,
+   "v": "95870.35"
+  },
+  {
+   "x": 100225940000000,
+   "v": "100225940000000"
+  },
+  {
+   "x": 91410110518336290000,
+   "v": "91410110518336290000"
+  },
+  {
+   "x": 2.49976e-11,
+   "v": "0.0000000000249976"
+  },
+  {
+   "x": 0.00456833,
+   "v": "0.00456833"
+  },
+  {
+   "x": 1.13796831807e-25,
+   "v": "0.000000000000000000000000113796831807"
+  },
+  {
+   "x": -2.850441008340567e-16,
+   "v": "-0.0000000000000002850441008340567"
+  },
+  {
+   "x": 71341271350,
+   "v": "71341271350"
+  },
+  {
+   "x": 2e-24,
+   "v": "0.000000000000000000000002"
+  },
+  {
+   "x": 8.62e-14,
+   "v": "0.0000000000000862"
+  },
+  {
+   "x": 165000000000000000000,
+   "v": "165000000000000000000"
+  },
+  {
+   "x": -786725163459778000000,
+   "v": "-786725163459778000000"
+  },
+  {
+   "x": 3.36647115647793e-24,
+   "v": "0.00000000000000000000000336647115647793"
+  },
+  {
+   "x": -2188077301252.6,
+   "v": "-2188077301252.6"
+  },
+  {
+   "x": 4600000,
+   "v": "4600000"
+  },
+  {
+   "x": -7772853011270000,
+   "v": "-7772853011270000"
+  },
+  {
+   "x": -1400,
+   "v": "-1400"
+  },
+  {
+   "x": 8.0765e-09,
+   "v": "0.0000000080765"
+  },
+  {
+   "x": 474424136104062.2,
+   "v": "474424136104062.2"
+  },
+  {
+   "x": 900000000,
+   "v": "900000000"
+  },
+  {
+   "x": 4e+26,
+   "v": "400000000000000000000000000"
+  },
+  {
+   "x": -7.5744668e+24,
+   "v": "-7574466800000000000000000"
+  },
+  {
+   "x": 669500000,
+   "v": "669500000"
+  },
+  {
+   "x": 3.59e-21,
+   "v": "0.00000000000000000000359"
+  },
+  {
+   "x": 2.19e+25,
+   "v": "21900000000000000000000000"
+  },
+  {
+   "x": 7.93272800045e-14,
+   "v": "0.0000000000000793272800045"
+  },
+  {
+   "x": 36000000000000000000,
+   "v": "36000000000000000000"
+  },
+  {
+   "x": -309.607606381,
+   "v": "-309.607606381"
+  },
+  {
+   "x": 1.8474544980563e-07,
+   "v": "0.00000018474544980563"
+  },
+  {
+   "x": 8510027208.83,
+   "v": "8510027208.83"
+  },
+  {
+   "x": 7.880648181308061e-15,
+   "v": "0.000000000000007880648181308061"
+  },
+  {
+   "x": 5.726652978919446e-12,
+   "v": "0.000000000005726652978919446"
+  },
+  {
+   "x": -640,
+   "v": "-640"
+  },
+  {
+   "x": -3.45300973625854e-30,
+   "v": "-0.00000000000000000000000000000345300973625854"
+  },
+  {
+   "x": 6.958890206e-29,
+   "v": "0.00000000000000000000000000006958890206"
+  },
+  {
+   "x": 5434.97990351,
+   "v": "5434.97990351"
+  },
+  {
+   "x": 0.00033767322264611723,
+   "v": "0.00033767322264611723"
+  },
+  {
+   "x": 5.49601e-21,
+   "v": "0.00000000000000000000549601"
+  },
+  {
+   "x": 60000000000000000,
+   "v": "60000000000000000"
+  },
+  {
+   "x": 141672711800,
+   "v": "141672711800"
+  },
+  {
+   "x": 0.0924,
+   "v": "0.0924"
+  },
+  {
+   "x": -1.1105393548496e-10,
+   "v": "-0.00000000011105393548496"
+  },
+  {
+   "x": -99768055.56,
+   "v": "-99768055.56"
+  },
+  {
+   "x": 0.00374780070502311,
+   "v": "0.00374780070502311"
+  },
+  {
+   "x": 470138120000000,
+   "v": "470138120000000"
+  },
+  {
+   "x": 0.0005415638324338943,
+   "v": "0.0005415638324338943"
+  },
+  {
+   "x": 60000000,
+   "v": "60000000"
+  },
+  {
+   "x": -7.207e-17,
+   "v": "-0.00000000000000007207"
+  },
+  {
+   "x": 1516300,
+   "v": "1516300"
+  },
+  {
+   "x": 5122457860000000000,
+   "v": "5122457860000000000"
+  },
+  {
+   "x": -5.0796e+27,
+   "v": "-5079600000000000000000000000"
+  },
+  {
+   "x": -7.25295e-19,
+   "v": "-0.000000000000000000725295"
+  },
+  {
+   "x": 4.429428523872e-13,
+   "v": "0.0000000000004429428523872"
+  },
+  {
+   "x": -7.1641758363694e-28,
+   "v": "-0.00000000000000000000000000071641758363694"
+  },
+  {
+   "x": 1.53e-29,
+   "v": "0.0000000000000000000000000000153"
+  },
+  {
+   "x": 9.900703968,
+   "v": "9.900703968"
+  },
+  {
+   "x": -4.68594e+24,
+   "v": "-4685940000000000000000000"
+  },
+  {
+   "x": 3.648218081798405e-17,
+   "v": "0.00000000000000003648218081798405"
+  },
+  {
+   "x": 1.20295120403171e-08,
+   "v": "0.0000000120295120403171"
+  },
+  {
+   "x": 6.8166116648e-17,
+   "v": "0.000000000000000068166116648"
+  },
+  {
+   "x": -8.932542e+29,
+   "v": "-893254200000000000000000000000"
+  },
+  {
+   "x": -0.01575,
+   "v": "-0.01575"
+  },
+  {
+   "x": 8.00241724588e-12,
+   "v": "0.00000000000800241724588"
+  },
+  {
+   "x": 6.53967e-17,
+   "v": "0.0000000000000000653967"
+  },
+  {
+   "x": 439.9817851372063,
+   "v": "439.9817851372063"
+  },
+  {
+   "x": 8712635,
+   "v": "8712635"
+  },
+  {
+   "x": 2370410785080,
+   "v": "2370410785080"
+  },
+  {
+   "x": 8.974747e-09,
+   "v": "0.000000008974747"
+  },
+  {
+   "x": 249000000000000000,
+   "v": "249000000000000000"
+  },
+  {
+   "x": -8.28167831e-20,
+   "v": "-0.0000000000000000000828167831"
+  },
+  {
+   "x": -8.242e-30,
+   "v": "-0.000000000000000000000000000008242"
+  },
+  {
+   "x": 1130000000000000,
+   "v": "1130000000000000"
+  },
+  {
+   "x": 48229482677000000000,
+   "v": "48229482677000000000"
+  },
+  {
+   "x": 6.91918942378834e+26,
+   "v": "691918942378834000000000000"
+  },
+  {
+   "x": 2.2e-10,
+   "v": "0.00000000022"
+  },
+  {
+   "x": 6.086585833691061e-27,
+   "v": "0.000000000000000000000000006086585833691061"
+  },
+  {
+   "x": -0.0008274613749235869,
+   "v": "-0.0008274613749235869"
+  },
+  {
+   "x": -7.74552e-09,
+   "v": "-0.00000000774552"
+  },
+  {
+   "x": -1.1915974249131977e-10,
+   "v": "-0.00000000011915974249131977"
+  },
+  {
+   "x": 458387791000,
+   "v": "458387791000"
+  },
+  {
+   "x": 2.315954147e+29,
+   "v": "231595414700000000000000000000"
+  },
+  {
+   "x": -5198291650000000000,
+   "v": "-5198291650000000000"
+  },
+  {
+   "x": 8.6423e-09,
+   "v": "0.0000000086423"
+  },
+  {
+   "x": 3382000000000000,
+   "v": "3382000000000000"
+  },
+  {
+   "x": 8.0705403e-05,
+   "v": "0.000080705403"
+  },
+  {
+   "x": 0.0084413,
+   "v": "0.0084413"
+  },
+  {
+   "x": 5.4e-13,
+   "v": "0.00000000000054"
+  },
+  {
+   "x": -8.6932863341644e+24,
+   "v": "-8693286334164400000000000"
+  },
+  {
+   "x": -27159141283482000000,
+   "v": "-27159141283482000000"
+  },
+  {
+   "x": 8.50864e-10,
+   "v": "0.000000000850864"
+  },
+  {
+   "x": 6.55531224329e-30,
+   "v": "0.00000000000000000000000000000655531224329"
+  },
+  {
+   "x": 20.8196255,
+   "v": "20.8196255"
+  },
+  {
+   "x": 9778454836.9,
+   "v": "9778454836.9"
+  },
+  {
+   "x": -1.4905846770853,
+   "v": "-1.4905846770853"
+  },
+  {
+   "x": -7.0185804926e-28,
+   "v": "-0.00000000000000000000000000070185804926"
+  },
+  {
+   "x": 0.00048,
+   "v": "0.00048"
+  },
+  {
+   "x": 3.408e-12,
+   "v": "0.000000000003408"
+  },
+  {
+   "x": 1.5908189816e-16,
+   "v": "0.00000000000000015908189816"
+  },
+  {
+   "x": -3746034428000000,
+   "v": "-3746034428000000"
+  },
+  {
+   "x": -6.965906939e-29,
+   "v": "-0.00000000000000000000000000006965906939"
+  },
+  {
+   "x": -2.00079e-05,
+   "v": "-0.0000200079"
+  },
+  {
+   "x": 2.70833350950852e-08,
+   "v": "0.0000000270833350950852"
+  },
+  {
+   "x": 47866450000,
+   "v": "47866450000"
+  },
+  {
+   "x": -173800000000,
+   "v": "-173800000000"
+  },
+  {
+   "x": 826.159998,
+   "v": "826.159998"
+  },
+  {
+   "x": 26840188.517,
+   "v": "26840188.517"
+  },
+  {
+   "x": 9.15e-22,
+   "v": "0.000000000000000000000915"
+  },
+  {
+   "x": 32577497651800000000,
+   "v": "32577497651800000000"
+  },
+  {
+   "x": 4.8096977150999e-29,
+   "v": "0.000000000000000000000000000048096977150999"
+  },
+  {
+   "x": 9.0688794e+27,
+   "v": "9068879400000000000000000000"
+  },
+  {
+   "x": -99900000000000,
+   "v": "-99900000000000"
+  },
+  {
+   "x": -6.8e+21,
+   "v": "-6800000000000000000000"
+  },
+  {
+   "x": 5.9712447273e-30,
+   "v": "0.0000000000000000000000000000059712447273"
+  },
+  {
+   "x": 8.5991173e-20,
+   "v": "0.000000000000000000085991173"
+  },
+  {
+   "x": -5.723066062201e-06,
+   "v": "-0.000005723066062201"
+  },
+  {
+   "x": 856621871003881.1,
+   "v": "856621871003881.1"
+  },
+  {
+   "x": -948645352153.1075,
+   "v": "-948645352153.1075"
+  },
+  {
+   "x": 3.763299675192684e-19,
+   "v": "0.0000000000000000003763299675192684"
+  },
+  {
+   "x": 3.7e-20,
+   "v": "0.000000000000000000037"
+  },
+  {
+   "x": -3.12981879e-19,
+   "v": "-0.000000000000000000312981879"
+  },
+  {
+   "x": 3200000000000000,
+   "v": "3200000000000000"
+  },
+  {
+   "x": 9.147833900060505e-18,
+   "v": "0.000000000000000009147833900060505"
+  },
+  {
+   "x": -6.2040746026e-22,
+   "v": "-0.00000000000000000000062040746026"
+  },
+  {
+   "x": -5.374231599271297e-29,
+   "v": "-0.00000000000000000000000000005374231599271297"
+  },
+  {
+   "x": 2.19058e-25,
+   "v": "0.000000000000000000000000219058"
+  },
+  {
+   "x": -56.762266,
+   "v": "-56.762266"
+  },
+  {
+   "x": 805.5865745991468,
+   "v": "805.5865745991468"
+  },
+  {
+   "x": 2.09e-28,
+   "v": "0.000000000000000000000000000209"
+  },
+  {
+   "x": 6.8475901e+21,
+   "v": "6847590100000000000000"
+  },
+  {
+   "x": 99490568,
+   "v": "99490568"
+  },
+  {
+   "x": 8.518e-21,
+   "v": "0.000000000000000000008518"
+  },
+  {
+   "x": 25130000000000000000,
+   "v": "25130000000000000000"
+  },
+  {
+   "x": 9.659847021102906e-05,
+   "v": "0.00009659847021102906"
+  },
+  {
+   "x": 7,
+   "v": "7"
+  },
+  {
+   "x": 450920123610,
+   "v": "450920123610"
+  },
+  {
+   "x": 8.701719522941857e-28,
+   "v": "0.0000000000000000000000000008701719522941857"
+  },
+  {
+   "x": 7.9e+24,
+   "v": "7900000000000000000000000"
+  },
+  {
+   "x": 2.9158306471e+27,
+   "v": "2915830647100000000000000000"
+  },
+  {
+   "x": 8.832297646440565e+21,
+   "v": "8832297646440565000000"
+  },
+  {
+   "x": -3.066910321e-25,
+   "v": "-0.0000000000000000000000003066910321"
+  },
+  {
+   "x": 58000000000,
+   "v": "58000000000"
+  },
+  {
+   "x": 4.3e-17,
+   "v": "0.000000000000000043"
+  },
+  {
+   "x": 1.44597e-20,
+   "v": "0.0000000000000000000144597"
+  },
+  {
+   "x": 2.734817085e+26,
+   "v": "273481708500000000000000000"
+  },
+  {
+   "x": -77812000000000000,
+   "v": "-77812000000000000"
+  },
+  {
+   "x": 6.543899288e-17,
+   "v": "0.00000000000000006543899288"
+  },
+  {
+   "x": 9.13904661778361e-16,
+   "v": "0.000000000000000913904661778361"
+  },
+  {
+   "x": 769.12,
+   "v": "769.12"
+  },
+  {
+   "x": 3.56e+27,
+   "v": "3560000000000000000000000000"
+  },
+  {
+   "x": 432300000000000000000,
+   "v": "432300000000000000000"
+  },
+  {
+   "x": 4.598284894601e-22,
+   "v": "0.0000000000000000000004598284894601"
+  },
+  {
+   "x": -2.4894774263e-07,
+   "v": "-0.00000024894774263"
+  },
+  {
+   "x": -5.2e-29,
+   "v": "-0.000000000000000000000000000052"
+  },
+  {
+   "x": -9.03e-18,
+   "v": "-0.00000000000000000903"
+  },
+  {
+   "x": 4599000000000000,
+   "v": "4599000000000000"
+  },
+  {
+   "x": 0.00437092,
+   "v": "0.00437092"
+  },
+  {
+   "x": 4952800329774.62,
+   "v": "4952800329774.62"
+  },
+  {
+   "x": 4.1119303158484e-21,
+   "v": "0.0000000000000000000041119303158484"
+  },
+  {
+   "x": 8.734851e+23,
+   "v": "873485100000000000000000"
+  },
+  {
+   "x": 4.2891582544e-06,
+   "v": "0.0000042891582544"
+  },
+  {
+   "x": 9.854256433900445e-08,
+   "v": "0.00000009854256433900445"
+  },
+  {
+   "x": -55401.483,
+   "v": "-55401.483"
+  },
+  {
+   "x": -317370000,
+   "v": "-317370000"
+  },
+  {
+   "x": 438280000000000000000,
+   "v": "438280000000000000000"
+  },
+  {
+   "x": -3.3266915846616032e-18,
+   "v": "-0.0000000000000000033266915846616032"
+  },
+  {
+   "x": 5.58e+23,
+   "v": "558000000000000000000000"
+  },
+  {
+   "x": -3.550927103e+27,
+   "v": "-3550927103000000000000000000"
+  },
+  {
+   "x": -282137323170900,
+   "v": "-282137323170900"
+  },
+  {
+   "x": -5.29031e-25,
+   "v": "-0.000000000000000000000000529031"
+  },
+  {
+   "x": 3179504000,
+   "v": "3179504000"
+  },
+  {
+   "x": -0.005,
+   "v": "-0.005"
+  },
+  {
+   "x": 72387,
+   "v": "72387"
+  },
+  {
+   "x": -3456397028640000,
+   "v": "-3456397028640000"
+  },
+  {
+   "x": 7105872987.3,
+   "v": "7105872987.3"
+  },
+  {
+   "x": 1.9923201110214e-25,
+   "v": "0.00000000000000000000000019923201110214"
+  },
+  {
+   "x": 6.85367e+27,
+   "v": "6853670000000000000000000000"
+  },
+  {
+   "x": 2.273028411436826e-07,
+   "v": "0.0000002273028411436826"
+  },
+  {
+   "x": 1.889941368718e-25,
+   "v": "0.0000000000000000000000001889941368718"
+  },
+  {
+   "x": 4.8143867031e-26,
+   "v": "0.000000000000000000000000048143867031"
+  },
+  {
+   "x": 1.84901e-28,
+   "v": "0.000000000000000000000000000184901"
+  },
+  {
+   "x": 7.262297e-14,
+   "v": "0.00000000000007262297"
+  },
+  {
+   "x": -2.14740884955972e-11,
+   "v": "-0.0000000000214740884955972"
+  },
+  {
+   "x": 5.1951207756e-09,
+   "v": "0.0000000051951207756"
+  },
+  {
+   "x": -5.784578687e+24,
+   "v": "-5784578687000000000000000"
+  },
+  {
+   "x": 7.65781e-30,
+   "v": "0.00000000000000000000000000000765781"
+  },
+  {
+   "x": -4.738e-19,
+   "v": "-0.0000000000000000004738"
+  },
+  {
+   "x": 9.0865e-23,
+   "v": "0.000000000000000000000090865"
+  },
+  {
+   "x": 2.10056e-27,
+   "v": "0.00000000000000000000000000210056"
+  },
+  {
+   "x": -76.619098,
+   "v": "-76.619098"
+  },
+  {
+   "x": -2.105267823e+21,
+   "v": "-2105267823000000000000"
+  },
+  {
+   "x": 7.4e-22,
+   "v": "0.00000000000000000000074"
+  },
+  {
+   "x": -4.655532117467373e+28,
+   "v": "-46555321174673730000000000000"
+  },
+  {
+   "x": 3.26693016e-06,
+   "v": "0.00000326693016"
+  },
+  {
+   "x": -7.571442329790444e-15,
+   "v": "-0.000000000000007571442329790444"
+  },
+  {
+   "x": 3.4334769798e-07,
+   "v": "0.00000034334769798"
+  },
+  {
+   "x": 1.8e-13,
+   "v": "0.00000000000018"
+  },
+  {
+   "x": -8.029e-18,
+   "v": "-0.000000000000000008029"
+  },
+  {
+   "x": -73445104600000000,
+   "v": "-73445104600000000"
+  },
+  {
+   "x": 4.91e+29,
+   "v": "491000000000000000000000000000"
+  },
+  {
+   "x": 0.0437355277129,
+   "v": "0.0437355277129"
+  },
+  {
+   "x": -142068800000000000,
+   "v": "-142068800000000000"
+  },
+  {
+   "x": 5729700000000000000,
+   "v": "5729700000000000000"
+  },
+  {
+   "x": 105.93340964988,
+   "v": "105.93340964988"
+  },
+  {
+   "x": 8.04361282382e-06,
+   "v": "0.00000804361282382"
+  },
+  {
+   "x": 8.61e+24,
+   "v": "8610000000000000000000000"
+  },
+  {
+   "x": -20600000000,
+   "v": "-20600000000"
+  },
+  {
+   "x": 6.181188e-30,
+   "v": "0.000000000000000000000000000006181188"
+  },
+  {
+   "x": -5.45098055e-23,
+   "v": "-0.0000000000000000000000545098055"
+  },
+  {
+   "x": -8.9903e-20,
+   "v": "-0.000000000000000000089903"
+  },
+  {
+   "x": 3.17543342244e-22,
+   "v": "0.000000000000000000000317543342244"
+  },
+  {
+   "x": -6.21e-08,
+   "v": "-0.0000000621"
+  },
+  {
+   "x": 1.235802e-16,
+   "v": "0.0000000000000001235802"
+  },
+  {
+   "x": -9.828469e+28,
+   "v": "-98284690000000000000000000000"
+  },
+  {
+   "x": 1.9538200041e+28,
+   "v": "19538200041000000000000000000"
+  },
+  {
+   "x": 6.5075952e-14,
+   "v": "0.000000000000065075952"
+  },
+  {
+   "x": -97065858729.184,
+   "v": "-97065858729.184"
+  },
+  {
+   "x": 8017627270892260,
+   "v": "8017627270892260"
+  },
+  {
+   "x": -4.581e-18,
+   "v": "-0.000000000000000004581"
+  },
+  {
+   "x": 4.8228e+24,
+   "v": "4822800000000000000000000"
+  },
+  {
+   "x": 4.73633e-25,
+   "v": "0.000000000000000000000000473633"
+  },
+  {
+   "x": 6167107,
+   "v": "6167107"
+  },
+  {
+   "x": -9.1890774e+24,
+   "v": "-9189077400000000000000000"
+  },
+  {
+   "x": -860200000000000000,
+   "v": "-860200000000000000"
+  },
+  {
+   "x": 0.00079177157,
+   "v": "0.00079177157"
+  },
+  {
+   "x": -3433508500000,
+   "v": "-3433508500000"
+  },
+  {
+   "x": -2.85674931e-08,
+   "v": "-0.0000000285674931"
+  },
+  {
+   "x": -0.05,
+   "v": "-0.05"
+  },
+  {
+   "x": 35291966300000000000,
+   "v": "35291966300000000000"
+  },
+  {
+   "x": 7.109002,
+   "v": "7.109002"
+  },
+  {
+   "x": -36967000,
+   "v": "-36967000"
+  },
+  {
+   "x": 695630435.366,
+   "v": "695630435.366"
+  },
+  {
+   "x": 8.9075056929e-26,
+   "v": "0.000000000000000000000000089075056929"
+  },
+  {
+   "x": -5.85628227098e+27,
+   "v": "-5856282270980000000000000000"
+  },
+  {
+   "x": 301181000000000000000,
+   "v": "301181000000000000000"
+  },
+  {
+   "x": -5.86008992745e-06,
+   "v": "-0.00000586008992745"
+  },
+  {
+   "x": 9.548497088253499e+21,
+   "v": "9548497088253499000000"
+  },
+  {
+   "x": 1071364.17646,
+   "v": "1071364.17646"
+  },
+  {
+   "x": 73.04336,
+   "v": "73.04336"
+  },
+  {
+   "x": 7.975683128e-22,
+   "v": "0.0000000000000000000007975683128"
+  },
+  {
+   "x": 4.819216423202306e-22,
+   "v": "0.0000000000000000000004819216423202306"
+  },
+  {
+   "x": 583800000000000000,
+   "v": "583800000000000000"
+  },
+  {
+   "x": -3.7363162404e-19,
+   "v": "-0.00000000000000000037363162404"
+  },
+  {
+   "x": 9.1513363877311,
+   "v": "9.1513363877311"
+  },
+  {
+   "x": 7.8689564e-10,
+   "v": "0.00000000078689564"
+  },
+  {
+   "x": 1.8219461664557e-31,
+   "v": "0.00000000000000000000000000000018219461664557"
+  },
+  {
+   "x": 2.9295679414644836e-23,
+   "v": "0.000000000000000000000029295679414644836"
+  },
+  {
+   "x": 2.755795340053737e-27,
+   "v": "0.000000000000000000000000002755795340053737"
+  },
+  {
+   "x": 4365.23821,
+   "v": "4365.23821"
+  },
+  {
+   "x": 7.8e-30,
+   "v": "0.0000000000000000000000000000078"
+  },
+  {
+   "x": 7591364046.09308,
+   "v": "7591364046.09308"
+  },
+  {
+   "x": 8.4402957465e-19,
+   "v": "0.00000000000000000084402957465"
+  },
+  {
+   "x": -2.2743413e-23,
+   "v": "-0.000000000000000000000022743413"
+  },
+  {
+   "x": 6.1324811e+26,
+   "v": "613248110000000000000000000"
+  },
+  {
+   "x": 60825000000000000000,
+   "v": "60825000000000000000"
+  },
+  {
+   "x": 2.463627471588552e-23,
+   "v": "0.00000000000000000000002463627471588552"
+  },
+  {
+   "x": 557,
+   "v": "557"
+  },
+  {
+   "x": 66.29179196897894,
+   "v": "66.29179196897894"
+  },
+  {
+   "x": 8e+28,
+   "v": "80000000000000000000000000000"
+  },
+  {
+   "x": -7556000000,
+   "v": "-7556000000"
+  },
+  {
+   "x": 2.64e-14,
+   "v": "0.0000000000000264"
+  },
+  {
+   "x": -485162800,
+   "v": "-485162800"
+  },
+  {
+   "x": 3100000000000000000,
+   "v": "3100000000000000000"
+  },
+  {
+   "x": 4.606e+27,
+   "v": "4606000000000000000000000000"
+  },
+  {
+   "x": 0.0001061629,
+   "v": "0.0001061629"
+  },
+  {
+   "x": 1000000,
+   "v": "1000000"
+  },
+  {
+   "x": 4e-11,
+   "v": "0.00000000004"
+  },
+  {
+   "x": 4.611523e+24,
+   "v": "4611523000000000000000000"
+  },
+  {
+   "x": 54.876428027637,
+   "v": "54.876428027637"
+  },
+  {
+   "x": -6.472205e-25,
+   "v": "-0.0000000000000000000000006472205"
+  },
+  {
+   "x": 5.373977e-20,
+   "v": "0.00000000000000000005373977"
+  },
+  {
+   "x": 4.8944389e-05,
+   "v": "0.000048944389"
+  },
+  {
+   "x": 4760778162,
+   "v": "4760778162"
+  },
+  {
+   "x": 2.050417335703969e+26,
+   "v": "205041733570396900000000000"
+  },
+  {
+   "x": -5.507093030028e-13,
+   "v": "-0.0000000000005507093030028"
+  },
+  {
+   "x": -0.792545662,
+   "v": "-0.792545662"
+  },
+  {
+   "x": 310000000000,
+   "v": "310000000000"
+  },
+  {
+   "x": 4.0859513916075e-09,
+   "v": "0.0000000040859513916075"
+  },
+  {
+   "x": 1.05108066e+23,
+   "v": "105108066000000000000000"
+  },
+  {
+   "x": 4.9351931666e-19,
+   "v": "0.00000000000000000049351931666"
+  },
+  {
+   "x": 600000000,
+   "v": "600000000"
+  },
+  {
+   "x": 7.6682e+26,
+   "v": "766820000000000000000000000"
+  },
+  {
+   "x": 5.77749946155e-06,
+   "v": "0.00000577749946155"
+  },
+  {
+   "x": 460400000000000000,
+   "v": "460400000000000000"
+  },
+  {
+   "x": 8.7e+25,
+   "v": "87000000000000000000000000"
+  },
+  {
+   "x": 2.5e-22,
+   "v": "0.00000000000000000000025"
+  },
+  {
+   "x": 1e+22,
+   "v": "10000000000000000000000"
+  },
+  {
+   "x": 0.437877,
+   "v": "0.437877"
+  },
+  {
+   "x": 5.98417e+26,
+   "v": "598417000000000000000000000"
+  },
+  {
+   "x": 5.87714e-22,
+   "v": "0.000000000000000000000587714"
+  },
+  {
+   "x": 6.309e+28,
+   "v": "63090000000000000000000000000"
+  },
+  {
+   "x": 3.13e-18,
+   "v": "0.00000000000000000313"
+  },
+  {
+   "x": 5426853476090,
+   "v": "5426853476090"
+  },
+  {
+   "x": 4.420681751798838e-26,
+   "v": "0.00000000000000000000000004420681751798838"
+  },
+  {
+   "x": 3.27569484944e+23,
+   "v": "327569484944000000000000"
+  },
+  {
+   "x": 3.460378996097e-21,
+   "v": "0.000000000000000000003460378996097"
+  },
+  {
+   "x": 4.6e-06,
+   "v": "0.0000046"
+  }
+ ],
+ "borrow": [
+  {
+   "id": "refuse_zero",
+   "rate": {
+    "t": "float",
+    "v": "0"
+   },
+   "market": "equity",
+   "message": "`borrow_rate_per_year` is the fee a short pays its lender, a fraction of the short's value a year, above 0 (0.035 is 3.5% a year)."
+  },
+  {
+   "id": "refuse_negative",
+   "rate": {
+    "t": "float",
+    "v": "-0.01"
+   },
+   "market": "equity",
+   "message": "`borrow_rate_per_year` can't be negative: it is the fee a short pays its lender, a fraction of the short's value a year (0.035 is 3.5% a year)."
+  },
+  {
+   "id": "refuse_one_or_more",
+   "rate": {
+    "t": "int",
+    "v": "1"
+   },
+   "market": "equity",
+   "message": "`borrow_rate_per_year` is below 1, which is 100% a year: 1 or more reads as a percent typed as a whole number. Write 0.035 for 3.5% a year."
+  },
+  {
+   "id": "refuse_crypto",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "crypto",
+   "message": "`borrow_rate_per_year` is not taken on this market: a crypto short pays a financing rate, not a borrow fee, and this run does not model it."
+  },
+  {
+   "id": "refuse_currency_or_metal",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "forex",
+   "message": "`borrow_rate_per_year` is not taken on this market: a currency or metal short pays a financing rate, not a borrow fee, and this run does not model it."
+  },
+  {
+   "id": "take_equity",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "equity",
+   "message": null
+  },
+  {
+   "id": "take_market_unknown",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": null,
+   "message": null
+  }
+ ]
+}

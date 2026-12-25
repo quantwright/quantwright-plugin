@@ -1,0 +1,290 @@
+{
+ "arl0": {
+  "104": {
+   "frozen_3sigma": {
+    "arl0": 279.593,
+    "se": 4.576
+   },
+   "known_3sigma": {
+    "arl0": 362.752,
+    "theory": 370.398
+   },
+   "watched_weeks_per_market": 261
+  },
+  "26": {
+   "frozen_3sigma": {
+    "arl0": 144.671,
+    "se": 1.494
+   },
+   "known_3sigma": {
+    "arl0": 366.288,
+    "theory": 370.398
+   },
+   "watched_weeks_per_market": 339
+  },
+  "52": {
+   "frozen_3sigma": {
+    "arl0": 223.931,
+    "se": 2.995
+   },
+   "known_3sigma": {
+    "arl0": 366.833,
+    "theory": 370.398
+   },
+   "watched_weeks_per_market": 313
+  }
+ },
+ "delay": {
+  "104": {
+   "L": 2.7216,
+   "baseline_weeks": 52,
+   "by_shift": {
+    "0.5": {
+     "detected": 0.7348,
+     "mean": 53.7647,
+     "median": 47.0
+    },
+    "1.0": {
+     "detected": 0.9575,
+     "mean": 25.767,
+     "median": 15.0
+    },
+    "1.5": {
+     "detected": 0.9978,
+     "mean": 10.0805,
+     "median": 6.0
+    },
+    "2.0": {
+     "detected": 1.0,
+     "mean": 4.5713,
+     "median": 3.0
+    },
+    "3.0": {
+     "detected": 1.0,
+     "mean": 1.7303,
+     "median": 1.0
+    }
+   },
+   "weeks_capped_at": 104
+  },
+  "260": {
+   "L": 3.0547,
+   "baseline_weeks": 52,
+   "by_shift": {
+    "0.5": {
+     "detected": 0.4855,
+     "mean": 74.644,
+     "median": 104.0
+    },
+    "1.0": {
+     "detected": 0.809,
+     "mean": 44.964,
+     "median": 33.0
+    },
+    "1.5": {
+     "detected": 0.977,
+     "mean": 19.3708,
+     "median": 11.0
+    },
+    "2.0": {
+     "detected": 0.9988,
+     "mean": 7.8595,
+     "median": 5.0
+    },
+    "3.0": {
+     "detected": 1.0,
+     "mean": 2.2425,
+     "median": 2.0
+    }
+   },
+   "weeks_capped_at": 104
+  },
+  "370": {
+   "L": 3.1802,
+   "baseline_weeks": 52,
+   "by_shift": {
+    "0.5": {
+     "detected": 0.3967,
+     "mean": 80.9608,
+     "median": 104.0
+    },
+    "1.0": {
+     "detected": 0.735,
+     "mean": 52.7495,
+     "median": 45.0
+    },
+    "1.5": {
+     "detected": 0.954,
+     "mean": 24.7495,
+     "median": 14.0
+    },
+    "2.0": {
+     "detected": 0.9975,
+     "mean": 9.852,
+     "median": 6.0
+    },
+    "3.0": {
+     "detected": 1.0,
+     "mean": 2.4813,
+     "median": 2.0
+    }
+   },
+   "weeks_capped_at": 104
+  },
+  "52": {
+   "L": 2.4433,
+   "baseline_weeks": 52,
+   "by_shift": {
+    "0.5": {
+     "detected": 0.899,
+     "mean": 35.6998,
+     "median": 23.0
+    },
+    "1.0": {
+     "detected": 0.9908,
+     "mean": 15.0747,
+     "median": 9.0
+    },
+    "1.5": {
+     "detected": 1.0,
+     "mean": 6.2615,
+     "median": 4.0
+    },
+    "2.0": {
+     "detected": 1.0,
+     "mean": 3.1843,
+     "median": 2.0
+    },
+    "3.0": {
+     "detected": 1.0,
+     "mean": 1.4527,
+     "median": 1.0
+    }
+   },
+   "weeks_capped_at": 104
+  },
+  "520": {
+   "L": 3.3015,
+   "baseline_weeks": 52,
+   "by_shift": {
+    "0.5": {
+     "detected": 0.329,
+     "mean": 85.589,
+     "median": 104.0
+    },
+    "1.0": {
+     "detected": 0.6558,
+     "mean": 60.1938,
+     "median": 60.0
+    },
+    "1.5": {
+     "detected": 0.92,
+     "mean": 31.0135,
+     "median": 18.0
+    },
+    "2.0": {
+     "detected": 0.992,
+     "mean": 12.5098,
+     "median": 7.0
+    },
+    "3.0": {
+     "detected": 1.0,
+     "mean": 2.7963,
+     "median": 2.0
+    }
+   },
+   "weeks_capped_at": 104
+  }
+ },
+ "generator": {
+  "bars": 1830,
+  "chart": "two-sided, centre and sd frozen from the first B weeks",
+  "hidden_on_cards": true,
+  "market": "qwk sim edge 0",
+  "markets": 4000,
+  "seeds": [
+   51800,
+   55799
+  ],
+  "week": "5 bars, log return",
+  "weeks_per_market": 365
+ },
+ "kit_sha": "60c98ec9f87ab20471c5a25844d12633d492234b",
+ "limits": {
+  "104": {
+   "104": {
+    "L": 2.6584,
+    "L_if_limits_were_known": 2.5894
+   },
+   "260": {
+    "L": 2.9752,
+    "L_if_limits_were_known": 2.8905
+   },
+   "370": {
+    "L": 3.0931,
+    "L_if_limits_were_known": 2.9997
+   },
+   "52": {
+    "L": 2.3952,
+    "L_if_limits_were_known": 2.341
+   },
+   "520": {
+    "L": 3.2025,
+    "L_if_limits_were_known": 3.1019
+   }
+  },
+  "26": {
+   "104": {
+    "L": 2.8598,
+    "L_if_limits_were_known": 2.5894
+   },
+   "260": {
+    "L": 3.2453,
+    "L_if_limits_were_known": 2.8905
+   },
+   "370": {
+    "L": 3.3937,
+    "L_if_limits_were_known": 2.9997
+   },
+   "52": {
+    "L": 2.5524,
+    "L_if_limits_were_known": 2.341
+   },
+   "520": {
+    "L": 3.5274,
+    "L_if_limits_were_known": 3.1019
+   }
+  },
+  "52": {
+   "104": {
+    "L": 2.7216,
+    "L_if_limits_were_known": 2.5894
+   },
+   "260": {
+    "L": 3.0547,
+    "L_if_limits_were_known": 2.8905
+   },
+   "370": {
+    "L": 3.1802,
+    "L_if_limits_were_known": 2.9997
+   },
+   "52": {
+    "L": 2.4433,
+    "L_if_limits_were_known": 2.341
+   },
+   "520": {
+    "L": 3.3015,
+    "L_if_limits_were_known": 3.1019
+   }
+  }
+ },
+ "schema": "qw-spcsim-1",
+ "shipped": {
+  "L": 3.2,
+  "arl0_on_these_markets": 390.2,
+  "baseline_weeks": 52,
+  "copy": "If nothing changed, a false alarm about once in 7 years of weekly checks.",
+  "target_arl0_weeks": 370
+ },
+ "statistic": "weekly_chart_arl0_and_delay"
+}

@@ -1,0 +1,9 @@
+{
+  "session_id": "01a24c32-be9c-7093-9f66-72ac331e635e",
+  "transcript_path": null,
+  "cwd": "<LAB>",
+  "hook_event_name": "SessionStart",
+  "model": "gpt-5.5",
+  "permission_mode": "default",
+  "source": "startup"
+}

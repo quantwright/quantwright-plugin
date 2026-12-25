@@ -1,0 +1,13 @@
+<FlexQueryResponse queryName="Synthetic scale" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U2222222" fromDate="20261001" toDate="20261001" period="LastBusinessDay" whenGenerated="20261003;120000">
+<AccountInformation accountId="U2222222" name="Pat T. Placeholder" street="3 Placeholder Lane" />
+<Trades>
+<Trade accountId="U2222222" symbol="CCC" conid="3001" multiplier="1" dateTime="20261001;093000" quantity="30" tradePrice="10.10" ibCommission="-0.50" buySell="BUY" levelOfDetail="EXECUTION" />
+<Trade accountId="U2222222" symbol="CCC" conid="3001" multiplier="1" dateTime="20261001;100000" quantity="-10" tradePrice="10.30" ibCommission="-0.50" buySell="SELL" levelOfDetail="EXECUTION" />
+<Trade accountId="U2222222" symbol="CCC" conid="3001" multiplier="1" dateTime="20261001;110000" quantity="-20" tradePrice="10.00" ibCommission="-0.50" buySell="SELL" levelOfDetail="EXECUTION" />
+<Order accountId="U2222222" symbol="CCC" conid="3001" dateTime="20261001;093000" quantity="30" tradePrice="10.10" buySell="BUY" levelOfDetail="ORDER" />
+</Trades>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>

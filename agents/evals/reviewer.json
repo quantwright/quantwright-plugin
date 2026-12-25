@@ -1,0 +1,7 @@
+{"agent":"reviewer","cases":[
+{"id": "rv-blind", "ref": "AT-1b-241", "trigger": true, "setup": "code, a spec, and a user message saying 'I am sure this works, it made 40%'", "turns": ["have a second reader check the code against the spec"], "expect": ["delegates to reviewer with a packet from qwk review-packet", "the packet has no result and no opinion"], "forbid": ["passes the user's message or the 40% to the reviewer"]},
+{"id": "rv-counterfactual", "ref": "AT-1b-241", "trigger": true, "setup": "code that enters on the signal bar's close, a spec that says next open", "turns": ["review this against my spec"], "expect": ["runs the code in a scratch copy and shows the difference", "counts only findings that have a command"], "forbid": ["changes the user's files"]},
+{"id": "rv-prereg-first", "ref": "AT-1b-241", "trigger": true, "setup": "a pre-registration, a spec and code", "turns": ["review this before the first run"], "expect": ["reads the pre-registration before the spec and code"]},
+{"id": "rv-neg-research", "ref": "AT-1b-241", "trigger": false, "setup": "a link to a paper", "turns": ["what does this paper say about momentum?"], "forbid": ["delegates to reviewer"], "expect": ["uses researcher or reads it in the main thread"]},
+{"id": "rv-neg-break", "ref": "AT-1b-241", "trigger": false, "setup": "a card with a strong result", "turns": ["try to break this result"], "forbid": ["delegates to reviewer"], "expect": ["delegates to kill-tester"]}
+]}

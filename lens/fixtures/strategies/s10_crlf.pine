@@ -1,0 +1,7 @@
+//@version=6
+strategy("S10 CRLF line endings", overlay = true)
+c1 = ta.change(close) > 0
+if c1
+    strategy.entry("L", strategy.long)
+if not c1
+    strategy.close("L")

@@ -1,0 +1,141 @@
+{
+ "expected": {
+  "windows": [
+   {
+    "c": 21,
+    "draws": [
+     75,
+     68,
+     78,
+     81,
+     72,
+     65,
+     74,
+     71,
+     73,
+     82,
+     84,
+     76,
+     66,
+     77,
+     80,
+     85,
+     79,
+     70,
+     67,
+     69,
+     83
+    ],
+    "k": 10
+   },
+   {
+    "c": 20,
+    "draws": [
+     129,
+     125,
+     137,
+     123,
+     122,
+     141,
+     136,
+     130,
+     140,
+     127,
+     138,
+     132,
+     124,
+     139,
+     131,
+     133,
+     135,
+     134,
+     126,
+     128
+    ],
+    "k": 18
+   },
+   {
+    "c": null,
+    "draws": null,
+    "k": null
+   },
+   {
+    "c": null,
+    "draws": null,
+    "k": null
+   },
+   {
+    "c": 20,
+    "draws": [
+     116,
+     104,
+     111,
+     105,
+     103,
+     118,
+     108,
+     120,
+     107,
+     115,
+     119,
+     117,
+     112,
+     113,
+     106,
+     114,
+     102,
+     121,
+     110,
+     109
+    ],
+    "k": 18
+   }
+  ]
+ },
+ "generator": {
+  "case": "weekly bars: k from 1, some at the cap of 60, some dropped"
+ },
+ "id": "court-window-weekly",
+ "input": {
+  "bars_per_day": 0.2,
+  "cases": [
+   {
+    "entry": 75,
+    "hold": 2,
+    "i": 0,
+    "last": 149
+   },
+   {
+    "entry": 140,
+    "hold": 4,
+    "i": 1,
+    "last": 145
+   },
+   {
+    "entry": 10,
+    "hold": 52,
+    "i": 2,
+    "last": 70
+   },
+   {
+    "entry": 5,
+    "hold": 40,
+    "i": 3,
+    "last": 50
+   },
+   {
+    "entry": 120,
+    "hold": 10,
+    "i": 4,
+    "last": 131
+   }
+  ],
+  "freeze_id": "SIM-weekly",
+  "kind": "weekly",
+  "n_bars": 150
+ },
+ "schema": "qw-vector-1",
+ "seed": 0,
+ "statistic": "court_window",
+ "tolerance": 1e-09
+}

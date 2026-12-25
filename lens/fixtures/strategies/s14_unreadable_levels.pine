@@ -1,0 +1,5 @@
+//@version=6
+strategy("S14 inline levels", overlay = true)
+if ta.crossover(close, ta.sma(close, 20))
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", stop = strategy.position_avg_price * 0.98, limit = strategy.position_avg_price * 1.04)

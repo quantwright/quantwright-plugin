@@ -1,0 +1,8 @@
+//@version=5
+strategy("S08 overnight gap", overlay = true, initial_capital = 50000)
+gapDown = open < close[1] * 0.995
+filled = high >= close[1]
+if gapDown
+    strategy.entry("L", strategy.long)
+if filled
+    strategy.close("L")

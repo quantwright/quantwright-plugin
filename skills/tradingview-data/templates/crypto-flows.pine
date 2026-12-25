@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: on-chain metric and US spot-ETF flow for one coin. Daily charts only.
+// request.* calls used: 2 of 40 (64 on Ultimate). Lite (delete the line marked optional): 1.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// A day's figure arrives some days after that day, and the chart's history then shows it on the day itself. So each figure is
+// moved later by the days you set. 3 covered the on-chain metric we looked at; look how many of the newest days still repeat
+// the same figure for yours. Providers revise past days, and a test on them knows the revisions.
+//@version=6
+import TradingView/Request/4 as req // v4 was current on 25 Dec 2026; use the version number on the library's own page
+indicator("QW crypto flows (template)", overlay = false)
+
+metricID = input.string("", "On-chain metric id (copy it from the Request library page)")
+coin = input.string("BTC", "Coin")
+etfSymbol = input.string("", "Spot ETF symbol (optional)")
+etfMetric = input.string("", "ETF metric name, balance or flow (copy it from the Request library page; optional)")
+lagBars = input.int(3, "Daily bars until a figure is out", minval = 1)
+if not timeframe.isdaily or timeframe.multiplier != 1
+    runtime.error("Use this template on a daily chart.")
+if metricID == ""
+    runtime.error("Type an on-chain metric id first.")
+
+float onChain = req.cryptoFundamentalMetric(syminfo.tickerid, metricID, "1D", "Last")
+float etf = etfSymbol == "" or etfMetric == "" ? na : req.cryptoSpotEtfMetric(coin, etfSymbol, etfMetric) // optional
+
+plot(onChain[lagBars], "On-chain metric (held until it was out)")
+plot(etf[lagBars], "Spot ETF metric (held until it was out)", color = color.orange)

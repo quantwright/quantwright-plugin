@@ -1,0 +1,165 @@
+name: release
+# One build. The files it makes are the files every test runs on and the files that are uploaded: the build job prints
+# their SHA-256, and each later job compares what it downloaded with that list. Nothing after `build` builds anything.
+#
+#   build -> gates, test -> publish (waits for a person's approval on the `pypi` environment)
+#
+# A pushed tag v<version> releases. Started by hand it is a rehearsal: everything runs, a failing gate is shown but doesn't
+# stop it, it waits for the same approval, and after that it uploads nothing. What has to be set up first, and how to take
+# a release back: docs/release-and-rollback.md. Runs only in the organisation's repository, never under a person's account:
+# Sigstore's log is public and permanent, so nothing is signed before the approval.
+#
+# Actions are pinned to the commit their release tag named on 22 Dec 2026 (gh api repos/<action>/commits/<tag>).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: release
+  cancel-in-progress: false
+env:
+  UV_VERSION: "0.13.10"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      sums: ${{ steps.sums.outputs.sums }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with: { python-version: "3.13" }
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5.4.2
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: false }
+      - name: The lock file is the one pyproject.toml asks for
+        run: uv lock --check
+      - name: Build the sdist, and the wheel from it, with the pinned build tool
+        run: uv build --build-constraints release/build-constraints.txt --require-hashes --no-create-gitignore --out-dir dist/py
+      - name: The wheel and the sdist carry every runtime file (templates, learn, pine, vectors), and none that must not be public
+        run: python release/check_wheel.py dist/py
+      - name: SBOM of the installed wheel and its locked packages
+        run: |
+          mkdir -p dist/extra
+          uv export -q --frozen --no-emit-project -o dist/extra/runtime-lock.txt
+          uv export -q --frozen --extra dev --no-emit-project -o "$RUNNER_TEMP/dev-lock.txt"
+          uv venv -q "$RUNNER_TEMP/sbom" && uv pip install -q -p "$RUNNER_TEMP/sbom/bin/python" --require-hashes -r dist/extra/runtime-lock.txt
+          uv pip install -q -p "$RUNNER_TEMP/sbom/bin/python" --no-deps dist/py/*.whl
+          uv venv -q "$RUNNER_TEMP/tools" && uv pip install -q -p "$RUNNER_TEMP/tools/bin/python" --require-hashes -r "$RUNNER_TEMP/dev-lock.txt"
+          "$RUNNER_TEMP/tools/bin/cyclonedx-py" environment "$RUNNER_TEMP/sbom" --of JSON -o dist/extra/quantwright.sbom.cdx.json
+          "$RUNNER_TEMP/tools/bin/python" release/check_sbom.py dist/extra/runtime-lock.txt dist/extra/quantwright.sbom.cdx.json
+      - name: Plugin bundle
+        run: python packaging/build_bundle.py dist/extra/quantwright-plugin.zip
+      - name: The SHA-256 of every file
+        id: sums
+        run: |
+          (cd dist && find py extra -type f | sort | xargs sha256sum) | tee "$RUNNER_TEMP/sums"
+          { echo "sums<<END_OF_SUMS"; cat "$RUNNER_TEMP/sums"; echo "END_OF_SUMS"; } >> "$GITHUB_OUTPUT"
+          { echo '```'; cat "$RUNNER_TEMP/sums"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with: { name: dist, path: dist, if-no-files-found: error }
+  gates:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
+    permissions:
+      contents: read
+      actions: read   # reads the environment's rules
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with: { persist-credentials: false, fetch-depth: 0 }   # the gates date files by their history
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with: { python-version: "3.13" }
+      - name: The pypi environment waits for a person
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/pypi" --jq '[.protection_rules[].type] | join(" ")')
+          case " $rules " in *" required_reviewers "*) echo "it does: $rules";; *) echo "no required reviewer on the environment: $rules"; exit 1;; esac
+      - name: Every gate's evidence passed on this kit
+        if: ${{ !cancelled() }}
+        env:
+          TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: python release/check_gates.py ${TAG:+--tag "$TAG"}
+      - name: Nothing in this tree that must not be public
+        if: ${{ !cancelled() }}
+        run: python release/check_public_tree.py ${{ github.event.repository.private && '--private' || '' }}
+      - name: Flags, skill records, manifests, paths
+        if: ${{ !cancelled() }}
+        run: |
+          python release/check_classes.py
+          python release/check_skill_drift.py
+          python release/validate_plugin.py --strict
+          python release/check_kit_paths.py
+  test:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    defaults:
+      run:
+        shell: bash
+    env:
+      SUMS: ${{ needs.build.outputs.sums }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5.4.2
+        with: { version: "${{ env.UV_VERSION }}", enable-cache: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with: { name: dist, path: dist }
+      - name: These are the files that were built
+        run: |
+          sum() { if command -v sha256sum >/dev/null; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
+          printf '%s\n' "$SUMS" | (cd dist && sum -c -)
+      - name: The kit's tests on the built wheel, with the locked packages
+        run: |
+          uv export -q --frozen --extra dev --no-emit-project -o "$RUNNER_TEMP/dev-lock.txt"
+          uv venv -q --python "${{ matrix.python }}" "$RUNNER_TEMP/kit"
+          uv pip install -q -p "$RUNNER_TEMP/kit" --require-hashes -r "$RUNNER_TEMP/dev-lock.txt"
+          uv pip install -q -p "$RUNNER_TEMP/kit" --no-deps dist/py/*.whl
+          python release/run_tests_from_wheel.py --wheel dist/py/*.whl --venv "$RUNNER_TEMP/kit" tests lens/tests pine/tests futures/tests
+  publish:
+    needs: [build, gates, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi   # stops here until a person approves
+    permissions:
+      contents: read
+      id-token: write       # PyPI's trusted publishing and the signature
+      attestations: write
+    env:
+      SUMS: ${{ needs.build.outputs.sums }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with: { name: dist, path: dist }
+      - name: These are the files that were built and tested
+        run: printf '%s\n' "$SUMS" | (cd dist && sha256sum -c -)
+      - name: Rehearsal, nothing is signed or uploaded
+        if: ${{ github.event_name != 'push' }}
+        run: echo "Approved. A pushed tag would upload the files above now."
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2.4.0
+        if: ${{ github.event_name == 'push' }}
+        with:
+          subject-path: |
+            dist/py/*
+            dist/extra/*
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        if: ${{ github.event_name == 'push' }}
+        with:
+          packages-dir: dist/py/
+          attestations: true
+          skip-existing: false

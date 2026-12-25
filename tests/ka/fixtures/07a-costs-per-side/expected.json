@@ -1,0 +1,109 @@
+{
+ "id": "07a-costs-per-side",
+ "why": "A commission of 1 per share per side on 100 shares: 100 off on the entry day and 100 off on the exit day.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-15",
+  "sessions": 5
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv",
+  "--costs",
+  "costs.toml"
+ ],
+ "daily_equity": {
+  "2024-03-11": 9900.0,
+  "2024-03-12": 9400.0,
+  "2024-03-13": 10400.0,
+  "2024-03-14": 10900.0,
+  "2024-03-15": 10800.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.06,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.050505050505050504,
+    "all_costs_on_the_exit_day": -0.05,
+    "all_costs_on_the_entry_day": -0.07
+   },
+   "wrong_methods": {
+    "no_costs": -0.05
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": 4.406392046816933,
+   "tolerance": 0.0001,
+   "old_wrong": 7.0992957397195395,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 4.305569768855541,
+    "first_tested_day_gives_no_return": 5.502750928627648,
+    "log_returns": 4.113656680186946,
+    "all_costs_on_the_exit_day": 4.42938163115931,
+    "all_costs_on_the_entry_day": 4.341317419472746
+   },
+   "wrong_readings": {
+    "population_deviation": 4.926496076098549,
+    "root_365": 5.303093649234081,
+    "flat_days_left_out": 4.406392046816933
+   },
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.08,
+   "tolerance": 1e-06,
+   "old_wrong": 0.08,
+   "wrong_methods": {
+    "no_costs": 0.1,
+    "one_side_only": 0.09
+   },
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.1,
+   "tolerance": 1e-06,
+   "old_wrong": 0.1,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 1,
+   "tells_old_from_new": false
+  },
+  "cost_ladder_sharpe": {
+   "x0": {
+    "value": 5.575067531451036,
+    "tolerance": 0.0001,
+    "old_wrong": 7.0992957397195395,
+    "tells_old_from_new": true
+   },
+   "x1": {
+    "value": 4.406392046816933,
+    "tolerance": 0.0001,
+    "old_wrong": 7.0992957397195395,
+    "tells_old_from_new": true
+   },
+   "x1.5": {
+    "value": 3.8447735956430913,
+    "tolerance": 0.0001,
+    "old_wrong": 7.0992957397195395,
+    "tells_old_from_new": true
+   },
+   "x2": {
+    "value": 3.300969945509816,
+    "tolerance": 0.0001,
+    "old_wrong": 7.0992957397195395,
+    "tells_old_from_new": true
+   }
+  }
+ }
+}

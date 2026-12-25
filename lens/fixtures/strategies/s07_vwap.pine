@@ -1,0 +1,10 @@
+//@version=6
+strategy("S07 VWAP reversion", overlay = true, initial_capital = 50000, default_qty_value = 1)
+v = ta.vwap(hlc3)
+dev = ta.stdev(close, 30)
+buySig = close < v - 2 * dev
+sellSig = close > v
+if buySig
+    strategy.entry("L", strategy.long)
+if sellSig
+    strategy.close("L")

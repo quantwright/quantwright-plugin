@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: carry. A FRED series, a bond metric and the front/next futures spread. Daily charts only.
+// request.* calls used: 4 of 40 (64 on Ultimate). Lite (delete the lines marked optional): 3.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// FRED dates a monthly or quarterly figure by the start of its period (a weekly one by its end): November's unemployment rate
+// stands on 1 November and comes out in December. Type how many days after that date the series comes out, and take the latest
+// it can be: about 45 for US unemployment, 50 for US consumer prices, 125 for US GDP (check the agency's calendar). For a
+// policy rate use a FRED series too.
+// After a government shutdown figures came out much later (September 2025's unemployment after 80 days): leave those months out
+// of a test. FRED shows today's revised figures, not the ones first published: a test on them still knows the revisions.
+//@version=6
+import TradingView/Request/4 as req // v4 was current on 25 Dec 2026; use the version number on the library's own page
+indicator("QW carry (template)", overlay = false)
+
+fredCode = input.string("", "FRED series code (for example UNRATE)")
+fredDays = input.int(0, "Days from the FRED date until the figure is out (0 = none typed)", minval = 0)
+bondSymbol = input.symbol("", "Bond symbol (optional)")
+bondMetricName = input.string("", "Bond metric name (copy it from the Request library page; optional)")
+frontSym = input.symbol("ES1!", "Front contract")
+backSym = input.symbol("ES2!", "Next contract")
+if not timeframe.isdaily or timeframe.multiplier != 1
+    runtime.error("Use this template on a daily chart.")
+if fredCode == ""
+    runtime.error("Type a FRED series code first.")
+if fredDays == 0
+    runtime.error("Type how many days after its FRED date the series comes out.")
+
+// Shows each new value only on the first bar that opens `days` days or more after the bar on which the feed first had it.
+held(float raw, int days) =>
+    var array<float> values = array.new<float>()
+    var array<int> due = array.new<int>()
+    var float shown = na
+    if not na(raw) and (na(raw[1]) or raw != raw[1])
+        array.push(values, raw)
+        array.push(due, time + days * 86400000)
+    while array.size(due) > 0 and array.get(due, 0) <= time
+        shown := array.shift(values)
+        array.shift(due)
+    shown
+
+fredHeld = held(req.fred(fredCode), fredDays)
+float bondNow = bondSymbol == "" or bondMetricName == "" ? na : req.bondMetric(bondSymbol, bondMetricName) // optional
+bond = bondNow[1] // one bar later; on its own line, or an empty name would still reach the library
+front = request.security(frontSym, timeframe.period, close, lookahead = barmerge.lookahead_off)
+back = request.security(backSym, timeframe.period, close, lookahead = barmerge.lookahead_off)
+rollSpread = back == 0 ? na : (front / back - 1) * 100 // front over next, in %; not annualised (the days between expiries are not known here)
+
+plot(fredHeld, "FRED (held until it was out)", style = plot.style_stepline)
+plot(bond, "Bond metric (one bar later)", color = color.teal)
+plot(rollSpread, "Front/next spread, %", color = color.purple)

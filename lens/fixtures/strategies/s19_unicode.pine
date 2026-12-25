@@ -1,0 +1,9 @@
+//@version=6
+// Stratégie d'essai — données Sim uniquement
+strategy("S19 unicode ✓", overlay = true)
+hausse = ta.crossover(ta.sma(close, 5), ta.sma(close, 15))
+baisse = ta.crossunder(ta.sma(close, 5), ta.sma(close, 15))
+if hausse
+    strategy.entry("L", strategy.long)
+if baisse
+    strategy.close("L")

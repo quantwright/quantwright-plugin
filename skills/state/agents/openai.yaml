@@ -1,0 +1,3 @@
+# Codex may open this skill when the task fits.
+policy:
+  allow_implicit_invocation: true

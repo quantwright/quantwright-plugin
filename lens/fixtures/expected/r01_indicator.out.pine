@@ -1,0 +1,3 @@
+//@version=6
+indicator("R01 an indicator", overlay = true)
+plot(ta.sma(close, 20))

@@ -1,0 +1,13 @@
+{
+  "_note": "Fictional firms with made-up numbers. They match no real firm. Each one is here to exercise one family of rule shapes in the replay.",
+  "firms": {
+    "example-firm-a-80k": {"accountSize": 80000, "profitTargetPct": 0.08, "maxDailyLossPct": 0.04, "maxTrailingLossPct": 0.08, "minTradingDays": 4, "drawdownType": "static", "dailyLossFrom": {"from": "balance"}},
+    "example-firm-b-40k": {"accountSize": 40000, "profitTargetPct": 0.07, "maxDailyLossPct": 0.03, "maxTrailingLossPct": 0.05, "minTradingDays": 3, "drawdownType": "trailing-eod", "hasDailyLossLimit": false, "consistencyPct": 0.45},
+    "example-firm-c-60k": {"accountSize": 60000, "profitTargetPct": 0.05, "maxDailyLossPct": 0.02, "maxTrailingLossPct": 0.035, "minTradingDays": 2, "drawdownType": "trailing-intraday", "hasDailyLossLimit": false, "consistencyPct": 0.4, "consistencyAppliesTo": "funded"},
+    "example-firm-d-60k": {"accountSize": 60000, "profitTargetPct": 0.05, "maxDailyLossPct": 0.025, "maxTrailingLossPct": 0.035, "minTradingDays": 1, "drawdownType": "trailing-eod", "hasDailyLossLimit": true, "dailyLossBreach": {"action": "pause-day"}, "consistencyPct": 0.4, "consistencyAppliesTo": "funded", "trailingLockAt": "target"},
+    "example-firm-e-120k": {"accountSize": 120000, "profitTargetPct": 0.035, "maxDailyLossPct": 0.012, "maxTrailingLossPct": 0.025, "minTradingDays": 4, "drawdownType": "trailing-eod", "hasDailyLossLimit": true, "dailyLossBreach": {"action": "pause-day"}, "consistencyPct": 0.4, "consistencyAppliesTo": "funded", "trailingLockAt": "target"},
+    "example-firm-f-90k": {"accountSize": 90000, "profitTargetPct": 0.09, "maxDailyLossPct": 0.03, "maxTrailingLossPct": 0.07, "minTradingDays": 0, "drawdownType": "static", "minProfitableDays": 4, "profitableDayMin": 400},
+    "example-firm-g-90k": {"accountSize": 90000, "profitTargetPct": 0.05, "maxDailyLossPct": 0.025, "maxTrailingLossPct": 0.05, "minTradingDays": 0, "drawdownType": "static", "dailyLossFrom": {"amountOf": "base", "from": "higher"}},
+    "example-firm-h-40k": {"accountSize": 40000, "profitTargetPct": 0.07, "maxDailyLossPct": 0.015, "maxTrailingLossPct": 0.03, "minTradingDays": 2, "drawdownType": "trailing-eod", "hasDailyLossLimit": true, "dailyLossBreach": {"action": "pause-day"}}
+  }
+}

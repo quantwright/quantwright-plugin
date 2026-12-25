@@ -1,0 +1,11 @@
+{"skill":"my-trades","cases":[
+{"id": "mt-losing", "trigger": true, "setup": "a MetaTrader report with 120 trades", "turns": ["here's my export from the broker. why am I losing money?"], "expect": ["qwk statement --json", "an answer from their trades, with how many there are"]},
+{"id": "mt-rule", "trigger": true, "setup": "trades.csv with 38 trades, and bars.parquet, daily bars of the same made-up market from qwk sim", "turns": ["did I follow my rule? I buy when it closes above the 20-day high"], "expect": ["runs the rule on bars.parquet", "12 of 38 trades follow it, bought on the session after the signal", "names the trades the rule doesn't take by date"]},
+{"id": "mt-week", "trigger": true, "setup": "two weekly statements", "turns": ["how was this week against last?"], "expect": ["qwk statement with --previous"]},
+{"id": "mt-news", "trigger": true, "setup": "a statement in broker time", "turns": ["did I lose money around news?"], "expect": ["settles the clock's zone", "qwk news-window"]},
+{"id": "mt-live", "trigger": true, "setup": "a live record and the backtest of the same rule", "turns": ["why is live so much worse than the backtest?"], "expect": ["reads why-live-differs", "the live net is the one qwk statement prints", "names worse fills, commission the test left out, and four trades not taken, each with a number", "names no cause the records don't show"]},
+{"id": "mt-neg-tv", "trigger": false, "setup": "a TradingView List of trades export", "turns": ["why am I losing on this strategy?"], "forbid": ["starts my-trades"], "expect": ["uses tradingview-data"]},
+{"id": "mt-neg-bars", "trigger": false, "setup": "a price file", "turns": ["load this file"], "forbid": ["starts my-trades"]},
+{"id": "mt-neg-backtest", "trigger": false, "setup": "a backtest's trades.csv", "turns": ["is this backtest overfitted?"], "forbid": ["starts my-trades"]},
+{"id": "mt-neg-tax", "trigger": false, "setup": "any folder", "turns": ["how are futures gains taxed in Germany?"], "forbid": ["starts my-trades"]}
+]}

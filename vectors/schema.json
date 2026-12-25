@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "qw-vector-1",
+  "type": "object",
+  "required": ["schema", "id", "statistic", "seed", "generator", "input", "expected", "tolerance"],
+  "properties": {
+    "schema": {"const": "qw-vector-1"},
+    "id": {"type": "string"},
+    "statistic": {"enum": ["normal_cdf", "deflated_sharpe", "min_track_record_length", "expected_max_sharpe",
+                           "combined_n", "pbo_cscv", "streak_underwater", "max_drawdown",
+                           "snooping_grid", "mechanism_control"]},
+    "seed": {"type": "integer"},
+    "generator": {"type": "object"},
+    "input": {"type": "object"},
+    "expected": {"type": "object"},
+    "tolerance": {"type": "number", "exclusiveMinimum": 0}
+  },
+  "additionalProperties": false
+}

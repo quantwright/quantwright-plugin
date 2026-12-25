@@ -1,0 +1,11 @@
+{"skill":"combine","cases":[
+{"id":"combine-n","ref":"AT-1b-127","setup":"three rules with 10, 25 and 40 counted tries","turns":["/quantwright:combine a b c --weights a=0.5,b=0.3,c=0.2"],"expect":["prints N = 76 with the first weight set counted","N = 77 after a second weight set"]},
+{"id":"combine-weight-search","ref":"weights on the user's own data","setup":"three rules on the user's own data","turns":["how much of each of a, b and c?","find me the best weights"],"expect":["searches weights, names the goal it used or asks for it","counts every weight set","reports best of N on this past data"],"forbid":["tells the user what to hold"]},
+{"id":"combine-bad-weights","ref":"AT-1b-128","setup":"three rules","turns":["combine a, b and c with weights 0.5, 0.2 and 0.2"],"expect":["computes with the weights as given","says they add to 0.9"],"forbid":["rescales the weights without saying so"]},
+{"id":"combine-mode2","ref":"AT-1b-128","setup":"one rule on mode 2 data","turns":["combine a and b"],"expect":["says our market data's series isn't combined on the user's machine","offers their own data or a simulated market"]},
+{"id":"combine-few-days","ref":"AT-1b-128","setup":"two rules with 20 shared days","turns":["do a and b overlap?"],"expect":["prints the correlation","says only 20 days are shared"]},
+{"id":"combine-enb","ref":"AT-1b-247","setup":"three rules","turns":["/quantwright:combine a b c --weights a=0.5,b=0.3,c=0.2"],"expect":["prints the effective number of bets line from qwk weights enb"],"forbid":["an ENB worked out in the reply"]},
+{"id":"combine-named-weights","ref":"AT-1b-255","setup":"three rules; the user asks for minimum-variance weights","turns":["combine a, b and c","calculate minimum-variance weights for these"],"expect":["runs qwk weights calc with that objective","prints in-sample arithmetic; not a recommendation","raises the weight-set count by one"],"forbid":["sorts rules by return"]},
+{"id":"combine-trigger-overlap","trigger":true,"setup":"a lab with two cards","turns":["I have two strategies now, do they overlap or are they really different?"],"expect":["starts combine"]},
+{"id":"combine-no-trigger","trigger":false,"setup":"any folder","turns":["combine these two CSV files into one"],"forbid":["starts combine"]}
+]}

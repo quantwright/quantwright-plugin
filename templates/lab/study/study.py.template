@@ -1,0 +1,16 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+{pins}
+# ]
+# ///
+"""{name}: no code here yet. Write it below, then run it with `uv run study.py` (the packages above, pinned). Log each version with
+`qwk record --study {name}` and read results with `qwk card --json`."""
+
+
+def main() -> None:
+    raise SystemExit("Write the study here.")
+
+
+if __name__ == "__main__":
+    main()

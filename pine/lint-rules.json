@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "_note": "QuantWright's own look-ahead and leak rules, written from Pine and pandas semantics (spec 1a-17, 1b-05, 1b-27; nothing from third-party Pine tooling data, legal N-5, N-9). Owned in the main repo (lane L1d); the browser lint on /check (lib/check/pine) and qwk lint (kit pine/lint.py, vendored to pine/vendor/) read this one file, with the schema documented in pine/lint.py. texts is read by the app only. Each rule has `catches` (what it finds), `limits` (what it does not check, when that is not obvious), and a planted must_catch fixture and a must_pass twin. The app's copy is the source; the kit's pine/lint-rules.json is generated from it (scripts/syncLintRules.mjs). No rule claims a script compiles: Pine compile is not available.",
+ "texts": {
+  "empty": "Paste a Pine script to check it.",
+  "not_pine": "This doesn't look like Pine v5 or v6 (no //@version line). Nothing was checked.",
+  "found": "We checked {checked} known look-ahead patterns: found {found}",
+  "found_none": "We checked {checked} known look-ahead patterns: found none of them",
+  "not_checked": "Not checked: look-ahead inside imported libraries, conditions on your data (the Lens counts those), and patterns not in this list."
+ },
+ "rules": [
+  {
+   "id": "PINE-LA-001",
+   "catches": "A request.security call that sets lookahead to barmerge.lookahead_on and has no [1] or higher offset on the line.",
+   "limits": "A [1] offset anywhere on the call's line clears it; the rule does not check what the offset applies to.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.security\\s*\\(",
+   "require": "barmerge\\.lookahead_on",
+   "unless": "\\[\\s*[1-9]\\d*\\s*\\]",
+   "message": "request.security with lookahead_on reads the higher-timeframe bar before it closes; offset the value by [1].",
+   "must_catch": "//@version=6\nstrategy(\"x\")\nd = request.security(syminfo.tickerid, \"D\", close, lookahead=barmerge.lookahead_on)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\nd = request.security(syminfo.tickerid, \"D\", close[1], lookahead=barmerge.lookahead_on)\n"
+  },
+  {
+   "id": "PINE-LA-002",
+   "catches": "A request.security call whose lookahead setting comes from a variable or an input.",
+   "limits": "It reads the text of the call only; it cannot tell what a variable holds, and it misses one passed by position, without lookahead =.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.security\\s*\\(",
+   "unless": "barmerge\\.lookahead_(?:off|on)\\b|^(?![\\s\\S]*\\blookahead\\s*=)",
+   "message": "request.security takes its lookahead from a variable or an input, which can switch it on. Write lookahead = barmerge.lookahead_off.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\nla = input.bool(false, \"peek\") ? barmerge.lookahead_on : barmerge.lookahead_off\nd = request.security(syminfo.tickerid, \"D\", close, lookahead = la)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\nd = request.security(syminfo.tickerid, \"D\", close, lookahead = barmerge.lookahead_off)\n"
+  },
+  {
+   "id": "PINE-LA-003",
+   "catches": "request.earnings, request.dividends or request.splits called with barmerge.lookahead_on.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.(?:earnings|dividends|splits)\\s*\\(",
+   "require": "barmerge\\.lookahead_on",
+   "message": "Earnings, dividends or splits requested with lookahead_on: on past bars the value appears before it was published.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\neps = request.earnings(syminfo.tickerid, earnings.actual, lookahead = barmerge.lookahead_on)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\neps = request.earnings(syminfo.tickerid, earnings.actual)\n"
+  },
+  {
+   "id": "PINE-NT-001",
+   "catches": "A ta.rsi, ta.mfi or ta.stoch value compared with a number outside 0 to 100 (above 100, or below 0) in a way that can never be true.",
+   "limits": "Only these three functions and a plain number on the same line; it does not read your data.",
+   "language": "pine",
+   "kind": "never_true",
+   "pattern": "ta\\.(?:rsi|mfi|stoch)\\s*\\(.*?\\)\\s*(?:>\\s*(?:100(?:\\.0*)?(?![\\d.])|10[1-9]|1[1-9]\\d|[2-9]\\d\\d)|>=\\s*(?:10[1-9]|1[1-9]\\d|[2-9]\\d\\d)|<\\s*0(?:\\.0*)?(?![\\d.])|<=\\s*-)",
+   "message": "{kind} condition can never be true: ta.rsi, ta.mfi and ta.stoch only range from 0 to 100.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\nif ta.rsi(close, 14) > 101\n    strategy.entry(\"L\", strategy.long)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\nif ta.rsi(close, 14) > 70\n    strategy.entry(\"L\", strategy.long)\n"
+  },
+  {
+   "id": "PINE-LEAK-COT",
+   "catches": "A COT symbol (COT: or LibraryCOT) read with no [1] or higher offset on the call's line.",
+   "limits": "It does not check which release the offset reaches.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.security\\s*\\(|LibraryCOT\\.\\w+\\s*\\(",
+   "require": "COT\\d?:|LibraryCOT",
+   "unless": "\\[\\s*[1-9]\\d*\\s*\\]",
+   "message": "COT values come out days after the positions they describe, at 15:30 ET: Tuesday's on Friday; since 16 December 2026 Monday's on Wednesday and Wednesday's on Friday; holidays delay them. Hold them until then.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\ncot = request.security(\"COT:088691_F_L_ALL\", \"W\", close)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\ncot = request.security(\"COT:088691_F_L_ALL\", \"W\", close[1], lookahead = barmerge.lookahead_off)\n"
+  },
+  {
+   "id": "PINE-LEAK-ECO",
+   "catches": "request.economic, or a FRED: symbol, read with no [1] or higher offset on the call's line.",
+   "limits": "It does not check the offset is enough for that series.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.economic\\s*\\(|request\\.security\\s*\\(",
+   "require": "request\\.economic|FRED:",
+   "unless": "\\[\\s*[1-9]\\d*\\s*\\]",
+   "message": "Economic and FRED values sit on their reference date, before they were published: hold them until they were out. On a daily chart [1] goes back only a day.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\ncpi = request.economic(\"US\", \"CPI\")\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\ncpi = request.economic(\"US\", \"CPI\")[1]\n"
+  },
+  {
+   "id": "PINE-LEAK-FIN",
+   "catches": "request.financial read with no [1] or higher offset on the call's line.",
+   "limits": "It does not check the period the offset reaches.",
+   "language": "pine",
+   "kind": "call",
+   "pattern": "request\\.financial\\s*\\(",
+   "unless": "\\[\\s*[1-9]\\d*\\s*\\]",
+   "message": "request.financial keeps the reporting lag: offset the value by one period.",
+   "must_catch": "//@version=6\nstrategy(\"x\")\nrev = request.financial(syminfo.tickerid, \"TOTAL_REVENUE\", \"FQ\")\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\nrev = request.financial(syminfo.tickerid, \"TOTAL_REVENUE\", \"FQ\")[1]\n"
+  },
+  {
+   "id": "PINE-UNAV-001",
+   "catches": "Any call of request.seed or request.quandl.",
+   "language": "pine",
+   "kind": "regex",
+   "pattern": "request\\.(?:seed|quandl)\\s*\\(",
+   "message": "request.seed and request.quandl are unavailable (Pine Seeds suspended; Quandl deprecated).",
+   "must_catch": "//@version=6\nstrategy(\"x\")\ns = request.seed(\"seed_x\", \"Y\", close)\n",
+   "must_pass": "//@version=6\nstrategy(\"x\")\neps = request.earnings(syminfo.tickerid, earnings.actual)\n"
+  },
+  {
+   "id": "PY-LA-001",
+   "catches": "A .shift( call with a negative period.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "\\.shift\\(\\s*(?:periods\\s*=\\s*)?-\\s*\\d",
+   "message": "shift with a negative period reads future rows.",
+   "must_catch": "import pandas as pd\nsig = df['close'].shift(-1) > df['close']\n",
+   "must_pass": "sig = df['close'].shift(1) > df['close']\n"
+  },
+  {
+   "id": "PY-LA-002",
+   "catches": "A rolling window written with center=True.",
+   "limits": "It matches the text center=True anywhere in the file, not only inside a rolling call.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "center\\s*=\\s*True",
+   "message": "a centred rolling window reads future rows.",
+   "must_catch": "m = df['close'].rolling(20, center=True).mean()\n",
+   "must_pass": "m = df['close'].rolling(20).mean()\n"
+  },
+  {
+   "id": "PY-LA-003",
+   "catches": "A .bfill( or .backfill( call, or method='bfill' or 'backfill'.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "\\.bfill\\(|\\.backfill\\(|method\\s*=\\s*['\\\"](?:bfill|backfill)['\\\"]",
+   "message": "back-fill copies future values into the past.",
+   "must_catch": "x = df.bfill()\n",
+   "must_pass": "x = df.ffill()\n"
+  }
+ ]
+}

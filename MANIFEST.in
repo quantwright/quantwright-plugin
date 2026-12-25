@@ -1,0 +1,18 @@
+# `python -m build` builds the sdist first and the wheel from it. setup.py copies these folders into the
+# wheel from next to itself, so the sdist must carry them or the published wheel has no templates, learn, pine, vectors or futures.
+graft templates
+graft learn
+graft pine
+graft vectors
+graft futures
+# What skills open via `qwk path`
+graft agency
+graft combine
+graft data-adapter
+graft debrief
+graft pitfalls
+graft recipes
+include ARTIFACT-STYLE.md
+prune pine/tests
+prune futures/tests
+global-exclude __pycache__ *.pyc .DS_Store

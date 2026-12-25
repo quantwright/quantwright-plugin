@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: FINRA daily short sale volume for the chart's US stock. Daily charts only.
+// request.* calls used: 1 of 40 (64 on Ultimate). Lite: 1.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// FINRA counts only trades reported to FINRA, not those on the exchanges. The share divides them by the chart's whole volume,
+// so it is lower than the short share usually quoted. The volume itself is in the Data Window, because the scales differ.
+//@version=6
+import TradingView/Request/4 as req // v4 was current on 25 Dec 2026; use the version number on the library's own page
+indicator("QW FINRA short volume (template)", overlay = false)
+if not timeframe.isdaily or timeframe.multiplier != 1
+    runtime.error("Use this template on a daily chart.")
+
+// The figure is end-of-day: lag it one bar, so a bar never reads its own day's total.
+shortVol = req.finraShortSaleVolume(syminfo.tickerid)[1]
+share = volume[1] == 0 ? na : shortVol / volume[1] * 100
+
+plot(share, "FINRA-reported short volume, % of the chart's volume (one bar later)", style = plot.style_columns)
+plot(shortVol, "FINRA-reported short volume (one bar later)", display = display.data_window)

@@ -1,0 +1,15 @@
+{
+  "session_id": "01a24c32-542e-7c53-98a4-8b712be589ca",
+  "turn_id": "01a24c32-5498-7b62-b01a-97cacf29bece",
+  "transcript_path": null,
+  "cwd": "<LAB>",
+  "hook_event_name": "PostToolUse",
+  "model": "mock-model",
+  "permission_mode": "default",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "echo hi; exit 3"
+  },
+  "tool_response": "hi\n",
+  "tool_use_id": "c5_0"
+}

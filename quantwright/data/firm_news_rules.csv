@@ -1,0 +1,18 @@
+firm,account,phase,restricted,minutes_before,minutes_after,restricts,events,source_url,date_read,note
+Example Firm A,Standard,evaluation,no,,,,,https://example.com/a/news-trading,2026-12-06,A made-up sample row: the news rule does not apply in this phase.
+Example Firm A,Standard,funded,yes,2,2,open-close,fomc|nfp|cpi,https://example.com/a/news-trading,2026-12-06,A made-up sample row: no opening or closing orders in the window around the named releases.
+Example Firm B,all,both,yes,5,5,open,cpi,https://example.com/b/news-trading,2026-12-06,A made-up sample row: no new opening orders in the window; one named release.
+Example Firm B,Plus,funded,yes,3,3,flat,nfp,https://example.com/b/news-trading,2026-12-06,A made-up sample row: no position may be open through the window; one named release.
+Example Firm C,all,both,no,,,,,https://example.com/c/news-trading,2026-12-06,A made-up sample row: no news restriction in any phase.
+Example Firm D,all,evaluation,no,,,,,https://example.com/d/news-trading,2026-12-06,A made-up sample row: no restriction while evaluating.
+Example Firm D,PRO,funded,yes,1,1,flat,fomc|nfp|cpi,https://example.com/d/news-trading,2026-12-06,A made-up sample row: flat through the window around the named releases.
+Example Firm E,Rapid,evaluation,no,,,,,https://example.com/e/news-trading,2026-12-06,A made-up sample row: unrestricted while evaluating.
+Example Firm E,Rapid,funded,yes,2,2,flat,fomc|nfp|cpi,https://example.com/e/news-trading,2026-12-06,A made-up sample row: no position open in the window.
+Example Firm F,all,evaluation,no,,,,,https://example.com/f/news-trading,2026-12-06,A made-up sample row: no restriction while evaluating.
+Example Firm F,Zero,funded,yes,2,2,open-close,,https://example.com/f/news-trading,2026-12-06,"A made-up sample row: names no release, so every calendar row is checked and the firm's list decides."
+Example Firm F,Standard,funded,yes,2,2,open-close,,https://example.com/f/news-trading,2026-12-06,A made-up sample row: as Zero.
+Example Firm F,Advanced,funded,no,,,,,https://example.com/f/news-trading,2026-12-06,A made-up sample row: this account type has no news restriction.
+Example Firm G,all,both,yes,2,2,flat,fomc|cpi|nfp,https://example.com/g/news-trading,2026-12-06,A made-up sample row: the same three releases in a different order.
+Example Firm H,Mini,both,no,,,,,https://example.com/h/news-trading,2026-12-06,A made-up sample row: no restrictions around announcements.
+Example Firm H,all,funded,yes,5,5,open-close,,https://example.com/h/news-trading,2026-12-06,"A made-up sample row: a wider window, no release named."
+Example Firm X,unknown,unknown,unknown,,,,,,,TODO: read the firm's news-trading page and add its row. No news rule for this firm is recorded in this sample.

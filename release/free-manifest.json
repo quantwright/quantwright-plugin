@@ -1,0 +1,52 @@
+{
+  "_source": "What this repository gives away under MIT.",
+  "licence": "MIT",
+  "free_paths": [
+    "LICENSE", "README.md", "SECURITY.md", "THIRD-PARTY-NOTICES.md", "TRADEMARKS.md", "DATA-NOTICE.md",
+    "ARTIFACT-STYLE.md", "pyproject.toml", ".claude-plugin/", ".codex-plugin/", ".agents/", "mcp.json",
+    "quantwright/",
+    "lens/",
+    "pine/",
+    "futures/",
+    "hooks/",
+    "skills/",
+    "scripts/",
+    "agents/",
+    "templates/",
+    "recipes/",
+    "pitfalls/",
+    "data-adapter/",
+    "agency/",
+    "connectors/databento/",
+    "tradingview/",
+    "report/",
+    "combine/",
+    "debrief/",
+    "learn/",
+    "vectors/", "families/",
+    "docs/",
+    "output-styles/"
+  ],
+  "free_topics": [
+    "trust, exact-maths and legal code marked as code",
+    "data contract, verifier, masked peek, fingerprint routing, roll-table builder, recipes, free adapter note",
+    "Databento connector (holds the money gate)",
+    "agency-source skills and starter (available_at and licence rows)",
+    "session template, ambiguity, pinning, fill-sensitivity rows, dated presets",
+    "TradingView templates",
+    "method pitfalls pages",
+    "one card-bound report template, the chart examples, the prop view, the variant comparison and the regime split",
+    "minimal combine skill with the combined-N function",
+    "debrief skill",
+    "all learning"
+  ],
+  "closed_topics_not_in_this_repository": [
+    "portfolio workbench beyond the minimal combine skill",
+    "prop-firm rule skills over the paid catalogue",
+    "futures example strategies",
+    "chart and report variants beyond the one card-bound template",
+    "worked converters for paid data vendors"
+  ],
+  "never_in_the_closed_pack": ["tradingview", "tiingo", "mode-2"],
+  "forbidden_in_this_repository": ["quantwright-extras", "kit.extras"]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "04-within-one-day",
+ "why": "Every trade opens and closes inside one day: daily marking must change nothing; the day's close must not be used. The first trade loses, so the peak must start at the capital.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-14",
+  "sessions": 4
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 9500.0,
+  "2024-03-12": 9500.0,
+  "2024-03-13": 9800.0,
+  "2024-03-14": 10400.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.05,
+   "tolerance": 1e-06,
+   "old_wrong": -0.05,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": 0.0
+   },
+   "wrong_methods": {
+    "day_marked_at_close_though_the_trade_had_closed": -0.08823529411764706
+   },
+   "tells_old_from_new": false
+  },
+  "sharpe": {
+   "value": 3.5712506025205104,
+   "tolerance": 0.0001,
+   "old_wrong": 3.5712506025205104,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 3.3844564489065974,
+    "first_tested_day_gives_no_return": 16.038942418482947,
+    "log_returns": 3.2828501596536075
+   },
+   "wrong_readings": {
+    "population_deviation": 4.12372499341766,
+    "root_365": 4.298000765440454,
+    "flat_days_left_out": 3.9323631091192537
+   },
+   "tells_old_from_new": false
+  },
+  "strategy_return": {
+   "value": 0.04,
+   "tolerance": 1e-06,
+   "old_wrong": 0.04,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.029411764705882353,
+   "tolerance": 1e-06,
+   "old_wrong": 0.029411764705882353,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 3,
+   "tolerance": 0,
+   "old_wrong": 3,
+   "tells_old_from_new": false
+  }
+ }
+}

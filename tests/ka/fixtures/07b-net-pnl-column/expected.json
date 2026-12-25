@@ -1,0 +1,77 @@
+{
+ "id": "07b-net-pnl-column",
+ "why": "No costs file; the trade list's own pnl column is net of 200 in costs. The total must follow the column; which day bears the 200 is not documented.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-15",
+  "sessions": 5
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 10000.0,
+  "2024-03-12": 9500.0,
+  "2024-03-13": 10500.0,
+  "2024-03-14": 11000.0,
+  "2024-03-15": 10800.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.05,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.05,
+    "half_on_entry_half_on_exit": -0.06,
+    "all_on_the_entry_day": -0.07
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": 4.42938163115931,
+   "tolerance": 0.0001,
+   "old_wrong": 7.0992957397195395,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 4.274968316566653,
+    "first_tested_day_gives_no_return": 4.854362331483396,
+    "log_returns": 4.135497691627877,
+    "half_on_entry_half_on_exit": 4.406392046816933,
+    "all_on_the_entry_day": 4.341317419472746
+   },
+   "wrong_readings": {
+    "population_deviation": 4.952199212780559,
+    "root_365": 5.330761618272982,
+    "flat_days_left_out": 4.42938163115931
+   },
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.08,
+   "tolerance": 1e-06,
+   "old_wrong": 0.08,
+   "wrong_methods": {
+    "pnl_column_ignored": 0.1
+   },
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.1,
+   "tolerance": 1e-06,
+   "old_wrong": 0.1,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 1,
+   "tells_old_from_new": false
+  }
+ }
+}

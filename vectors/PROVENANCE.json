@@ -1,0 +1,464 @@
+{
+ "_note": "Every generator parameter, with where it comes from. Sim only: numpy default_rng(seed).normal; no market data, no Tiingo or TradingView value, no PineTS output.",
+ "vectors": {
+  "card-cost-ladder": {
+   "costs": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
+  },
+  "card-mc-band": {
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "values": "chosen by the kit authors for coverage (no market source)"
+  },
+  "combined-n": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-baseline": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-check-negative": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "rate": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "weeks": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-check-not-yet": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "rate": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "weeks": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-check-shown": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "rate": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "weeks": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-claim": {
+   "source": "the acceptance values in the court's written specification"
+  },
+  "court-freeze-b2": {
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "block_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-freeze-b4": {
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "block_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-freeze-b4-refused": {
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "block_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-intake": {
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "scenarios": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-iso-week": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-kernel": {
+   "grid": "chosen by the kit authors for coverage (no market source)",
+   "source": "the acceptance values in the court's written specification"
+  },
+  "court-ledger-day-one-luck": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-day-one-random": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-day-one-slow": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-drift": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-futility": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-half": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-no-trades": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-null": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-refused-spread": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-refused-trades": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-refused-unpriced": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-refused-weeks": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-true": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-lifetime": {
+   "cases": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-log-e": {
+   "source": "the acceptance values in the court's written specification"
+  },
+  "court-order": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-trades-needed": {
+   "source": "the acceptance values in the court's written specification"
+  },
+  "court-window-daily": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-window-intraday": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-window-weekly": {
+   "case": "chosen by the kit authors for coverage (no market source)"
+  },
+  "dsr-n1": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "dsr-n10": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "dsr-n100": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-few-trades": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-planted-expectancy": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-planted-sharpe": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-profit-factor": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-weak-sharpe": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "erase-winrate": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "expected-max": {
+   "grid": "chosen by the kit authors for coverage (no market source)"
+  },
+  "lens-same-bar": {
+   "bars": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
+  },
+  "maxdd": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "mintrl": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "negative-control": {
+   "asset_mean": "chosen by the kit authors for coverage (no market source)",
+   "asset_sd": "chosen by the kit authors for coverage (no market source)",
+   "entry_rate": "chosen by the kit authors for coverage (no market source)",
+   "hold": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "periods": "chosen by the kit authors for coverage (no market source)",
+   "shuffles": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-few-trades": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-planted-expectancy": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-planted-sharpe": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-profit-factor": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-weak-sharpe": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "noise-winrate": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "source": "chosen by the kit authors for coverage (no market source)"
+  },
+  "normal-cdf": {
+   "grid": "chosen by the kit authors for coverage (no market source)"
+  },
+  "pbo": {
+   "cols": "chosen by the kit authors for coverage (no market source)",
+   "rows": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "prop-replay": {
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "pnl": "chosen by the kit authors for coverage (no market source)",
+   "rules": "chosen by the kit authors for coverage (no market source)"
+  },
+  "snooping-null": {
+   "block": "chosen by the kit authors for coverage (no market source)",
+   "cols": "chosen by the kit authors for coverage (no market source)",
+   "draws": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "planted_column": "chosen by the kit authors for coverage (no market source)",
+   "planted_mean": "chosen by the kit authors for coverage (no market source)",
+   "rows": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "snooping-planted": {
+   "block": "chosen by the kit authors for coverage (no market source)",
+   "cols": "chosen by the kit authors for coverage (no market source)",
+   "draws": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "planted_column": "chosen by the kit authors for coverage (no market source)",
+   "planted_mean": "chosen by the kit authors for coverage (no market source)",
+   "rows": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "streak": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)"
+  },
+  "streak-zeros": {
+   "mean": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n": "chosen by the kit authors for coverage (no market source)",
+   "sd": "chosen by the kit authors for coverage (no market source)",
+   "zero_every": "chosen by the kit authors for coverage (no market source)"
+  }
+ }
+}

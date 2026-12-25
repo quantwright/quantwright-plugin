@@ -1,0 +1,14 @@
+<FlexQueryResponse queryName="Synthetic futures" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U1111111" fromDate="20261001" toDate="20261001" period="LastBusinessDay" whenGenerated="20261003;120000">
+<AccountInformation accountId="U1111111" name="Sam R. Sample" street="2 Sample Road" city="Sampletown" currency="USD" />
+<Trades>
+<Trade accountId="U1111111" currency="USD" assetCategory="FUT" symbol="MESZ6" conid="2001" multiplier="5" dateTime="20261001;093000" tradeDate="20261001" quantity="2" tradePrice="6000.00" ibCommission="-1.24" buySell="BUY" levelOfDetail="EXECUTION" />
+<Trade accountId="U1111111" currency="USD" assetCategory="FUT" symbol="MESZ6" conid="2001" multiplier="5" dateTime="20261001;094500" tradeDate="20261001" quantity="-2" tradePrice="6003.50" ibCommission="-1.24" buySell="SELL" levelOfDetail="EXECUTION" />
+<Trade accountId="U1111111" currency="USD" assetCategory="FUT" symbol="MESZ6" conid="2001" multiplier="5" dateTime="20261001;100000" tradeDate="20261001" quantity="-1" tradePrice="6010.00" ibCommission="-0.62" buySell="SELL" levelOfDetail="EXECUTION" />
+<Trade accountId="U1111111" currency="USD" assetCategory="FUT" symbol="MESZ6" conid="2001" multiplier="5" dateTime="20261001;101000" tradeDate="20261001" quantity="1" tradePrice="6011.25" ibCommission="-0.62" buySell="BUY" levelOfDetail="EXECUTION" />
+<Trade accountId="U1111111" currency="USD" assetCategory="FUT" symbol="MNQZ6" conid="2002" multiplier="2" dateTime="20261001;110000" tradeDate="20261001" quantity="1" tradePrice="20000.00" ibCommission="-0.62" buySell="BUY" levelOfDetail="EXECUTION" />
+</Trades>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>

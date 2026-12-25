@@ -1,0 +1,52 @@
+{
+  "description": "QuantWright lab hooks for Codex (`qwk lab codex-hook install`). Deny or context only, never allow or ask. Every hook runs through the kit's own runner and fails open: a hook that can't run, crashes or takes over 25 s lets the call go with one line on stderr. The two guards before an MCP call, and the hooks that set what they need to know, run the kit's own files with the standard library only; the rest run `qwk hook`. Their own denies and blocks still hold.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h8 --codex", "timeout": 30}]
+      },
+      {
+        "matcher": "^fork$",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h3-fork --codex", "timeout": 30}]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__TV_SERVER_NAME__",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" tv-codex+h1-pre --codex", "timeout": 30,
+                   "statusMessage": "QuantWright: checking the TradingView call"}]
+      },
+      {
+        "matcher": "^mcp__.+__(describe_data|create_study|run_backtest|get_result|run_held_out_test|compare_trades|delete_study|freeze_strategy|list_freezes|withdraw_freeze|analyze_run|get_job|share_result|get_series)$",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h2 --codex", "timeout": 30}]
+      },
+      {
+        "matcher": "^(apply_patch|Bash|PowerShell)$",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h3-pre+inbox+learn-reveal+run-note+search-cap --codex", "timeout": 30}]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__TV_SERVER_NAME__",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h1-post+h3-post+h9 --codex", "timeout": 30}]
+      },
+      {
+        "matcher": "^mcp__.+__(describe_data|create_study|run_backtest|get_result|run_held_out_test|compare_trades|delete_study|freeze_strategy|list_freezes|withdraw_freeze|analyze_run|get_job|share_result|get_series)$",
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h6 --codex", "timeout": 30}]
+      },
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h10 --codex", "timeout": 30},
+          {"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" artifact-check --codex", "timeout": 30}
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{"type": "command", "command": "cd \"QW_KIT\"; python3 -I \"QW_HOOKRUN\" h13b+run-turn --codex", "timeout": 30}]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+//@version=5
+strategy("S15 pyramiding", overlay = true, pyramiding = 3, initial_capital = 100000, default_qty_type = strategy.fixed, default_qty_value = 10)
+addOn = ta.rising(close, 3)
+dropAll = ta.falling(close, 3)
+if addOn
+    strategy.entry("L", strategy.long)
+if dropAll
+    strategy.close_all()

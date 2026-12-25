@@ -1,0 +1,6 @@
+//@version=6
+strategy("S11 no final newline", overlay = true)
+if ta.crossover(close, ta.sma(close, 50))
+    strategy.entry("L", strategy.long)
+if ta.crossunder(close, ta.sma(close, 50))
+    strategy.close("L")

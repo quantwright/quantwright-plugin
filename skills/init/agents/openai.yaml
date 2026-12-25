@@ -1,0 +1,3 @@
+# Codex opens this only when the user types it: it writes to their folder.
+policy:
+  allow_implicit_invocation: false

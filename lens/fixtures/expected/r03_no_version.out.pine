@@ -1,0 +1,2 @@
+strategy("R03 no version line", overlay = true)
+strategy.entry("L", strategy.long)

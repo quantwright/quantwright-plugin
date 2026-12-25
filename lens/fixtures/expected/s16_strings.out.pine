@@ -1,0 +1,571 @@
+//@version=6
+strategy("S16 // not a comment", overlay = true, initial_capital = 10000)
+label_text = "if goLong // not code"
+goLong = close > open and close[1] > open[1]
+if goLong
+    strategy.entry("L", strategy.long, comment = "two up bars // tag")
+if close < open
+    strategy.close("L")
+
+// ───────────────────────────────── lens-block v1 ─────────────────────────────────
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The Lens authors
+// unverified on TradingView
+// The strategy above is unchanged. This block reads its results and draws one table.
+// It adds a seal guard: no order is placed on or after seal_date unless you open the hold-out.
+
+// ── Inputs ────────────────────────────────────────────────────────────────────────────────
+seal_date = input.time(1704067200000, "seal_date: the hold-out starts (0 = none typed)", group = "Lens", confirm = false)
+lens_seal_to = input.time(1735689600000, "seal_to: the hold-out ends (0 = open-ended)", group = "Lens")
+lens_seal_open = input.bool(false, "Open the hold-out (shows the out-of-sample row)", group = "Lens")
+tries_declared = input.int(0, "tries_declared: versions of this idea tried anywhere (0 = none typed)", minval = 0, group = "Lens")
+lens_lite = input.bool(false, "lens_lite: drop the extra rows", group = "Lens")
+prop_use_preset = input.bool(false, "Use the dated preset: none", group = "Prop rules")
+prop_dd = input.float(0.0, "prop_dd: trailing drawdown in account currency (0 = none typed)", minval = 0, group = "Prop rules")
+prop_trailing = input.string("eod", "prop_trailing", options = ["eod", "intraday"], group = "Prop rules")
+prop_lock = input.float(0.0, "prop_lock: the level where the trailing stops (0 = none)", minval = 0, group = "Prop rules")
+prop_day_boundary = input.string("", "prop_day_boundary: HH:MM (empty = 00:00 UTC)", group = "Prop rules")
+prop_day_tz = input.string("UTC", "prop_day_boundary time zone", group = "Prop rules")
+prop_eligibility = input.int(0, "prop_eligibility: minimum trading days (0 = none)", minval = 0, group = "Prop rules")
+lens_fill_net = input.float(0.0, "fill_first_net: net profit of the run without Bar detalization", group = "Fill sensitivity")
+lens_fill_dd = input.float(0.0, "fill_first_dd: drawdown of that run", group = "Fill sensitivity")
+
+// ── Settings written when this block was made ─────────────────────────────────────────────
+lens_verified_text = "unverified on TradingView"
+lens_plan_premium = false
+lens_fills_text = "all fill settings default, as declared (the Properties tab can change them)"
+lens_risk_text = "none found in the script"
+lens_margin_text = "default (the Properties tab can change it)"
+lens_slip_text = "0 ticks (default; the Properties tab can change it)"
+lens_amb_text = ""
+lens_pin_text = "data: back-adjusted on, settlement close on, RTH"
+lens_pre_text = ""
+lens_pre_amber = false
+lens_pre_note = ""
+lens_pre_dd = 0.0
+lens_pre_trailing = "eod"
+lens_pre_lock = 0.0
+lens_pre_boundary = ""
+lens_pre_tz = "UTC"
+lens_pre_min_days = 0
+lens_bar = 0.8
+lens_euler = 0.5772156649015329
+
+// ── Data pinning (futures): session, adjustment, back-adjustment, settlement as close ─────
+lens_pinned = ticker.modify(syminfo.tickerid, session = session.regular, adjustment = adjustment.none, backadjustment = backadjustment.on, settlement_as_close = settlement_as_close.on)
+lens_pinned_close = request.security(lens_pinned, timeframe.period, close, lookahead = barmerge.lookahead_off)
+lens_contract = syminfo.current_contract
+
+// ── The seal guard ─────────────────────────────────────────────────────────────────────────
+lens_next_open = time(timeframe.period, bars_back = -1)
+lens_seal_on = seal_date > 0 and not lens_seal_open
+lens_guard = lens_seal_on and nz(lens_next_open, nz(time_close, time)) >= seal_date and (lens_seal_to == 0 or time < lens_seal_to)
+if lens_guard
+    strategy.cancel_all()
+    if strategy.position_size != 0
+        strategy.close_all(comment = "seal", immediately = true)
+lens_in_window = not (lens_seal_on and time >= seal_date)
+
+// ── Maths (the Python reference mirrors each function line by line) ──────────────────────
+lens_ncdf(float x) =>
+    float out = na
+    if not na(x)
+        float ax = math.abs(x)
+        if ax < 3.0
+            float term = x
+            float s = x
+            for k = 1 to 200
+                term := term * x * x / (2.0 * k + 1.0)
+                s := s + term
+                if math.abs(term) < 1e-17 * math.abs(s)
+                    break
+            out := 0.5 + s * math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)
+        else
+            float t = ax
+            for k = 80 to 1
+                t := ax + k / t
+            float q = math.exp(-0.5 * ax * ax) / math.sqrt(2.0 * math.pi) / t
+            out := x > 0 ? 1.0 - q : q
+    out
+
+lens_ninv(float p) =>
+    float x = na
+    if p > 0.0 and p < 1.0
+        float plow = 0.02425
+        if p < plow
+            float q = math.sqrt(-2.0 * math.log(p))
+            x := (((((-7.784894002430293e-03 * q - 3.223964580411365e-01) * q - 2.400758277161838e+00) * q - 2.549732539343734e+00) * q + 4.374664141464968e+00) * q + 2.938163982698783e+00) / ((((7.784695709041462e-03 * q + 3.224671290700398e-01) * q + 2.445134137142996e+00) * q + 3.754408661907416e+00) * q + 1.0)
+        else if p > 1.0 - plow
+            float q = math.sqrt(-2.0 * math.log(1.0 - p))
+            x := -(((((-7.784894002430293e-03 * q - 3.223964580411365e-01) * q - 2.400758277161838e+00) * q - 2.549732539343734e+00) * q + 4.374664141464968e+00) * q + 2.938163982698783e+00) / ((((7.784695709041462e-03 * q + 3.224671290700398e-01) * q + 2.445134137142996e+00) * q + 3.754408661907416e+00) * q + 1.0)
+        else
+            float q = p - 0.5
+            float r = q * q
+            x := (((((-3.969683028665376e+01 * r + 2.209460984245205e+02) * r - 2.759285104469687e+02) * r + 1.383577518672690e+02) * r - 3.066479806614716e+01) * r + 2.506628277459239e+00) * q / (((((-5.447609879822406e+01 * r + 1.615858368580409e+02) * r - 1.556989798598866e+02) * r + 6.680131188771972e+01) * r - 1.328068155288572e+01) * r + 1.0)
+        for i = 1 to 2
+            float e = lens_ncdf(x) - p
+            float u = e * math.sqrt(2.0 * math.pi) * math.exp(0.5 * x * x)
+            x := x - u / (1.0 + x * u / 2.0)
+    x
+
+lens_moments(array<float> a) =>
+    int n = array.size(a)
+    float m = 0.0
+    float sd = na
+    float sk = 0.0
+    float ku = 0.0
+    if n > 0
+        float s = 0.0
+        for i = 0 to n - 1
+            s := s + array.get(a, i)
+        m := s / n
+        float m2 = 0.0
+        float m3 = 0.0
+        float m4 = 0.0
+        for i = 0 to n - 1
+            float d = array.get(a, i) - m
+            m2 := m2 + d * d
+            m3 := m3 + d * d * d
+            m4 := m4 + d * d * d * d
+        if n > 1
+            sd := math.sqrt(m2 / (n - 1))
+        float p2 = m2 / n
+        float p3 = m3 / n
+        float p4 = m4 / n
+        if n >= 3 and p2 > 0
+            sk := p3 / math.pow(p2, 1.5)
+        if n >= 4 and p2 > 0
+            ku := p4 / (p2 * p2) - 3.0
+    [n, m, sd, sk, ku]
+
+lens_bench(float nt, float sr, int n) =>
+    float b = 0.0
+    if nt > 1
+        float v = (1.0 + 0.5 * sr * sr) / n
+        float a1 = (1.0 - lens_euler) * lens_ninv(1.0 - 1.0 / nt)
+        float a2 = lens_euler * lens_ninv(1.0 - 1.0 / (nt * math.e))
+        b := math.max(0.0, math.sqrt(v) * (a1 + a2))
+    b
+
+lens_psr(float sr, int n, float sk, float ku, float bench) =>
+    float den = 1.0 - sk * sr + ((ku + 2.0) / 4.0) * sr * sr
+    float sd = math.max(den, 1e-9)
+    lens_ncdf((sr - bench) * math.sqrt((n - 1) / sd))
+
+lens_dsr(float sr, int n, float sk, float ku, float nt) =>
+    lens_psr(sr, n, sk, ku, lens_bench(nt, sr, n))
+
+lens_daykey(int t, int bmin, string tz) =>
+    int lm = hour(t, tz) * 60 + minute(t, tz)
+    int d = int(math.floor(timestamp("UTC", year(t, tz), month(t, tz), dayofmonth(t, tz), 0, 0) / 86400000.0))
+    lm < bmin ? d - 1 : d
+
+lens_fmt(float x, string f) =>
+    na(x) ? "n/a" : str.tostring(x, f)
+
+// ── Conditions named in the strategy, counted over the test window ───────────────────────
+var int lens_fire_0 = 0
+if lens_in_window and goLong
+    lens_fire_0 += 1
+// ── Same-bar ambiguity: a bar that touched both the stop and the target ──────────────────
+bool lens_amb_hit = false
+// (no strategy.exit with a readable stop and limit)
+var int lens_amb = 0
+int lens_new_closed = strategy.closedtrades - nz(strategy.closedtrades[1])
+if lens_in_window and lens_amb_hit and lens_new_closed > 0
+    lens_amb += lens_new_closed
+
+// ── Bar-by-bar accumulators over the window ──────────────────────────────────────────────
+var int lens_nbars = 0
+var int lens_inpos = 0
+var int lens_t0 = 0
+var int lens_t1 = 0
+var float lens_eq_prev = na
+var float lens_eq_last = na
+var bool lens_settled = false
+var int lens_rn = 0
+var float lens_rmean = 0.0
+var float lens_rm2 = 0.0
+var float lens_peak = na
+var float lens_dd = 0.0
+var float lens_ddp = 0.0
+var float lens_c0 = na
+var float lens_c_prev = na
+var float lens_cpeak = na
+var float lens_bh_ddp = 0.0
+var int lens_bn = 0
+var float lens_bmean = 0.0
+var float lens_bm2 = 0.0
+var int lens_pin_diff = 0
+// prop replay state
+bool lens_pre_on = prop_use_preset and lens_pre_dd > 0
+float lens_p_dd = lens_pre_on ? lens_pre_dd : prop_dd
+string lens_p_trailing = lens_pre_on ? lens_pre_trailing : prop_trailing
+float lens_p_lock = lens_pre_on ? lens_pre_lock : prop_lock
+string lens_p_boundary = lens_pre_on ? lens_pre_boundary : prop_day_boundary
+string lens_p_tz_in = lens_pre_on ? lens_pre_tz : prop_day_tz
+int lens_p_min_days = lens_pre_on ? lens_pre_min_days : prop_eligibility
+bool lens_b_typed = str.length(lens_p_boundary) == 5 and str.substring(lens_p_boundary, 2, 3) == ":" and not na(str.tonumber(str.substring(lens_p_boundary, 0, 2))) and not na(str.tonumber(str.substring(lens_p_boundary, 3, 5)))
+int lens_bmin = lens_b_typed ? int(str.tonumber(str.substring(lens_p_boundary, 0, 2))) * 60 + int(str.tonumber(str.substring(lens_p_boundary, 3, 5))) : 0
+string lens_p_tz = lens_b_typed ? lens_p_tz_in : "UTC"
+var float lens_ppeak = na
+var bool lens_breached = false
+var int lens_breach_time = 0
+var float lens_breach_level = na
+var int lens_prev_day = 0
+var int lens_days = 0
+var int lens_last_trade_day = 0
+
+if lens_in_window
+    float eq = strategy.equity
+    float sz = strategy.position_size
+    float eq_lo = eq + sz * (sz > 0 ? low - close : high - close) * syminfo.pointvalue
+    float eq_hi = eq + sz * (sz > 0 ? high - close : low - close) * syminfo.pointvalue
+    lens_nbars += 1
+    if sz != 0
+        lens_inpos += 1
+    if lens_nbars == 1
+        lens_t0 := time
+        lens_peak := strategy.initial_capital
+        lens_c0 := close
+        lens_cpeak := close
+        lens_ppeak := strategy.initial_capital
+        lens_prev_day := lens_daykey(time, lens_bmin, lens_p_tz)
+    else
+        float r = eq / lens_eq_prev - 1.0
+        lens_rn += 1
+        float dr = r - lens_rmean
+        lens_rmean += dr / lens_rn
+        lens_rm2 += dr * (r - lens_rmean)
+        float br = close / lens_c_prev - 1.0
+        lens_bn += 1
+        float db = br - lens_bmean
+        lens_bmean += db / lens_bn
+        lens_bm2 += db * (br - lens_bmean)
+    lens_t1 := time
+    lens_dd := math.max(lens_dd, lens_peak - eq_lo)
+    lens_ddp := math.max(lens_ddp, (lens_peak - eq_lo) / lens_peak)
+    lens_peak := math.max(lens_peak, eq)
+    lens_bh_ddp := math.max(lens_bh_ddp, (lens_cpeak - low) / lens_cpeak)
+    lens_cpeak := math.max(lens_cpeak, close)
+    if not na(lens_pinned_close) and lens_pinned_close != close
+        lens_pin_diff += 1
+    // prop replay, read on bar-by-bar equity
+    if lens_p_dd > 0
+        int dk = lens_daykey(time, lens_bmin, lens_p_tz)
+        if dk != lens_prev_day
+            if lens_p_trailing == "eod" and not na(lens_eq_prev)
+                lens_ppeak := math.max(lens_ppeak, lens_eq_prev)
+            lens_prev_day := dk
+        float thr = lens_ppeak - lens_p_dd
+        if lens_p_lock > 0
+            thr := math.min(thr, lens_p_lock)
+        if not lens_breached and eq_lo < thr
+            lens_breached := true
+            lens_breach_time := time
+            lens_breach_level := thr
+        if lens_p_trailing == "intraday"
+            lens_ppeak := math.max(lens_ppeak, eq_hi)
+        if lens_new_closed > 0
+            int tk = lens_daykey(strategy.closedtrades.exit_time(strategy.closedtrades - 1), lens_bmin, lens_p_tz)
+            if lens_days == 0 or tk != lens_last_trade_day
+                lens_days += 1
+                lens_last_trade_day := tk
+    lens_eq_prev := eq
+    lens_c_prev := close
+    lens_eq_last := eq
+// the seal's closing order fills, and pays its commission, after the last bar of the window was read
+if not lens_in_window and lens_nbars > 0 and not lens_settled
+    lens_eq_last := strategy.equity
+    lens_settled := strategy.position_size == 0
+    // an order that still filled on or after seal_date belongs to the hold-out
+    if strategy.closedtrades > 0
+        for i = strategy.closedtrades.first_index to strategy.closedtrades - 1
+            if strategy.closedtrades.entry_time(i) >= seal_date
+                lens_eq_last := lens_eq_last - strategy.closedtrades.profit(i)
+
+// ── The table, drawn on the last bar ─────────────────────────────────────────────────────
+var table lens_t = table.new(position.bottom_right, 2, 48, bgcolor = color.new(color.black, 10), border_color = color.new(color.gray, 60), border_width = 1)
+// lines end in two spaces: the cell is drawn a little narrower than its text, and a figure's last digit must not be cut
+lens_wrap(string s) =>
+    string done = ""
+    string cur = ""
+    for word in str.split(s, " ")
+        if cur != "" and str.length(cur) + 1 + str.length(word) > 68
+            done := done + cur + "  \n"
+            cur := word
+        else
+            cur := cur == "" ? word : cur + " " + word
+    done + cur + "  "
+lens_cell(int row, string a, string b, color c) =>
+    table.cell(lens_t, 0, row, a, text_color = color.silver, text_size = size.small, text_halign = text.align_left)
+    table.cell(lens_t, 1, row, lens_wrap(b), text_color = c, text_size = size.small, text_halign = text.align_left)
+    row + 1
+
+// While the market is open a strategy doesn't run on the unfinished bar, so the table is drawn on the last finished one.
+if barstate.islast or barstate.islastconfirmedhistory
+    table.clear(lens_t, 0, 0, 1, 47)
+    color cw = color.white
+    color ca = color.orange
+    string not_checked = ""
+    int row = 0
+    row := lens_cell(row, "Lens v1", lens_verified_text, ca)
+    if lens_nbars == 0
+        row := lens_cell(row, "no bars", "This chart's history starts after seal_date, so there is nothing to measure. Set a later seal_date or a longer timeframe.", ca)
+    // how this was run
+    string ctype = chart.is_standard ? "standard" : chart.is_heikinashi ? "Heikin Ashi (non-standard: fills use synthetic prices)" : chart.is_renko ? "Renko (non-standard)" : chart.is_linebreak ? "Line break (non-standard)" : chart.is_kagi ? "Kagi (non-standard)" : chart.is_pnf ? "Point & figure (non-standard)" : chart.is_range ? "Range (non-standard)" : "non-standard"
+    row := lens_cell(row, "chart type", ctype, chart.is_standard ? cw : ca)
+    // trades in the window, in order of exit; TradingView keeps the details of the latest 9,000 only (strategy.closedtrades counts all)
+    int kept_from = strategy.closedtrades.first_index
+    bool trimmed = kept_from > 0
+    array<float> rets = array.new_float(0)
+    array<float> is_rets = array.new_float(0)
+    array<float> oos_rets = array.new_float(0)
+    float comm = 0.0
+    float cdd = 0.0
+    float cddp = 0.0
+    float is_net = 0.0
+    float oos_net = 0.0
+    int nclosed = strategy.closedtrades
+    float ceq = strategy.initial_capital + strategy.netprofit
+    if nclosed > 0
+        for i = kept_from to nclosed - 1
+            ceq := ceq - strategy.closedtrades.profit(i)
+    float cpeak = ceq
+    int ntr = nclosed
+    if nclosed > 0
+        for i = kept_from to nclosed - 1
+            int et = strategy.closedtrades.entry_time(i)
+            float pr = strategy.closedtrades.profit(i)
+            float rr = pr / (strategy.closedtrades.entry_price(i) * math.abs(strategy.closedtrades.size(i)) * syminfo.pointvalue)
+            comm += strategy.closedtrades.commission(i)
+            bool in_is = not (seal_date > 0 and et >= seal_date)
+            bool in_oos = seal_date > 0 and et >= seal_date and (lens_seal_to == 0 or et < lens_seal_to)
+            if in_is
+                array.push(rets, rr)
+                array.push(is_rets, rr)
+                is_net += pr
+            else if not lens_seal_open
+                ntr -= 1
+            if in_is or lens_seal_open
+                ceq += pr
+                cdd := math.max(cdd, cpeak - ceq)
+                cddp := math.max(cddp, (cpeak - ceq) / cpeak)
+                cpeak := math.max(cpeak, ceq)
+            if in_oos and lens_seal_open
+                array.push(oos_rets, rr)
+                oos_net += pr
+    row := lens_cell(row, "commission", comm == 0 ? "commission 0" : lens_fmt(comm, "#,##0.00") + " paid", comm == 0 ? ca : cw)
+    row := lens_cell(row, "slippage", lens_slip_text, cw)
+    row := lens_cell(row, "margin", lens_margin_text, cw)
+    row := lens_cell(row, "risk halts", lens_risk_text, cw)
+    row := lens_cell(row, "fills", lens_fills_text, cw)
+    string pinl = lens_pin_text + ", contract " + (na(lens_contract) ? "n/a" : lens_contract)
+    if lens_pin_diff > 0
+        pinl := pinl + "; the chart's data differs from these settings on " + str.tostring(lens_pin_diff) + " bars"
+    row := lens_cell(row, "data", pinl, lens_pin_diff > 0 ? ca : cw)
+    if trimmed
+        row := lens_cell(row, "store", "TradingView kept only the latest 9,000 trades. Commission, closed-trade drawdown, deflated Sharpe, erase and noise are on those.", ca)
+    if seal_date > 0 and lens_seal_open
+        row := lens_cell(row, "hold-out", "open: net, drawdown, CAGR and Sharpe include it; deflated Sharpe, erase and noise don't", cw)
+    // headline figures over the window
+    [n, m, sd, sk, ku] = lens_moments(rets)
+    float net = lens_eq_last - strategy.initial_capital
+    row := lens_cell(row, "net", lens_fmt(net, "#,##0.00") + " (" + lens_fmt(net / strategy.initial_capital * 100, "0.00") + "%) on " + str.tostring(ntr) + " trades" + (lens_in_window and strategy.position_size != 0 ? ", " + lens_fmt(strategy.openprofit, "#,##0.00") + " of it still open" : ""), cw)
+    bool lead_bar = lens_dd >= cdd
+    string ddl = "bar-by-bar " + lens_fmt(lens_dd, "#,##0.00") + " (" + lens_fmt(lens_ddp * 100, "0.00") + "%)"
+    string ddc = "closed-trade " + lens_fmt(cdd, "#,##0.00") + " (" + lens_fmt(cddp * 100, "0.00") + "%)"
+    row := lens_cell(row, "drawdown", (lead_bar ? ddl + "; " + ddc : ddc + "; " + ddl) + "; TradingView's: open losses, from the closed-trade peak", cw)
+    float years = (lens_t1 - lens_t0) / (365.25 * 86400000.0)
+    float cagr = years > 0 ? math.pow(lens_eq_last / strategy.initial_capital, 1.0 / years) - 1.0 : na
+    float expo = lens_nbars > 0 ? lens_inpos / (lens_nbars * 1.0) : na
+    row := lens_cell(row, "CAGR, exposure", lens_fmt(cagr * 100, "0.00") + "% a year; in a position " + lens_fmt(expo * 100, "0.0") + "% of bars", cw)
+    float bpy = years > 0 ? lens_rn / years : na
+    float shp = lens_rn > 1 and lens_rm2 > 0 ? lens_rmean / math.sqrt(lens_rm2 / (lens_rn - 1)) * math.sqrt(bpy) : na
+    row := lens_cell(row, "Sharpe", lens_fmt(shp, "0.00") + " (ours: bar returns, risk-free 0, scaled to a year; TradingView's: monthly returns, its risk-free rate)", cw)
+    if not lens_lite
+        float bh_shp = lens_bn > 1 and lens_bm2 > 0 ? lens_bmean / math.sqrt(lens_bm2 / (lens_bn - 1)) * math.sqrt(bpy) : na
+        row := lens_cell(row, "buy and hold, same window", "drawdown " + lens_fmt(lens_bh_ddp * 100, "0.00") + "%, Sharpe " + lens_fmt(bh_shp, "0.00"), cw)
+    // in-sample and out-of-sample rows
+    if seal_date > 0
+        if trimmed
+            row := lens_cell(row, "in / out of sample", "TradingView kept only the latest 9,000, so the in-sample and out-of-sample rows are refused. On Premium and up, Deep Backtesting keeps up to 1M: export its trade list and run `qwk import tv-csv` to use them all.", ca)
+        else
+            row := lens_cell(row, "in-sample", lens_fmt(is_net, "#,##0.00") + " on " + str.tostring(array.size(is_rets)) + " trades before " + str.format_time(seal_date, "yyyy-MM-dd", "UTC"), cw)
+            row := lens_cell(row, "out-of-sample", lens_seal_open ? lens_fmt(oos_net, "#,##0.00") + " on " + str.tostring(array.size(oos_rets)) + " trades" : "sealed: no orders from " + str.format_time(seal_date, "yyyy-MM-dd", "UTC"), cw)
+    else
+        not_checked := not_checked + "no hold-out (seal_date not typed); "
+    // deflated Sharpe at N = 1, 10, 100 and the typed N
+    float sr = n > 1 and sd > 0 ? m / sd : na
+    if n < 30 or na(sr)
+        row := lens_cell(row, "deflated Sharpe", "too few trades to tell", cw)
+    else
+        string dl = "N = 1: " + lens_fmt(lens_dsr(sr, n, sk, ku, 1), "0.000") + ", N = 10: " + lens_fmt(lens_dsr(sr, n, sk, ku, 10), "0.000") + ", N = 100: " + lens_fmt(lens_dsr(sr, n, sk, ku, 100), "0.000")
+        row := lens_cell(row, "deflated Sharpe", dl, cw)
+        if tries_declared >= 1
+            row := lens_cell(row, "N = " + str.tostring(tries_declared), lens_fmt(lens_dsr(sr, n, sk, ku, tries_declared), "0.000") + " (the tries you typed, self-reported)", cw)
+        else
+            row := lens_cell(row, "tries declared", "none typed", cw)
+    // the erase row
+    float nused = tries_declared >= 1 ? tries_declared : 1
+    if not lens_lite
+        if n < 10 or na(sr)
+            row := lens_cell(row, "erase", "Erase row: not computed (fewer than 10 trades).", cw)
+        else if n < 30
+            row := lens_cell(row, "erase", "too few trades to tell", cw)
+        else if lens_dsr(sr, n, sk, ku, nused) < lens_bar
+            row := lens_cell(row, "erase", "Already below the bar on this data: nothing to erase.", cw)
+        else
+            // tries: the smallest N where the deflated Sharpe falls below the bar
+            string tries_t = ""
+            if lens_dsr(sr, n, sk, ku, 10000) >= lens_bar
+                tries_t := "would still look like more than luck at 10,000 tries"
+            else
+                int lo = 1
+                int hi = 10000
+                while hi - lo > 1
+                    int mid = int(math.floor((lo + hi) / 2.0))
+                    if lens_dsr(sr, n, sk, ku, mid) < lens_bar
+                        hi := mid
+                    else
+                        lo := mid
+                tries_t := "this result would look like luck at about " + str.tostring(hi) + " tries in total, anywhere"
+            // costs: the extra cost per trade, as a return, that lands the measure on the bar
+            float clo = 0.0
+            float chi = m
+            for it = 1 to 100
+                float cm = (clo + chi) / 2.0
+                float src = (m - cm) / sd
+                if lens_dsr(src, n, sk, ku, nused) < lens_bar
+                    chi := cm
+                else
+                    clo := cm
+            float cost_bp = (clo + chi) / 2.0 * 10000.0
+            // trades: the smallest k such that dropping the best k puts it below the bar
+            array<float> srt = array.copy(rets)
+            array.sort(srt, order.descending)
+            float s1 = 0.0
+            float s2 = 0.0
+            float s3 = 0.0
+            float s4 = 0.0
+            for i = 0 to n - 1
+                float v = array.get(srt, i)
+                s1 += v
+                s2 += v * v
+                s3 += v * v * v
+                s4 += v * v * v * v
+            int kfound = -1
+            int k = 0
+            while kfound < 0 and n - k - 1 >= 10
+                float v = array.get(srt, k)
+                s1 -= v
+                s2 -= v * v
+                s3 -= v * v * v
+                s4 -= v * v * v * v
+                k += 1
+                int nk = n - k
+                float mk = s1 / nk
+                float c2 = s2 / nk - mk * mk
+                float c3 = s3 / nk - 3.0 * mk * s2 / nk + 2.0 * mk * mk * mk
+                float c4 = s4 / nk - 4.0 * mk * s3 / nk + 6.0 * mk * mk * s2 / nk - 3.0 * mk * mk * mk * mk
+                if c2 > 0
+                    float sdk = math.sqrt(c2 * nk / (nk - 1))
+                    float skk = c3 / math.pow(c2, 1.5)
+                    float kuk = c4 / (c2 * c2) - 3.0
+                    if lens_dsr(mk / sdk, nk, skk, kuk, nused) < lens_bar
+                        kfound := k
+            string trades_t = kfound > 0 ? "so would removing the best " + str.tostring(kfound) + " trades" : "removing best trades (keeping 10 or more) doesn't erase it"
+            row := lens_cell(row, "erase", "On this data, " + tries_t + "; an extra " + lens_fmt(cost_bp, "0.0") + " bp a trade would erase it; " + trades_t + ". Clearing these doesn't make it real.", cw)
+        // noise tags: a seeded bootstrap of 1,000 resamples (minstd, seed 20261109)
+        if n < 10
+            row := lens_cell(row, "noise", "too few trades to tell", cw)
+        else
+            array<float> bw = array.new_float(0)
+            array<float> be = array.new_float(0)
+            array<float> bp = array.new_float(0)
+            int x = 20261109
+            for b = 1 to 1000
+                int wins = 0
+                float sum = 0.0
+                float sw = 0.0
+                int nw = 0
+                float sl = 0.0
+                int nl = 0
+                for j = 1 to n
+                    x := (x * 48271) % 2147483647
+                    int idx = int(math.floor((x - 1) / 2147483646.0 * n))
+                    float v = array.get(rets, idx)
+                    sum += v
+                    if v > 0
+                        wins += 1
+                        sw += v
+                        nw += 1
+                    else if v < 0
+                        sl += v
+                        nl += 1
+                array.push(bw, wins / (n * 1.0))
+                array.push(be, sum / n)
+                if nw > 0 and nl > 0
+                    array.push(bp, (sw / nw) / (math.abs(sl) / nl))
+            float w0 = 0.0
+            float sw0 = 0.0
+            int nw0 = 0
+            float sl0 = 0.0
+            int nl0 = 0
+            for i = 0 to n - 1
+                float v = array.get(rets, i)
+                if v > 0
+                    w0 += 1
+                    sw0 += v
+                    nw0 += 1
+                else if v < 0
+                    sl0 += v
+                    nl0 += 1
+            float wr = w0 / n
+            float pay = nw0 > 0 and nl0 > 0 ? (sw0 / nw0) / (math.abs(sl0) / nl0) : na
+            string nt = ""
+            for q = 0 to 2
+                array<float> arr = q == 0 ? bw : q == 1 ? be : bp
+                float val = q == 0 ? wr : q == 1 ? m : pay
+                string nm = q == 0 ? "win rate" : q == 1 ? "expectancy" : "payoff"
+                int mm = array.size(arr)
+                if mm > 0 and not na(val)
+                    array.sort(arr, order.ascending)
+                    float plo = array.get(arr, int(math.floor(0.05 * mm)))
+                    float phi = array.get(arr, int(math.ceil(0.95 * mm)) - 1)
+                    bool noisy = (phi - plo) / 2.0 > 0.5 * math.abs(val)
+                    nt := nt + nm + " " + lens_fmt(val, "0.0000") + " (90%: " + lens_fmt(plo, "0.0000") + " to " + lens_fmt(phi, "0.0000") + ")" + (noisy ? " mostly noise at n = " + str.tostring(n) : "") + "; "
+            row := lens_cell(row, "noise", nt, cw)
+    // same-bar ambiguity
+    if lens_amb_text != ""
+        not_checked := not_checked + lens_amb_text + "; "
+    else if lens_amb > 0 and ntr > 0
+        string ambl = "assumed fills: " + lens_fmt(lens_amb / (ntr * 1.0) * 100, "0.0") + "% (" + str.tostring(lens_amb) + " trades touched stop and target in one bar)"
+        if lens_plan_premium
+            ambl := ambl + "; with Bar detalization on, TradingView reads the intrabar order for these"
+        row := lens_cell(row, "same bar", ambl, cw)
+    // fill sensitivity
+    if not lens_plan_premium
+        not_checked := not_checked + "fill sensitivity: needs Premium (Bar detalization); "
+    else if lens_fill_net == 0 and lens_fill_dd == 0
+        row := lens_cell(row, "fill sensitivity", "run 1 of 2: type this run's net and drawdown into fill_first_*, then run again with Bar detalization and calc_on_every_history_tick on", cw)
+    else
+        row := lens_cell(row, "fill sensitivity", "net " + lens_fmt(lens_fill_net, "#,##0.00") + " → " + lens_fmt(net, "#,##0.00") + " (" + lens_fmt(net - lens_fill_net, "#,##0.00") + "), drawdown " + lens_fmt(lens_fill_dd, "#,##0.00") + " → " + lens_fmt(lens_dd, "#,##0.00") + " (" + lens_fmt(lens_dd - lens_fill_dd, "#,##0.00") + ")", cw)
+    // prop rules
+    if lens_pre_note != ""
+        row := lens_cell(row, "prop preset", lens_pre_note, ca)
+    if lens_p_dd <= 0
+        row := lens_cell(row, "prop rules", "Prop rules: none typed. Type your firm's rules to replay them; verify them with your firm.", cw)
+    else
+        string src_t = lens_pre_on ? lens_pre_text : "rules you typed; verify with your firm"
+        string bl = lens_b_typed ? "day boundary: " + lens_p_boundary + " " + lens_p_tz : "day boundary: 00:00 UTC (not typed)"
+        row := lens_cell(row, "prop source", src_t, lens_pre_on and lens_pre_amber ? ca : cw)
+        row := lens_cell(row, "prop trailing", lens_p_trailing + " trailing " + lens_fmt(lens_p_dd, "#,##0.00") + (lens_p_lock > 0 ? ", stops at " + lens_fmt(lens_p_lock, "#,##0.00") : "") + "; " + bl, cw)
+        row := lens_cell(row, "prop breach", (lens_breached ? "breached " + str.format_time(lens_breach_time, "yyyy-MM-dd HH:mm", "UTC") + " UTC at level " + lens_fmt(lens_breach_level, "#,##0.00") : "no breach on bar-by-bar equity"), lens_breached ? ca : cw)
+        if lens_p_min_days > 0
+            row := lens_cell(row, "prop eligibility", (lens_days < lens_p_min_days ? "not yet eligible: " : "") + str.tostring(lens_days) + " trading days of " + str.tostring(lens_p_min_days) + " typed", cw)
+    // conditions that never fired
+    if lens_nbars > 0 and lens_fire_0 == 0
+        row := lens_cell(row, "never fired", "entry condition goLong never true over the test window", ca)
+    row := lens_cell(row, "What was not checked", not_checked == "" ? "nothing listed" : not_checked, cw)
+// ───────────────────────────────── end of lens-block v1 ──────────────────────────

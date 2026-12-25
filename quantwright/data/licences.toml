@@ -1,0 +1,332 @@
+# Guidance, not legal advice. You are responsible for your vendor licence.
+# SPDX-License-Identifier: MIT
+# licences.toml v1, dated 2026-11-25. 27 rows (Alpha Vantage, Dukascopy, Sierra Chart and TradeStation read 2026-12-02).
+# "verify" stays in a cell until a dated primary source replaces it. qwk reads `context_ok`
+# ("yes" lets rows into the AI context; "no" and "verify" do not) and `egress` (the only fields that may reach
+# QuantWright's server; the strictest row among a run's datasets wins). Terms URLs are "verify" until each is
+# re-read and dated.
+
+version = 1
+dated = "2026-11-25"
+guidance = "Guidance, not legal advice. You are responsible for your vendor licence."
+
+[[row]]
+id = "kibot"
+vendor = "Kibot"
+terms_url = "verify"
+date_read = "2026-11-21"
+ai_tools = "yes, explicit, incl. cloud AI assistants acting for you"
+context_ok = "yes"
+egress = ["registration", "code_hash", "dates", "counts"]
+redistribution = "no"
+attribution = "Data: Kibot"
+status = "read 2026-11-21; read the terms again before you rely on this row"
+
+[[row]]
+id = "databento"
+vendor = "Databento"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "yes for a non-redistributing user"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment", "try_count"]
+redistribution = "no"
+attribution = "Data: Databento"
+status = "verify (counts and summaries wait: CME ILA/derived)"
+
+[[row]]
+id = "firstrate"
+vendor = "FirstRate Data"
+terms_url = "https://firstratedata.com/about/license"
+date_read = "2026-12-06"
+ai_tools = "yes: your own copy in your own AI assistant, acting for you as a service provider (use only for you)"
+context_ok = "yes"
+egress = ["code_hash", "dates", "run_commitment", "counts", "weekly_sums"]
+redistribution = "no"
+attribution = "Data: FirstRate Data"
+status = "read 2026-12-06: no bars, no sharing between users, no model training on the data; futures on our server are separate"
+
+[[row]]
+id = "norgate"
+vendor = "Norgate Data"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "yes, processing on your behalf"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "Data: Norgate Data"
+status = "verify (personal use; commercial purpose barred)"
+
+[[row]]
+id = "massive"
+vendor = "Massive (individual plan)"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "personal use; AI tools only on your behalf; training off in the AI client"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment", "counts"]
+redistribution = "no"
+attribution = "Data: Massive"
+status = "verify (personal use, local only)"
+
+[[row]]
+id = "alpaca"
+vendor = "Alpaca"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "verify (exchange agreements linked, no AI text)"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment", "counts"]
+redistribution = "no"
+attribution = "Data: Alpaca"
+status = "verify (personal use, local only)"
+
+[[row]]
+id = "ibkr"
+vendor = "IBKR (TWS data)"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "personal, non-professional"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "Data: Interactive Brokers"
+status = "verify"
+
+[[row]]
+id = "tiingo_own"
+vendor = "Tiingo (your own plan)"
+terms_url = "verify"
+date_read = "2026-10"
+ai_tools = "Approved Inference Provider only (section 1.7(b)); Power plans: internal models (1.7(c))"
+context_ok = "no"
+egress = ["code_hash", "dates", "run_commitment", "counts"]
+redistribution = "no"
+attribution = "Data: Tiingo"
+status = "as read October 2026"
+
+[[row]]
+id = "crypto_public"
+vendor = "Coinbase, Kraken, OKX and Bybit public data"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "personal use; OKX bars: no AI training for commercial use"
+context_ok = "yes"
+egress = ["code_hash", "dates", "run_commitment", "counts"]
+redistribution = "no"
+attribution = "Data: the exchange named in the dataset"
+status = "HOLD for Kraken and Coinbase (file import only); Coinbase and Bybit primary terms verify"
+
+[[row]]
+id = "sec_edgar"
+vendor = "SEC EDGAR"
+terms_url = "verify"
+date_read = "2026-11-23"
+ai_tools = "yes"
+context_ok = "yes"
+egress = ["any"]
+redistribution = "yes; no SEC marks"
+attribution = "Source: U.S. Securities and Exchange Commission, EDGAR"
+status = "read 2026-11-23; public domain, cited"
+
+[[row]]
+id = "fred"
+vendor = "FRED / ALFRED"
+terms_url = "verify"
+date_read = "2026-11-23"
+ai_tools = "reading in chat yes; no training"
+context_ok = "yes"
+egress = ["code_hash", "dates"]
+redistribution = "no (some series need pre-approval)"
+attribution = "Source: Federal Reserve Bank of St. Louis, FRED"
+status = "read 2026-11-23; personal display only; no storage; no ML; never catalogued"
+
+[[row]]
+id = "ken_french"
+vendor = "Ken French data library"
+terms_url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+date_read = "2026-12-23"
+ai_tools = "the page doesn't mention AI tools; our reading: your agent may read your own copy"
+context_ok = "yes"
+egress = ["code_hash", "dates"]
+redistribution = "no, in any form, including in software that is distributed"
+attribution = "Source: Fama and French data library"
+status = "read 2026-12-23; use it as academics would, to produce summary statistics, charts and figures; the permission may be withdrawn"
+
+[[row]]
+id = "cftc_cot"
+vendor = "CFTC COT"
+terms_url = "verify"
+date_read = "2026-11-23"
+ai_tools = "yes"
+context_ok = "yes"
+egress = ["any"]
+redistribution = "public domain, cite the CFTC"
+attribution = "Source: U.S. Commodity Futures Trading Commission"
+status = "public domain per the CFTC web policy; cited"
+
+[[row]]
+id = "bls_fed"
+vendor = "BLS and the Fed Board"
+terms_url = "verify"
+date_read = "2026-11-23"
+ai_tools = "yes"
+context_ok = "yes"
+egress = ["any"]
+redistribution = "public domain, cite"
+attribution = "Source: U.S. Bureau of Labor Statistics / Board of Governors of the Federal Reserve System"
+status = "read 2026-11-23"
+
+[[row]]
+id = "treasury"
+vendor = "U.S. Department of the Treasury"
+terms_url = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"
+date_read = "2026-12-06"
+ai_tools = "yes"
+context_ok = "yes"
+egress = ["any"]
+redistribution = "cite; no endorsement implied"
+attribution = "Source: U.S. Department of the Treasury"
+status = "US-government data, CC0 on data.gov; cited"
+
+[[row]]
+id = "bea"
+vendor = "U.S. Bureau of Economic Analysis"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "yes"
+context_ok = "yes"
+egress = ["any"]
+redistribution = "public domain, cite"
+attribution = "Source: U.S. Bureau of Economic Analysis"
+status = "public domain; BEA's API terms apply to the user's own key"
+
+[[row]]
+id = "stooq"
+vendor = "Stooq"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "verify (terms blocked)"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "assume no"
+attribution = "Data: Stooq"
+status = "verify"
+
+[[row]]
+id = "yahoo"
+vendor = "Yahoo (yfinance files)"
+terms_url = "verify"
+date_read = "2026-11-23"
+ai_tools = "personal only; terms ban automated means"
+context_ok = "verify"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "Data: Yahoo"
+status = "read 2026-11-23"
+
+[[row]]
+id = "tradingview_chart_export"
+vendor = "TradingView chart export"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "verify: TradingView data is display-only"
+context_ok = "no"
+egress = []
+redistribution = "no"
+attribution = "never catalogued"
+status = "never catalogued, and no qwk command reads it"
+
+[[row]]
+id = "tradingview_trades"
+vendor = "TradingView List of trades"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "your own strategy results, personal use"
+context_ok = "no"
+egress = []
+redistribution = "no"
+attribution = "never catalogued"
+status = "kept out of what your AI assistant sees; nothing may be sent, not even a hash or a count; excluded from the catalogue"
+
+[[row]]
+id = "broker_statement"
+vendor = "Broker statements (MT5, NinjaTrader, Tradovate, IBKR Flex)"
+terms_url = "n/a"
+date_read = "n/a"
+ai_tools = "your own records"
+context_ok = "yes"
+egress = ["hashes", "counts", "weekly_sums"]
+redistribution = "n/a"
+attribution = "Your own broker statement"
+status = "statement parsers only"
+
+[[row]]
+id = "binance"
+vendor = "Binance"
+terms_url = "verify"
+date_read = "verify"
+ai_tools = "personal non-production research only, CC BY-NC-SA; geo rules"
+context_ok = "no"
+egress = []
+redistribution = "no"
+attribution = "never catalogued"
+status = "no connector, never (our rule)"
+
+[[row]]
+id = "alphavantage"
+vendor = "Alpha Vantage"
+terms_url = "https://www.alphavantage.co/terms_of_service/"
+date_read = "2026-12-02"
+ai_tools = "personal use (investment analysis, research, testing, monitoring); AI not addressed"
+context_ok = "yes"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "none required (FRED-sourced endpoints carry FRED's terms)"
+status = "read 2026-12-02. Personal, non-commercial use; not if you work for a broker, adviser or bank"
+[[row]]
+id = "dukascopy"
+vendor = "Dukascopy"
+terms_url = "https://www.dukascopy.com/swiss/english/legal-pages/terms-of-use/"
+date_read = "2026-12-02"
+ai_tools = "solely your own non-commercial use; AI not addressed"
+context_ok = "yes"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "keep Dukascopy's copyright notices"
+status = "read 2026-12-02 (general site terms; no data licence). Local personal analysis only: no sharing, no shared or bulk database"
+[[row]]
+id = "sierrachart"
+vendor = "Sierra Chart (market data it provides)"
+terms_url = "https://www.sierrachart.com/index.php?page=doc/LicenseAgreement.php"
+date_read = "2026-12-02"
+ai_tools = "no: Sierra-provided data is used only within Sierra Chart"
+context_ok = "no"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "Data: Sierra Chart"
+status = "read 2026-12-02 (Data License, Third Party Compliance). Sierra's own data stays in Sierra Chart, even after the subscription. A third-party feed through Sierra (Rithmic, CQG...): check your feed's terms. Your own trades exported from Sierra are your records (broker_statement row)"
+[[row]]
+id = "tradestation"
+vendor = "TradeStation"
+terms_url = "https://cdn.tradestation.com/uploads/tradestation-technologies-subscription-agreement.pdf"
+date_read = "2026-12-02"
+ai_tools = "Non-Pro: solely your own personal investment activities; AI not addressed"
+context_ok = "yes"
+egress = ["code_hash", "dates", "run_commitment"]
+redistribution = "no"
+attribution = "Data: TradeStation"
+status = "read 2026-12-02 (subscription agreement; exchange pass-through terms not read). Non-Pro status only, no sharing; professionals owe exchange fees. Your own TradeStation fills are your records (broker_statement row)"
+[[row]]
+id = "unknown"
+vendor = "Unknown"
+terms_url = "n/a"
+date_read = "n/a"
+ai_tools = "unknown"
+context_ok = "no"
+egress = ["code_hash", "dates"]
+redistribution = "no"
+attribution = "Source unknown: where is this file from?"
+status = "the strictest row; asks once: Where is this file from?"
+

@@ -1,0 +1,1 @@
+Turn on the weekly debrief count? It is saved on this computer only, and nothing is sent today. If a later version sends a count, it will say only that a debrief ran: no statement, trade, figure or result, and it will ask you again. [y/N] You can turn it off any time with `qwk settings debrief-count off`.

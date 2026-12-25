@@ -1,0 +1,9 @@
+//@version=6
+strategy("S17 order fills", overlay = true, calc_on_order_fills = true, fill_orders_on_standard_ohlc = true)
+z = (close - ta.sma(close, 20)) / ta.stdev(close, 20)
+lowZ = z < -2
+highZ = z > 0
+if lowZ
+    strategy.order("B", strategy.long)
+if highZ
+    strategy.close_all()

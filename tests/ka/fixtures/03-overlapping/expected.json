@@ -1,0 +1,76 @@
+{
+ "id": "03-overlapping",
+ "why": "Two trades open at once: their open losses must add up on the same day.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-03-19",
+  "sessions": 7
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 10000.0,
+  "2024-03-12": 11000.0,
+  "2024-03-13": 12000.0,
+  "2024-03-14": 9000.0,
+  "2024-03-15": 11000.0,
+  "2024-03-18": 10500.0,
+  "2024-03-19": 12000.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.25,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.25
+   },
+   "wrong_methods": {
+    "worst_single_trade_only": -0.15,
+    "sum_of_the_two_trades_own_drawdowns": -0.275
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": 3.8281469651202213,
+   "tolerance": 0.0001,
+   "old_wrong": 7.788362040901357,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 2.7002109622224575,
+    "first_tested_day_gives_no_return": 4.100286290250418,
+    "log_returns": 2.573043354253756
+   },
+   "wrong_readings": {
+    "population_deviation": 4.134871306056859,
+    "root_365": 4.607175585687777,
+    "flat_days_left_out": 3.8281469651202213
+   },
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.2,
+   "tolerance": 1e-06,
+   "old_wrong": 0.2,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.25,
+   "tolerance": 1e-06,
+   "old_wrong": 0.25,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 2,
+   "tolerance": 0,
+   "old_wrong": 2,
+   "tells_old_from_new": false
+  }
+ }
+}

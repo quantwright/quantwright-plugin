@@ -1,0 +1,4 @@
+Instrument,Account,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Profit,Commission
+MNQ 12-26,Sim1,Long,1,100,105,2026-10-01 09:30:00,2026-10-01 09:35:00,$10.00,$0.74
+MNQ 12-26,Sim1,Long,1,100,105,yesterday,2026-10-01 09:55:00,$10.00,$0.74
+MNQ 12-26,Sim1,Short,1,110,105,2026-10-01 10:30:00,2026-10-01 10:35:00,$10.00,$0.74

@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# `qwk` for the agent's shell after the plugin install alone. The plugin's session-start hook puts this folder at the END of
+# the session's PATH, so a qwk the user installed comes first. It runs this plugin's own source in the Python environment
+# the same hook built, once that hook has marked it ready. -P keeps a random.py in the user's folder out of qwk, and -E their
+# PYTHONPATH, and -s their own package folder; they are flags, so the user's own strategy, which qwk starts, still finds its modules.
+# Not a `bin/` folder on purpose: claude.ai and Cowork don't install a plugin that has one.
+root=$(cd "$(dirname "$0")/.." && pwd)
+export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" PYTHONUTF8=1
+main='import sys; sys.path.insert(0, sys.argv.pop(1)); from quantwright.cli import main; sys.exit(main())'
+for venv in "${CLAUDE_PLUGIN_DATA:-/nonexistent}/venv" "$HOME"/.claude/plugins/data/quantwright*/venv; do
+  [ -f "$venv/.qw-ready.json" ] || continue
+  for py in "$venv/bin/python" "$venv/Scripts/python.exe"; do
+    [ -x "$py" ] && exec "$py" -E -P -X utf8 -c "$main" "$root" "$@"
+  done
+done
+if python3 -E -s -P -c 'import sys; sys.path.insert(0, sys.argv[1]); import quantwright.cli, quantwright.moneygate' "$root" 2>/dev/null; then exec python3 -E -s -P -X utf8 -c "$main" "$root" "$@"; fi
+echo "qwk: the plugin's Python environment isn't built yet. Start a new session so the plugin builds it (needs uv and Python 3.11 or later)." >&2
+exit 127

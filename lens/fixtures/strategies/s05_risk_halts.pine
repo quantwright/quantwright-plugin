@@ -1,0 +1,9 @@
+//@version=5
+strategy("S05 risk halts", overlay = true, initial_capital = 50000)
+strategy.risk.max_drawdown(20, strategy.percent_of_equity)
+strategy.risk.allow_entry_in(strategy.direction.long)
+m = ta.mom(close, 10)
+if m > 0
+    strategy.entry("L", strategy.long)
+if m < 0
+    strategy.close("L")

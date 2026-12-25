@@ -1,0 +1,79 @@
+{
+ "id": "05-bars-past-the-end",
+ "why": "Bars run before the tested start and past the tested end: buy-and-hold and the Sharpe use the tested dates only. The trade enters and leaves away from the close.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-13",
+  "end": "2024-03-19",
+  "sessions": 5
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-13": 10000.0,
+  "2024-03-14": 11000.0,
+  "2024-03-15": 9900.0,
+  "2024-03-18": 11700.0,
+  "2024-03-19": 11700.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": -0.1,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": -0.1
+   },
+   "tells_old_from_new": true
+  },
+  "sharpe": {
+   "value": 5.357005590513897,
+   "tolerance": 0.0001,
+   "old_wrong": 7.0992957397195395,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 4.8905256751509185,
+    "first_tested_day_gives_no_return": 5.905154418682638,
+    "log_returns": 4.798660275366629
+   },
+   "wrong_readings": {
+    "population_deviation": 5.989314328117739,
+    "root_365": 6.447157226168165,
+    "flat_days_left_out": 6.636015163311972
+   },
+   "old_wrong_over_every_bar_in_the_file": 5.291502622129181,
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.17,
+   "tolerance": 1e-06,
+   "old_wrong": 0.17,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.2,
+   "tolerance": 1e-06,
+   "old_wrong": 1.0,
+   "wrong_methods": {
+    "only_the_end_cut": 0.5,
+    "only_the_start_cut": 0.6
+   },
+   "other_readings": {
+    "from_the_close_before_the_start": 0.3333333333333333,
+    "from_the_first_tested_open": 0.3333333333333333
+   },
+   "tells_old_from_new": true
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 1,
+   "tells_old_from_new": false
+  }
+ }
+}

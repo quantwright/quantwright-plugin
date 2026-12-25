@@ -1,0 +1,43 @@
+{
+ "id": "10-combine",
+ "why": "Both rules make money and lose it on the same two days, but close on different days: booked at the exits they look unrelated.",
+ "legs": [
+  "a",
+  "b"
+ ],
+ "shared_sessions": 68,
+ "figures": {
+  "correlation": {
+   "value": 0.5,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "tells_old_from_new": true,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 0.5049591179307209
+   },
+   "old_wrong_daily_pnl_over_starting_capital": -0.00013309926066672973
+  },
+  "inverse_volatility_weights": {
+   "value": [
+    0.5,
+    0.5
+   ],
+   "tolerance": 1e-06,
+   "old_wrong": [
+    0.5,
+    0.5
+   ],
+   "tells_old_from_new": false
+  },
+  "combined_max_dd": {
+   "value": -0.104494375,
+   "tolerance": 1e-06,
+   "old_wrong": -0.102006859375,
+   "tells_old_from_new": true,
+   "note": "weights 0.5 and 0.5, set again every day",
+   "other_readings": {
+    "weights_set_once_at_the_start": -0.109
+   }
+  }
+ }
+}

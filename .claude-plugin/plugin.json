@@ -1,0 +1,27 @@
+{
+  "name": "quantwright",
+  "version": "0.1.2",
+  "description": "Backtest trading ideas from Claude Code with costs on. Every distinct version run through `qwk run` or our server is counted in its study, the held-out test counts once, and the counts come before any Honesty Score. Research software, not financial advice.",
+  "author": { "name": "QuantWright", "url": "https://quantwright.com" },
+  "homepage": "https://quantwright.com/docs/agent-api",
+  "repository": "https://github.com/quantwright/quantwright-plugin",
+  "license": "MIT",
+  "keywords": ["backtesting", "trading", "quant", "mcp", "research"],
+  "engines": { "claude-code": ">=2.1.328" },
+  "network": {
+    "hosts": ["quantwright.com", "hist.databento.com", "pypi.org", "files.pythonhosted.org"]
+  },
+  "mcpServers": {
+    "quantwright": {
+      "type": "http",
+      "url": "https://quantwright.com/api/mcp"
+    }
+  },
+  "lspServers": {
+    "pine": {
+      "command": "uv",
+      "args": ["run", "-q", "--no-project", "--no-config", "--no-python-downloads", "-p", "3", "--directory", "${CLAUDE_PLUGIN_ROOT}", "python", "-I", "${CLAUDE_PLUGIN_ROOT}/pine/lsp/qw_pine_lsp.py"],
+      "extensionToLanguage": { ".pine": "pine" }
+    }
+  }
+}

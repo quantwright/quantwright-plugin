@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+[build-system]
+requires = ["setuptools>=77.0.3,<85"]  # 77 is the first that reads `license = "MIT"`; the release pins one (release/build-constraints.txt)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantwright"                  # the PyPI name; the bare name "qwk" belongs to another project
+version = "0.1.2"
+description = "QuantWright kit: the qwk command, counted backtest records and the Honesty Lens for your own agent."
+readme = "README.md"
+requires-python = ">=3.11"            # tomllib in the standard library; Windows, macOS and Linux CI
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "QuantWright" }]
+classifiers = [                       # the versions release.yml tests the wheel on, no others
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+# Runtime. Permissive licences only.
+# No backtesting, vectorbt, arcticdb or nautilus_trader, ever.
+# Lower bound: the oldest version the kit's tests have passed on. Upper bound: the next major version after the one in
+# uv.lock (for a 0.x package the next minor), because nobody has tested the kit on it. To move one: test, then `uv lock`.
+dependencies = [
+  "duckdb>=2.0.1,<3",
+  "pandera>=0.36,<0.38",
+  "pandas_market_calendars>=5.7,<6",
+  "python-calamine>=0.10,<0.12",
+  "ibflex>=1.2,<2",
+  "keyring>=25.7,<26",
+  "numpy>=2.1.3,<3",
+  "pandas>=3.1.2,<4",
+  "scipy>=1.17.1,<2",
+  "pyarrow>=26.0.1,<28",
+  "exchange_calendars>=4.13.4,<5",
+  "pynacl>=1.6.2,<2",
+  "python-dateutil>=4.0,<5",
+]
+
+[project.optional-dependencies]
+data = ["databento>=0.93,<0.94", "edgartools>=6.7,<7", "polars>=2.2,<3"]
+methods = ["statsmodels>=0.15,<0.16", "hmmlearn>=0.3.3,<0.4", "scikit-learn>=1.9.1,<2", "ruptures>=1.1.10,<2"]
+dev = ["pytest>=9.1.1,<10", "cyclonedx-bom>=9.0.2,<10", "build>=1.6.1,<2"]
+
+[project.scripts]
+qwk = "quantwright.cli:main"          # the entry point
+
+[tool.setuptools.packages.find]
+include = ["quantwright*"]
+
+# Data files qwk reads at run time: the licence rows, the data contract, the verbatim CFTC 4.41 statement; statement/formats.json.
+[tool.setuptools.package-data]
+quantwright = ["DATA-CONTRACT.md", "data/*.toml", "data/*.txt", "data/*.csv", "statement/*.json", "errata.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "lens/tests", "pine/tests", "futures/tests"]

@@ -1,0 +1,297 @@
+{
+  "about": "Shared noise-tag vectors (quant review Q1 X23, N1-N4), from lib/core/noiseTags.ts noiseTags as the card path calls it (lib/core/cardExtras.ts attachCardExtras, context.noise). Checked by tests/noiseTagsVectors.test.ts.",
+  "method": {
+    "resamples": 1000,
+    "seed": 20261109,
+    "rng": "mulberry32(seed); one stream shared by all metrics; resample index = floor(rand() * n), n draws per resample, metrics in the order of `metrics`",
+    "interval": "5th and 95th percentile of the finite draws, numpy linear (type 7) quantile",
+    "minTrades": 30,
+    "noiseShare": 0.5,
+    "references": {
+      "sharpe": "zero",
+      "expectancy": "zero",
+      "profit_factor": "one",
+      "win_rate": "breakeven_win_rate"
+    },
+    "rule": "zero/one/breakeven_win_rate: tagged when lo <= reference <= hi (breakeven_win_rate = |avg loss| / (avg win + |avg loss|) of the trades themselves); scale: tagged when (hi - lo) / 2 > noiseShare * |value|; the primary measure is never tagged",
+    "text": "could be noise at n = {n} (90% range {lo} to {hi}), lo and hi to 3 significant figures; under minTrades: \"too few trades to tell\"",
+    "metricDefinitions": "lib/core/killRows.ts measureValue on per-trade returns: expectancy mean, profit_factor sum(r>0)/|sum(r<0)|, win_rate share r>0; sharpe on the card's scale: lib/indicators.ts annualisedSharpe(mean/sd (sample sd), tradesPerYear) = per-trade Sharpe x sqrt(tradesPerYear), tradesPerYear the card's fullMetrics.tradesPerYear (r107 RC2). net_return and max_drawdown are not tagged (the card gives them on the account, not the trades)",
+    "metricOrder": "sharpe, expectancy, profit_factor, win_rate, the primary left out"
+  },
+  "vectors": [
+    {
+      "name": "n29_under_floor",
+      "note": "Q1 N2: under 30 trades every secondary measure reads \"too few trades to tell\", no interval; the primary is never tagged",
+      "tradeReturns": [
+        0.5,
+        1.95,
+        -1.1,
+        -0.9,
+        -1,
+        2.05,
+        0.65,
+        -0.95,
+        2.1,
+        1.95,
+        0.55,
+        -0.85,
+        -1.1,
+        1.85,
+        2.1,
+        -0.8,
+        0.45,
+        0.5,
+        2,
+        -1.05,
+        1.8,
+        0.65,
+        0.7,
+        1.8,
+        1.9,
+        0.6,
+        -1.05,
+        -0.9,
+        0.4
+      ],
+      "tradesPerYear": 12,
+      "primaryMeasure": "expectancy",
+      "expected": [
+        {
+          "metric": "sharpe",
+          "text": "too few trades to tell",
+          "interval90": null
+        },
+        {
+          "metric": "profit_factor",
+          "text": "too few trades to tell",
+          "interval90": null
+        },
+        {
+          "metric": "win_rate",
+          "text": "too few trades to tell",
+          "interval90": null
+        }
+      ]
+    },
+    {
+      "name": "n30_at_floor",
+      "note": "Q1 N2: at 30 trades the bootstrap runs",
+      "tradeReturns": [
+        2.1,
+        0.65,
+        0.5,
+        -1.1,
+        0.65,
+        -1.1,
+        1.8,
+        0.5,
+        1.95,
+        -1.05,
+        1.85,
+        -0.9,
+        0.55,
+        0.7,
+        -1.05,
+        2.1,
+        -0.85,
+        1.95,
+        0.45,
+        -1,
+        -0.95,
+        2.05,
+        0.6,
+        1.8,
+        -0.9,
+        0.4,
+        -0.8,
+        0.45,
+        1.9,
+        2
+      ],
+      "tradesPerYear": 12,
+      "primaryMeasure": "expectancy",
+      "expected": [
+        {
+          "metric": "sharpe",
+          "text": null,
+          "interval90": {
+            "lo": 0.43860481361533693,
+            "hi": 2.678991231393386
+          }
+        },
+        {
+          "metric": "profit_factor",
+          "text": null,
+          "interval90": {
+            "lo": 1.330428673251196,
+            "hi": 5.565963175264894
+          }
+        },
+        {
+          "metric": "win_rate",
+          "text": null,
+          "interval90": {
+            "lo": 0.5333333333333333,
+            "hi": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "win55_n40_one_to_one",
+      "note": "Q1 N4: 22 wins of +1 and 18 losses of -1 (55% win rate, 1:1 payoffs, break-even 50%): win_rate is tagged",
+      "tradeReturns": [
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "tradesPerYear": 12,
+      "primaryMeasure": "net_return",
+      "expected": [
+        {
+          "metric": "sharpe",
+          "text": "could be noise at n = 40 (90% range -0.519 to 1.28)",
+          "interval90": {
+            "lo": -0.5189503472545337,
+            "hi": 1.2780193008453877
+          }
+        },
+        {
+          "metric": "expectancy",
+          "text": "could be noise at n = 40 (90% range -0.15 to 0.35)",
+          "interval90": {
+            "lo": -0.15,
+            "hi": 0.35
+          }
+        },
+        {
+          "metric": "profit_factor",
+          "text": "could be noise at n = 40 (90% range 0.739 to 2.08)",
+          "interval90": {
+            "lo": 0.7391304347826086,
+            "hi": 2.076923076923077
+          }
+        },
+        {
+          "metric": "win_rate",
+          "text": "could be noise at n = 40 (90% range 0.425 to 0.675)",
+          "interval90": {
+            "lo": 0.425,
+            "hi": 0.675
+          }
+        }
+      ]
+    },
+    {
+      "name": "strong_edge_n40",
+      "note": "Q1 N4: an expectancy whose range excludes 0 is not tagged (primary here is sharpe, so expectancy is secondary)",
+      "tradeReturns": [
+        -0.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        -0.5,
+        1.5,
+        -0.5,
+        -0.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        -0.5,
+        1.5,
+        1.5,
+        1.5,
+        -0.5,
+        1.5,
+        -0.5,
+        -0.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        -0.5,
+        1.5,
+        1.5,
+        -0.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "tradesPerYear": 12,
+      "primaryMeasure": "sharpe",
+      "expected": [
+        {
+          "metric": "expectancy",
+          "text": null,
+          "interval90": {
+            "lo": 0.75,
+            "hi": 1.2
+          }
+        },
+        {
+          "metric": "profit_factor",
+          "text": null,
+          "interval90": {
+            "lo": 5,
+            "hi": 17
+          }
+        },
+        {
+          "metric": "win_rate",
+          "text": null,
+          "interval90": {
+            "lo": 0.625,
+            "hi": 0.85
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+//@version=6
+strategy("S09 short only", overlay = true, initial_capital = 10000, commission_value = 0)
+k = ta.stoch(close, high, low, 14)
+over = k > 80
+under = k < 20
+if over
+    strategy.entry("S", strategy.short)
+if under
+    strategy.close("S")

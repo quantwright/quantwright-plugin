@@ -1,0 +1,92 @@
+{
+ "expected": {
+  "refused": "Freeze refused: the backtest has trades in fewer than 5 weeks."
+ },
+ "generator": {
+  "backtest_beta": 0.0,
+  "backtest_mean": 0.3,
+  "backtest_rate": 4.0,
+  "backtest_sd": 1.2,
+  "backtest_weeks": 4,
+  "forward_beta": 0.0,
+  "forward_gap_every": 0,
+  "forward_mean": 0.0,
+  "forward_rate": 1.0,
+  "forward_sd": 1.0,
+  "forward_weeks": 1,
+  "method": "_court_weeks: Poisson(5 rate) trades a week, t3 shape, b = beta + 0.12 N(0,1); rounded to 1e-10",
+  "n_eff": 1
+ },
+ "id": "court-ledger-refused-weeks",
+ "input": {
+  "freeze_id": "SIM-ledger-refused-weeks",
+  "n_eff": 1,
+  "since": "2029-01-01",
+  "trading_days": 20,
+  "unpriced": false,
+  "weeks": [
+   {
+    "days": 5,
+    "settle_date": "2029-01-05",
+    "week": "2029-W01",
+    "x_k": 6,
+    "x_y": -1.9530734798,
+    "z_b": -0.1529195186,
+    "z_k": 6,
+    "z_y": -1.8001539611
+   }
+  ],
+  "x_blocks": [
+   {
+    "k": 14,
+    "week": "2027-W01",
+    "y": 6.1220219482
+   },
+   {
+    "k": 26,
+    "week": "2027-W02",
+    "y": 14.3740829259
+   },
+   {
+    "k": 25,
+    "week": "2027-W03",
+    "y": 9.157879042
+   },
+   {
+    "k": 27,
+    "week": "2027-W04",
+    "y": 8.5669243635
+   }
+  ],
+  "z_blocks": [
+   {
+    "b": 0.5344267436,
+    "k": 14,
+    "week": "2027-W01",
+    "y": 5.5875952046
+   },
+   {
+    "b": -1.1030731198,
+    "k": 26,
+    "week": "2027-W02",
+    "y": 15.4771560457
+   },
+   {
+    "b": 0.4342107287,
+    "k": 25,
+    "week": "2027-W03",
+    "y": 8.7236683134
+   },
+   {
+    "b": -0.0026285947,
+    "k": 27,
+    "week": "2027-W04",
+    "y": 8.5695529583
+   }
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 42109,
+ "statistic": "court_ledger",
+ "tolerance": 1e-09
+}

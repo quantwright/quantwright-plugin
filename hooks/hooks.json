@@ -1,0 +1,165 @@
+{
+  "description": "QuantWright kit hooks (contract \u00a75). Guards, not guarantees. No hook answers allow, none reads a TradingView tool's output, none makes a network call, except the SessionStart venv hook, whose uv install fetches qwk's packages from PyPI once.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" venv",
+            "timeout": 600,
+            "statusMessage": "QuantWright: checking its Python environment (the first time, setting it up takes about 20 s)"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h8",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h3-fork",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.+__(describe_data|create_study|run_backtest|get_result|run_held_out_test|compare_trades|delete_study|freeze_strategy|list_freezes|withdraw_freeze|analyze_run|get_job|share_result|get_series)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; uv run -q --no-project --no-config --no-python-downloads -p 3 --directory \"${CLAUDE_PLUGIN_ROOT}\" python -S -E \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h2",
+            "timeout": 30,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; uv run -q --no-project --no-config --no-python-downloads -p 3 --directory \"${CLAUDE_PLUGIN_ROOT}\" python -S -E \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_gate.py\" h1-pre+h12",
+            "timeout": 30,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Write|Edit|MultiEdit|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h3-pre",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Read|Grep|Glob|NotebookRead)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" inbox",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" inbox+learn-reveal+run-note+search-cap",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; uv run -q --no-project --no-config --no-python-downloads -p 3 --directory \"${CLAUDE_PLUGIN_ROOT}\" python -S -E \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_gate.py\" h1-post+h3-post+h9",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.+__(describe_data|create_study|run_backtest|get_result|run_held_out_test|compare_trades|delete_study|freeze_strategy|list_freezes|withdraw_freeze|analyze_run|get_job|share_result|get_series)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h6",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "^(Write|Edit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h10",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" artifact-check",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "^ExitPlanMode$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h13",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; uv run -q --no-project --no-config --no-python-downloads -p 3 --directory \"${CLAUDE_PLUGIN_ROOT}\" python -S -E \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_gate.py\" h1-post",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PLUGIN_ROOT}\"; python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/qw_launch.py\" h13b+run-turn",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

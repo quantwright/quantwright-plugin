@@ -1,0 +1,8 @@
+//@version=6
+strategy("S04 detalization", overlay = true, use_bar_magnifier = true, calc_on_every_tick = false, slippage = 2, margin_long = 100, margin_short = 100)
+up = close > ta.highest(high, 20)[1]
+dn = close < ta.lowest(low, 20)[1]
+if up
+    strategy.entry("L", strategy.long)
+if dn
+    strategy.entry("S", strategy.short)

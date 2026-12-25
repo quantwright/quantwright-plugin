@@ -1,0 +1,9 @@
+{
+ "schema": "qw-skill-record/1",
+ "skill": "prop-rules-sim",
+ "skill_sha256": "cd7f5e71b4ac74873533e76e605e7ba401e79f19762442d06f93b234ef485d6d",
+ "cases_sha256": "d7bbb6dd3232060b68b6bb18b79cc8f119e08a8a44641fc6f798c6d17a6cda5a",
+ "recorded_on": "2026-12-23",
+ "lift": "untested",
+ "result": null
+}

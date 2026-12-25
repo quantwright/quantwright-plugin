@@ -1,0 +1,5581 @@
+{
+ "expected": {
+  "frozen": {
+   "B_bt": 120,
+   "E_N": 1.1925940015764822,
+   "N0": 229,
+   "N1": 303,
+   "N_cap": 1008.8399999999999,
+   "beta_bt": -0.008915853192006662,
+   "c": 0.3615758894939003,
+   "c_z": 0.37049174268590696,
+   "day_one": null,
+   "m_bt": 0.39409621780291426,
+   "n_bt": 1201,
+   "n_eff": 5,
+   "q_bt": 10.808492922564529,
+   "r_bt": 2.0016666666666665,
+   "rho_x": 4.75219569940959,
+   "rho_z": 4.79088073481005,
+   "s2_bt": 0.8930332083423441,
+   "s2z_bt": 0.9187708335426686
+  },
+  "lines": [
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 223 more trades (about 23 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 212 more trades (about 22 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 203 more trades (about 21 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 193 more trades (about 20 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 184 more trades (about 19 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 177 more trades (about 18 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 160 more trades (about 16 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 149 more trades (about 15 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 141 more trades (about 15 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 131 more trades (about 14 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 123 more trades (about 13 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 114 more trades (about 12 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 102 more trades (about 11 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 92 more trades (about 10 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 85 more trades (about 9 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 77 more trades (about 8 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 65 more trades (about 7 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 55 more trades (about 6 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 47 more trades (about 5 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 40 more trades (about 4 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 31 more trades (about 4 weeks).",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Looks like luck.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim.",
+   "Holding up so far, smaller than its claim."
+  ],
+  "rows": [
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 6,
+    "n_more": 223,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "qualifier": false,
+    "row_hash": "45a6765d9cfd125d2f25b2150a607dd2b23429fcb032b686a19633b4b47f9365",
+    "settle_date": "2029-01-05",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 17,
+    "n_more": 212,
+    "prev_hash": "45a6765d9cfd125d2f25b2150a607dd2b23429fcb032b686a19633b4b47f9365",
+    "qualifier": false,
+    "row_hash": "f7a6694a7845c3385c5feab11a5200f4b79468cff7b692b7bc6a73c87954e9a8",
+    "settle_date": "2029-01-12",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 26,
+    "n_more": 203,
+    "prev_hash": "f7a6694a7845c3385c5feab11a5200f4b79468cff7b692b7bc6a73c87954e9a8",
+    "qualifier": false,
+    "row_hash": "d65e2a3b987714a0fe6e603e9752680f993e12b10b1b35d202b9cdb640179433",
+    "settle_date": "2029-01-19",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 36,
+    "n_more": 193,
+    "prev_hash": "d65e2a3b987714a0fe6e603e9752680f993e12b10b1b35d202b9cdb640179433",
+    "qualifier": false,
+    "row_hash": "92a39046dfd23f83bdf31a0ffc77510a1bc6537477677855d9cd5b5dc734e280",
+    "settle_date": "2029-01-26",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 45,
+    "n_more": 184,
+    "prev_hash": "92a39046dfd23f83bdf31a0ffc77510a1bc6537477677855d9cd5b5dc734e280",
+    "qualifier": false,
+    "row_hash": "08859410221de7a9fe3e9ecf75ca4a1e393c39f3e226baaa56cdce819a977954",
+    "settle_date": "2029-02-02",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 52,
+    "n_more": 177,
+    "prev_hash": "08859410221de7a9fe3e9ecf75ca4a1e393c39f3e226baaa56cdce819a977954",
+    "qualifier": false,
+    "row_hash": "f5187fde3a4c5f44420be8e4ad6721f3aae56fff0479693b02750d28c36d6f7d",
+    "settle_date": "2029-02-09",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 69,
+    "n_more": 160,
+    "prev_hash": "f5187fde3a4c5f44420be8e4ad6721f3aae56fff0479693b02750d28c36d6f7d",
+    "qualifier": false,
+    "row_hash": "4c69fa2a6a44ab9c30d53883b4cc6dc50c1cdf054354cf91cd7f37a669a4147c",
+    "settle_date": "2029-02-16",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 80,
+    "n_more": 149,
+    "prev_hash": "4c69fa2a6a44ab9c30d53883b4cc6dc50c1cdf054354cf91cd7f37a669a4147c",
+    "qualifier": false,
+    "row_hash": "01902cb635be4d20173435adbf1ff509d215667fe48390fa457021a6a9144198",
+    "settle_date": "2029-02-23",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 88,
+    "n_more": 141,
+    "prev_hash": "01902cb635be4d20173435adbf1ff509d215667fe48390fa457021a6a9144198",
+    "qualifier": false,
+    "row_hash": "0d5cb9771e8bb243332cb755dbe7f8f2158f7cc62cc7f460297ad99e375deb36",
+    "settle_date": "2029-03-02",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 98,
+    "n_more": 131,
+    "prev_hash": "0d5cb9771e8bb243332cb755dbe7f8f2158f7cc62cc7f460297ad99e375deb36",
+    "qualifier": false,
+    "row_hash": "68b167b0212ded6b593c15e219f5170547300c6af2c9eb3765d9dc91663e888e",
+    "settle_date": "2029-03-09",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 106,
+    "n_more": 123,
+    "prev_hash": "68b167b0212ded6b593c15e219f5170547300c6af2c9eb3765d9dc91663e888e",
+    "qualifier": false,
+    "row_hash": "b351c9501643541ffad1c148fa46258892ce208c85ec852df142c55d0b9cdc50",
+    "settle_date": "2029-03-16",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 115,
+    "n_more": 114,
+    "prev_hash": "b351c9501643541ffad1c148fa46258892ce208c85ec852df142c55d0b9cdc50",
+    "qualifier": false,
+    "row_hash": "a46ea14a21fa0033d07241fc2ee04818605428422c9fb352477ff307bd5695e4",
+    "settle_date": "2029-03-23",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 127,
+    "n_more": 102,
+    "prev_hash": "a46ea14a21fa0033d07241fc2ee04818605428422c9fb352477ff307bd5695e4",
+    "qualifier": false,
+    "row_hash": "9e0a53eaf507612a5d9f5dd4627fa44cab0dbb83bed14bb8d8a92c8965679b1a",
+    "settle_date": "2029-03-30",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 137,
+    "n_more": 92,
+    "prev_hash": "9e0a53eaf507612a5d9f5dd4627fa44cab0dbb83bed14bb8d8a92c8965679b1a",
+    "qualifier": false,
+    "row_hash": "7db87b8eab6712ea170c85cc1bd01801b3facf05d7515ec0d619e3e82fe425b9",
+    "settle_date": "2029-04-06",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 144,
+    "n_more": 85,
+    "prev_hash": "7db87b8eab6712ea170c85cc1bd01801b3facf05d7515ec0d619e3e82fe425b9",
+    "qualifier": false,
+    "row_hash": "63cd855d2e47dea42e033974e2977e7b4d993d7d163f7947aa373dc7fc2f665b",
+    "settle_date": "2029-04-13",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 152,
+    "n_more": 77,
+    "prev_hash": "63cd855d2e47dea42e033974e2977e7b4d993d7d163f7947aa373dc7fc2f665b",
+    "qualifier": false,
+    "row_hash": "2d7b49a10f26035d1b6163f4bd659908e020c81c952fa9d3563047090cf79ecc",
+    "settle_date": "2029-04-20",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 164,
+    "n_more": 65,
+    "prev_hash": "2d7b49a10f26035d1b6163f4bd659908e020c81c952fa9d3563047090cf79ecc",
+    "qualifier": false,
+    "row_hash": "fff56297ebd76f60c39e6703a3c7b21f1626fa0ba6e3ca69c5db5003c00cd846",
+    "settle_date": "2029-04-27",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 174,
+    "n_more": 55,
+    "prev_hash": "fff56297ebd76f60c39e6703a3c7b21f1626fa0ba6e3ca69c5db5003c00cd846",
+    "qualifier": false,
+    "row_hash": "049dcf7159c9c51c73b1537a2df3a2462968e7ca7a12afd773d7e1143a277857",
+    "settle_date": "2029-05-04",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 182,
+    "n_more": 47,
+    "prev_hash": "049dcf7159c9c51c73b1537a2df3a2462968e7ca7a12afd773d7e1143a277857",
+    "qualifier": false,
+    "row_hash": "2564d31378c6f3f7dbc6fac1b4b041044b965fdcd2b461220660854e6e7bbe9e",
+    "settle_date": "2029-05-11",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 189,
+    "n_more": 40,
+    "prev_hash": "2564d31378c6f3f7dbc6fac1b4b041044b965fdcd2b461220660854e6e7bbe9e",
+    "qualifier": false,
+    "row_hash": "4739a5ee520aff918b09520385ff8e872b37a11fb609e3771c28c1a25c0d2a1a",
+    "settle_date": "2029-05-18",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 198,
+    "n_more": 31,
+    "prev_hash": "4739a5ee520aff918b09520385ff8e872b37a11fb609e3771c28c1a25c0d2a1a",
+    "qualifier": false,
+    "row_hash": "f3cb62316963b472f125cfeee32e0548a1641c527960f1b7da91cbbace714861",
+    "settle_date": "2029-05-25",
+    "state": "too_early"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 209,
+    "n_more": null,
+    "prev_hash": "f3cb62316963b472f125cfeee32e0548a1641c527960f1b7da91cbbace714861",
+    "qualifier": false,
+    "row_hash": "48e6afbe7da1fb12bb99b3dc83ca1d058a7062752b05c509cbeaedd461157455",
+    "settle_date": "2029-06-01",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 219,
+    "n_more": null,
+    "prev_hash": "48e6afbe7da1fb12bb99b3dc83ca1d058a7062752b05c509cbeaedd461157455",
+    "qualifier": false,
+    "row_hash": "20fb5a0d4f1983331e463558484e615f43cb53f26ebcc2a087388554dcb36ae2",
+    "settle_date": "2029-06-08",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 225,
+    "n_more": null,
+    "prev_hash": "20fb5a0d4f1983331e463558484e615f43cb53f26ebcc2a087388554dcb36ae2",
+    "qualifier": false,
+    "row_hash": "be5a82e8248716d76d6d571760c83362ae4582cd28ad6b53570426437e96ed8d",
+    "settle_date": "2029-06-15",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 234,
+    "n_more": null,
+    "prev_hash": "be5a82e8248716d76d6d571760c83362ae4582cd28ad6b53570426437e96ed8d",
+    "qualifier": false,
+    "row_hash": "21f73a0111b95baf4558f603d88430e84c9a09f9d9bf12852d9f52555a144216",
+    "settle_date": "2029-06-22",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 240,
+    "n_more": null,
+    "prev_hash": "21f73a0111b95baf4558f603d88430e84c9a09f9d9bf12852d9f52555a144216",
+    "qualifier": false,
+    "row_hash": "cff84fb71942b513cec34243d98a7e6000bc0ed6fbd589aeef10cfd52352f9c8",
+    "settle_date": "2029-06-29",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 251,
+    "n_more": null,
+    "prev_hash": "cff84fb71942b513cec34243d98a7e6000bc0ed6fbd589aeef10cfd52352f9c8",
+    "qualifier": false,
+    "row_hash": "0eca1f63194eff9c7f586828b24012a1ae65f7e08b55b79a0a4c27250ab3e12e",
+    "settle_date": "2029-07-06",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 260,
+    "n_more": null,
+    "prev_hash": "0eca1f63194eff9c7f586828b24012a1ae65f7e08b55b79a0a4c27250ab3e12e",
+    "qualifier": false,
+    "row_hash": "d832111a09a414195bbe94207126613c211b666be8f78dcf7845075dd7ac9aab",
+    "settle_date": "2029-07-13",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 270,
+    "n_more": null,
+    "prev_hash": "d832111a09a414195bbe94207126613c211b666be8f78dcf7845075dd7ac9aab",
+    "qualifier": false,
+    "row_hash": "120dbb5ad8b0d9d9d63c4fbd446a2c2c2d7e5d701d1323bfc92c7e8ef2174272",
+    "settle_date": "2029-07-20",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 285,
+    "n_more": null,
+    "prev_hash": "120dbb5ad8b0d9d9d63c4fbd446a2c2c2d7e5d701d1323bfc92c7e8ef2174272",
+    "qualifier": false,
+    "row_hash": "ae0635e8053ddbb9093691f83a8c49dfe2feb4bd9beb43123efb69449e1bdb20",
+    "settle_date": "2029-07-27",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 291,
+    "n_more": null,
+    "prev_hash": "ae0635e8053ddbb9093691f83a8c49dfe2feb4bd9beb43123efb69449e1bdb20",
+    "qualifier": false,
+    "row_hash": "ba50bc509030272629646c9a482d44d140b43da8e806c8a88f6d263f8fad3caf",
+    "settle_date": "2029-08-03",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 301,
+    "n_more": null,
+    "prev_hash": "ba50bc509030272629646c9a482d44d140b43da8e806c8a88f6d263f8fad3caf",
+    "qualifier": false,
+    "row_hash": "f809f861a8204249f1d3314b2d4075bab0aa3752f7792e14dfabef8c4618cfa6",
+    "settle_date": "2029-08-10",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 316,
+    "n_more": null,
+    "prev_hash": "f809f861a8204249f1d3314b2d4075bab0aa3752f7792e14dfabef8c4618cfa6",
+    "qualifier": false,
+    "row_hash": "defcea26111c37aaf20272639f4fa506cea4285b426a8d34e92f67f03eed143c",
+    "settle_date": "2029-08-17",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 322,
+    "n_more": null,
+    "prev_hash": "defcea26111c37aaf20272639f4fa506cea4285b426a8d34e92f67f03eed143c",
+    "qualifier": false,
+    "row_hash": "05d2de1f61c56c5154b340253706c72539867fedc165ccbc42d6f4816edb321f",
+    "settle_date": "2029-08-24",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 335,
+    "n_more": null,
+    "prev_hash": "05d2de1f61c56c5154b340253706c72539867fedc165ccbc42d6f4816edb321f",
+    "qualifier": false,
+    "row_hash": "a5c7ae6767005fc772fc53782df7c5ced418551fcf6fe6237a74ed6a1fa4245a",
+    "settle_date": "2029-08-31",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 346,
+    "n_more": null,
+    "prev_hash": "a5c7ae6767005fc772fc53782df7c5ced418551fcf6fe6237a74ed6a1fa4245a",
+    "qualifier": false,
+    "row_hash": "525382ee4de3723ff7888c1eb34ab985acaf27ad5d7b95609b80ef04b8a9e290",
+    "settle_date": "2029-09-07",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 362,
+    "n_more": null,
+    "prev_hash": "525382ee4de3723ff7888c1eb34ab985acaf27ad5d7b95609b80ef04b8a9e290",
+    "qualifier": false,
+    "row_hash": "7120ddfd8bb828fae58a92f31f98abed197c3fd48044fbd04e14e751d8ffa696",
+    "settle_date": "2029-09-14",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 375,
+    "n_more": null,
+    "prev_hash": "7120ddfd8bb828fae58a92f31f98abed197c3fd48044fbd04e14e751d8ffa696",
+    "qualifier": false,
+    "row_hash": "8ebacef50ddbec0cbac26603a3bb5de687d864cb6b92830e98002fd90ffe5f58",
+    "settle_date": "2029-09-21",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 384,
+    "n_more": null,
+    "prev_hash": "8ebacef50ddbec0cbac26603a3bb5de687d864cb6b92830e98002fd90ffe5f58",
+    "qualifier": false,
+    "row_hash": "d66505fb9b4baa6a4dbed54e0398a556ae5aa7856344687f784a39daad9ea37f",
+    "settle_date": "2029-09-28",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 401,
+    "n_more": null,
+    "prev_hash": "d66505fb9b4baa6a4dbed54e0398a556ae5aa7856344687f784a39daad9ea37f",
+    "qualifier": false,
+    "row_hash": "250b3c9bad8cd377ba6d4754565a32b8f7323eae7be42abdeccb618b2db287d0",
+    "settle_date": "2029-10-05",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 408,
+    "n_more": null,
+    "prev_hash": "250b3c9bad8cd377ba6d4754565a32b8f7323eae7be42abdeccb618b2db287d0",
+    "qualifier": false,
+    "row_hash": "ca9ed1a4a394ca28572a359341e8eb95004991b5c5ffe2b92b3173a4c3d7f4f9",
+    "settle_date": "2029-10-12",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 423,
+    "n_more": null,
+    "prev_hash": "ca9ed1a4a394ca28572a359341e8eb95004991b5c5ffe2b92b3173a4c3d7f4f9",
+    "qualifier": false,
+    "row_hash": "fbb9cea4f9389b0fa59931e7ee842cfa3b18d3d74b0e6b2095f83ca77f417a51",
+    "settle_date": "2029-10-19",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 431,
+    "n_more": null,
+    "prev_hash": "fbb9cea4f9389b0fa59931e7ee842cfa3b18d3d74b0e6b2095f83ca77f417a51",
+    "qualifier": false,
+    "row_hash": "ceb4dbe8e16fb8a14e9115cda68d661e061e195b0f499f9165e6b45c4d0eb4f5",
+    "settle_date": "2029-10-26",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 448,
+    "n_more": null,
+    "prev_hash": "ceb4dbe8e16fb8a14e9115cda68d661e061e195b0f499f9165e6b45c4d0eb4f5",
+    "qualifier": false,
+    "row_hash": "ca38f1ff23d420445cc4f8635fd4a7c3e08cfd10299a075411832db188b57bf8",
+    "settle_date": "2029-11-02",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 458,
+    "n_more": null,
+    "prev_hash": "ca38f1ff23d420445cc4f8635fd4a7c3e08cfd10299a075411832db188b57bf8",
+    "qualifier": false,
+    "row_hash": "d88fcf47cf4dad36c4287594f5dbba43ae2f87f2670fa015bd425df3e5ad4209",
+    "settle_date": "2029-11-09",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 470,
+    "n_more": null,
+    "prev_hash": "d88fcf47cf4dad36c4287594f5dbba43ae2f87f2670fa015bd425df3e5ad4209",
+    "qualifier": false,
+    "row_hash": "3981bf47a17cc9bcb65eb526ab0657f8136d7611f1f75cd7852e68367f2b6718",
+    "settle_date": "2029-11-16",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 485,
+    "n_more": null,
+    "prev_hash": "3981bf47a17cc9bcb65eb526ab0657f8136d7611f1f75cd7852e68367f2b6718",
+    "qualifier": false,
+    "row_hash": "fb77fd655b82e9ba165718906bbabb573714b2d7b2370056d573514b4eb308bd",
+    "settle_date": "2029-11-23",
+    "state": "looks_like_luck"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 493,
+    "n_more": null,
+    "prev_hash": "fb77fd655b82e9ba165718906bbabb573714b2d7b2370056d573514b4eb308bd",
+    "qualifier": true,
+    "row_hash": "18998fdc8812e8c5334f9d646b46f48c3f7bd3108a7ac536ca026fb9cb863911",
+    "settle_date": "2029-11-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 506,
+    "n_more": null,
+    "prev_hash": "18998fdc8812e8c5334f9d646b46f48c3f7bd3108a7ac536ca026fb9cb863911",
+    "qualifier": true,
+    "row_hash": "07d27b6e21fcca29f446af1fc9437d941e2372f0d388db4a9966e2264a8a9c3c",
+    "settle_date": "2029-12-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 514,
+    "n_more": null,
+    "prev_hash": "07d27b6e21fcca29f446af1fc9437d941e2372f0d388db4a9966e2264a8a9c3c",
+    "qualifier": true,
+    "row_hash": "3d6a0443e0bbef4064a32ad8c7a90d5a6fdcafcea40dd5f9334d3614d2a49b72",
+    "settle_date": "2029-12-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 524,
+    "n_more": null,
+    "prev_hash": "3d6a0443e0bbef4064a32ad8c7a90d5a6fdcafcea40dd5f9334d3614d2a49b72",
+    "qualifier": true,
+    "row_hash": "09e0e13933f4ab559646e2970c424f239ba15f517a1bc8b692a1c190e2712d19",
+    "settle_date": "2029-12-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 534,
+    "n_more": null,
+    "prev_hash": "09e0e13933f4ab559646e2970c424f239ba15f517a1bc8b692a1c190e2712d19",
+    "qualifier": true,
+    "row_hash": "8dd7b823eba5a35ea1dc5cd8fd832b7130c219cd2876c48f4da6d876bd72cac5",
+    "settle_date": "2029-12-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 542,
+    "n_more": null,
+    "prev_hash": "8dd7b823eba5a35ea1dc5cd8fd832b7130c219cd2876c48f4da6d876bd72cac5",
+    "qualifier": true,
+    "row_hash": "3b86901074779a539fd97cfbb8269fe508c9a90cee96fbce6fc3d5d9332774c4",
+    "settle_date": "2030-01-04",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 555,
+    "n_more": null,
+    "prev_hash": "3b86901074779a539fd97cfbb8269fe508c9a90cee96fbce6fc3d5d9332774c4",
+    "qualifier": true,
+    "row_hash": "c2665062501cc64bcd690c0d688822b73592a965bc504a1db3cdfb73bd4c954a",
+    "settle_date": "2030-01-11",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 568,
+    "n_more": null,
+    "prev_hash": "c2665062501cc64bcd690c0d688822b73592a965bc504a1db3cdfb73bd4c954a",
+    "qualifier": true,
+    "row_hash": "9feab14e2e4541134236fe24c2b7e5da224c34fd026655656c7a9fee3c05b217",
+    "settle_date": "2030-01-18",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 579,
+    "n_more": null,
+    "prev_hash": "9feab14e2e4541134236fe24c2b7e5da224c34fd026655656c7a9fee3c05b217",
+    "qualifier": true,
+    "row_hash": "12c5ed8019f2b608189ac2d7ab808a6e733c40e6cf91f0e5ec1ac42339a738e2",
+    "settle_date": "2030-01-25",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 588,
+    "n_more": null,
+    "prev_hash": "12c5ed8019f2b608189ac2d7ab808a6e733c40e6cf91f0e5ec1ac42339a738e2",
+    "qualifier": true,
+    "row_hash": "3b0c9b7f16f676f21cb5ad44953e485951262512ad1f5459ecb2b36546b01158",
+    "settle_date": "2030-02-01",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 598,
+    "n_more": null,
+    "prev_hash": "3b0c9b7f16f676f21cb5ad44953e485951262512ad1f5459ecb2b36546b01158",
+    "qualifier": true,
+    "row_hash": "d9d5ff64b70f4341206e17df8da187ecf3d090888f07488f9be9c6823ed7b876",
+    "settle_date": "2030-02-08",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 607,
+    "n_more": null,
+    "prev_hash": "d9d5ff64b70f4341206e17df8da187ecf3d090888f07488f9be9c6823ed7b876",
+    "qualifier": true,
+    "row_hash": "fcad647f72dcc890587b61d0f5294f99c6669340a48b4f093ae3296f3c359a9f",
+    "settle_date": "2030-02-15",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 615,
+    "n_more": null,
+    "prev_hash": "fcad647f72dcc890587b61d0f5294f99c6669340a48b4f093ae3296f3c359a9f",
+    "qualifier": true,
+    "row_hash": "86d3c10d54e825a2ae3f48f309c78d936fb33f9bb650c5b6e81aca940420d2ad",
+    "settle_date": "2030-02-22",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 627,
+    "n_more": null,
+    "prev_hash": "86d3c10d54e825a2ae3f48f309c78d936fb33f9bb650c5b6e81aca940420d2ad",
+    "qualifier": true,
+    "row_hash": "b63bcba47d1a9fb5e92e5dda341778a9a67bb8610dfe94b5685a9f48257dec67",
+    "settle_date": "2030-03-01",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 640,
+    "n_more": null,
+    "prev_hash": "b63bcba47d1a9fb5e92e5dda341778a9a67bb8610dfe94b5685a9f48257dec67",
+    "qualifier": true,
+    "row_hash": "741e122681a9af6080520c0cc8cd0fa4eb4353013e8a39a48f58ad0000115c89",
+    "settle_date": "2030-03-08",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 648,
+    "n_more": null,
+    "prev_hash": "741e122681a9af6080520c0cc8cd0fa4eb4353013e8a39a48f58ad0000115c89",
+    "qualifier": true,
+    "row_hash": "4262ae2feab2548808f9c0d221d0adfd40d282d9cf6940a28f71a2999f103a43",
+    "settle_date": "2030-03-15",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 656,
+    "n_more": null,
+    "prev_hash": "4262ae2feab2548808f9c0d221d0adfd40d282d9cf6940a28f71a2999f103a43",
+    "qualifier": true,
+    "row_hash": "c2bcb80644bbbc9a37641bd7a55ad6092f4ada841363403515b3d63a784718f0",
+    "settle_date": "2030-03-22",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 665,
+    "n_more": null,
+    "prev_hash": "c2bcb80644bbbc9a37641bd7a55ad6092f4ada841363403515b3d63a784718f0",
+    "qualifier": true,
+    "row_hash": "0e4f7475ae859d922420adbfdd4d72fc59a34cb1e717d2764e73b86d0728814c",
+    "settle_date": "2030-03-29",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 675,
+    "n_more": null,
+    "prev_hash": "0e4f7475ae859d922420adbfdd4d72fc59a34cb1e717d2764e73b86d0728814c",
+    "qualifier": true,
+    "row_hash": "15b627c0b3c019b8669caede55881013c81916d1832018b9d1709f73b085dc17",
+    "settle_date": "2030-04-05",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 679,
+    "n_more": null,
+    "prev_hash": "15b627c0b3c019b8669caede55881013c81916d1832018b9d1709f73b085dc17",
+    "qualifier": true,
+    "row_hash": "16bc34e11e93041eda17cd4d0b78bec0602a508399155d7465d8260a45edddf3",
+    "settle_date": "2030-04-12",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 689,
+    "n_more": null,
+    "prev_hash": "16bc34e11e93041eda17cd4d0b78bec0602a508399155d7465d8260a45edddf3",
+    "qualifier": true,
+    "row_hash": "478877c0369d6eb2fea2c1dad67c06b68d236045e4edb026d3b64d33ce0c73c4",
+    "settle_date": "2030-04-19",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 697,
+    "n_more": null,
+    "prev_hash": "478877c0369d6eb2fea2c1dad67c06b68d236045e4edb026d3b64d33ce0c73c4",
+    "qualifier": true,
+    "row_hash": "77178adda57dd386a0df4c15e2d510b27150087054ade08b9f68ffdf70327f50",
+    "settle_date": "2030-04-26",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 711,
+    "n_more": null,
+    "prev_hash": "77178adda57dd386a0df4c15e2d510b27150087054ade08b9f68ffdf70327f50",
+    "qualifier": true,
+    "row_hash": "16389c0700b4795d5a539b2c3b3ab18f5fca2c332282252090adf13cbf4303c6",
+    "settle_date": "2030-05-03",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 723,
+    "n_more": null,
+    "prev_hash": "16389c0700b4795d5a539b2c3b3ab18f5fca2c332282252090adf13cbf4303c6",
+    "qualifier": true,
+    "row_hash": "abcc9a83c9402dfd4be6107ffc175c1cfcb7908c0403865cc1a8fbb2d886f5fb",
+    "settle_date": "2030-05-10",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 734,
+    "n_more": null,
+    "prev_hash": "abcc9a83c9402dfd4be6107ffc175c1cfcb7908c0403865cc1a8fbb2d886f5fb",
+    "qualifier": true,
+    "row_hash": "a0c05cfe929660f25a6921a70b28a8a4d1b0ed2630bcf44fcfaa5df72e5f6037",
+    "settle_date": "2030-05-17",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 742,
+    "n_more": null,
+    "prev_hash": "a0c05cfe929660f25a6921a70b28a8a4d1b0ed2630bcf44fcfaa5df72e5f6037",
+    "qualifier": true,
+    "row_hash": "b8c1c20bc2025e92d135c0a3981887bb08e3327b4f1d88fa840e9decbdd1311d",
+    "settle_date": "2030-05-24",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 752,
+    "n_more": null,
+    "prev_hash": "b8c1c20bc2025e92d135c0a3981887bb08e3327b4f1d88fa840e9decbdd1311d",
+    "qualifier": true,
+    "row_hash": "52d82c2b71e5c9ba8ff945c069407dc10c94dd8425577ba66f47aac8e188fb15",
+    "settle_date": "2030-05-31",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 766,
+    "n_more": null,
+    "prev_hash": "52d82c2b71e5c9ba8ff945c069407dc10c94dd8425577ba66f47aac8e188fb15",
+    "qualifier": true,
+    "row_hash": "4b3406d89ce1be565c1d8a62c0ef69aaf2f2bd72dccf07d4d023ab55ce223739",
+    "settle_date": "2030-06-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 773,
+    "n_more": null,
+    "prev_hash": "4b3406d89ce1be565c1d8a62c0ef69aaf2f2bd72dccf07d4d023ab55ce223739",
+    "qualifier": true,
+    "row_hash": "a48a8e34d57289abfd9f711c32d6b332ba746034b60d3af8e4b162ca96717963",
+    "settle_date": "2030-06-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 789,
+    "n_more": null,
+    "prev_hash": "a48a8e34d57289abfd9f711c32d6b332ba746034b60d3af8e4b162ca96717963",
+    "qualifier": true,
+    "row_hash": "c2f6e71e755696e831ed62a9f3450d077281398d0f07ed64521a54c97c567d93",
+    "settle_date": "2030-06-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 801,
+    "n_more": null,
+    "prev_hash": "c2f6e71e755696e831ed62a9f3450d077281398d0f07ed64521a54c97c567d93",
+    "qualifier": true,
+    "row_hash": "7271a2aa391d0500a95b23ba9405ef0531b6168eadc35a33128d8a234c0a2e15",
+    "settle_date": "2030-06-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 808,
+    "n_more": null,
+    "prev_hash": "7271a2aa391d0500a95b23ba9405ef0531b6168eadc35a33128d8a234c0a2e15",
+    "qualifier": true,
+    "row_hash": "c6741daa885cb41dcff045008209856d02eda19935b50884f497b669823f14a9",
+    "settle_date": "2030-07-05",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 819,
+    "n_more": null,
+    "prev_hash": "c6741daa885cb41dcff045008209856d02eda19935b50884f497b669823f14a9",
+    "qualifier": true,
+    "row_hash": "1af565617703d679e179eb118919a317912d5bd359f94e07060aa95d9e61c9de",
+    "settle_date": "2030-07-12",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 827,
+    "n_more": null,
+    "prev_hash": "1af565617703d679e179eb118919a317912d5bd359f94e07060aa95d9e61c9de",
+    "qualifier": true,
+    "row_hash": "cafca9eaff54cb96d1df8f68a15d94fd47b108742e2a55ea615a221b9042cf8c",
+    "settle_date": "2030-07-19",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 837,
+    "n_more": null,
+    "prev_hash": "cafca9eaff54cb96d1df8f68a15d94fd47b108742e2a55ea615a221b9042cf8c",
+    "qualifier": true,
+    "row_hash": "b26d6d929b3ff932ae65ddb164864d545bbc84c6e713af3c78204eb44bcb7514",
+    "settle_date": "2030-07-26",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 845,
+    "n_more": null,
+    "prev_hash": "b26d6d929b3ff932ae65ddb164864d545bbc84c6e713af3c78204eb44bcb7514",
+    "qualifier": true,
+    "row_hash": "2435a1a4d97e58b0d7d8f2c332ad1522b17da81facedf2d9921bf645ced15afb",
+    "settle_date": "2030-08-02",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 854,
+    "n_more": null,
+    "prev_hash": "2435a1a4d97e58b0d7d8f2c332ad1522b17da81facedf2d9921bf645ced15afb",
+    "qualifier": true,
+    "row_hash": "1644126f4de1135d33c0781936c45e44d1b0d3cc19df601044f40a12c72c7f2a",
+    "settle_date": "2030-08-09",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 866,
+    "n_more": null,
+    "prev_hash": "1644126f4de1135d33c0781936c45e44d1b0d3cc19df601044f40a12c72c7f2a",
+    "qualifier": true,
+    "row_hash": "d3e67de2f1b8c15eef2d919279ba083b5ab1ea75296bdd228fde9af7322285b5",
+    "settle_date": "2030-08-16",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 878,
+    "n_more": null,
+    "prev_hash": "d3e67de2f1b8c15eef2d919279ba083b5ab1ea75296bdd228fde9af7322285b5",
+    "qualifier": true,
+    "row_hash": "e313b540da0ce38a3d7f4aad15b5a661eb4999f4baecb103a994b9ec2a1cb66b",
+    "settle_date": "2030-08-23",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 893,
+    "n_more": null,
+    "prev_hash": "e313b540da0ce38a3d7f4aad15b5a661eb4999f4baecb103a994b9ec2a1cb66b",
+    "qualifier": true,
+    "row_hash": "58c2060980eec60d2b481b3de8749237aebcc8ab63c42d0f338a21ba4c08c2a7",
+    "settle_date": "2030-08-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 906,
+    "n_more": null,
+    "prev_hash": "58c2060980eec60d2b481b3de8749237aebcc8ab63c42d0f338a21ba4c08c2a7",
+    "qualifier": true,
+    "row_hash": "7b608253d8c5c62102e07809a271a381e244c393af820369bee61844e6ad5c65",
+    "settle_date": "2030-09-06",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 917,
+    "n_more": null,
+    "prev_hash": "7b608253d8c5c62102e07809a271a381e244c393af820369bee61844e6ad5c65",
+    "qualifier": true,
+    "row_hash": "e63aadf744f2bd648955f92cb6cf2c9cb92da02af47229231a9b6079c1ba43ec",
+    "settle_date": "2030-09-13",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 933,
+    "n_more": null,
+    "prev_hash": "e63aadf744f2bd648955f92cb6cf2c9cb92da02af47229231a9b6079c1ba43ec",
+    "qualifier": true,
+    "row_hash": "28757eff9c93a732a8d2b3a05ba69628e384bcd3c3b94f2a5ac991f6866318c0",
+    "settle_date": "2030-09-20",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 942,
+    "n_more": null,
+    "prev_hash": "28757eff9c93a732a8d2b3a05ba69628e384bcd3c3b94f2a5ac991f6866318c0",
+    "qualifier": true,
+    "row_hash": "89b155cf08c96f8c1a1259b8a0b79e8ceeb0692fcaca8f9c4bc6c467829c5bb1",
+    "settle_date": "2030-09-27",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 949,
+    "n_more": null,
+    "prev_hash": "89b155cf08c96f8c1a1259b8a0b79e8ceeb0692fcaca8f9c4bc6c467829c5bb1",
+    "qualifier": true,
+    "row_hash": "934ff04a0c3ceb010385d3c5ca21f8933b7fd900e6877386b008da7bebeef38a",
+    "settle_date": "2030-10-04",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 962,
+    "n_more": null,
+    "prev_hash": "934ff04a0c3ceb010385d3c5ca21f8933b7fd900e6877386b008da7bebeef38a",
+    "qualifier": true,
+    "row_hash": "8978f73f5c521c5d498667bcdba52a3032891773abd6763e51465f491d6cd2f3",
+    "settle_date": "2030-10-11",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 969,
+    "n_more": null,
+    "prev_hash": "8978f73f5c521c5d498667bcdba52a3032891773abd6763e51465f491d6cd2f3",
+    "qualifier": true,
+    "row_hash": "6cb6fc1aa50b17521cba2ecceb3d98d7cec6c278ff8629291275fb7e0b031f17",
+    "settle_date": "2030-10-18",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 978,
+    "n_more": null,
+    "prev_hash": "6cb6fc1aa50b17521cba2ecceb3d98d7cec6c278ff8629291275fb7e0b031f17",
+    "qualifier": true,
+    "row_hash": "973f4046e09b9292500c7417a501c2be4de60a4bb4f1f0ebeee61409db2828df",
+    "settle_date": "2030-10-25",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 990,
+    "n_more": null,
+    "prev_hash": "973f4046e09b9292500c7417a501c2be4de60a4bb4f1f0ebeee61409db2828df",
+    "qualifier": true,
+    "row_hash": "a7e23d0b4c759682d692a66d26310f51710acb499078384e9c7ee63e14799750",
+    "settle_date": "2030-11-01",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1003,
+    "n_more": null,
+    "prev_hash": "a7e23d0b4c759682d692a66d26310f51710acb499078384e9c7ee63e14799750",
+    "qualifier": true,
+    "row_hash": "572e6bdd4cab70f1120560839952048f1a3b6a92d1e3fd5696199e0fcf48c9ef",
+    "settle_date": "2030-11-08",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1016,
+    "n_more": null,
+    "prev_hash": "572e6bdd4cab70f1120560839952048f1a3b6a92d1e3fd5696199e0fcf48c9ef",
+    "qualifier": true,
+    "row_hash": "03afb0bb06278ee79a21251c0a3a200045684f5dc7f57c5350872d6f085ce0ba",
+    "settle_date": "2030-11-15",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1027,
+    "n_more": null,
+    "prev_hash": "03afb0bb06278ee79a21251c0a3a200045684f5dc7f57c5350872d6f085ce0ba",
+    "qualifier": true,
+    "row_hash": "2b42d93a19d0b69e2ec1edced85f680ca5af6828501f81759d77f81ad60fcfcd",
+    "settle_date": "2030-11-22",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1034,
+    "n_more": null,
+    "prev_hash": "2b42d93a19d0b69e2ec1edced85f680ca5af6828501f81759d77f81ad60fcfcd",
+    "qualifier": true,
+    "row_hash": "ce2856e752c4f1225d58dc462443059e8f38f269ceee4a5784995b6b0847670b",
+    "settle_date": "2030-11-29",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1045,
+    "n_more": null,
+    "prev_hash": "ce2856e752c4f1225d58dc462443059e8f38f269ceee4a5784995b6b0847670b",
+    "qualifier": true,
+    "row_hash": "91e09e4ba6ac895f0625a52cc45290e4913c135fffed2a5a92ecb3177b852486",
+    "settle_date": "2030-12-06",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1054,
+    "n_more": null,
+    "prev_hash": "91e09e4ba6ac895f0625a52cc45290e4913c135fffed2a5a92ecb3177b852486",
+    "qualifier": true,
+    "row_hash": "dd736529aebaaa3e8bf39b81d6931150fb97a81ea530ffcbe04a2af43043cebf",
+    "settle_date": "2030-12-13",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1062,
+    "n_more": null,
+    "prev_hash": "dd736529aebaaa3e8bf39b81d6931150fb97a81ea530ffcbe04a2af43043cebf",
+    "qualifier": true,
+    "row_hash": "cb0647d549fce68e2a9bef8932f7f70a1916f2a95f015c27943250e1c292dff9",
+    "settle_date": "2030-12-20",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1070,
+    "n_more": null,
+    "prev_hash": "cb0647d549fce68e2a9bef8932f7f70a1916f2a95f015c27943250e1c292dff9",
+    "qualifier": true,
+    "row_hash": "c8097a537c337ce53267d828e214c73e9973cd0a0665dd933159f2e76a4ac8f5",
+    "settle_date": "2030-12-27",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1076,
+    "n_more": null,
+    "prev_hash": "c8097a537c337ce53267d828e214c73e9973cd0a0665dd933159f2e76a4ac8f5",
+    "qualifier": true,
+    "row_hash": "3fde861889d11598259260f4e47e9d9d8305c3af6b01dd3b0481a3f1621ea87f",
+    "settle_date": "2031-01-03",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1084,
+    "n_more": null,
+    "prev_hash": "3fde861889d11598259260f4e47e9d9d8305c3af6b01dd3b0481a3f1621ea87f",
+    "qualifier": true,
+    "row_hash": "2f46d91c5384b09f7178d9be755b316da83712184e8072955fb8d819addebf25",
+    "settle_date": "2031-01-10",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1096,
+    "n_more": null,
+    "prev_hash": "2f46d91c5384b09f7178d9be755b316da83712184e8072955fb8d819addebf25",
+    "qualifier": true,
+    "row_hash": "5fb2d94330946400931d7b6671d22689b052add250fbc6dc5cb8f9dc0926a5f6",
+    "settle_date": "2031-01-17",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1105,
+    "n_more": null,
+    "prev_hash": "5fb2d94330946400931d7b6671d22689b052add250fbc6dc5cb8f9dc0926a5f6",
+    "qualifier": true,
+    "row_hash": "9f568f27f0e4b106c5d2b6f20e336968761e0cde52009ab64c720fa2aab00985",
+    "settle_date": "2031-01-24",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1111,
+    "n_more": null,
+    "prev_hash": "9f568f27f0e4b106c5d2b6f20e336968761e0cde52009ab64c720fa2aab00985",
+    "qualifier": true,
+    "row_hash": "73db50160ca044034f28c753a60b4ece998f2faa52f1fd8f23ef5fb550e464a4",
+    "settle_date": "2031-01-31",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1120,
+    "n_more": null,
+    "prev_hash": "73db50160ca044034f28c753a60b4ece998f2faa52f1fd8f23ef5fb550e464a4",
+    "qualifier": true,
+    "row_hash": "ec6c72fd55a578ded539b13c4ef60ccf68693716a97a7e39d024a6fea1e65f32",
+    "settle_date": "2031-02-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1131,
+    "n_more": null,
+    "prev_hash": "ec6c72fd55a578ded539b13c4ef60ccf68693716a97a7e39d024a6fea1e65f32",
+    "qualifier": true,
+    "row_hash": "a90b55fa5a2f3355f122fe95581b5b98d3637232aa3b0d1afaa37c9371dedc48",
+    "settle_date": "2031-02-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1134,
+    "n_more": null,
+    "prev_hash": "a90b55fa5a2f3355f122fe95581b5b98d3637232aa3b0d1afaa37c9371dedc48",
+    "qualifier": true,
+    "row_hash": "e1ca2945ccd115c34f37241c54dfb86ddb926f4c8d8ab3bd5e31c402bc7e1a9b",
+    "settle_date": "2031-02-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1143,
+    "n_more": null,
+    "prev_hash": "e1ca2945ccd115c34f37241c54dfb86ddb926f4c8d8ab3bd5e31c402bc7e1a9b",
+    "qualifier": true,
+    "row_hash": "761a13f6ae8278312b7ad01f3d8049348d08f28d9feada7701935251cc9a8223",
+    "settle_date": "2031-02-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1148,
+    "n_more": null,
+    "prev_hash": "761a13f6ae8278312b7ad01f3d8049348d08f28d9feada7701935251cc9a8223",
+    "qualifier": true,
+    "row_hash": "6616a834e29573cd387ab48116edced68bb2817d22018c5ca84604da43e8e108",
+    "settle_date": "2031-03-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1154,
+    "n_more": null,
+    "prev_hash": "6616a834e29573cd387ab48116edced68bb2817d22018c5ca84604da43e8e108",
+    "qualifier": true,
+    "row_hash": "46fbfbd980e0783cb6d9ca06088bfd1f939aa3945e9c30466badc5b728939833",
+    "settle_date": "2031-03-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1161,
+    "n_more": null,
+    "prev_hash": "46fbfbd980e0783cb6d9ca06088bfd1f939aa3945e9c30466badc5b728939833",
+    "qualifier": true,
+    "row_hash": "e360923206481cf8df9de75eec45cd31b727b00906e639acf2d5c732d5e4108e",
+    "settle_date": "2031-03-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1173,
+    "n_more": null,
+    "prev_hash": "e360923206481cf8df9de75eec45cd31b727b00906e639acf2d5c732d5e4108e",
+    "qualifier": true,
+    "row_hash": "683208833850a01dcbc425388bca225ba464135373fbabfaf377cfc0b6547021",
+    "settle_date": "2031-03-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1186,
+    "n_more": null,
+    "prev_hash": "683208833850a01dcbc425388bca225ba464135373fbabfaf377cfc0b6547021",
+    "qualifier": true,
+    "row_hash": "cfb36ff0d45d2754e523cfe1b1811fe7d3825cb680500112c3510cda3a3d2f08",
+    "settle_date": "2031-04-04",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1193,
+    "n_more": null,
+    "prev_hash": "cfb36ff0d45d2754e523cfe1b1811fe7d3825cb680500112c3510cda3a3d2f08",
+    "qualifier": true,
+    "row_hash": "c447c510a2856c3aca7ef91ba0ea557af66fd1d1bb2922373421036670dab5ec",
+    "settle_date": "2031-04-11",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1206,
+    "n_more": null,
+    "prev_hash": "c447c510a2856c3aca7ef91ba0ea557af66fd1d1bb2922373421036670dab5ec",
+    "qualifier": true,
+    "row_hash": "a248efebf3b7c86ec9777a8d5fa1a9d73df30c6c644bc09662aede27e2371337",
+    "settle_date": "2031-04-18",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1214,
+    "n_more": null,
+    "prev_hash": "a248efebf3b7c86ec9777a8d5fa1a9d73df30c6c644bc09662aede27e2371337",
+    "qualifier": true,
+    "row_hash": "60df1727b2e64dfbf7b14b96d73eaf7f0d637a1fa4140ea9804750df5b9da029",
+    "settle_date": "2031-04-25",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1225,
+    "n_more": null,
+    "prev_hash": "60df1727b2e64dfbf7b14b96d73eaf7f0d637a1fa4140ea9804750df5b9da029",
+    "qualifier": true,
+    "row_hash": "64ce678416741029baa604f89808e7c068aeb549617008069d674eb92ac88c13",
+    "settle_date": "2031-05-02",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1241,
+    "n_more": null,
+    "prev_hash": "64ce678416741029baa604f89808e7c068aeb549617008069d674eb92ac88c13",
+    "qualifier": true,
+    "row_hash": "6da48868f20a371238232e1518d4f1d7e2afa313389be9867d7f891b1abe9266",
+    "settle_date": "2031-05-09",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1249,
+    "n_more": null,
+    "prev_hash": "6da48868f20a371238232e1518d4f1d7e2afa313389be9867d7f891b1abe9266",
+    "qualifier": true,
+    "row_hash": "e5ae58cf3799cbb4c660666c032676afe9c1ff32aba34a18896c04fd5d4301e9",
+    "settle_date": "2031-05-16",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1261,
+    "n_more": null,
+    "prev_hash": "e5ae58cf3799cbb4c660666c032676afe9c1ff32aba34a18896c04fd5d4301e9",
+    "qualifier": true,
+    "row_hash": "bc4691a2491c0fb236753b41096b44313db15db191ba3d1c500153d0ff8e6cdb",
+    "settle_date": "2031-05-23",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1267,
+    "n_more": null,
+    "prev_hash": "bc4691a2491c0fb236753b41096b44313db15db191ba3d1c500153d0ff8e6cdb",
+    "qualifier": true,
+    "row_hash": "f70bc6661360d2b7cce46fb3d90b440a8288c459b74630728766f991e57d80cc",
+    "settle_date": "2031-05-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1275,
+    "n_more": null,
+    "prev_hash": "f70bc6661360d2b7cce46fb3d90b440a8288c459b74630728766f991e57d80cc",
+    "qualifier": true,
+    "row_hash": "b82781051ca81b266997e4c403dbaf980ffdccf4d9cdeec04db294026d15eb6f",
+    "settle_date": "2031-06-06",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1283,
+    "n_more": null,
+    "prev_hash": "b82781051ca81b266997e4c403dbaf980ffdccf4d9cdeec04db294026d15eb6f",
+    "qualifier": true,
+    "row_hash": "ad36e7cfaaaf517540e89c14951875d53688d197cff649c5d250c74138dd7efd",
+    "settle_date": "2031-06-13",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1291,
+    "n_more": null,
+    "prev_hash": "ad36e7cfaaaf517540e89c14951875d53688d197cff649c5d250c74138dd7efd",
+    "qualifier": true,
+    "row_hash": "4bb0796a024696695ce2d520649d804a0d925f6949e70f5a4d8f9c5a0830f394",
+    "settle_date": "2031-06-20",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1302,
+    "n_more": null,
+    "prev_hash": "4bb0796a024696695ce2d520649d804a0d925f6949e70f5a4d8f9c5a0830f394",
+    "qualifier": true,
+    "row_hash": "4908c1a5bcd5c628374bd6c8c16881255ebd1b20a80b5b519484dba6982e64a6",
+    "settle_date": "2031-06-27",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1311,
+    "n_more": null,
+    "prev_hash": "4908c1a5bcd5c628374bd6c8c16881255ebd1b20a80b5b519484dba6982e64a6",
+    "qualifier": true,
+    "row_hash": "98de4d9de017c2a99eff060f87454b07f767c10fecb1ecfda684c5b82a7e2547",
+    "settle_date": "2031-07-04",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1323,
+    "n_more": null,
+    "prev_hash": "98de4d9de017c2a99eff060f87454b07f767c10fecb1ecfda684c5b82a7e2547",
+    "qualifier": true,
+    "row_hash": "c03ec29cf1147ea87756a2170c6d4799fcb447e7d9faeca33adf0e64de9c018c",
+    "settle_date": "2031-07-11",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1333,
+    "n_more": null,
+    "prev_hash": "c03ec29cf1147ea87756a2170c6d4799fcb447e7d9faeca33adf0e64de9c018c",
+    "qualifier": true,
+    "row_hash": "51e43740dfe0ac845856c4cecb27e50930b6bd7dc8d7b1a2b8041cc183d5c740",
+    "settle_date": "2031-07-18",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1344,
+    "n_more": null,
+    "prev_hash": "51e43740dfe0ac845856c4cecb27e50930b6bd7dc8d7b1a2b8041cc183d5c740",
+    "qualifier": true,
+    "row_hash": "6881e6601eb476a1d00c94e05a447defa1d07db7ea5798f6ad24e51de1f3303f",
+    "settle_date": "2031-07-25",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1349,
+    "n_more": null,
+    "prev_hash": "6881e6601eb476a1d00c94e05a447defa1d07db7ea5798f6ad24e51de1f3303f",
+    "qualifier": true,
+    "row_hash": "79d493db564586a19cb716c9a38cfb634a136b2c16d6a5ba95c55c3216ca01b7",
+    "settle_date": "2031-08-01",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1353,
+    "n_more": null,
+    "prev_hash": "79d493db564586a19cb716c9a38cfb634a136b2c16d6a5ba95c55c3216ca01b7",
+    "qualifier": true,
+    "row_hash": "feea8d6559405dc74fa7d570d240746a09c9183493fb221a7bf0f5d2d8f39d6f",
+    "settle_date": "2031-08-08",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1363,
+    "n_more": null,
+    "prev_hash": "feea8d6559405dc74fa7d570d240746a09c9183493fb221a7bf0f5d2d8f39d6f",
+    "qualifier": true,
+    "row_hash": "5c60ab980872a73d6ec56b880cbbd9ba292f71c34d05f724e8cdca2669eaaea9",
+    "settle_date": "2031-08-15",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1371,
+    "n_more": null,
+    "prev_hash": "5c60ab980872a73d6ec56b880cbbd9ba292f71c34d05f724e8cdca2669eaaea9",
+    "qualifier": true,
+    "row_hash": "5b88f5ae18cc95b529afb1e394fde61ca3f73a96952d67adf2465ff71340c408",
+    "settle_date": "2031-08-22",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1375,
+    "n_more": null,
+    "prev_hash": "5b88f5ae18cc95b529afb1e394fde61ca3f73a96952d67adf2465ff71340c408",
+    "qualifier": true,
+    "row_hash": "1dac75bb1b57e729887143fa99f7c6b55f4fd9eb3c9bd9d76b96898714273357",
+    "settle_date": "2031-08-29",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1388,
+    "n_more": null,
+    "prev_hash": "1dac75bb1b57e729887143fa99f7c6b55f4fd9eb3c9bd9d76b96898714273357",
+    "qualifier": true,
+    "row_hash": "79584cd9d1cbe03383180819ce28e65712378aad0583e3ce23b171f869dd2467",
+    "settle_date": "2031-09-05",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1395,
+    "n_more": null,
+    "prev_hash": "79584cd9d1cbe03383180819ce28e65712378aad0583e3ce23b171f869dd2467",
+    "qualifier": true,
+    "row_hash": "f64cd7a0994bb3ca496455d6c8854f31cfef465ad17eb3cab47e9f428195e0a7",
+    "settle_date": "2031-09-12",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1406,
+    "n_more": null,
+    "prev_hash": "f64cd7a0994bb3ca496455d6c8854f31cfef465ad17eb3cab47e9f428195e0a7",
+    "qualifier": true,
+    "row_hash": "345ea6716c77956104fd073f96c906a4a054b25a67335a42541c92585fa46856",
+    "settle_date": "2031-09-19",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1415,
+    "n_more": null,
+    "prev_hash": "345ea6716c77956104fd073f96c906a4a054b25a67335a42541c92585fa46856",
+    "qualifier": true,
+    "row_hash": "9f4cfc2054b0fc7acdcf9a0f726ac92efb10408357f4744a7a6b765e99dbe455",
+    "settle_date": "2031-09-26",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1423,
+    "n_more": null,
+    "prev_hash": "9f4cfc2054b0fc7acdcf9a0f726ac92efb10408357f4744a7a6b765e99dbe455",
+    "qualifier": true,
+    "row_hash": "d72bfbe16f16a44d0700c01e98b3481046553aee6c46aba6d779f619bf978c7a",
+    "settle_date": "2031-10-03",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1432,
+    "n_more": null,
+    "prev_hash": "d72bfbe16f16a44d0700c01e98b3481046553aee6c46aba6d779f619bf978c7a",
+    "qualifier": true,
+    "row_hash": "0786924086644edc30ac61c213a99a00346a0ada51c64510ed3c425583f41b2a",
+    "settle_date": "2031-10-10",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1437,
+    "n_more": null,
+    "prev_hash": "0786924086644edc30ac61c213a99a00346a0ada51c64510ed3c425583f41b2a",
+    "qualifier": true,
+    "row_hash": "bdb1a806bb0d31fd38d13126d45b34b45f648ac328f5d8b067a551544c731b4e",
+    "settle_date": "2031-10-17",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1451,
+    "n_more": null,
+    "prev_hash": "bdb1a806bb0d31fd38d13126d45b34b45f648ac328f5d8b067a551544c731b4e",
+    "qualifier": true,
+    "row_hash": "0df0a2206d766f2f6a8d5b557a8f603caf69280e00ba63cbb7b04dad06061b9d",
+    "settle_date": "2031-10-24",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1463,
+    "n_more": null,
+    "prev_hash": "0df0a2206d766f2f6a8d5b557a8f603caf69280e00ba63cbb7b04dad06061b9d",
+    "qualifier": true,
+    "row_hash": "463b71375827fb1699cf566d32f9ecd647c73e718e2034afeefbea367da718f6",
+    "settle_date": "2031-10-31",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1475,
+    "n_more": null,
+    "prev_hash": "463b71375827fb1699cf566d32f9ecd647c73e718e2034afeefbea367da718f6",
+    "qualifier": true,
+    "row_hash": "ec212b17d76a70d5a28b06fc721a56dbdcd672b68fbe9db01ca2ef95fd932630",
+    "settle_date": "2031-11-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1483,
+    "n_more": null,
+    "prev_hash": "ec212b17d76a70d5a28b06fc721a56dbdcd672b68fbe9db01ca2ef95fd932630",
+    "qualifier": true,
+    "row_hash": "0c74c1653bf5158c919abd151e8a644401bb66bb95386a1c8453d07774ec09f0",
+    "settle_date": "2031-11-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1491,
+    "n_more": null,
+    "prev_hash": "0c74c1653bf5158c919abd151e8a644401bb66bb95386a1c8453d07774ec09f0",
+    "qualifier": true,
+    "row_hash": "b42a9ad4708addbde36815b6954ad05c7367298b84468fe17314797184ba7e9c",
+    "settle_date": "2031-11-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1502,
+    "n_more": null,
+    "prev_hash": "b42a9ad4708addbde36815b6954ad05c7367298b84468fe17314797184ba7e9c",
+    "qualifier": true,
+    "row_hash": "4bef4590063422f8fb305f22e62c8068160c6e57c9fdd55549968f5496d9bccb",
+    "settle_date": "2031-11-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1509,
+    "n_more": null,
+    "prev_hash": "4bef4590063422f8fb305f22e62c8068160c6e57c9fdd55549968f5496d9bccb",
+    "qualifier": true,
+    "row_hash": "6d3b66d5a68095bdf3ae2e4b8651cb2a5b9fe7f8434dd82619c3a2494d0a6ffe",
+    "settle_date": "2031-12-05",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1523,
+    "n_more": null,
+    "prev_hash": "6d3b66d5a68095bdf3ae2e4b8651cb2a5b9fe7f8434dd82619c3a2494d0a6ffe",
+    "qualifier": true,
+    "row_hash": "cd879b43091375de2e53559f819bd8461446d15d1cc696bacede6686faa37c34",
+    "settle_date": "2031-12-12",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1534,
+    "n_more": null,
+    "prev_hash": "cd879b43091375de2e53559f819bd8461446d15d1cc696bacede6686faa37c34",
+    "qualifier": true,
+    "row_hash": "170d640807e99a95c95511a2c5707504fca6fb74fe92cb907f9e41b79ab2ed99",
+    "settle_date": "2031-12-19",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1546,
+    "n_more": null,
+    "prev_hash": "170d640807e99a95c95511a2c5707504fca6fb74fe92cb907f9e41b79ab2ed99",
+    "qualifier": true,
+    "row_hash": "67793b969ac37598edeaa7b6efc343b17675c5db315304eb0f95555e3cf23e48",
+    "settle_date": "2031-12-26",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1552,
+    "n_more": null,
+    "prev_hash": "67793b969ac37598edeaa7b6efc343b17675c5db315304eb0f95555e3cf23e48",
+    "qualifier": true,
+    "row_hash": "2f7b07a516c5179cc625a018da57935bb22d218563baf75ae60f4d16538d6f23",
+    "settle_date": "2032-01-02",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1565,
+    "n_more": null,
+    "prev_hash": "2f7b07a516c5179cc625a018da57935bb22d218563baf75ae60f4d16538d6f23",
+    "qualifier": true,
+    "row_hash": "7baf87f89b7163f1d1af519b7857142ddf1eb0fda2cb3c27c261805500eb0a96",
+    "settle_date": "2032-01-09",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1578,
+    "n_more": null,
+    "prev_hash": "7baf87f89b7163f1d1af519b7857142ddf1eb0fda2cb3c27c261805500eb0a96",
+    "qualifier": true,
+    "row_hash": "001a77ea009cd31700c780230e6718fe2bda260a2b46869255ff1bdc8bf38b89",
+    "settle_date": "2032-01-16",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1589,
+    "n_more": null,
+    "prev_hash": "001a77ea009cd31700c780230e6718fe2bda260a2b46869255ff1bdc8bf38b89",
+    "qualifier": true,
+    "row_hash": "7012935b8bbcbdb07fa6c1e33cbadb12412c6643fcbd6652638cf354d7131c26",
+    "settle_date": "2032-01-23",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1597,
+    "n_more": null,
+    "prev_hash": "7012935b8bbcbdb07fa6c1e33cbadb12412c6643fcbd6652638cf354d7131c26",
+    "qualifier": true,
+    "row_hash": "6d74edaa6d86eac2986e5c3f18ec1a27093e61516c9a72213f7d27f834dea1cb",
+    "settle_date": "2032-01-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1611,
+    "n_more": null,
+    "prev_hash": "6d74edaa6d86eac2986e5c3f18ec1a27093e61516c9a72213f7d27f834dea1cb",
+    "qualifier": true,
+    "row_hash": "aeb5f14590e774792120c389107516f767bc5030c34ed81d94480f463ab47e1f",
+    "settle_date": "2032-02-06",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1620,
+    "n_more": null,
+    "prev_hash": "aeb5f14590e774792120c389107516f767bc5030c34ed81d94480f463ab47e1f",
+    "qualifier": true,
+    "row_hash": "7fac0438009ccd0af62f14ef97e4ebf98527f0e263c32b828a122ffcc6ebb9ce",
+    "settle_date": "2032-02-13",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1633,
+    "n_more": null,
+    "prev_hash": "7fac0438009ccd0af62f14ef97e4ebf98527f0e263c32b828a122ffcc6ebb9ce",
+    "qualifier": true,
+    "row_hash": "66b806d285a8db1a5a59e0019c6b03ddce3f8f558759275cb61c0a6e466662f5",
+    "settle_date": "2032-02-20",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1645,
+    "n_more": null,
+    "prev_hash": "66b806d285a8db1a5a59e0019c6b03ddce3f8f558759275cb61c0a6e466662f5",
+    "qualifier": true,
+    "row_hash": "8cec45b09dddf6cfa06093bcbfa29de88f6fd9f3a9f32fdecd5e70edee074d3d",
+    "settle_date": "2032-02-27",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1654,
+    "n_more": null,
+    "prev_hash": "8cec45b09dddf6cfa06093bcbfa29de88f6fd9f3a9f32fdecd5e70edee074d3d",
+    "qualifier": true,
+    "row_hash": "e31522a75012f63c9d931b4e14e1c77f9154371a2910d1298683d416e6f6fb22",
+    "settle_date": "2032-03-05",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1664,
+    "n_more": null,
+    "prev_hash": "e31522a75012f63c9d931b4e14e1c77f9154371a2910d1298683d416e6f6fb22",
+    "qualifier": true,
+    "row_hash": "634ce08e11ba69de809b7d18f03509015113a7d31e11f439c0d5e44bfca63a63",
+    "settle_date": "2032-03-12",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1679,
+    "n_more": null,
+    "prev_hash": "634ce08e11ba69de809b7d18f03509015113a7d31e11f439c0d5e44bfca63a63",
+    "qualifier": true,
+    "row_hash": "7c957e820dd9a46b767b89756406060e7805263ba09d73077562871c9b5a6e68",
+    "settle_date": "2032-03-19",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1687,
+    "n_more": null,
+    "prev_hash": "7c957e820dd9a46b767b89756406060e7805263ba09d73077562871c9b5a6e68",
+    "qualifier": true,
+    "row_hash": "546405e7b90cc0fd32977a69c46b387fc33c186573d2bffd478368ecce2625c1",
+    "settle_date": "2032-03-26",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1695,
+    "n_more": null,
+    "prev_hash": "546405e7b90cc0fd32977a69c46b387fc33c186573d2bffd478368ecce2625c1",
+    "qualifier": true,
+    "row_hash": "f2a658572933d892d9f001cd9311f7173673b6b0918aaa18758cfd1352d567a7",
+    "settle_date": "2032-04-02",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1702,
+    "n_more": null,
+    "prev_hash": "f2a658572933d892d9f001cd9311f7173673b6b0918aaa18758cfd1352d567a7",
+    "qualifier": true,
+    "row_hash": "fca674d9533bb128e9278521d929e202841f8f719b666405a893e5b949a1ccc0",
+    "settle_date": "2032-04-09",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1711,
+    "n_more": null,
+    "prev_hash": "fca674d9533bb128e9278521d929e202841f8f719b666405a893e5b949a1ccc0",
+    "qualifier": true,
+    "row_hash": "bc0a81e598c50643a5cbb9f4ae453668ebdba9fc99206633b998b3d55fce3812",
+    "settle_date": "2032-04-16",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1720,
+    "n_more": null,
+    "prev_hash": "bc0a81e598c50643a5cbb9f4ae453668ebdba9fc99206633b998b3d55fce3812",
+    "qualifier": true,
+    "row_hash": "3f0900b3b560be8e5313329c41b7b654631cceb24ee50c186109f6781d4b97f3",
+    "settle_date": "2032-04-23",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1731,
+    "n_more": null,
+    "prev_hash": "3f0900b3b560be8e5313329c41b7b654631cceb24ee50c186109f6781d4b97f3",
+    "qualifier": true,
+    "row_hash": "5b63bb8fdd48bc397edd1d1a77294cbf1f97c76090625bd897a72472390f7896",
+    "settle_date": "2032-04-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1742,
+    "n_more": null,
+    "prev_hash": "5b63bb8fdd48bc397edd1d1a77294cbf1f97c76090625bd897a72472390f7896",
+    "qualifier": true,
+    "row_hash": "0117cfeb1f42e5ac28884856c953c76c40fa9de4aa8d37daecb407c408430845",
+    "settle_date": "2032-05-07",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1753,
+    "n_more": null,
+    "prev_hash": "0117cfeb1f42e5ac28884856c953c76c40fa9de4aa8d37daecb407c408430845",
+    "qualifier": true,
+    "row_hash": "4c55e023cfb6fa62249df9cedc57be221c2a62906053bd5a5ce02f18464eb029",
+    "settle_date": "2032-05-14",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1759,
+    "n_more": null,
+    "prev_hash": "4c55e023cfb6fa62249df9cedc57be221c2a62906053bd5a5ce02f18464eb029",
+    "qualifier": true,
+    "row_hash": "25d06c007148abe5d06ac7c025a1a2ed056e6293b838bff5bf7c5fb2751e1d47",
+    "settle_date": "2032-05-21",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1768,
+    "n_more": null,
+    "prev_hash": "25d06c007148abe5d06ac7c025a1a2ed056e6293b838bff5bf7c5fb2751e1d47",
+    "qualifier": true,
+    "row_hash": "32044d70d73b672fc792fa199848efab24c770397ed26fbaa966e1078a0f5cd1",
+    "settle_date": "2032-05-28",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1777,
+    "n_more": null,
+    "prev_hash": "32044d70d73b672fc792fa199848efab24c770397ed26fbaa966e1078a0f5cd1",
+    "qualifier": true,
+    "row_hash": "8822144a9a2879608ba5a371c14be30621e99d9d440da559c3575574bad9d6f4",
+    "settle_date": "2032-06-04",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1791,
+    "n_more": null,
+    "prev_hash": "8822144a9a2879608ba5a371c14be30621e99d9d440da559c3575574bad9d6f4",
+    "qualifier": true,
+    "row_hash": "859a139f6d6e646fa19361ec4f855a165a3f05912a4def277734e92fce503aa9",
+    "settle_date": "2032-06-11",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1802,
+    "n_more": null,
+    "prev_hash": "859a139f6d6e646fa19361ec4f855a165a3f05912a4def277734e92fce503aa9",
+    "qualifier": true,
+    "row_hash": "506bb04c2ef1433a8ae5b56aa76a371d68d295902449105cdb62c1fbe3f967bc",
+    "settle_date": "2032-06-18",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1813,
+    "n_more": null,
+    "prev_hash": "506bb04c2ef1433a8ae5b56aa76a371d68d295902449105cdb62c1fbe3f967bc",
+    "qualifier": true,
+    "row_hash": "5ba935540838d5fd554a24326c472c46b81bf496126aedd0ea0d6b016ad482f6",
+    "settle_date": "2032-06-25",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1825,
+    "n_more": null,
+    "prev_hash": "5ba935540838d5fd554a24326c472c46b81bf496126aedd0ea0d6b016ad482f6",
+    "qualifier": true,
+    "row_hash": "2a68111c905a00c2496b114e6dfe476e98095ce5c04403eb683c76f2152121a4",
+    "settle_date": "2032-07-02",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1838,
+    "n_more": null,
+    "prev_hash": "2a68111c905a00c2496b114e6dfe476e98095ce5c04403eb683c76f2152121a4",
+    "qualifier": true,
+    "row_hash": "3d5958ec435e34de0d4210fc997dbb073e7f49cf6134ea3ab4726eb532479918",
+    "settle_date": "2032-07-09",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1846,
+    "n_more": null,
+    "prev_hash": "3d5958ec435e34de0d4210fc997dbb073e7f49cf6134ea3ab4726eb532479918",
+    "qualifier": true,
+    "row_hash": "18e575726cff1528726c34533a96eed02d4b9bc2bde66ae2846fddaac3d5fba9",
+    "settle_date": "2032-07-16",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1860,
+    "n_more": null,
+    "prev_hash": "18e575726cff1528726c34533a96eed02d4b9bc2bde66ae2846fddaac3d5fba9",
+    "qualifier": true,
+    "row_hash": "d57e542a23985d999f445729907f3cfa1463dd252d49ce877ff67a56d6e5606f",
+    "settle_date": "2032-07-23",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1870,
+    "n_more": null,
+    "prev_hash": "d57e542a23985d999f445729907f3cfa1463dd252d49ce877ff67a56d6e5606f",
+    "qualifier": true,
+    "row_hash": "47f3e467aae07a92c470498a2a9a9485b6ebf506b2a0b5426434828328c7acfc",
+    "settle_date": "2032-07-30",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1878,
+    "n_more": null,
+    "prev_hash": "47f3e467aae07a92c470498a2a9a9485b6ebf506b2a0b5426434828328c7acfc",
+    "qualifier": true,
+    "row_hash": "bca9e543ff0fef2bd085018f45f72388f9ada2d2936ff5d4f46236c984cf5d01",
+    "settle_date": "2032-08-06",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1886,
+    "n_more": null,
+    "prev_hash": "bca9e543ff0fef2bd085018f45f72388f9ada2d2936ff5d4f46236c984cf5d01",
+    "qualifier": true,
+    "row_hash": "6e7c98bd7118aced42b6881697179f84898d9d4804f5c498e26a4f80745568d1",
+    "settle_date": "2032-08-13",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1893,
+    "n_more": null,
+    "prev_hash": "6e7c98bd7118aced42b6881697179f84898d9d4804f5c498e26a4f80745568d1",
+    "qualifier": true,
+    "row_hash": "c380286516ac1062bc7cb146ab1d80620de8c5a0447d41116ee9ce9143399df0",
+    "settle_date": "2032-08-20",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1905,
+    "n_more": null,
+    "prev_hash": "c380286516ac1062bc7cb146ab1d80620de8c5a0447d41116ee9ce9143399df0",
+    "qualifier": true,
+    "row_hash": "2ccfc3f61585e75a9afa3150ca218dbbe89137571c30e8c21859a7d8bb7357d1",
+    "settle_date": "2032-08-27",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1917,
+    "n_more": null,
+    "prev_hash": "2ccfc3f61585e75a9afa3150ca218dbbe89137571c30e8c21859a7d8bb7357d1",
+    "qualifier": true,
+    "row_hash": "9f29724af34817045d335fb85c64112c72b71aea50b5ef04c8ee431d31483410",
+    "settle_date": "2032-09-03",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1927,
+    "n_more": null,
+    "prev_hash": "9f29724af34817045d335fb85c64112c72b71aea50b5ef04c8ee431d31483410",
+    "qualifier": true,
+    "row_hash": "bae3a1a9af1818dcc1b5da206950a4afc4bfbc519c032fa6c7479d561b19f9cd",
+    "settle_date": "2032-09-10",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1937,
+    "n_more": null,
+    "prev_hash": "bae3a1a9af1818dcc1b5da206950a4afc4bfbc519c032fa6c7479d561b19f9cd",
+    "qualifier": true,
+    "row_hash": "51d45591ca96bc01f54aec5d192a0e0bd67476c86ca9f5d46ea49cabeb41fb7c",
+    "settle_date": "2032-09-17",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1949,
+    "n_more": null,
+    "prev_hash": "51d45591ca96bc01f54aec5d192a0e0bd67476c86ca9f5d46ea49cabeb41fb7c",
+    "qualifier": true,
+    "row_hash": "f7f7ff44d841bfb34049c04b79df519793e230bfb0ffd6e54a3b7c8b280a3303",
+    "settle_date": "2032-09-24",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1962,
+    "n_more": null,
+    "prev_hash": "f7f7ff44d841bfb34049c04b79df519793e230bfb0ffd6e54a3b7c8b280a3303",
+    "qualifier": true,
+    "row_hash": "df35befc673d6916ad219589ecc938751492815f086952b16ba6920704ee3b65",
+    "settle_date": "2032-10-01",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1974,
+    "n_more": null,
+    "prev_hash": "df35befc673d6916ad219589ecc938751492815f086952b16ba6920704ee3b65",
+    "qualifier": true,
+    "row_hash": "00656f7bb87053fb0e5ad14c5e16699d54e11befca37446a1384325824cfbeac",
+    "settle_date": "2032-10-08",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1983,
+    "n_more": null,
+    "prev_hash": "00656f7bb87053fb0e5ad14c5e16699d54e11befca37446a1384325824cfbeac",
+    "qualifier": true,
+    "row_hash": "6298825c1cd361a01bf671bd58b6b3c42270bc7acfc9722b339c90261f7aafff",
+    "settle_date": "2032-10-15",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 1996,
+    "n_more": null,
+    "prev_hash": "6298825c1cd361a01bf671bd58b6b3c42270bc7acfc9722b339c90261f7aafff",
+    "qualifier": true,
+    "row_hash": "db27cb860ee90888ef336cf8c395148859ef1b72621fa8fe34f0dd8d06207b15",
+    "settle_date": "2032-10-22",
+    "state": "holding_up"
+   },
+   {
+    "freeze_id": "SIM-ledger-half",
+    "n": 2002,
+    "n_more": null,
+    "prev_hash": "db27cb860ee90888ef336cf8c395148859ef1b72621fa8fe34f0dd8d06207b15",
+    "qualifier": true,
+    "row_hash": "93d8aa6adade412a3ced060ddadef13f838aa3666bf729b110124321cdfd8a8b",
+    "settle_date": "2032-10-29",
+    "state": "holding_up"
+   }
+  ]
+ },
+ "generator": {
+  "backtest_beta": 0.0,
+  "backtest_mean": 0.4,
+  "backtest_rate": 2.0,
+  "backtest_sd": 1.0,
+  "backtest_weeks": 120,
+  "forward_beta": 0.0,
+  "forward_gap_every": 0,
+  "forward_mean": 0.2,
+  "forward_rate": 2.0,
+  "forward_sd": 1.0,
+  "forward_weeks": 200,
+  "method": "_court_weeks: Poisson(5 rate) trades a week, t3 shape, b = beta + 0.12 N(0,1); rounded to 1e-10",
+  "n_eff": 5
+ },
+ "id": "court-ledger-half",
+ "input": {
+  "freeze_id": "SIM-ledger-half",
+  "n_eff": 5,
+  "since": "2029-01-01",
+  "trading_days": 600,
+  "unpriced": false,
+  "weeks": [
+   {
+    "days": 5,
+    "settle_date": "2029-01-05",
+    "week": "2029-W01",
+    "x_k": 6,
+    "x_y": -0.2626771167,
+    "z_b": 0.0294717083,
+    "z_k": 6,
+    "z_y": -0.2921488251
+   },
+   {
+    "days": 10,
+    "settle_date": "2029-01-12",
+    "week": "2029-W02",
+    "x_k": 11,
+    "x_y": -3.9224305655,
+    "z_b": 0.0493519478,
+    "z_k": 11,
+    "z_y": -3.9717825132
+   },
+   {
+    "days": 15,
+    "settle_date": "2029-01-19",
+    "week": "2029-W03",
+    "x_k": 9,
+    "x_y": 1.3915223087,
+    "z_b": -0.694420416,
+    "z_k": 9,
+    "z_y": 2.0859427246
+   },
+   {
+    "days": 20,
+    "settle_date": "2029-01-26",
+    "week": "2029-W04",
+    "x_k": 10,
+    "x_y": 2.8429598449,
+    "z_b": 0.1036929789,
+    "z_k": 10,
+    "z_y": 2.739266866
+   },
+   {
+    "days": 25,
+    "settle_date": "2029-02-02",
+    "week": "2029-W05",
+    "x_k": 9,
+    "x_y": -1.0305527641,
+    "z_b": -0.6358388613,
+    "z_k": 9,
+    "z_y": -0.3947139028
+   },
+   {
+    "days": 30,
+    "settle_date": "2029-02-09",
+    "week": "2029-W06",
+    "x_k": 7,
+    "x_y": -4.6730038405,
+    "z_b": 0.2149828464,
+    "z_k": 7,
+    "z_y": -4.8879866869
+   },
+   {
+    "days": 35,
+    "settle_date": "2029-02-16",
+    "week": "2029-W07",
+    "x_k": 17,
+    "x_y": 7.0399540702,
+    "z_b": 0.4553489029,
+    "z_k": 17,
+    "z_y": 6.5846051673
+   },
+   {
+    "days": 40,
+    "settle_date": "2029-02-23",
+    "week": "2029-W08",
+    "x_k": 11,
+    "x_y": 2.8747335855,
+    "z_b": 0.0059392226,
+    "z_k": 11,
+    "z_y": 2.868794363
+   },
+   {
+    "days": 45,
+    "settle_date": "2029-03-02",
+    "week": "2029-W09",
+    "x_k": 8,
+    "x_y": 8.6079889701,
+    "z_b": 0.1209004497,
+    "z_k": 8,
+    "z_y": 8.4870885204
+   },
+   {
+    "days": 50,
+    "settle_date": "2029-03-09",
+    "week": "2029-W10",
+    "x_k": 10,
+    "x_y": 0.1399716839,
+    "z_b": 0.2966850837,
+    "z_k": 10,
+    "z_y": -0.1567133998
+   },
+   {
+    "days": 55,
+    "settle_date": "2029-03-16",
+    "week": "2029-W11",
+    "x_k": 8,
+    "x_y": 0.5760199002,
+    "z_b": -0.5107061545,
+    "z_k": 8,
+    "z_y": 1.0867260547
+   },
+   {
+    "days": 60,
+    "settle_date": "2029-03-23",
+    "week": "2029-W12",
+    "x_k": 9,
+    "x_y": -1.8085110288,
+    "z_b": 0.3707986743,
+    "z_k": 9,
+    "z_y": -2.1793097031
+   },
+   {
+    "days": 65,
+    "settle_date": "2029-03-30",
+    "week": "2029-W13",
+    "x_k": 12,
+    "x_y": 1.0181410911,
+    "z_b": 0.0782358126,
+    "z_k": 12,
+    "z_y": 0.9399052786
+   },
+   {
+    "days": 70,
+    "settle_date": "2029-04-06",
+    "week": "2029-W14",
+    "x_k": 10,
+    "x_y": 1.1409971685,
+    "z_b": -0.1341262275,
+    "z_k": 10,
+    "z_y": 1.275123396
+   },
+   {
+    "days": 75,
+    "settle_date": "2029-04-13",
+    "week": "2029-W15",
+    "x_k": 7,
+    "x_y": 3.9611829286,
+    "z_b": -0.0256616369,
+    "z_k": 7,
+    "z_y": 3.9868445654
+   },
+   {
+    "days": 80,
+    "settle_date": "2029-04-20",
+    "week": "2029-W16",
+    "x_k": 8,
+    "x_y": -0.5172162592,
+    "z_b": -0.1115064642,
+    "z_k": 8,
+    "z_y": -0.405709795
+   },
+   {
+    "days": 85,
+    "settle_date": "2029-04-27",
+    "week": "2029-W17",
+    "x_k": 12,
+    "x_y": 1.2720516564,
+    "z_b": 0.564004314,
+    "z_k": 12,
+    "z_y": 0.7080473424
+   },
+   {
+    "days": 90,
+    "settle_date": "2029-05-04",
+    "week": "2029-W18",
+    "x_k": 10,
+    "x_y": 0.24411685,
+    "z_b": 0.0221083453,
+    "z_k": 10,
+    "z_y": 0.2220085047
+   },
+   {
+    "days": 95,
+    "settle_date": "2029-05-11",
+    "week": "2029-W19",
+    "x_k": 8,
+    "x_y": 0.2160482188,
+    "z_b": 0.2488281843,
+    "z_k": 8,
+    "z_y": -0.0327799656
+   },
+   {
+    "days": 100,
+    "settle_date": "2029-05-18",
+    "week": "2029-W20",
+    "x_k": 7,
+    "x_y": -1.4955399625,
+    "z_b": -0.744708166,
+    "z_k": 7,
+    "z_y": -0.7508317964
+   },
+   {
+    "days": 105,
+    "settle_date": "2029-05-25",
+    "week": "2029-W21",
+    "x_k": 9,
+    "x_y": -1.6958322705,
+    "z_b": -0.2293098141,
+    "z_k": 9,
+    "z_y": -1.4665224565
+   },
+   {
+    "days": 110,
+    "settle_date": "2029-06-01",
+    "week": "2029-W22",
+    "x_k": 11,
+    "x_y": 0.9464081286,
+    "z_b": 0.3310644369,
+    "z_k": 11,
+    "z_y": 0.6153436918
+   },
+   {
+    "days": 115,
+    "settle_date": "2029-06-08",
+    "week": "2029-W23",
+    "x_k": 10,
+    "x_y": -0.1169532415,
+    "z_b": -0.3482103613,
+    "z_k": 10,
+    "z_y": 0.2312571198
+   },
+   {
+    "days": 120,
+    "settle_date": "2029-06-15",
+    "week": "2029-W24",
+    "x_k": 6,
+    "x_y": 0.3568325824,
+    "z_b": 0.4100286338,
+    "z_k": 6,
+    "z_y": -0.0531960514
+   },
+   {
+    "days": 125,
+    "settle_date": "2029-06-22",
+    "week": "2029-W25",
+    "x_k": 9,
+    "x_y": 3.0572342378,
+    "z_b": 0.1928344117,
+    "z_k": 9,
+    "z_y": 2.8643998261
+   },
+   {
+    "days": 130,
+    "settle_date": "2029-06-29",
+    "week": "2029-W26",
+    "x_k": 6,
+    "x_y": 1.6659089399,
+    "z_b": 0.0287802968,
+    "z_k": 6,
+    "z_y": 1.6371286431
+   },
+   {
+    "days": 135,
+    "settle_date": "2029-07-06",
+    "week": "2029-W27",
+    "x_k": 11,
+    "x_y": 0.6410171734,
+    "z_b": 0.360267665,
+    "z_k": 11,
+    "z_y": 0.2807495084
+   },
+   {
+    "days": 140,
+    "settle_date": "2029-07-13",
+    "week": "2029-W28",
+    "x_k": 9,
+    "x_y": -1.9817326178,
+    "z_b": 0.164162301,
+    "z_k": 9,
+    "z_y": -2.1458949188
+   },
+   {
+    "days": 145,
+    "settle_date": "2029-07-20",
+    "week": "2029-W29",
+    "x_k": 10,
+    "x_y": 2.7255964912,
+    "z_b": -0.7026686567,
+    "z_k": 10,
+    "z_y": 3.4282651479
+   },
+   {
+    "days": 150,
+    "settle_date": "2029-07-27",
+    "week": "2029-W30",
+    "x_k": 15,
+    "x_y": 4.5083224865,
+    "z_b": -0.1289360525,
+    "z_k": 15,
+    "z_y": 4.637258539
+   },
+   {
+    "days": 155,
+    "settle_date": "2029-08-03",
+    "week": "2029-W31",
+    "x_k": 6,
+    "x_y": 1.3765112328,
+    "z_b": 0.0101427841,
+    "z_k": 6,
+    "z_y": 1.3663684487
+   },
+   {
+    "days": 160,
+    "settle_date": "2029-08-10",
+    "week": "2029-W32",
+    "x_k": 10,
+    "x_y": 1.3285535459,
+    "z_b": -0.3893094955,
+    "z_k": 10,
+    "z_y": 1.7178630414
+   },
+   {
+    "days": 165,
+    "settle_date": "2029-08-17",
+    "week": "2029-W33",
+    "x_k": 15,
+    "x_y": 4.2390471381,
+    "z_b": -0.0570134968,
+    "z_k": 15,
+    "z_y": 4.2960606349
+   },
+   {
+    "days": 170,
+    "settle_date": "2029-08-24",
+    "week": "2029-W34",
+    "x_k": 6,
+    "x_y": 2.667305672,
+    "z_b": -0.1604007243,
+    "z_k": 6,
+    "z_y": 2.8277063963
+   },
+   {
+    "days": 175,
+    "settle_date": "2029-08-31",
+    "week": "2029-W35",
+    "x_k": 13,
+    "x_y": 4.6556014518,
+    "z_b": -0.259806939,
+    "z_k": 13,
+    "z_y": 4.9154083908
+   },
+   {
+    "days": 180,
+    "settle_date": "2029-09-07",
+    "week": "2029-W36",
+    "x_k": 11,
+    "x_y": -0.8247939137,
+    "z_b": -1.1797486987,
+    "z_k": 11,
+    "z_y": 0.3549547849
+   },
+   {
+    "days": 185,
+    "settle_date": "2029-09-14",
+    "week": "2029-W37",
+    "x_k": 16,
+    "x_y": 2.4747025465,
+    "z_b": -0.5025929306,
+    "z_k": 16,
+    "z_y": 2.9772954771
+   },
+   {
+    "days": 190,
+    "settle_date": "2029-09-21",
+    "week": "2029-W38",
+    "x_k": 13,
+    "x_y": 4.3661156029,
+    "z_b": 0.1260123868,
+    "z_k": 13,
+    "z_y": 4.2401032161
+   },
+   {
+    "days": 195,
+    "settle_date": "2029-09-28",
+    "week": "2029-W39",
+    "x_k": 9,
+    "x_y": 2.6479294659,
+    "z_b": 0.4181412593,
+    "z_k": 9,
+    "z_y": 2.2297882066
+   },
+   {
+    "days": 200,
+    "settle_date": "2029-10-05",
+    "week": "2029-W40",
+    "x_k": 17,
+    "x_y": -0.2931887432,
+    "z_b": 1.2224270715,
+    "z_k": 17,
+    "z_y": -1.5156158147
+   },
+   {
+    "days": 205,
+    "settle_date": "2029-10-12",
+    "week": "2029-W41",
+    "x_k": 7,
+    "x_y": 2.574173973,
+    "z_b": 0.6608308126,
+    "z_k": 7,
+    "z_y": 1.9133431604
+   },
+   {
+    "days": 210,
+    "settle_date": "2029-10-19",
+    "week": "2029-W42",
+    "x_k": 15,
+    "x_y": 5.3786063273,
+    "z_b": 0.6136551096,
+    "z_k": 15,
+    "z_y": 4.7649512177
+   },
+   {
+    "days": 215,
+    "settle_date": "2029-10-26",
+    "week": "2029-W43",
+    "x_k": 8,
+    "x_y": -2.1867999987,
+    "z_b": 0.1392525204,
+    "z_k": 8,
+    "z_y": -2.3260525191
+   },
+   {
+    "days": 220,
+    "settle_date": "2029-11-02",
+    "week": "2029-W44",
+    "x_k": 17,
+    "x_y": 5.7512947711,
+    "z_b": -0.1281674582,
+    "z_k": 17,
+    "z_y": 5.8794622292
+   },
+   {
+    "days": 225,
+    "settle_date": "2029-11-09",
+    "week": "2029-W45",
+    "x_k": 10,
+    "x_y": -1.721498385,
+    "z_b": 0.2759750591,
+    "z_k": 10,
+    "z_y": -1.9974734441
+   },
+   {
+    "days": 230,
+    "settle_date": "2029-11-16",
+    "week": "2029-W46",
+    "x_k": 12,
+    "x_y": 3.6536859612,
+    "z_b": -0.7236241626,
+    "z_k": 12,
+    "z_y": 4.3773101237
+   },
+   {
+    "days": 235,
+    "settle_date": "2029-11-23",
+    "week": "2029-W47",
+    "x_k": 15,
+    "x_y": 4.4396156569,
+    "z_b": 0.6600954731,
+    "z_k": 15,
+    "z_y": 3.7795201839
+   },
+   {
+    "days": 240,
+    "settle_date": "2029-11-30",
+    "week": "2029-W48",
+    "x_k": 8,
+    "x_y": 2.4974958419,
+    "z_b": -0.6439055106,
+    "z_k": 8,
+    "z_y": 3.1414013524
+   },
+   {
+    "days": 245,
+    "settle_date": "2029-12-07",
+    "week": "2029-W49",
+    "x_k": 13,
+    "x_y": 6.087456867,
+    "z_b": -0.1829600337,
+    "z_k": 13,
+    "z_y": 6.2704169007
+   },
+   {
+    "days": 250,
+    "settle_date": "2029-12-14",
+    "week": "2029-W50",
+    "x_k": 8,
+    "x_y": 1.9573626035,
+    "z_b": -0.393222698,
+    "z_k": 8,
+    "z_y": 2.3505853014
+   },
+   {
+    "days": 255,
+    "settle_date": "2029-12-21",
+    "week": "2029-W51",
+    "x_k": 10,
+    "x_y": 2.3498023353,
+    "z_b": 0.5387729719,
+    "z_k": 10,
+    "z_y": 1.8110293634
+   },
+   {
+    "days": 260,
+    "settle_date": "2029-12-28",
+    "week": "2029-W52",
+    "x_k": 10,
+    "x_y": 3.5860230496,
+    "z_b": 0.1748016363,
+    "z_k": 10,
+    "z_y": 3.4112214133
+   },
+   {
+    "days": 265,
+    "settle_date": "2030-01-04",
+    "week": "2030-W01",
+    "x_k": 8,
+    "x_y": -0.8160827235,
+    "z_b": -0.1856546475,
+    "z_k": 8,
+    "z_y": -0.6304280761
+   },
+   {
+    "days": 270,
+    "settle_date": "2030-01-11",
+    "week": "2030-W02",
+    "x_k": 13,
+    "x_y": 3.1294516364,
+    "z_b": 0.7448855278,
+    "z_k": 13,
+    "z_y": 2.3845661085
+   },
+   {
+    "days": 275,
+    "settle_date": "2030-01-18",
+    "week": "2030-W03",
+    "x_k": 13,
+    "x_y": -0.4626394831,
+    "z_b": 0.1703763471,
+    "z_k": 13,
+    "z_y": -0.6330158302
+   },
+   {
+    "days": 280,
+    "settle_date": "2030-01-25",
+    "week": "2030-W04",
+    "x_k": 11,
+    "x_y": 2.4784358546,
+    "z_b": 0.5296709767,
+    "z_k": 11,
+    "z_y": 1.9487648779
+   },
+   {
+    "days": 285,
+    "settle_date": "2030-02-01",
+    "week": "2030-W05",
+    "x_k": 9,
+    "x_y": 3.3004832715,
+    "z_b": 0.4163304241,
+    "z_k": 9,
+    "z_y": 2.8841528473
+   },
+   {
+    "days": 290,
+    "settle_date": "2030-02-08",
+    "week": "2030-W06",
+    "x_k": 10,
+    "x_y": 1.1703647949,
+    "z_b": 0.3301839559,
+    "z_k": 10,
+    "z_y": 0.840180839
+   },
+   {
+    "days": 295,
+    "settle_date": "2030-02-15",
+    "week": "2030-W07",
+    "x_k": 9,
+    "x_y": -0.2531950096,
+    "z_b": 0.4855948848,
+    "z_k": 9,
+    "z_y": -0.7387898944
+   },
+   {
+    "days": 300,
+    "settle_date": "2030-02-22",
+    "week": "2030-W08",
+    "x_k": 8,
+    "x_y": 1.3815165009,
+    "z_b": 0.4570686563,
+    "z_k": 8,
+    "z_y": 0.9244478446
+   },
+   {
+    "days": 305,
+    "settle_date": "2030-03-01",
+    "week": "2030-W09",
+    "x_k": 12,
+    "x_y": 2.1101614144,
+    "z_b": 0.0079605426,
+    "z_k": 12,
+    "z_y": 2.1022008718
+   },
+   {
+    "days": 310,
+    "settle_date": "2030-03-08",
+    "week": "2030-W10",
+    "x_k": 13,
+    "x_y": -2.7822152607,
+    "z_b": 0.3178128287,
+    "z_k": 13,
+    "z_y": -3.1000280893
+   },
+   {
+    "days": 315,
+    "settle_date": "2030-03-15",
+    "week": "2030-W11",
+    "x_k": 8,
+    "x_y": 0.2007535003,
+    "z_b": 0.0959627495,
+    "z_k": 8,
+    "z_y": 0.1047907508
+   },
+   {
+    "days": 320,
+    "settle_date": "2030-03-22",
+    "week": "2030-W12",
+    "x_k": 8,
+    "x_y": 1.4497531249,
+    "z_b": -0.6588696802,
+    "z_k": 8,
+    "z_y": 2.1086228051
+   },
+   {
+    "days": 325,
+    "settle_date": "2030-03-29",
+    "week": "2030-W13",
+    "x_k": 9,
+    "x_y": -0.7865309003,
+    "z_b": 0.6878096279,
+    "z_k": 9,
+    "z_y": -1.4743405282
+   },
+   {
+    "days": 330,
+    "settle_date": "2030-04-05",
+    "week": "2030-W14",
+    "x_k": 10,
+    "x_y": 1.3324988184,
+    "z_b": -0.0712808809,
+    "z_k": 10,
+    "z_y": 1.4037796993
+   },
+   {
+    "days": 335,
+    "settle_date": "2030-04-12",
+    "week": "2030-W15",
+    "x_k": 4,
+    "x_y": -0.8371991056,
+    "z_b": -0.0259904894,
+    "z_k": 4,
+    "z_y": -0.8112086162
+   },
+   {
+    "days": 340,
+    "settle_date": "2030-04-19",
+    "week": "2030-W16",
+    "x_k": 10,
+    "x_y": 0.9067135428,
+    "z_b": -0.2362890882,
+    "z_k": 10,
+    "z_y": 1.143002631
+   },
+   {
+    "days": 345,
+    "settle_date": "2030-04-26",
+    "week": "2030-W17",
+    "x_k": 8,
+    "x_y": 4.033856245,
+    "z_b": -0.0352735775,
+    "z_k": 8,
+    "z_y": 4.0691298226
+   },
+   {
+    "days": 350,
+    "settle_date": "2030-05-03",
+    "week": "2030-W18",
+    "x_k": 14,
+    "x_y": -1.1560597274,
+    "z_b": -0.0146942068,
+    "z_k": 14,
+    "z_y": -1.1413655206
+   },
+   {
+    "days": 355,
+    "settle_date": "2030-05-10",
+    "week": "2030-W19",
+    "x_k": 12,
+    "x_y": 1.4749648946,
+    "z_b": 0.5353974376,
+    "z_k": 12,
+    "z_y": 0.9395674569
+   },
+   {
+    "days": 360,
+    "settle_date": "2030-05-17",
+    "week": "2030-W20",
+    "x_k": 11,
+    "x_y": 1.6308382848,
+    "z_b": -0.2299907811,
+    "z_k": 11,
+    "z_y": 1.8608290659
+   },
+   {
+    "days": 365,
+    "settle_date": "2030-05-24",
+    "week": "2030-W21",
+    "x_k": 8,
+    "x_y": 2.4653563757,
+    "z_b": 0.1533483404,
+    "z_k": 8,
+    "z_y": 2.3120080353
+   },
+   {
+    "days": 370,
+    "settle_date": "2030-05-31",
+    "week": "2030-W22",
+    "x_k": 10,
+    "x_y": 0.5235387426,
+    "z_b": 0.5503030133,
+    "z_k": 10,
+    "z_y": -0.0267642707
+   },
+   {
+    "days": 375,
+    "settle_date": "2030-06-07",
+    "week": "2030-W23",
+    "x_k": 14,
+    "x_y": 7.5887796087,
+    "z_b": 0.3256427232,
+    "z_k": 14,
+    "z_y": 7.2631368856
+   },
+   {
+    "days": 380,
+    "settle_date": "2030-06-14",
+    "week": "2030-W24",
+    "x_k": 7,
+    "x_y": 0.5860681494,
+    "z_b": -0.3589298175,
+    "z_k": 7,
+    "z_y": 0.9449979669
+   },
+   {
+    "days": 385,
+    "settle_date": "2030-06-21",
+    "week": "2030-W25",
+    "x_k": 16,
+    "x_y": 0.3602191113,
+    "z_b": -0.3961492555,
+    "z_k": 16,
+    "z_y": 0.7563683668
+   },
+   {
+    "days": 390,
+    "settle_date": "2030-06-28",
+    "week": "2030-W26",
+    "x_k": 12,
+    "x_y": 2.5701253366,
+    "z_b": -0.4380058706,
+    "z_k": 12,
+    "z_y": 3.0081312072
+   },
+   {
+    "days": 395,
+    "settle_date": "2030-07-05",
+    "week": "2030-W27",
+    "x_k": 7,
+    "x_y": 0.8122924545,
+    "z_b": 0.1238554584,
+    "z_k": 7,
+    "z_y": 0.688436996
+   },
+   {
+    "days": 400,
+    "settle_date": "2030-07-12",
+    "week": "2030-W28",
+    "x_k": 11,
+    "x_y": 2.6950847284,
+    "z_b": 0.6101173218,
+    "z_k": 11,
+    "z_y": 2.0849674066
+   },
+   {
+    "days": 405,
+    "settle_date": "2030-07-19",
+    "week": "2030-W29",
+    "x_k": 8,
+    "x_y": -3.7468586132,
+    "z_b": 0.1247557333,
+    "z_k": 8,
+    "z_y": -3.8716143465
+   },
+   {
+    "days": 410,
+    "settle_date": "2030-07-26",
+    "week": "2030-W30",
+    "x_k": 10,
+    "x_y": 0.3682627705,
+    "z_b": 0.0961090458,
+    "z_k": 10,
+    "z_y": 0.2721537247
+   },
+   {
+    "days": 415,
+    "settle_date": "2030-08-02",
+    "week": "2030-W31",
+    "x_k": 8,
+    "x_y": 2.6009104991,
+    "z_b": -0.9389355361,
+    "z_k": 8,
+    "z_y": 3.5398460352
+   },
+   {
+    "days": 420,
+    "settle_date": "2030-08-09",
+    "week": "2030-W32",
+    "x_k": 9,
+    "x_y": -0.6340635622,
+    "z_b": 0.494420118,
+    "z_k": 9,
+    "z_y": -1.1284836802
+   },
+   {
+    "days": 425,
+    "settle_date": "2030-08-16",
+    "week": "2030-W33",
+    "x_k": 12,
+    "x_y": 1.2870167305,
+    "z_b": 0.2267868021,
+    "z_k": 12,
+    "z_y": 1.0602299284
+   },
+   {
+    "days": 430,
+    "settle_date": "2030-08-23",
+    "week": "2030-W34",
+    "x_k": 12,
+    "x_y": 2.4561099449,
+    "z_b": 0.076487614,
+    "z_k": 12,
+    "z_y": 2.3796223308
+   },
+   {
+    "days": 435,
+    "settle_date": "2030-08-30",
+    "week": "2030-W35",
+    "x_k": 15,
+    "x_y": -1.7393471108,
+    "z_b": -0.0163969503,
+    "z_k": 15,
+    "z_y": -1.7229501605
+   },
+   {
+    "days": 440,
+    "settle_date": "2030-09-06",
+    "week": "2030-W36",
+    "x_k": 13,
+    "x_y": 5.8118423537,
+    "z_b": -0.2570134911,
+    "z_k": 13,
+    "z_y": 6.0688558448
+   },
+   {
+    "days": 445,
+    "settle_date": "2030-09-13",
+    "week": "2030-W37",
+    "x_k": 11,
+    "x_y": 4.250942974,
+    "z_b": -0.464125018,
+    "z_k": 11,
+    "z_y": 4.7150679921
+   },
+   {
+    "days": 450,
+    "settle_date": "2030-09-20",
+    "week": "2030-W38",
+    "x_k": 16,
+    "x_y": 7.5289992348,
+    "z_b": 0.1766770053,
+    "z_k": 16,
+    "z_y": 7.3523222295
+   },
+   {
+    "days": 455,
+    "settle_date": "2030-09-27",
+    "week": "2030-W39",
+    "x_k": 9,
+    "x_y": 2.074231227,
+    "z_b": 0.0839319685,
+    "z_k": 9,
+    "z_y": 1.9902992586
+   },
+   {
+    "days": 460,
+    "settle_date": "2030-10-04",
+    "week": "2030-W40",
+    "x_k": 7,
+    "x_y": -3.2939497541,
+    "z_b": -0.4487628458,
+    "z_k": 7,
+    "z_y": -2.8451869082
+   },
+   {
+    "days": 465,
+    "settle_date": "2030-10-11",
+    "week": "2030-W41",
+    "x_k": 13,
+    "x_y": -1.6027014638,
+    "z_b": 0.7528349888,
+    "z_k": 13,
+    "z_y": -2.3555364526
+   },
+   {
+    "days": 470,
+    "settle_date": "2030-10-18",
+    "week": "2030-W42",
+    "x_k": 7,
+    "x_y": -1.8302049727,
+    "z_b": 0.0544040894,
+    "z_k": 7,
+    "z_y": -1.8846090621
+   },
+   {
+    "days": 475,
+    "settle_date": "2030-10-25",
+    "week": "2030-W43",
+    "x_k": 9,
+    "x_y": 0.7377111054,
+    "z_b": 0.5389570582,
+    "z_k": 9,
+    "z_y": 0.1987540471
+   },
+   {
+    "days": 480,
+    "settle_date": "2030-11-01",
+    "week": "2030-W44",
+    "x_k": 12,
+    "x_y": -0.1366399747,
+    "z_b": 0.3241118248,
+    "z_k": 12,
+    "z_y": -0.4607517995
+   },
+   {
+    "days": 485,
+    "settle_date": "2030-11-08",
+    "week": "2030-W45",
+    "x_k": 13,
+    "x_y": 1.1841645454,
+    "z_b": 0.429965368,
+    "z_k": 13,
+    "z_y": 0.7541991773
+   },
+   {
+    "days": 490,
+    "settle_date": "2030-11-15",
+    "week": "2030-W46",
+    "x_k": 13,
+    "x_y": -0.8705389534,
+    "z_b": -0.283091667,
+    "z_k": 13,
+    "z_y": -0.5874472864
+   },
+   {
+    "days": 495,
+    "settle_date": "2030-11-22",
+    "week": "2030-W47",
+    "x_k": 11,
+    "x_y": 4.9451979925,
+    "z_b": -0.3423606956,
+    "z_k": 11,
+    "z_y": 5.2875586881
+   },
+   {
+    "days": 500,
+    "settle_date": "2030-11-29",
+    "week": "2030-W48",
+    "x_k": 7,
+    "x_y": -1.0801302503,
+    "z_b": -0.2635322957,
+    "z_k": 7,
+    "z_y": -0.8165979546
+   },
+   {
+    "days": 505,
+    "settle_date": "2030-12-06",
+    "week": "2030-W49",
+    "x_k": 11,
+    "x_y": 5.7095184746,
+    "z_b": 0.068539987,
+    "z_k": 11,
+    "z_y": 5.6409784876
+   },
+   {
+    "days": 510,
+    "settle_date": "2030-12-13",
+    "week": "2030-W50",
+    "x_k": 9,
+    "x_y": 0.6052267161,
+    "z_b": 0.4962550073,
+    "z_k": 9,
+    "z_y": 0.1089717088
+   },
+   {
+    "days": 515,
+    "settle_date": "2030-12-20",
+    "week": "2030-W51",
+    "x_k": 8,
+    "x_y": -0.6175766634,
+    "z_b": -0.3441272807,
+    "z_k": 8,
+    "z_y": -0.2734493827
+   },
+   {
+    "days": 520,
+    "settle_date": "2030-12-27",
+    "week": "2030-W52",
+    "x_k": 8,
+    "x_y": 3.3322569179,
+    "z_b": -0.3968645936,
+    "z_k": 8,
+    "z_y": 3.7291215115
+   },
+   {
+    "days": 525,
+    "settle_date": "2031-01-03",
+    "week": "2031-W01",
+    "x_k": 6,
+    "x_y": 2.1115226587,
+    "z_b": 0.0854995337,
+    "z_k": 6,
+    "z_y": 2.0260231249
+   },
+   {
+    "days": 530,
+    "settle_date": "2031-01-10",
+    "week": "2031-W02",
+    "x_k": 8,
+    "x_y": 7.4440692077,
+    "z_b": -0.6581173056,
+    "z_k": 8,
+    "z_y": 8.1021865133
+   },
+   {
+    "days": 535,
+    "settle_date": "2031-01-17",
+    "week": "2031-W03",
+    "x_k": 12,
+    "x_y": 4.8631965036,
+    "z_b": -0.1005415877,
+    "z_k": 12,
+    "z_y": 4.9637380912
+   },
+   {
+    "days": 540,
+    "settle_date": "2031-01-24",
+    "week": "2031-W04",
+    "x_k": 9,
+    "x_y": 0.8713155116,
+    "z_b": 0.5585062397,
+    "z_k": 9,
+    "z_y": 0.312809272
+   },
+   {
+    "days": 545,
+    "settle_date": "2031-01-31",
+    "week": "2031-W05",
+    "x_k": 6,
+    "x_y": 5.4037527098,
+    "z_b": -0.2680578311,
+    "z_k": 6,
+    "z_y": 5.6718105409
+   },
+   {
+    "days": 550,
+    "settle_date": "2031-02-07",
+    "week": "2031-W06",
+    "x_k": 9,
+    "x_y": -0.9212198287,
+    "z_b": -0.221397864,
+    "z_k": 9,
+    "z_y": -0.6998219646
+   },
+   {
+    "days": 555,
+    "settle_date": "2031-02-14",
+    "week": "2031-W07",
+    "x_k": 11,
+    "x_y": 7.5058843627,
+    "z_b": 0.0058675328,
+    "z_k": 11,
+    "z_y": 7.50001683
+   },
+   {
+    "days": 560,
+    "settle_date": "2031-02-21",
+    "week": "2031-W08",
+    "x_k": 3,
+    "x_y": 0.1347170939,
+    "z_b": 0.1714200355,
+    "z_k": 3,
+    "z_y": -0.0367029416
+   },
+   {
+    "days": 565,
+    "settle_date": "2031-02-28",
+    "week": "2031-W09",
+    "x_k": 9,
+    "x_y": 2.6694557046,
+    "z_b": -0.2557470515,
+    "z_k": 9,
+    "z_y": 2.925202756
+   },
+   {
+    "days": 570,
+    "settle_date": "2031-03-07",
+    "week": "2031-W10",
+    "x_k": 5,
+    "x_y": 2.6060670784,
+    "z_b": 0.3832663878,
+    "z_k": 5,
+    "z_y": 2.2228006906
+   },
+   {
+    "days": 575,
+    "settle_date": "2031-03-14",
+    "week": "2031-W11",
+    "x_k": 6,
+    "x_y": -0.0421192782,
+    "z_b": 0.1445871755,
+    "z_k": 6,
+    "z_y": -0.1867064537
+   },
+   {
+    "days": 580,
+    "settle_date": "2031-03-21",
+    "week": "2031-W12",
+    "x_k": 7,
+    "x_y": -0.8768436864,
+    "z_b": -0.0922375494,
+    "z_k": 7,
+    "z_y": -0.784606137
+   },
+   {
+    "days": 585,
+    "settle_date": "2031-03-28",
+    "week": "2031-W13",
+    "x_k": 12,
+    "x_y": 4.5437377483,
+    "z_b": -0.2593584305,
+    "z_k": 12,
+    "z_y": 4.8030961788
+   },
+   {
+    "days": 590,
+    "settle_date": "2031-04-04",
+    "week": "2031-W14",
+    "x_k": 13,
+    "x_y": 4.165207907,
+    "z_b": 0.2074919594,
+    "z_k": 13,
+    "z_y": 3.9577159476
+   },
+   {
+    "days": 595,
+    "settle_date": "2031-04-11",
+    "week": "2031-W15",
+    "x_k": 7,
+    "x_y": 1.3464581975,
+    "z_b": -0.1552582312,
+    "z_k": 7,
+    "z_y": 1.5017164287
+   },
+   {
+    "days": 600,
+    "settle_date": "2031-04-18",
+    "week": "2031-W16",
+    "x_k": 13,
+    "x_y": 2.4117671793,
+    "z_b": -0.2205299317,
+    "z_k": 13,
+    "z_y": 2.632297111
+   },
+   {
+    "days": 605,
+    "settle_date": "2031-04-25",
+    "week": "2031-W17",
+    "x_k": 8,
+    "x_y": 1.1564877649,
+    "z_b": 0.0087673963,
+    "z_k": 8,
+    "z_y": 1.1477203686
+   },
+   {
+    "days": 610,
+    "settle_date": "2031-05-02",
+    "week": "2031-W18",
+    "x_k": 11,
+    "x_y": 0.0161486973,
+    "z_b": 0.2297101208,
+    "z_k": 11,
+    "z_y": -0.2135614234
+   },
+   {
+    "days": 615,
+    "settle_date": "2031-05-09",
+    "week": "2031-W19",
+    "x_k": 16,
+    "x_y": -0.1869787959,
+    "z_b": -0.4173151867,
+    "z_k": 16,
+    "z_y": 0.2303363908
+   },
+   {
+    "days": 620,
+    "settle_date": "2031-05-16",
+    "week": "2031-W20",
+    "x_k": 8,
+    "x_y": -2.5544126497,
+    "z_b": 0.3567961666,
+    "z_k": 8,
+    "z_y": -2.9112088163
+   },
+   {
+    "days": 625,
+    "settle_date": "2031-05-23",
+    "week": "2031-W21",
+    "x_k": 12,
+    "x_y": 0.2367987283,
+    "z_b": 0.0817750696,
+    "z_k": 12,
+    "z_y": 0.1550236587
+   },
+   {
+    "days": 630,
+    "settle_date": "2031-05-30",
+    "week": "2031-W22",
+    "x_k": 6,
+    "x_y": 4.247703166,
+    "z_b": 0.0102732753,
+    "z_k": 6,
+    "z_y": 4.2374298907
+   },
+   {
+    "days": 635,
+    "settle_date": "2031-06-06",
+    "week": "2031-W23",
+    "x_k": 8,
+    "x_y": 5.7660778765,
+    "z_b": 0.2651062339,
+    "z_k": 8,
+    "z_y": 5.5009716425
+   },
+   {
+    "days": 640,
+    "settle_date": "2031-06-13",
+    "week": "2031-W24",
+    "x_k": 8,
+    "x_y": 4.8295486805,
+    "z_b": 0.2647897056,
+    "z_k": 8,
+    "z_y": 4.5647589748
+   },
+   {
+    "days": 645,
+    "settle_date": "2031-06-20",
+    "week": "2031-W25",
+    "x_k": 8,
+    "x_y": 2.1804987058,
+    "z_b": 0.2482880679,
+    "z_k": 8,
+    "z_y": 1.9322106378
+   },
+   {
+    "days": 650,
+    "settle_date": "2031-06-27",
+    "week": "2031-W26",
+    "x_k": 11,
+    "x_y": -1.4999865301,
+    "z_b": -0.2171389516,
+    "z_k": 11,
+    "z_y": -1.2828475786
+   },
+   {
+    "days": 655,
+    "settle_date": "2031-07-04",
+    "week": "2031-W27",
+    "x_k": 9,
+    "x_y": 0.5703166088,
+    "z_b": 0.1680718374,
+    "z_k": 9,
+    "z_y": 0.4022447714
+   },
+   {
+    "days": 660,
+    "settle_date": "2031-07-11",
+    "week": "2031-W28",
+    "x_k": 12,
+    "x_y": -6.8146517742,
+    "z_b": -0.1193262723,
+    "z_k": 12,
+    "z_y": -6.6953255018
+   },
+   {
+    "days": 665,
+    "settle_date": "2031-07-18",
+    "week": "2031-W29",
+    "x_k": 10,
+    "x_y": -1.1337826241,
+    "z_b": 0.2175296009,
+    "z_k": 10,
+    "z_y": -1.3513122249
+   },
+   {
+    "days": 670,
+    "settle_date": "2031-07-25",
+    "week": "2031-W30",
+    "x_k": 11,
+    "x_y": 3.4974968106,
+    "z_b": -0.3696288051,
+    "z_k": 11,
+    "z_y": 3.8671256157
+   },
+   {
+    "days": 675,
+    "settle_date": "2031-08-01",
+    "week": "2031-W31",
+    "x_k": 5,
+    "x_y": 0.8454461897,
+    "z_b": -0.1380637795,
+    "z_k": 5,
+    "z_y": 0.9835099692
+   },
+   {
+    "days": 680,
+    "settle_date": "2031-08-08",
+    "week": "2031-W32",
+    "x_k": 4,
+    "x_y": 0.600825269,
+    "z_b": -0.2492548621,
+    "z_k": 4,
+    "z_y": 0.8500801312
+   },
+   {
+    "days": 685,
+    "settle_date": "2031-08-15",
+    "week": "2031-W33",
+    "x_k": 10,
+    "x_y": 5.6025891659,
+    "z_b": 0.0272185295,
+    "z_k": 10,
+    "z_y": 5.5753706364
+   },
+   {
+    "days": 690,
+    "settle_date": "2031-08-22",
+    "week": "2031-W34",
+    "x_k": 8,
+    "x_y": -0.5850280045,
+    "z_b": 0.5318509282,
+    "z_k": 8,
+    "z_y": -1.1168789327
+   },
+   {
+    "days": 695,
+    "settle_date": "2031-08-29",
+    "week": "2031-W35",
+    "x_k": 4,
+    "x_y": 0.0485741264,
+    "z_b": 0.4699109728,
+    "z_k": 4,
+    "z_y": -0.4213368465
+   },
+   {
+    "days": 700,
+    "settle_date": "2031-09-05",
+    "week": "2031-W36",
+    "x_k": 13,
+    "x_y": 5.8270534728,
+    "z_b": 0.3879611745,
+    "z_k": 13,
+    "z_y": 5.4390922983
+   },
+   {
+    "days": 705,
+    "settle_date": "2031-09-12",
+    "week": "2031-W37",
+    "x_k": 7,
+    "x_y": 2.8953110831,
+    "z_b": 0.0036022761,
+    "z_k": 7,
+    "z_y": 2.8917088069
+   },
+   {
+    "days": 710,
+    "settle_date": "2031-09-19",
+    "week": "2031-W38",
+    "x_k": 11,
+    "x_y": 2.5197392387,
+    "z_b": -0.0792574609,
+    "z_k": 11,
+    "z_y": 2.5989966996
+   },
+   {
+    "days": 715,
+    "settle_date": "2031-09-26",
+    "week": "2031-W39",
+    "x_k": 9,
+    "x_y": 3.5646089621,
+    "z_b": 0.189654876,
+    "z_k": 9,
+    "z_y": 3.3749540861
+   },
+   {
+    "days": 720,
+    "settle_date": "2031-10-03",
+    "week": "2031-W40",
+    "x_k": 8,
+    "x_y": 4.8829290579,
+    "z_b": 0.0448974015,
+    "z_k": 8,
+    "z_y": 4.8380316564
+   },
+   {
+    "days": 725,
+    "settle_date": "2031-10-10",
+    "week": "2031-W41",
+    "x_k": 9,
+    "x_y": 1.6358175352,
+    "z_b": 0.8087888625,
+    "z_k": 9,
+    "z_y": 0.8270286727
+   },
+   {
+    "days": 730,
+    "settle_date": "2031-10-17",
+    "week": "2031-W42",
+    "x_k": 5,
+    "x_y": 2.1383542967,
+    "z_b": -0.2551959639,
+    "z_k": 5,
+    "z_y": 2.3935502606
+   },
+   {
+    "days": 735,
+    "settle_date": "2031-10-24",
+    "week": "2031-W43",
+    "x_k": 14,
+    "x_y": 3.1896837847,
+    "z_b": 0.8310011416,
+    "z_k": 14,
+    "z_y": 2.358682643
+   },
+   {
+    "days": 740,
+    "settle_date": "2031-10-31",
+    "week": "2031-W44",
+    "x_k": 12,
+    "x_y": 3.5883615642,
+    "z_b": 0.3437450149,
+    "z_k": 12,
+    "z_y": 3.2446165493
+   },
+   {
+    "days": 745,
+    "settle_date": "2031-11-07",
+    "week": "2031-W45",
+    "x_k": 12,
+    "x_y": -1.5635455292,
+    "z_b": 0.436296579,
+    "z_k": 12,
+    "z_y": -1.9998421083
+   },
+   {
+    "days": 750,
+    "settle_date": "2031-11-14",
+    "week": "2031-W46",
+    "x_k": 8,
+    "x_y": 4.4683819929,
+    "z_b": 0.6515869977,
+    "z_k": 8,
+    "z_y": 3.8167949952
+   },
+   {
+    "days": 755,
+    "settle_date": "2031-11-21",
+    "week": "2031-W47",
+    "x_k": 8,
+    "x_y": 0.3551621769,
+    "z_b": 0.3828310337,
+    "z_k": 8,
+    "z_y": -0.0276688569
+   },
+   {
+    "days": 760,
+    "settle_date": "2031-11-28",
+    "week": "2031-W48",
+    "x_k": 11,
+    "x_y": -5.0453816022,
+    "z_b": 0.7764794381,
+    "z_k": 11,
+    "z_y": -5.8218610402
+   },
+   {
+    "days": 765,
+    "settle_date": "2031-12-05",
+    "week": "2031-W49",
+    "x_k": 7,
+    "x_y": 2.5875904238,
+    "z_b": -0.0071571854,
+    "z_k": 7,
+    "z_y": 2.5947476092
+   },
+   {
+    "days": 770,
+    "settle_date": "2031-12-12",
+    "week": "2031-W50",
+    "x_k": 14,
+    "x_y": 2.1095576939,
+    "z_b": 0.4706091451,
+    "z_k": 14,
+    "z_y": 1.6389485488
+   },
+   {
+    "days": 775,
+    "settle_date": "2031-12-19",
+    "week": "2031-W51",
+    "x_k": 11,
+    "x_y": 4.1544923105,
+    "z_b": 1.3456935661,
+    "z_k": 11,
+    "z_y": 2.8087987444
+   },
+   {
+    "days": 780,
+    "settle_date": "2031-12-26",
+    "week": "2031-W52",
+    "x_k": 12,
+    "x_y": 2.3151053308,
+    "z_b": -0.0268348362,
+    "z_k": 12,
+    "z_y": 2.341940167
+   },
+   {
+    "days": 785,
+    "settle_date": "2032-01-02",
+    "week": "2032-W01",
+    "x_k": 6,
+    "x_y": -1.3438034245,
+    "z_b": 0.1220061552,
+    "z_k": 6,
+    "z_y": -1.4658095796
+   },
+   {
+    "days": 790,
+    "settle_date": "2032-01-09",
+    "week": "2032-W02",
+    "x_k": 13,
+    "x_y": 7.7759066885,
+    "z_b": 0.4408301602,
+    "z_k": 13,
+    "z_y": 7.3350765283
+   },
+   {
+    "days": 795,
+    "settle_date": "2032-01-16",
+    "week": "2032-W03",
+    "x_k": 13,
+    "x_y": 5.4279653473,
+    "z_b": 0.2829213278,
+    "z_k": 13,
+    "z_y": 5.1450440195
+   },
+   {
+    "days": 800,
+    "settle_date": "2032-01-23",
+    "week": "2032-W04",
+    "x_k": 11,
+    "x_y": 0.9372280535,
+    "z_b": -0.4470851548,
+    "z_k": 11,
+    "z_y": 1.3843132083
+   },
+   {
+    "days": 805,
+    "settle_date": "2032-01-30",
+    "week": "2032-W05",
+    "x_k": 8,
+    "x_y": 3.229524918,
+    "z_b": -0.1808111239,
+    "z_k": 8,
+    "z_y": 3.4103360419
+   },
+   {
+    "days": 810,
+    "settle_date": "2032-02-06",
+    "week": "2032-W06",
+    "x_k": 14,
+    "x_y": -2.3558977909,
+    "z_b": -0.2052541806,
+    "z_k": 14,
+    "z_y": -2.1506436103
+   },
+   {
+    "days": 815,
+    "settle_date": "2032-02-13",
+    "week": "2032-W07",
+    "x_k": 9,
+    "x_y": -2.1356965725,
+    "z_b": -0.0103341023,
+    "z_k": 9,
+    "z_y": -2.1253624702
+   },
+   {
+    "days": 820,
+    "settle_date": "2032-02-20",
+    "week": "2032-W08",
+    "x_k": 13,
+    "x_y": -2.5593484905,
+    "z_b": 0.1214271658,
+    "z_k": 13,
+    "z_y": -2.6807756563
+   },
+   {
+    "days": 825,
+    "settle_date": "2032-02-27",
+    "week": "2032-W09",
+    "x_k": 12,
+    "x_y": 0.4817849109,
+    "z_b": -0.1683048921,
+    "z_k": 12,
+    "z_y": 0.650089803
+   },
+   {
+    "days": 830,
+    "settle_date": "2032-03-05",
+    "week": "2032-W10",
+    "x_k": 9,
+    "x_y": 0.8893479942,
+    "z_b": 0.7253244705,
+    "z_k": 9,
+    "z_y": 0.1640235237
+   },
+   {
+    "days": 835,
+    "settle_date": "2032-03-12",
+    "week": "2032-W11",
+    "x_k": 10,
+    "x_y": 4.3983786961,
+    "z_b": -0.529611363,
+    "z_k": 10,
+    "z_y": 4.9279900591
+   },
+   {
+    "days": 840,
+    "settle_date": "2032-03-19",
+    "week": "2032-W12",
+    "x_k": 15,
+    "x_y": 0.4285289,
+    "z_b": -0.1116552603,
+    "z_k": 15,
+    "z_y": 0.5401841603
+   },
+   {
+    "days": 845,
+    "settle_date": "2032-03-26",
+    "week": "2032-W13",
+    "x_k": 8,
+    "x_y": -2.3911265773,
+    "z_b": -0.1043405339,
+    "z_k": 8,
+    "z_y": -2.2867860434
+   },
+   {
+    "days": 850,
+    "settle_date": "2032-04-02",
+    "week": "2032-W14",
+    "x_k": 8,
+    "x_y": -1.4646186975,
+    "z_b": -0.1527083459,
+    "z_k": 8,
+    "z_y": -1.3119103516
+   },
+   {
+    "days": 855,
+    "settle_date": "2032-04-09",
+    "week": "2032-W15",
+    "x_k": 7,
+    "x_y": 2.681207519,
+    "z_b": -0.3262613245,
+    "z_k": 7,
+    "z_y": 3.0074688435
+   },
+   {
+    "days": 860,
+    "settle_date": "2032-04-16",
+    "week": "2032-W16",
+    "x_k": 9,
+    "x_y": 10.0839070626,
+    "z_b": 0.1565863654,
+    "z_k": 9,
+    "z_y": 9.9273206972
+   },
+   {
+    "days": 865,
+    "settle_date": "2032-04-23",
+    "week": "2032-W17",
+    "x_k": 9,
+    "x_y": 0.8908058014,
+    "z_b": -0.2784250312,
+    "z_k": 9,
+    "z_y": 1.1692308326
+   },
+   {
+    "days": 870,
+    "settle_date": "2032-04-30",
+    "week": "2032-W18",
+    "x_k": 11,
+    "x_y": 4.9395328005,
+    "z_b": 0.0713260881,
+    "z_k": 11,
+    "z_y": 4.8682067123
+   },
+   {
+    "days": 875,
+    "settle_date": "2032-05-07",
+    "week": "2032-W19",
+    "x_k": 11,
+    "x_y": -7.0495685418,
+    "z_b": 0.2336343217,
+    "z_k": 11,
+    "z_y": -7.2832028635
+   },
+   {
+    "days": 880,
+    "settle_date": "2032-05-14",
+    "week": "2032-W20",
+    "x_k": 11,
+    "x_y": 2.0512868732,
+    "z_b": -0.2211648684,
+    "z_k": 11,
+    "z_y": 2.2724517416
+   },
+   {
+    "days": 885,
+    "settle_date": "2032-05-21",
+    "week": "2032-W21",
+    "x_k": 6,
+    "x_y": 1.6455382702,
+    "z_b": 0.5531444808,
+    "z_k": 6,
+    "z_y": 1.0923937893
+   },
+   {
+    "days": 890,
+    "settle_date": "2032-05-28",
+    "week": "2032-W22",
+    "x_k": 9,
+    "x_y": 1.5340759973,
+    "z_b": 0.0253975684,
+    "z_k": 9,
+    "z_y": 1.5086784289
+   },
+   {
+    "days": 895,
+    "settle_date": "2032-06-04",
+    "week": "2032-W23",
+    "x_k": 9,
+    "x_y": 1.9135471646,
+    "z_b": -0.1451130215,
+    "z_k": 9,
+    "z_y": 2.0586601861
+   },
+   {
+    "days": 900,
+    "settle_date": "2032-06-11",
+    "week": "2032-W24",
+    "x_k": 14,
+    "x_y": -0.3349778043,
+    "z_b": -0.4468207777,
+    "z_k": 14,
+    "z_y": 0.1118429734
+   },
+   {
+    "days": 905,
+    "settle_date": "2032-06-18",
+    "week": "2032-W25",
+    "x_k": 11,
+    "x_y": 2.3075084884,
+    "z_b": -1.1979992944,
+    "z_k": 11,
+    "z_y": 3.5055077827
+   },
+   {
+    "days": 910,
+    "settle_date": "2032-06-25",
+    "week": "2032-W26",
+    "x_k": 11,
+    "x_y": 1.750305925,
+    "z_b": -0.0053773934,
+    "z_k": 11,
+    "z_y": 1.7556833184
+   },
+   {
+    "days": 915,
+    "settle_date": "2032-07-02",
+    "week": "2032-W27",
+    "x_k": 12,
+    "x_y": 3.1489514222,
+    "z_b": -0.5808988261,
+    "z_k": 12,
+    "z_y": 3.7298502483
+   },
+   {
+    "days": 920,
+    "settle_date": "2032-07-09",
+    "week": "2032-W28",
+    "x_k": 13,
+    "x_y": 4.9770799421,
+    "z_b": -0.0057169161,
+    "z_k": 13,
+    "z_y": 4.9827968582
+   },
+   {
+    "days": 925,
+    "settle_date": "2032-07-16",
+    "week": "2032-W29",
+    "x_k": 8,
+    "x_y": 0.0487696283,
+    "z_b": 0.2647583565,
+    "z_k": 8,
+    "z_y": -0.2159887282
+   },
+   {
+    "days": 930,
+    "settle_date": "2032-07-23",
+    "week": "2032-W30",
+    "x_k": 14,
+    "x_y": 8.7217391959,
+    "z_b": 0.9370410052,
+    "z_k": 14,
+    "z_y": 7.7846981907
+   },
+   {
+    "days": 935,
+    "settle_date": "2032-07-30",
+    "week": "2032-W31",
+    "x_k": 10,
+    "x_y": -1.0614282859,
+    "z_b": -0.3445850369,
+    "z_k": 10,
+    "z_y": -0.716843249
+   },
+   {
+    "days": 940,
+    "settle_date": "2032-08-06",
+    "week": "2032-W32",
+    "x_k": 8,
+    "x_y": -2.1431786824,
+    "z_b": -0.5454632147,
+    "z_k": 8,
+    "z_y": -1.5977154678
+   },
+   {
+    "days": 945,
+    "settle_date": "2032-08-13",
+    "week": "2032-W33",
+    "x_k": 8,
+    "x_y": 0.2648192897,
+    "z_b": -0.0654990896,
+    "z_k": 8,
+    "z_y": 0.3303183793
+   },
+   {
+    "days": 950,
+    "settle_date": "2032-08-20",
+    "week": "2032-W34",
+    "x_k": 7,
+    "x_y": 0.6686793648,
+    "z_b": 0.6566992484,
+    "z_k": 7,
+    "z_y": 0.0119801164
+   },
+   {
+    "days": 955,
+    "settle_date": "2032-08-27",
+    "week": "2032-W35",
+    "x_k": 12,
+    "x_y": 3.4482236669,
+    "z_b": 0.4882733578,
+    "z_k": 12,
+    "z_y": 2.9599503092
+   },
+   {
+    "days": 960,
+    "settle_date": "2032-09-03",
+    "week": "2032-W36",
+    "x_k": 12,
+    "x_y": 0.8718081583,
+    "z_b": -0.3397675951,
+    "z_k": 12,
+    "z_y": 1.2115757534
+   },
+   {
+    "days": 965,
+    "settle_date": "2032-09-10",
+    "week": "2032-W37",
+    "x_k": 10,
+    "x_y": 1.5203061332,
+    "z_b": 0.3264795587,
+    "z_k": 10,
+    "z_y": 1.1938265745
+   },
+   {
+    "days": 970,
+    "settle_date": "2032-09-17",
+    "week": "2032-W38",
+    "x_k": 10,
+    "x_y": 1.5093103585,
+    "z_b": 0.4797516225,
+    "z_k": 10,
+    "z_y": 1.029558736
+   },
+   {
+    "days": 975,
+    "settle_date": "2032-09-24",
+    "week": "2032-W39",
+    "x_k": 12,
+    "x_y": -1.0514384006,
+    "z_b": -0.1109821423,
+    "z_k": 12,
+    "z_y": -0.9404562583
+   },
+   {
+    "days": 980,
+    "settle_date": "2032-10-01",
+    "week": "2032-W40",
+    "x_k": 13,
+    "x_y": 7.2019230076,
+    "z_b": 0.5260808426,
+    "z_k": 13,
+    "z_y": 6.6758421649
+   },
+   {
+    "days": 985,
+    "settle_date": "2032-10-08",
+    "week": "2032-W41",
+    "x_k": 12,
+    "x_y": -0.2039091608,
+    "z_b": 0.2839107969,
+    "z_k": 12,
+    "z_y": -0.4878199577
+   },
+   {
+    "days": 990,
+    "settle_date": "2032-10-15",
+    "week": "2032-W42",
+    "x_k": 9,
+    "x_y": 0.1305650701,
+    "z_b": -0.0714268911,
+    "z_k": 9,
+    "z_y": 0.2019919611
+   },
+   {
+    "days": 995,
+    "settle_date": "2032-10-22",
+    "week": "2032-W43",
+    "x_k": 13,
+    "x_y": 5.875556959,
+    "z_b": -0.225934179,
+    "z_k": 13,
+    "z_y": 6.101491138
+   },
+   {
+    "days": 1000,
+    "settle_date": "2032-10-29",
+    "week": "2032-W44",
+    "x_k": 6,
+    "x_y": 1.9306559064,
+    "z_b": 0.1579667457,
+    "z_k": 6,
+    "z_y": 1.7726891607
+   }
+  ],
+  "x_blocks": [
+   {
+    "k": 5,
+    "week": "2027-W01",
+    "y": 7.4044208131
+   },
+   {
+    "k": 9,
+    "week": "2027-W02",
+    "y": 5.370037426
+   },
+   {
+    "k": 10,
+    "week": "2027-W03",
+    "y": 1.3918612706
+   },
+   {
+    "k": 7,
+    "week": "2027-W04",
+    "y": 2.7125705384
+   },
+   {
+    "k": 14,
+    "week": "2027-W05",
+    "y": 5.7174602035
+   },
+   {
+    "k": 12,
+    "week": "2027-W06",
+    "y": 3.5740666234
+   },
+   {
+    "k": 8,
+    "week": "2027-W07",
+    "y": 4.0339876296
+   },
+   {
+    "k": 8,
+    "week": "2027-W08",
+    "y": 1.2035691453
+   },
+   {
+    "k": 11,
+    "week": "2027-W09",
+    "y": 5.3213539933
+   },
+   {
+    "k": 16,
+    "week": "2027-W10",
+    "y": 9.5113642154
+   },
+   {
+    "k": 9,
+    "week": "2027-W11",
+    "y": 5.2634593626
+   },
+   {
+    "k": 13,
+    "week": "2027-W12",
+    "y": 5.797780756
+   },
+   {
+    "k": 13,
+    "week": "2027-W13",
+    "y": 3.1505529274
+   },
+   {
+    "k": 10,
+    "week": "2027-W14",
+    "y": 1.3684021095
+   },
+   {
+    "k": 8,
+    "week": "2027-W15",
+    "y": -1.94527126
+   },
+   {
+    "k": 14,
+    "week": "2027-W16",
+    "y": 9.2814253193
+   },
+   {
+    "k": 8,
+    "week": "2027-W17",
+    "y": 3.0076250753
+   },
+   {
+    "k": 7,
+    "week": "2027-W18",
+    "y": 5.5493926566
+   },
+   {
+    "k": 11,
+    "week": "2027-W19",
+    "y": 0.2371168585
+   },
+   {
+    "k": 4,
+    "week": "2027-W20",
+    "y": 0.8270911931
+   },
+   {
+    "k": 11,
+    "week": "2027-W21",
+    "y": 11.0320745629
+   },
+   {
+    "k": 11,
+    "week": "2027-W22",
+    "y": 7.1108140007
+   },
+   {
+    "k": 8,
+    "week": "2027-W23",
+    "y": 2.885041503
+   },
+   {
+    "k": 5,
+    "week": "2027-W24",
+    "y": -0.1391053907
+   },
+   {
+    "k": 7,
+    "week": "2027-W25",
+    "y": 0.6132567643
+   },
+   {
+    "k": 8,
+    "week": "2027-W26",
+    "y": 2.3145617396
+   },
+   {
+    "k": 9,
+    "week": "2027-W27",
+    "y": 1.1155564905
+   },
+   {
+    "k": 9,
+    "week": "2027-W28",
+    "y": 6.9354301943
+   },
+   {
+    "k": 12,
+    "week": "2027-W29",
+    "y": 8.8652953132
+   },
+   {
+    "k": 7,
+    "week": "2027-W30",
+    "y": 2.5179270694
+   },
+   {
+    "k": 10,
+    "week": "2027-W31",
+    "y": 0.7902401525
+   },
+   {
+    "k": 8,
+    "week": "2027-W32",
+    "y": 2.3671448869
+   },
+   {
+    "k": 13,
+    "week": "2027-W33",
+    "y": 2.093525514
+   },
+   {
+    "k": 10,
+    "week": "2027-W34",
+    "y": 1.0011278795
+   },
+   {
+    "k": 6,
+    "week": "2027-W35",
+    "y": 2.2722026389
+   },
+   {
+    "k": 8,
+    "week": "2027-W36",
+    "y": 3.7612216373
+   },
+   {
+    "k": 10,
+    "week": "2027-W37",
+    "y": 4.7086916335
+   },
+   {
+    "k": 8,
+    "week": "2027-W38",
+    "y": 2.9959002493
+   },
+   {
+    "k": 8,
+    "week": "2027-W39",
+    "y": 3.1963997
+   },
+   {
+    "k": 11,
+    "week": "2027-W40",
+    "y": 4.0870168232
+   },
+   {
+    "k": 10,
+    "week": "2027-W41",
+    "y": 4.4446980144
+   },
+   {
+    "k": 15,
+    "week": "2027-W42",
+    "y": 4.9597900571
+   },
+   {
+    "k": 8,
+    "week": "2027-W43",
+    "y": 2.996454183
+   },
+   {
+    "k": 11,
+    "week": "2027-W44",
+    "y": 7.6101598476
+   },
+   {
+    "k": 14,
+    "week": "2027-W45",
+    "y": 11.1090574257
+   },
+   {
+    "k": 11,
+    "week": "2027-W46",
+    "y": -0.9354350136
+   },
+   {
+    "k": 8,
+    "week": "2027-W47",
+    "y": -0.8344048719
+   },
+   {
+    "k": 9,
+    "week": "2027-W48",
+    "y": 2.4280504526
+   },
+   {
+    "k": 11,
+    "week": "2027-W49",
+    "y": 3.8368216678
+   },
+   {
+    "k": 16,
+    "week": "2027-W50",
+    "y": 19.2238327385
+   },
+   {
+    "k": 8,
+    "week": "2027-W51",
+    "y": 6.3525935473
+   },
+   {
+    "k": 13,
+    "week": "2027-W52",
+    "y": 8.3036705528
+   },
+   {
+    "k": 6,
+    "week": "2028-W01",
+    "y": 4.0202368676
+   },
+   {
+    "k": 15,
+    "week": "2028-W02",
+    "y": 3.9655202999
+   },
+   {
+    "k": 9,
+    "week": "2028-W03",
+    "y": 5.8893337605
+   },
+   {
+    "k": 13,
+    "week": "2028-W04",
+    "y": -1.1029722428
+   },
+   {
+    "k": 10,
+    "week": "2028-W05",
+    "y": 1.5949633534
+   },
+   {
+    "k": 10,
+    "week": "2028-W06",
+    "y": -0.6815164113
+   },
+   {
+    "k": 14,
+    "week": "2028-W07",
+    "y": 7.5590235199
+   },
+   {
+    "k": 11,
+    "week": "2028-W08",
+    "y": 4.1149431343
+   },
+   {
+    "k": 8,
+    "week": "2028-W09",
+    "y": 6.5487555484
+   },
+   {
+    "k": 7,
+    "week": "2028-W10",
+    "y": -0.4867119785
+   },
+   {
+    "k": 8,
+    "week": "2028-W11",
+    "y": 6.6189458864
+   },
+   {
+    "k": 10,
+    "week": "2028-W12",
+    "y": 7.0442103546
+   },
+   {
+    "k": 10,
+    "week": "2028-W13",
+    "y": 3.9065936636
+   },
+   {
+    "k": 10,
+    "week": "2028-W14",
+    "y": -1.1194672866
+   },
+   {
+    "k": 11,
+    "week": "2028-W15",
+    "y": 8.3476704835
+   },
+   {
+    "k": 6,
+    "week": "2028-W16",
+    "y": 2.851877363
+   },
+   {
+    "k": 8,
+    "week": "2028-W17",
+    "y": 3.1135652233
+   },
+   {
+    "k": 9,
+    "week": "2028-W18",
+    "y": 3.8144974369
+   },
+   {
+    "k": 6,
+    "week": "2028-W19",
+    "y": 2.6437039572
+   },
+   {
+    "k": 8,
+    "week": "2028-W20",
+    "y": 2.9187878506
+   },
+   {
+    "k": 10,
+    "week": "2028-W21",
+    "y": 2.794659581
+   },
+   {
+    "k": 12,
+    "week": "2028-W22",
+    "y": 0.8495551573
+   },
+   {
+    "k": 15,
+    "week": "2028-W23",
+    "y": 5.804612856
+   },
+   {
+    "k": 11,
+    "week": "2028-W24",
+    "y": 6.301038098
+   },
+   {
+    "k": 6,
+    "week": "2028-W25",
+    "y": 3.5014694084
+   },
+   {
+    "k": 9,
+    "week": "2028-W26",
+    "y": 4.2193281325
+   },
+   {
+    "k": 12,
+    "week": "2028-W27",
+    "y": -2.7088071579
+   },
+   {
+    "k": 12,
+    "week": "2028-W28",
+    "y": 5.8535878234
+   },
+   {
+    "k": 11,
+    "week": "2028-W29",
+    "y": 3.4793720594
+   },
+   {
+    "k": 9,
+    "week": "2028-W30",
+    "y": 10.079008108
+   },
+   {
+    "k": 14,
+    "week": "2028-W31",
+    "y": 4.8991092862
+   },
+   {
+    "k": 9,
+    "week": "2028-W32",
+    "y": 2.9942620216
+   },
+   {
+    "k": 14,
+    "week": "2028-W33",
+    "y": 0.1622439121
+   },
+   {
+    "k": 16,
+    "week": "2028-W34",
+    "y": 3.6495758407
+   },
+   {
+    "k": 8,
+    "week": "2028-W35",
+    "y": 3.251533829
+   },
+   {
+    "k": 6,
+    "week": "2028-W36",
+    "y": 3.5580488002
+   },
+   {
+    "k": 14,
+    "week": "2028-W37",
+    "y": 7.3789487014
+   },
+   {
+    "k": 11,
+    "week": "2028-W38",
+    "y": 3.1211741119
+   },
+   {
+    "k": 9,
+    "week": "2028-W39",
+    "y": 5.0077914108
+   },
+   {
+    "k": 10,
+    "week": "2028-W40",
+    "y": 4.6578508238
+   },
+   {
+    "k": 12,
+    "week": "2028-W41",
+    "y": 2.6347419067
+   },
+   {
+    "k": 6,
+    "week": "2028-W42",
+    "y": 1.6102669847
+   },
+   {
+    "k": 6,
+    "week": "2028-W43",
+    "y": 3.5463601604
+   },
+   {
+    "k": 6,
+    "week": "2028-W44",
+    "y": 4.2804109574
+   },
+   {
+    "k": 15,
+    "week": "2028-W45",
+    "y": 0.5719809759
+   },
+   {
+    "k": 12,
+    "week": "2028-W46",
+    "y": 5.5481572653
+   },
+   {
+    "k": 9,
+    "week": "2028-W47",
+    "y": 4.5060771467
+   },
+   {
+    "k": 12,
+    "week": "2028-W48",
+    "y": 5.5208056644
+   },
+   {
+    "k": 6,
+    "week": "2028-W49",
+    "y": 0.6149809478
+   },
+   {
+    "k": 12,
+    "week": "2028-W50",
+    "y": 10.9490658154
+   },
+   {
+    "k": 10,
+    "week": "2028-W51",
+    "y": 5.4753449209
+   },
+   {
+    "k": 16,
+    "week": "2028-W52",
+    "y": 1.5489320762
+   },
+   {
+    "k": 12,
+    "week": "2029-W01",
+    "y": 0.4842494206
+   },
+   {
+    "k": 4,
+    "week": "2029-W02",
+    "y": 0.7992577831
+   },
+   {
+    "k": 8,
+    "week": "2029-W03",
+    "y": 3.946356529
+   },
+   {
+    "k": 11,
+    "week": "2029-W04",
+    "y": 9.2530248514
+   },
+   {
+    "k": 7,
+    "week": "2029-W05",
+    "y": 3.1988670722
+   },
+   {
+    "k": 13,
+    "week": "2029-W06",
+    "y": 0.7601484356
+   },
+   {
+    "k": 13,
+    "week": "2029-W07",
+    "y": 5.0832013954
+   },
+   {
+    "k": 14,
+    "week": "2029-W08",
+    "y": 3.7850140157
+   },
+   {
+    "k": 14,
+    "week": "2029-W09",
+    "y": 4.316077476
+   },
+   {
+    "k": 13,
+    "week": "2029-W10",
+    "y": 3.9897512709
+   },
+   {
+    "k": 8,
+    "week": "2029-W11",
+    "y": 6.0836278174
+   },
+   {
+    "k": 11,
+    "week": "2029-W12",
+    "y": 6.7221559512
+   },
+   {
+    "k": 8,
+    "week": "2029-W13",
+    "y": 2.04457538
+   },
+   {
+    "k": 8,
+    "week": "2029-W14",
+    "y": 1.8249903625
+   },
+   {
+    "k": 11,
+    "week": "2029-W15",
+    "y": 4.7514444413
+   },
+   {
+    "k": 7,
+    "week": "2029-W16",
+    "y": 0.245488149
+   }
+  ],
+  "z_blocks": [
+   {
+    "b": 0.1980100373,
+    "k": 5,
+    "week": "2027-W01",
+    "y": 7.2064107758
+   },
+   {
+    "b": -0.361710614,
+    "k": 9,
+    "week": "2027-W02",
+    "y": 5.73174804
+   },
+   {
+    "b": -0.3248305824,
+    "k": 10,
+    "week": "2027-W03",
+    "y": 1.716691853
+   },
+   {
+    "b": -0.2763892664,
+    "k": 7,
+    "week": "2027-W04",
+    "y": 2.9889598048
+   },
+   {
+    "b": 0.1203475832,
+    "k": 14,
+    "week": "2027-W05",
+    "y": 5.5971126203
+   },
+   {
+    "b": -0.0398135561,
+    "k": 12,
+    "week": "2027-W06",
+    "y": 3.6138801795
+   },
+   {
+    "b": 0.0947199439,
+    "k": 8,
+    "week": "2027-W07",
+    "y": 3.9392676857
+   },
+   {
+    "b": -0.0944878793,
+    "k": 8,
+    "week": "2027-W08",
+    "y": 1.2980570245
+   },
+   {
+    "b": -0.1078689412,
+    "k": 11,
+    "week": "2027-W09",
+    "y": 5.4292229345
+   },
+   {
+    "b": -0.071237883,
+    "k": 16,
+    "week": "2027-W10",
+    "y": 9.5826020983
+   },
+   {
+    "b": 0.3011258911,
+    "k": 9,
+    "week": "2027-W11",
+    "y": 4.9623334715
+   },
+   {
+    "b": -0.8085208172,
+    "k": 13,
+    "week": "2027-W12",
+    "y": 6.6063015732
+   },
+   {
+    "b": -0.6163809829,
+    "k": 13,
+    "week": "2027-W13",
+    "y": 3.7669339104
+   },
+   {
+    "b": 0.2165062956,
+    "k": 10,
+    "week": "2027-W14",
+    "y": 1.1518958139
+   },
+   {
+    "b": 0.2455961037,
+    "k": 8,
+    "week": "2027-W15",
+    "y": -2.1908673637
+   },
+   {
+    "b": -0.501057869,
+    "k": 14,
+    "week": "2027-W16",
+    "y": 9.7824831883
+   },
+   {
+    "b": 0.4730057235,
+    "k": 8,
+    "week": "2027-W17",
+    "y": 2.5346193518
+   },
+   {
+    "b": 0.2065777641,
+    "k": 7,
+    "week": "2027-W18",
+    "y": 5.3428148925
+   },
+   {
+    "b": -0.3663739744,
+    "k": 11,
+    "week": "2027-W19",
+    "y": 0.6034908328
+   },
+   {
+    "b": -0.0451712317,
+    "k": 4,
+    "week": "2027-W20",
+    "y": 0.8722624249
+   },
+   {
+    "b": -0.4018795993,
+    "k": 11,
+    "week": "2027-W21",
+    "y": 11.4339541622
+   },
+   {
+    "b": -0.5343601342,
+    "k": 11,
+    "week": "2027-W22",
+    "y": 7.645174135
+   },
+   {
+    "b": 0.4060715498,
+    "k": 8,
+    "week": "2027-W23",
+    "y": 2.4789699531
+   },
+   {
+    "b": -0.4507244275,
+    "k": 5,
+    "week": "2027-W24",
+    "y": 0.3116190368
+   },
+   {
+    "b": 0.2434985372,
+    "k": 7,
+    "week": "2027-W25",
+    "y": 0.3697582272
+   },
+   {
+    "b": 0.2044600329,
+    "k": 8,
+    "week": "2027-W26",
+    "y": 2.1101017068
+   },
+   {
+    "b": 0.6830568571,
+    "k": 9,
+    "week": "2027-W27",
+    "y": 0.4324996334
+   },
+   {
+    "b": 0.3815815034,
+    "k": 9,
+    "week": "2027-W28",
+    "y": 6.5538486909
+   },
+   {
+    "b": -0.1752392339,
+    "k": 12,
+    "week": "2027-W29",
+    "y": 9.040534547
+   },
+   {
+    "b": -0.3817576193,
+    "k": 7,
+    "week": "2027-W30",
+    "y": 2.8996846887
+   },
+   {
+    "b": -0.8932986843,
+    "k": 10,
+    "week": "2027-W31",
+    "y": 1.6835388368
+   },
+   {
+    "b": 0.4279239309,
+    "k": 8,
+    "week": "2027-W32",
+    "y": 1.9392209559
+   },
+   {
+    "b": -0.1103851474,
+    "k": 13,
+    "week": "2027-W33",
+    "y": 2.2039106614
+   },
+   {
+    "b": 0.3245957067,
+    "k": 10,
+    "week": "2027-W34",
+    "y": 0.6765321728
+   },
+   {
+    "b": 0.0910802305,
+    "k": 6,
+    "week": "2027-W35",
+    "y": 2.1811224083
+   },
+   {
+    "b": 0.5192203383,
+    "k": 8,
+    "week": "2027-W36",
+    "y": 3.242001299
+   },
+   {
+    "b": -0.2117911817,
+    "k": 10,
+    "week": "2027-W37",
+    "y": 4.9204828153
+   },
+   {
+    "b": 0.0264510432,
+    "k": 8,
+    "week": "2027-W38",
+    "y": 2.969449206
+   },
+   {
+    "b": -0.166985717,
+    "k": 8,
+    "week": "2027-W39",
+    "y": 3.363385417
+   },
+   {
+    "b": 0.5182618207,
+    "k": 11,
+    "week": "2027-W40",
+    "y": 3.5687550026
+   },
+   {
+    "b": 0.0699875942,
+    "k": 10,
+    "week": "2027-W41",
+    "y": 4.3747104202
+   },
+   {
+    "b": -0.1779437681,
+    "k": 15,
+    "week": "2027-W42",
+    "y": 5.1377338252
+   },
+   {
+    "b": -0.0882497429,
+    "k": 8,
+    "week": "2027-W43",
+    "y": 3.0847039259
+   },
+   {
+    "b": 0.0827088014,
+    "k": 11,
+    "week": "2027-W44",
+    "y": 7.5274510462
+   },
+   {
+    "b": 0.3265050396,
+    "k": 14,
+    "week": "2027-W45",
+    "y": 10.7825523861
+   },
+   {
+    "b": -0.4744144753,
+    "k": 11,
+    "week": "2027-W46",
+    "y": -0.4610205384
+   },
+   {
+    "b": 0.3315455622,
+    "k": 8,
+    "week": "2027-W47",
+    "y": -1.1659504341
+   },
+   {
+    "b": -0.1711265275,
+    "k": 9,
+    "week": "2027-W48",
+    "y": 2.5991769801
+   },
+   {
+    "b": -0.3576075324,
+    "k": 11,
+    "week": "2027-W49",
+    "y": 4.1944292002
+   },
+   {
+    "b": -0.258926443,
+    "k": 16,
+    "week": "2027-W50",
+    "y": 19.4827591814
+   },
+   {
+    "b": 0.3281194902,
+    "k": 8,
+    "week": "2027-W51",
+    "y": 6.0244740571
+   },
+   {
+    "b": 0.3915989183,
+    "k": 13,
+    "week": "2027-W52",
+    "y": 7.9120716344
+   },
+   {
+    "b": -0.0957160444,
+    "k": 6,
+    "week": "2028-W01",
+    "y": 4.115952912
+   },
+   {
+    "b": 0.2807258192,
+    "k": 15,
+    "week": "2028-W02",
+    "y": 3.6847944807
+   },
+   {
+    "b": -0.0532908633,
+    "k": 9,
+    "week": "2028-W03",
+    "y": 5.9426246238
+   },
+   {
+    "b": 0.6519385146,
+    "k": 13,
+    "week": "2028-W04",
+    "y": -1.7549107574
+   },
+   {
+    "b": -0.5838617761,
+    "k": 10,
+    "week": "2028-W05",
+    "y": 2.1788251295
+   },
+   {
+    "b": 0.4038562948,
+    "k": 10,
+    "week": "2028-W06",
+    "y": -1.0853727061
+   },
+   {
+    "b": -0.6259275564,
+    "k": 14,
+    "week": "2028-W07",
+    "y": 8.1849510763
+   },
+   {
+    "b": -0.0615679342,
+    "k": 11,
+    "week": "2028-W08",
+    "y": 4.1765110685
+   },
+   {
+    "b": -0.4794717193,
+    "k": 8,
+    "week": "2028-W09",
+    "y": 7.0282272677
+   },
+   {
+    "b": 0.2240642869,
+    "k": 7,
+    "week": "2028-W10",
+    "y": -0.7107762654
+   },
+   {
+    "b": -0.3120237972,
+    "k": 8,
+    "week": "2028-W11",
+    "y": 6.9309696837
+   },
+   {
+    "b": -0.0197435247,
+    "k": 10,
+    "week": "2028-W12",
+    "y": 7.0639538793
+   },
+   {
+    "b": -0.0534013126,
+    "k": 10,
+    "week": "2028-W13",
+    "y": 3.9599949762
+   },
+   {
+    "b": -0.2314740022,
+    "k": 10,
+    "week": "2028-W14",
+    "y": -0.8879932844
+   },
+   {
+    "b": 0.060146014,
+    "k": 11,
+    "week": "2028-W15",
+    "y": 8.2875244695
+   },
+   {
+    "b": -0.344383358,
+    "k": 6,
+    "week": "2028-W16",
+    "y": 3.1962607211
+   },
+   {
+    "b": 0.2135273635,
+    "k": 8,
+    "week": "2028-W17",
+    "y": 2.9000378598
+   },
+   {
+    "b": -0.3755747795,
+    "k": 9,
+    "week": "2028-W18",
+    "y": 4.1900722164
+   },
+   {
+    "b": 0.0024580924,
+    "k": 6,
+    "week": "2028-W19",
+    "y": 2.6412458647
+   },
+   {
+    "b": 0.0210800404,
+    "k": 8,
+    "week": "2028-W20",
+    "y": 2.8977078102
+   },
+   {
+    "b": -0.5030870481,
+    "k": 10,
+    "week": "2028-W21",
+    "y": 3.297746629
+   },
+   {
+    "b": -0.5064680942,
+    "k": 12,
+    "week": "2028-W22",
+    "y": 1.3560232515
+   },
+   {
+    "b": -0.3240107103,
+    "k": 15,
+    "week": "2028-W23",
+    "y": 6.1286235663
+   },
+   {
+    "b": -0.3818873521,
+    "k": 11,
+    "week": "2028-W24",
+    "y": 6.68292545
+   },
+   {
+    "b": 0.5086605222,
+    "k": 6,
+    "week": "2028-W25",
+    "y": 2.9928088861
+   },
+   {
+    "b": -0.2837617966,
+    "k": 9,
+    "week": "2028-W26",
+    "y": 4.503089929
+   },
+   {
+    "b": 0.2475971089,
+    "k": 12,
+    "week": "2028-W27",
+    "y": -2.9564042668
+   },
+   {
+    "b": -0.7084250201,
+    "k": 12,
+    "week": "2028-W28",
+    "y": 6.5620128435
+   },
+   {
+    "b": 0.2612290721,
+    "k": 11,
+    "week": "2028-W29",
+    "y": 3.2181429873
+   },
+   {
+    "b": 0.0243300325,
+    "k": 9,
+    "week": "2028-W30",
+    "y": 10.0546780755
+   },
+   {
+    "b": -0.3364789818,
+    "k": 14,
+    "week": "2028-W31",
+    "y": 5.235588268
+   },
+   {
+    "b": 0.5429383655,
+    "k": 9,
+    "week": "2028-W32",
+    "y": 2.4513236561
+   },
+   {
+    "b": -0.4632776243,
+    "k": 14,
+    "week": "2028-W33",
+    "y": 0.6255215364
+   },
+   {
+    "b": -0.3421356705,
+    "k": 16,
+    "week": "2028-W34",
+    "y": 3.9917115112
+   },
+   {
+    "b": -0.3319671073,
+    "k": 8,
+    "week": "2028-W35",
+    "y": 3.5835009363
+   },
+   {
+    "b": -0.2153453048,
+    "k": 6,
+    "week": "2028-W36",
+    "y": 3.7733941051
+   },
+   {
+    "b": 0.0031114559,
+    "k": 14,
+    "week": "2028-W37",
+    "y": 7.3758372456
+   },
+   {
+    "b": -0.4336356919,
+    "k": 11,
+    "week": "2028-W38",
+    "y": 3.5548098038
+   },
+   {
+    "b": -0.0445822238,
+    "k": 9,
+    "week": "2028-W39",
+    "y": 5.0523736346
+   },
+   {
+    "b": 0.2543003662,
+    "k": 10,
+    "week": "2028-W40",
+    "y": 4.4035504576
+   },
+   {
+    "b": -0.3451923805,
+    "k": 12,
+    "week": "2028-W41",
+    "y": 2.9799342871
+   },
+   {
+    "b": -0.0234376975,
+    "k": 6,
+    "week": "2028-W42",
+    "y": 1.6337046822
+   },
+   {
+    "b": -0.0551967277,
+    "k": 6,
+    "week": "2028-W43",
+    "y": 3.6015568881
+   },
+   {
+    "b": 0.2278311311,
+    "k": 6,
+    "week": "2028-W44",
+    "y": 4.0525798263
+   },
+   {
+    "b": 0.0048420576,
+    "k": 15,
+    "week": "2028-W45",
+    "y": 0.5671389183
+   },
+   {
+    "b": -0.0188180383,
+    "k": 12,
+    "week": "2028-W46",
+    "y": 5.5669753036
+   },
+   {
+    "b": -0.2747407249,
+    "k": 9,
+    "week": "2028-W47",
+    "y": 4.7808178717
+   },
+   {
+    "b": -0.6037240964,
+    "k": 12,
+    "week": "2028-W48",
+    "y": 6.1245297609
+   },
+   {
+    "b": -0.0984074196,
+    "k": 6,
+    "week": "2028-W49",
+    "y": 0.7133883674
+   },
+   {
+    "b": -0.5096421684,
+    "k": 12,
+    "week": "2028-W50",
+    "y": 11.4587079837
+   },
+   {
+    "b": -0.2364920976,
+    "k": 10,
+    "week": "2028-W51",
+    "y": 5.7118370185
+   },
+   {
+    "b": -0.2832151109,
+    "k": 16,
+    "week": "2028-W52",
+    "y": 1.832147187
+   },
+   {
+    "b": 0.101576528,
+    "k": 12,
+    "week": "2029-W01",
+    "y": 0.3826728926
+   },
+   {
+    "b": -0.399233969,
+    "k": 4,
+    "week": "2029-W02",
+    "y": 1.1984917521
+   },
+   {
+    "b": 0.1801789458,
+    "k": 8,
+    "week": "2029-W03",
+    "y": 3.7661775832
+   },
+   {
+    "b": -0.1195326083,
+    "k": 11,
+    "week": "2029-W04",
+    "y": 9.3725574597
+   },
+   {
+    "b": -0.0049677482,
+    "k": 7,
+    "week": "2029-W05",
+    "y": 3.2038348204
+   },
+   {
+    "b": 0.5590691126,
+    "k": 13,
+    "week": "2029-W06",
+    "y": 0.201079323
+   },
+   {
+    "b": -0.2099452493,
+    "k": 13,
+    "week": "2029-W07",
+    "y": 5.2931466446
+   },
+   {
+    "b": -0.6510051871,
+    "k": 14,
+    "week": "2029-W08",
+    "y": 4.4360192028
+   },
+   {
+    "b": 0.0479008895,
+    "k": 14,
+    "week": "2029-W09",
+    "y": 4.2681765865
+   },
+   {
+    "b": -0.8087749718,
+    "k": 13,
+    "week": "2029-W10",
+    "y": 4.7985262426
+   },
+   {
+    "b": -0.119308128,
+    "k": 8,
+    "week": "2029-W11",
+    "y": 6.2029359454
+   },
+   {
+    "b": -0.3011460137,
+    "k": 11,
+    "week": "2029-W12",
+    "y": 7.0233019649
+   },
+   {
+    "b": -0.0594654282,
+    "k": 8,
+    "week": "2029-W13",
+    "y": 2.1040408082
+   },
+   {
+    "b": -0.1346213841,
+    "k": 8,
+    "week": "2029-W14",
+    "y": 1.9596117467
+   },
+   {
+    "b": -0.5751502791,
+    "k": 11,
+    "week": "2029-W15",
+    "y": 5.3265947204
+   },
+   {
+    "b": -0.3298074426,
+    "k": 7,
+    "week": "2029-W16",
+    "y": 0.5752955915
+   }
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 42103,
+ "statistic": "court_ledger",
+ "tolerance": 1e-09
+}

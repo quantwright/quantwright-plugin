@@ -1,0 +1,98 @@
+{
+ "id": "06-flat-days",
+ "why": "Tested dates start 9 sessions before the only trade and end 12 after it: flat days are zero returns in the Sharpe.",
+ "capital": 10000,
+ "tested": {
+  "start": "2024-03-11",
+  "end": "2024-04-18",
+  "sessions": 28
+ },
+ "card_args": [
+  "--capital",
+  "10000",
+  "--trades",
+  "trades.csv",
+  "--bars",
+  "bars.csv"
+ ],
+ "daily_equity": {
+  "2024-03-11": 10000.0,
+  "2024-03-12": 10000.0,
+  "2024-03-13": 10000.0,
+  "2024-03-14": 10000.0,
+  "2024-03-15": 10000.0,
+  "2024-03-18": 10000.0,
+  "2024-03-19": 10000.0,
+  "2024-03-20": 10000.0,
+  "2024-03-21": 10000.0,
+  "2024-03-22": 10000.0,
+  "2024-03-25": 11000.0,
+  "2024-03-26": 11000.0,
+  "2024-03-27": 12100.0,
+  "2024-03-28": 12100.0,
+  "2024-04-01": 13310.0,
+  "2024-04-02": 13310.0,
+  "2024-04-03": 13310.0,
+  "2024-04-04": 13310.0,
+  "2024-04-05": 13310.0,
+  "2024-04-08": 13310.0,
+  "2024-04-09": 13310.0,
+  "2024-04-10": 13310.0,
+  "2024-04-11": 13310.0,
+  "2024-04-12": 13310.0,
+  "2024-04-15": 13310.0,
+  "2024-04-16": 13310.0,
+  "2024-04-17": 13310.0,
+  "2024-04-18": 13310.0
+ },
+ "figures": {
+  "max_dd": {
+   "value": 0.0,
+   "tolerance": 1e-06,
+   "old_wrong": 0.0,
+   "other_readings": {
+    "peak_starts_at_first_close_not_at_capital": 0.0
+   },
+   "tells_old_from_new": false
+  },
+  "sharpe": {
+   "value": 5.4,
+   "tolerance": 0.0001,
+   "old_wrong": 3.0,
+   "other_readings": {
+    "daily_pnl_over_starting_capital": 5.381820316322053,
+    "first_tested_day_gives_no_return": 5.507570547286102,
+    "log_returns": 5.4,
+    "weekdays_with_no_bar_count_as_zero_days": 5.298515882492868
+   },
+   "wrong_readings": {
+    "population_deviation": 5.499090833947008,
+    "root_365": 6.498901005994343,
+    "flat_days_left_out": 12.727922061357855
+   },
+   "wrong_methods": {
+    "only_first_entry_to_last_exit": 12.727922061357855,
+    "exit_booked_first_entry_to_last_exit": 6.0
+   },
+   "tells_old_from_new": true
+  },
+  "strategy_return": {
+   "value": 0.331,
+   "tolerance": 1e-06,
+   "old_wrong": 0.331,
+   "tells_old_from_new": false
+  },
+  "buy_hold_return": {
+   "value": 0.2755102040816326,
+   "tolerance": 1e-06,
+   "old_wrong": 0.2755102040816326,
+   "tells_old_from_new": false
+  },
+  "trades": {
+   "value": 1,
+   "tolerance": 0,
+   "old_wrong": 1,
+   "tells_old_from_new": false
+  }
+ }
+}

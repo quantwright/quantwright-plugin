@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+dist/
+.sbomenv/
+.venv/
+*.egg-info/

@@ -1,0 +1,10 @@
+//@version=6
+strategy("S01 SMA cross", overlay = true, initial_capital = 10000, default_qty_type = strategy.percent_of_equity, default_qty_value = 95, commission_type = strategy.commission.percent, commission_value = 0.05)
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+longCond = ta.crossover(fast, slow)
+exitCond = ta.crossunder(fast, slow)
+if longCond
+    strategy.entry("L", strategy.long)
+if exitCond
+    strategy.close("L")

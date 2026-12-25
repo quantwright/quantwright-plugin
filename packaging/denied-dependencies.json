@@ -1,0 +1,5 @@
+{
+  "_why": "Names that may never be a runtime or optional dependency of the kit. Also any AGPL or LGPL package.",
+  "names": ["backtesting", "vectorbt", "arcticdb", "nautilus_trader", "pine-tools", "opentimestamps-client", "pinets"],
+  "denied_licence_markers": ["AGPL", "LGPL", "GPL", "Commons Clause", "BUSL", "BSL"]
+}

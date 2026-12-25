@@ -1,0 +1,32 @@
+{
+ "expected": {
+  "computed": false,
+  "text": "Kill rows and erase row: not computed (fewer than 10 trades)."
+ },
+ "generator": {
+  "mean": 0.01,
+  "method": "numpy.default_rng(seed).normal(mean, sd, n), rounded to 1e-10",
+  "n": 8,
+  "sd": 0.01,
+  "source": "the app's code at cc342a72dcdacfb65da75f5f14e3f10f1a741777: lib/core/killRows.ts eraseRow, lib/core/noiseTags.ts noiseTags"
+ },
+ "id": "erase-few-trades",
+ "input": {
+  "bar": 0,
+  "measure": "sharpe",
+  "returns": [
+   0.0074107267,
+   0.0151315878,
+   -0.003791283,
+   0.0152015495,
+   0.016106516,
+   0.0150350737,
+   0.0163589165,
+   0.0008290641
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 43106,
+ "statistic": "erase_row",
+ "tolerance": 1e-9
+}

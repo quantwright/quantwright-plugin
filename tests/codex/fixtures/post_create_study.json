@@ -1,0 +1,35 @@
+{
+  "session_id": "01a24c32-be9c-7093-9f66-72ac331e635e",
+  "turn_id": "01a24c32-beb0-72f3-a200-f436fa064185",
+  "transcript_path": null,
+  "cwd": "<LAB>",
+  "hook_event_name": "PostToolUse",
+  "model": "gpt-5.5",
+  "permission_mode": "default",
+  "tool_name": "mcp__quantwright__create_study",
+  "tool_input": {
+    "name": "S0",
+    "hold_out": {
+      "from": "2024-01-01"
+    }
+  },
+  "tool_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"status\": \"created\", \"study_id\": \"st_stub_1\", \"hold_out\": {\"from\": \"2024-01-01\"}, \"message\": \"Study created (stub).\", \"next\": null}"
+      }
+    ],
+    "structuredContent": {
+      "status": "created",
+      "study_id": "st_stub_1",
+      "hold_out": {
+        "from": "2024-01-01"
+      },
+      "message": "Study created (stub).",
+      "next": null
+    },
+    "isError": false
+  },
+  "tool_use_id": "c0_0"
+}

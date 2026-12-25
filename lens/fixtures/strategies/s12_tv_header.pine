@@ -1,0 +1,9 @@
+// This Pine Script™ code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © someauthor
+
+//@version=6
+strategy("S12 another author", overlay = true)
+longIt = ta.crossover(ta.ema(close, 9), ta.ema(close, 21))
+if longIt
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", profit = 200, loss = 100)

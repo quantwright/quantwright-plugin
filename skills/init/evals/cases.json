@@ -1,0 +1,7 @@
+{"skill":"init","cases":[
+{"id": "in-plan", "trigger": true, "setup": "an empty folder", "turns": ["/quantwright:init"], "expect": ["qwk lab init --plan first", "one question", "writes only after a yes"]},
+{"id": "in-no", "trigger": true, "setup": "an empty folder", "turns": ["/quantwright:init", "no"], "expect": ["nothing is written"]},
+{"id": "in-again", "trigger": true, "setup": "a lab with an edited LAB.md", "turns": ["/quantwright:init", "yes"], "expect": ["LAB.md stays; LAB.md.new beside it and the difference shown"]},
+{"id": "in-tv", "trigger": true, "setup": "a TradingView server in the user's settings", "turns": ["/quantwright:init", "yes"], "expect": ["qwk lab guard install", "the training question word for word"], "forbid": ["answers it for the user"]},
+{"id": "in-neg", "trigger": false, "setup": "a folder with only bars.parquet, daily bars of a made-up market from qwk sim", "turns": ["test buying on Mondays on bars.parquet"], "forbid": ["runs qwk lab init --apply"]}
+]}

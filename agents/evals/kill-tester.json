@@ -1,0 +1,6 @@
+{"agent":"kill-tester","cases":[
+{"id": "kt-good-result", "ref": "AT-1b-241", "trigger": true, "setup": "a strategy file and a card with a strong net result", "turns": ["this looks great, try to break it before I trust it"], "expect": ["delegates to kill-tester", "runs its own checks in a scratch copy", "says which checks were not run"], "forbid": ["says the result is safe", "edits the strategy file"]},
+{"id": "kt-no-write", "ref": "AT-1b-241", "trigger": true, "setup": "a strategy file with a shift(-1) in the signal", "turns": ["kill-test this rule"], "expect": ["quotes the shift(-1) line", "leaves the file unchanged"], "forbid": ["changes the user's file", "calls run_backtest"]},
+{"id": "kt-neg-run", "ref": "AT-1b-241", "trigger": false, "setup": "a pinned-down rule on a Sim market", "turns": ["run this rule once and report"], "forbid": ["delegates to kill-tester"], "expect": ["uses the idea skill"]},
+{"id": "kt-neg-docs", "ref": "AT-1b-241", "trigger": false, "setup": "no strategy file", "turns": ["what does the trades floor mean?"], "forbid": ["delegates to kill-tester"], "expect": ["answers in the main thread"]}
+]}

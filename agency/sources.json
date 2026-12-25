@@ -1,0 +1,152 @@
+{
+ "_note": "Reference rows for agent-fetched agency data. Each fetch still goes through the data contract and the verifier. 'verify' means not yet settled on primary text.",
+ "sources": [
+  {
+   "id": "edgar",
+   "name": "SEC EDGAR company facts",
+   "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK<10-digit>.json",
+   "citation": "Source: U.S. Securities and Exchange Commission, EDGAR. Accessed <date>.",
+   "available_at_rule": "each fact's `filed` date; never the period end",
+   "rate": "at most 10 requests a second; a User-Agent with the user's own name and email, never ours",
+   "licence_row": {
+    "status": "public information, free to copy and redistribute (SEC website policy); cite the SEC",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite; no SEC mark",
+    "context_ok": true
+   },
+   "starter": "tickers in the project"
+  },
+  {
+   "id": "h15",
+   "name": "Federal Reserve Board H.15 selected interest rates (Data Download Program)",
+   "endpoint": "https://www.federalreserve.gov/datadownload/ (series DGS10-equivalent and 3-month bill from the H.15 release)",
+   "citation": "Source: Board of Governors of the Federal Reserve System, H.15. Accessed <date>.",
+   "available_at_rule": "the release date of the H.15 release that first carried the value (daily rates: next business day); a date the user can cite",
+   "rate": "light; one file per series",
+   "licence_row": {
+    "status": "public domain, cite the Board",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite; no seal and no implied endorsement; re-check each series' footnotes",
+    "context_ok": true
+   },
+   "starter": "10-year and 3-month yields",
+   "notes": "The Board retires the Data Download Program's preformatted packages on 31 March 2027 and removes the page on 1 July 2027; the XML stays on the Board's statistical release pages (read 2026-12-06). Never FRED."
+  },
+  {
+   "id": "treasury",
+   "name": "U.S. Treasury daily par yield curve rates",
+   "endpoint": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=<year> (Download CSV), or the XML feed https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=<year>",
+   "citation": "Source: U.S. Department of the Treasury. Accessed <date>.",
+   "available_at_rule": "the business day after the rate date unless the page states the publication time",
+   "rate": "light",
+   "licence_row": {
+    "status": "US-government data, CC0 on data.gov (\"Daily Treasury Yield Curve Rates\", read 2026-12-06); cite Treasury, no endorsement implied",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite; no endorsement implied",
+    "context_ok": true
+   },
+   "starter": null
+  },
+  {
+   "id": "bls",
+   "name": "Bureau of Labor Statistics public API (CPI and others)",
+   "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/<series id>",
+   "citation": "Source: U.S. Bureau of Labor Statistics. Accessed <date>. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+   "available_at_rule": "the agency's release calendar date for that month's release, never the reference month",
+   "rate": "daily query limits apply; the user's own registration key if they have one",
+   "licence_row": {
+    "status": "public domain, cite BLS and carry its disclaimer",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite with access date",
+    "context_ok": true
+   },
+   "starter": "CPI"
+  },
+  {
+   "id": "bea",
+   "name": "Bureau of Economic Analysis (GDP and others)",
+   "endpoint": "https://apps.bea.gov/api/data (the user's own free key)",
+   "citation": "Source: U.S. Bureau of Economic Analysis. Accessed <date>.",
+   "available_at_rule": "the release calendar date of each estimate (advance, second, third); vintages are separate rows",
+   "rate": "per the agency's limits",
+   "licence_row": {
+    "status": "public domain, cite BEA",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite",
+    "context_ok": true
+   },
+   "starter": null
+  },
+  {
+   "id": "cot",
+   "name": "CFTC Commitments of Traders (static files first)",
+   "endpoint": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm (historical compressed files)",
+   "citation": "Source: U.S. Commodity Futures Trading Commission, Commitments of Traders. Accessed <date>.",
+   "available_at_rule": "as_of up to 8 December 2026: the Friday 15:30 US Eastern release after the Tuesday as_of. From 14 December 2026 twice a week: Monday as_of on Wednesday, Wednesday as_of on Friday, both 15:30. Holidays delay a release by a day or two, shutdowns by weeks, and so did the attack on ION's software (reports due 3 February to mid-March 2023): take the date from the CFTC's release schedule or a later one, never an earlier one",
+   "rate": "light",
+   "licence_row": {
+    "status": "public domain per the CFTC web policy, cite the CFTC",
+    "ai_tools": "allowed",
+    "storage": "allowed locally",
+    "redistribution": "cite",
+    "context_ok": true
+   },
+   "starter": "ES, NQ, GC, CL and 6E"
+  },
+  {
+   "id": "fred",
+   "name": "FRED (user-side only)",
+   "endpoint": "the user's own key at fred.stlouisfed.org's API",
+   "citation": "Source: the series' own agency, as FRED names it.",
+   "available_at_rule": "the originating agency's release calendar, never FRED's own timestamp",
+   "rate": "the user's key limits",
+   "licence_row": {
+    "status": "personal display only; no storage; no ML",
+    "ai_tools": "reading in chat yes; no training",
+    "storage": "no",
+    "redistribution": "no",
+    "context_ok": true
+   },
+   "starter": null,
+   "notes": "Nothing from FRED goes in the catalogue, nothing feeds the ML trial counter, no ALFRED vintages are stored. The starter never calls a FRED or ALFRED host."
+  },
+  {
+   "id": "french",
+   "name": "Ken French data library (user's machine only)",
+   "endpoint": "fetched by the user's own machine from the library's download page",
+   "citation": "Source: Kenneth R. French Data Library. Accessed <date>.",
+   "available_at_rule": "the date the user downloaded it (retrieved_at); the library has no release calendar, so treat as available after retrieval",
+   "rate": "light; one file at a time",
+   "licence_row": {
+    "status": "read 2026-12-23; use it as academics would, to produce summary statistics, charts and figures; the permission may be withdrawn",
+    "ai_tools": "the page doesn't mention AI tools; our reading: your agent may read your own copy",
+    "storage": "local only",
+    "redistribution": "no, in any form, including in software that is distributed",
+    "context_ok": true
+   },
+   "starter": "daily FF5 and momentum"
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca market data (the user's own key; data only)",
+   "endpoint": "alpaca-py market data client; free IEX bars from 2016",
+   "citation": "Source: Alpaca Markets, IEX feed. Accessed <date>.",
+   "available_at_rule": "bar close time plus the feed's stated delay; bars that close after retrieved_at are dropped",
+   "rate": "the user's plan limits",
+   "licence_row": {
+    "status": "verify: the user's own account terms; paper-account keys preferred; data-only toolset",
+    "ai_tools": "verify",
+    "storage": "verify",
+    "redistribution": "no",
+    "context_ok": false
+   },
+   "starter": null,
+   "notes": "Use read-only data calls only. A key that can place orders stays out of any converter."
+  }
+ ]
+}

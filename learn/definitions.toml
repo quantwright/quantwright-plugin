@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: MIT
+# One table per definition id: the ids are the `definition` of each metric in learn/learn-map.json. Each says
+# where the card's figure is, which kit function computes it, and what it is, so a figure in a report can name its
+# definition and nobody writes the statistic again by hand (`qwk lint` flags a hand-written Sharpe or deflated Sharpe).
+
+[def-sharpe]
+metric = "sharpe"
+card = "metrics.sharpe"
+computed_by = "quantwright.stats.annualised_sharpe"
+text = "The mean of the daily returns of your equity (on your account size) over their sample standard deviation (n - 1), times the square root of 252."
+
+[def-sharpe_per_trade]
+metric = "sharpe_per_trade"
+card = "metrics.sharpe_per_trade"
+computed_by = "quantwright.stats.per_trade_summary"
+text = "The mean of the per-trade returns over their sample standard deviation (n - 1), not annualised."
+
+[def-psr]
+metric = "psr"
+card = "metrics.psr"
+computed_by = "quantwright.stats.probabilistic_sharpe"
+text = "The probabilistic Sharpe (Bailey and Lopez de Prado 2012): the per-trade Sharpe against 0, allowing for skew, excess kurtosis and the number of trades."
+
+[def-dsr]
+metric = "dsr"
+card = "metrics.dsr"
+computed_by = "quantwright.stats.deflated_sharpe"
+text = "The deflated Sharpe (Bailey and Lopez de Prado 2014): the probabilistic Sharpe against the expected best of N tries, with the cross-trial variance (1 + SR^2 / 2) / n. N is the tries on the card."
+
+[def-pbo]
+metric = "pbo"
+card = "metrics.pbo"
+computed_by = "quantwright.stats.pbo_cscv"
+text = "The probability of backtest overfitting by CSCV (Bailey, Borwein, Lopez de Prado and Zhu 2015), 8 partitions: the share of splits in which the version best in sample ranks at or below the median out of sample."
+
+[def-max_dd]
+metric = "max_dd"
+card = "metrics.max_dd"
+computed_by = "quantwright.stats.drawdown_path"
+text = "The deepest fall of your daily equity below its running peak, as a fraction of the peak."
+
+[def-trades]
+metric = "trades"
+card = "metrics.trades"
+computed_by = "quantwright.card.build"
+text = "The number of round trips in the trade list."
+
+[def-tries]
+metric = "tries"
+card = "tries"
+computed_by = "quantwright.card.tries_block"
+text = "The versions logged on your machine for this study, or the number you typed if it is higher."
+
+[def-holdout]
+metric = "holdout"
+card = "holdout"
+computed_by = "quantwright.card.build"
+text = "Whether data was kept back from the search, and how many times it has been looked at."
+
+[def-cost_ladder]
+metric = "cost_ladder"
+card = "series.cost_ladder"
+computed_by = "quantwright.card.cost_ladder"
+text = "The Sharpe with your stated costs taken 0, 1, 1.5 and 2 times."
+
+[def-mc_band]
+metric = "mc_band"
+card = "series.mc_band"
+computed_by = "quantwright.card.mc_band"
+text = "The 5th, 50th and 95th percentile of the running sum over seeded reshuffles of your past trades. Not a forecast."
+
+[def-walk_forward]
+metric = "walk_forward"
+card = "series.walk_forward"
+computed_by = "quantwright.validate.walk_forward"
+text = "Each window's best version in sample, and how it did in the next window."
+
+[def-plateau]
+metric = "plateau"
+card = "series.plateau"
+computed_by = "quantwright.card.build"
+text = "The Sharpe of each logged version over its two numeric settings."
+
+[def-regime]
+metric = "regime"
+card = "series.regime_year, series.regime_vol"
+computed_by = "quantwright.card.build"
+text = "The Sharpe by year, and by volatility tercile on an expanding window (each day ranked only on the days before it)."
+
+[def-strategy_return]
+metric = "strategy_return"
+card = "metrics.strategy_return"
+computed_by = "quantwright.card.build"
+text = "The last daily equity over your account size, minus 1."
+
+[def-exposure]
+metric = "exposure"
+card = "metrics.exposure"
+computed_by = "quantwright.card.build"
+text = "The share of bars (or, with no bars, of the time span) in which a position was open."
+
+[def-buy_hold_return]
+metric = "buy_hold_return"
+card = "metrics.buy_hold_return"
+computed_by = "quantwright.card.build"
+text = "The last close over the first close of your bars, minus 1. Needs the bars."

@@ -1,0 +1,1096 @@
+{
+ "source": "server kernel replayPropFirmRun, lib/propFirmReplay.ts (file sha256 a9b8a2ab126ed09831aa8262f44b9410f16feb90d3ea738f2c108ae834b145c8); fictional firms from example_firms.json",
+ "cases": [
+  {
+   "id": "a-pass",
+   "why": "static 8% target, 4 days of +1700 reach it on the minimum day",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     1700
+    ],
+    [
+     1700
+    ],
+    [
+     1700
+    ],
+    [
+     1700
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": true,
+   "collectRoom": true,
+   "expected": {
+    "passed": true,
+    "terminalPnL": 6800,
+    "tradingDaysCompleted": 4,
+    "peakEquity": 86800,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 1700,
+    "worstDayPnL": 1700,
+    "profitableDays": 4,
+    "violations": [],
+    "passReason": "target-hit",
+    "equityMultiples": [
+     1,
+     1.02125,
+     1.0425,
+     1.06375,
+     1.085
+    ],
+    "room": {
+     "dailyLossUsedMax": 0,
+     "maxLossUsedNow": 0,
+     "maxLossUsedMax": 0
+    }
+   }
+  },
+  {
+   "id": "a-static-dd",
+   "why": "static floor 73600: five days of -1500, the breach is on day 5",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ],
+    [
+     -1500
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -7500,
+    "tradingDaysCompleted": 4,
+    "peakEquity": 80000,
+    "troughEquity": 72500,
+    "maxDrawdownFrac": 0.09375,
+    "bestDayPnL": -1500,
+    "worstDayPnL": -1500,
+    "profitableDays": 0,
+    "violations": [
+     {
+      "day": 4,
+      "type": "static-dd",
+      "delta": 1100,
+      "detail": "Equity 72500 fell below static floor 73600"
+     }
+    ],
+    "passReason": "static-dd"
+   }
+  },
+  {
+   "id": "a-daily-loss",
+   "why": "two losses in one day add to 3500 against a 3200 limit",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     400
+    ],
+    [
+     -2000,
+     -1500
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -3100,
+    "tradingDaysCompleted": 1,
+    "peakEquity": 80400,
+    "troughEquity": 76900,
+    "maxDrawdownFrac": 0.043532338308457715,
+    "bestDayPnL": 400,
+    "worstDayPnL": 400,
+    "profitableDays": 1,
+    "violations": [
+     {
+      "day": 1,
+      "type": "daily-loss",
+      "delta": 300,
+      "detail": "Day loss 3500 exceeds daily limit 3200"
+     }
+    ],
+    "passReason": "daily-loss"
+   }
+  },
+  {
+   "id": "a-min-days",
+   "why": "target reached on day 2 but 4 trading days are required",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     3300
+    ],
+    [
+     3300
+    ],
+    [
+     500
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 7100,
+    "tradingDaysCompleted": 3,
+    "peakEquity": 87100,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 3300,
+    "worstDayPnL": 500,
+    "profitableDays": 3,
+    "violations": [
+     {
+      "day": 2,
+      "type": "min-days",
+      "delta": 1,
+      "detail": "Target hit but only 3 days traded; 4 required"
+     }
+    ],
+    "passReason": "min-days"
+   }
+  },
+  {
+   "id": "a-time-expiry",
+   "why": "small drift, neither target nor breach",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     250
+    ],
+    [
+     250
+    ],
+    [
+     250
+    ],
+    [
+     250
+    ],
+    [
+     250
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 1250,
+    "tradingDaysCompleted": 5,
+    "peakEquity": 81250,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 250,
+    "worstDayPnL": 250,
+    "profitableDays": 5,
+    "violations": [],
+    "passReason": "time-expiry"
+   }
+  },
+  {
+   "id": "a-intraday-touch-recovers",
+   "why": "static breach on the touch, though the day closes above the floor",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     -3000
+    ],
+    [
+     -3000,
+     -1500,
+     7000
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -7500,
+    "tradingDaysCompleted": 1,
+    "peakEquity": 80000,
+    "troughEquity": 72500,
+    "maxDrawdownFrac": 0.09375,
+    "bestDayPnL": -3000,
+    "worstDayPnL": -3000,
+    "profitableDays": 0,
+    "violations": [
+     {
+      "day": 1,
+      "type": "static-dd",
+      "delta": 1100,
+      "detail": "Equity 72500 fell below static floor 73600"
+     }
+    ],
+    "passReason": "static-dd"
+   }
+  },
+  {
+   "id": "b-trail-then-breach",
+   "why": "trailing-eod floor follows end-of-day equity, then a dip under it",
+   "profile_id": "example-firm-b-40k",
+   "profile": {
+    "accountSize": 40000,
+    "profitTargetPct": 0.07,
+    "maxDailyLossPct": 0.03,
+    "maxTrailingLossPct": 0.05,
+    "minTradingDays": 3,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": false,
+    "consistencyPct": 0.45
+   },
+   "days": [
+    [
+     600
+    ],
+    [
+     600
+    ],
+    [
+     -1500
+    ],
+    [
+     -700
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -1000,
+    "tradingDaysCompleted": 3,
+    "peakEquity": 41200,
+    "troughEquity": 39000,
+    "maxDrawdownFrac": 0.05339805825242718,
+    "bestDayPnL": 600,
+    "worstDayPnL": -1500,
+    "profitableDays": 2,
+    "violations": [
+     {
+      "day": 3,
+      "type": "trailing-dd",
+      "delta": 200,
+      "detail": "Equity 39000 fell below trailing floor 39200"
+     }
+    ],
+    "passReason": "trailing-dd"
+   }
+  },
+  {
+   "id": "b-lock-then-breach",
+   "why": "floor locks at the start once end-of-day equity is start plus the drawdown, then the account falls under it",
+   "profile_id": "example-firm-b-40k",
+   "profile": {
+    "accountSize": 40000,
+    "profitTargetPct": 0.5,
+    "maxDailyLossPct": 0.5,
+    "maxTrailingLossPct": 0.05,
+    "minTradingDays": 3,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": false,
+    "consistencyPct": 0.45
+   },
+   "days": [
+    [
+     1000
+    ],
+    [
+     1000
+    ],
+    [
+     -3000
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -1000,
+    "tradingDaysCompleted": 2,
+    "peakEquity": 42000,
+    "troughEquity": 39000,
+    "maxDrawdownFrac": 0.07142857142857142,
+    "bestDayPnL": 1000,
+    "worstDayPnL": 1000,
+    "profitableDays": 2,
+    "violations": [
+     {
+      "day": 2,
+      "type": "trailing-dd",
+      "delta": 1000,
+      "detail": "Equity 39000 fell below trailing floor 40000"
+     }
+    ],
+    "passReason": "trailing-dd"
+   }
+  },
+  {
+   "id": "b-consistency-dilutes",
+   "why": "target hit with one big day over the 45% cap, kept trading, passes when diluted",
+   "profile_id": "example-firm-b-40k",
+   "profile": {
+    "accountSize": 40000,
+    "profitTargetPct": 0.07,
+    "maxDailyLossPct": 0.03,
+    "maxTrailingLossPct": 0.05,
+    "minTradingDays": 3,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": false,
+    "consistencyPct": 0.45
+   },
+   "days": [
+    [
+     1800
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": true,
+    "terminalPnL": 4050,
+    "tradingDaysCompleted": 16,
+    "peakEquity": 44050,
+    "troughEquity": 40000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 1800,
+    "worstDayPnL": 150,
+    "profitableDays": 16,
+    "violations": [],
+    "passReason": "target-hit"
+   }
+  },
+  {
+   "id": "b-consistency-never",
+   "why": "one big day stays over the cap until the days run out",
+   "profile_id": "example-firm-b-40k",
+   "profile": {
+    "accountSize": 40000,
+    "profitTargetPct": 0.07,
+    "maxDailyLossPct": 0.03,
+    "maxTrailingLossPct": 0.05,
+    "minTradingDays": 3,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": false,
+    "consistencyPct": 0.45
+   },
+   "days": [
+    [
+     2600
+    ],
+    [
+     -100
+    ],
+    [
+     300
+    ],
+    [
+     100
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 2900,
+    "tradingDaysCompleted": 4,
+    "peakEquity": 42900,
+    "troughEquity": 40000,
+    "maxDrawdownFrac": 0.002347417840375587,
+    "bestDayPnL": 2600,
+    "worstDayPnL": -100,
+    "profitableDays": 3,
+    "violations": [
+     {
+      "day": 3,
+      "type": "consistency",
+      "delta": 1295,
+      "detail": "Best day (2600) is 89.7% of total profit, above the 45% cap — kept trading but never diluted it within the horizon"
+     }
+    ],
+    "passReason": "consistency"
+   }
+  },
+  {
+   "id": "c-intraday-peak-trail",
+   "why": "intraday floor trails the peak inside the day, a dip under it breaches",
+   "profile_id": "example-firm-c-60k",
+   "profile": {
+    "accountSize": 60000,
+    "profitTargetPct": 0.05,
+    "maxDailyLossPct": 0.02,
+    "maxTrailingLossPct": 0.035,
+    "minTradingDays": 2,
+    "drawdownType": "trailing-intraday",
+    "hasDailyLossLimit": false,
+    "consistencyPct": 0.4,
+    "consistencyAppliesTo": "funded"
+   },
+   "days": [
+    [
+     1100,
+     -700,
+     -1500
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -1100,
+    "tradingDaysCompleted": 0,
+    "peakEquity": 61100,
+    "troughEquity": 58900,
+    "maxDrawdownFrac": 0.03600654664484452,
+    "bestDayPnL": 0,
+    "worstDayPnL": 0,
+    "profitableDays": 0,
+    "violations": [
+     {
+      "day": 0,
+      "type": "intraday-dd",
+      "delta": 100,
+      "detail": "Equity 58900 fell below intraday trailing floor 59000"
+     }
+    ],
+    "passReason": "intraday-dd"
+   }
+  },
+  {
+   "id": "d-pause-day",
+   "why": "daily limit pauses the day instead of failing; later days pass",
+   "profile_id": "example-firm-d-60k",
+   "profile": {
+    "accountSize": 60000,
+    "profitTargetPct": 0.05,
+    "maxDailyLossPct": 0.025,
+    "maxTrailingLossPct": 0.035,
+    "minTradingDays": 1,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": true,
+    "dailyLossBreach": {
+     "action": "pause-day"
+    },
+    "consistencyPct": 0.4,
+    "consistencyAppliesTo": "funded",
+    "trailingLockAt": "target"
+   },
+   "days": [
+    [
+     -700,
+     -900,
+     3500
+    ],
+    [
+     1300
+    ],
+    [
+     1300
+    ],
+    [
+     1300
+    ],
+    [
+     1300
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": true,
+    "terminalPnL": 3600,
+    "tradingDaysCompleted": 5,
+    "peakEquity": 63600,
+    "troughEquity": 58400,
+    "maxDrawdownFrac": 0.02666666666666667,
+    "bestDayPnL": 1300,
+    "worstDayPnL": -1600,
+    "profitableDays": 4,
+    "violations": [],
+    "passReason": "target-hit"
+   }
+  },
+  {
+   "id": "e-lock-at-target",
+   "why": "trailing floor stops rising at start plus target (124200), not at the start; a fall to 123300 breaches",
+   "profile_id": "example-firm-e-120k",
+   "profile": {
+    "accountSize": 120000,
+    "profitTargetPct": 0.035,
+    "maxDailyLossPct": 0.012,
+    "maxTrailingLossPct": 0.025,
+    "minTradingDays": 4,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": true,
+    "dailyLossBreach": {
+     "action": "pause-day"
+    },
+    "consistencyPct": 0.4,
+    "consistencyAppliesTo": "funded",
+    "trailingLockAt": "target"
+   },
+   "days": [
+    [
+     3000
+    ],
+    [
+     2500
+    ],
+    [
+     2000
+    ],
+    [
+     -4200
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 3300,
+    "tradingDaysCompleted": 3,
+    "peakEquity": 127500,
+    "troughEquity": 120000,
+    "maxDrawdownFrac": 0.03294117647058824,
+    "bestDayPnL": 3000,
+    "worstDayPnL": 2000,
+    "profitableDays": 3,
+    "violations": [
+     {
+      "day": 3,
+      "type": "trailing-dd",
+      "delta": 900,
+      "detail": "Equity 123300 fell below trailing floor 124200"
+     }
+    ],
+    "passReason": "trailing-dd"
+   }
+  },
+  {
+   "id": "f-profitable-days",
+   "why": "target hit but too few profitable days of at least the floor amount",
+   "profile_id": "example-firm-f-90k",
+   "profile": {
+    "accountSize": 90000,
+    "profitTargetPct": 0.09,
+    "maxDailyLossPct": 0.03,
+    "maxTrailingLossPct": 0.07,
+    "minTradingDays": 0,
+    "drawdownType": "static",
+    "minProfitableDays": 4,
+    "profitableDayMin": 400
+   },
+   "days": [
+    [
+     5000
+    ],
+    [
+     5000
+    ],
+    [
+     -100
+    ],
+    [
+     100
+    ],
+    [
+     200
+    ],
+    [
+     300
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 10500,
+    "tradingDaysCompleted": 6,
+    "peakEquity": 100500,
+    "troughEquity": 90000,
+    "maxDrawdownFrac": 0.001,
+    "bestDayPnL": 5000,
+    "worstDayPnL": -100,
+    "profitableDays": 2,
+    "violations": [
+     {
+      "day": 5,
+      "type": "min-days",
+      "delta": 2,
+      "detail": "Target hit but only 2 profitable days of 400+; 4 required"
+     }
+    ],
+    "passReason": "min-days"
+   }
+  },
+  {
+   "id": "f-pass",
+   "why": "four profitable days of at least the floor and the target",
+   "profile_id": "example-firm-f-90k",
+   "profile": {
+    "accountSize": 90000,
+    "profitTargetPct": 0.09,
+    "maxDailyLossPct": 0.03,
+    "maxTrailingLossPct": 0.07,
+    "minTradingDays": 0,
+    "drawdownType": "static",
+    "minProfitableDays": 4,
+    "profitableDayMin": 400
+   },
+   "days": [
+    [
+     3000
+    ],
+    [
+     3000
+    ],
+    [
+     3000
+    ],
+    [
+     500
+    ],
+    [
+     100
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": true,
+    "terminalPnL": 9500,
+    "tradingDaysCompleted": 4,
+    "peakEquity": 99500,
+    "troughEquity": 90000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 3000,
+    "worstDayPnL": 500,
+    "profitableDays": 4,
+    "violations": [],
+    "passReason": "target-hit"
+   }
+  },
+  {
+   "id": "g-base-daily",
+   "why": "daily loss taken from the higher of the base, here a base above the start after a good day",
+   "profile_id": "example-firm-g-90k",
+   "profile": {
+    "accountSize": 90000,
+    "profitTargetPct": 0.05,
+    "maxDailyLossPct": 0.025,
+    "maxTrailingLossPct": 0.05,
+    "minTradingDays": 0,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "amountOf": "base",
+     "from": "higher"
+    }
+   },
+   "days": [
+    [
+     2000
+    ],
+    [
+     -2500
+    ],
+    [
+     -100
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": -500,
+    "tradingDaysCompleted": 1,
+    "peakEquity": 92000,
+    "troughEquity": 89500,
+    "maxDrawdownFrac": 0.02717391304347826,
+    "bestDayPnL": 2000,
+    "worstDayPnL": 2000,
+    "profitableDays": 1,
+    "violations": [
+     {
+      "day": 1,
+      "type": "daily-loss",
+      "delta": 200,
+      "detail": "Day loss 2500 exceeds daily limit 2300"
+     }
+    ],
+    "passReason": "daily-loss"
+   }
+  },
+  {
+   "id": "h-pause",
+   "why": "no consistency, pause-day on the daily guard, then a pass",
+   "profile_id": "example-firm-h-40k",
+   "profile": {
+    "accountSize": 40000,
+    "profitTargetPct": 0.07,
+    "maxDailyLossPct": 0.015,
+    "maxTrailingLossPct": 0.03,
+    "minTradingDays": 2,
+    "drawdownType": "trailing-eod",
+    "hasDailyLossLimit": true,
+    "dailyLossBreach": {
+     "action": "pause-day"
+    }
+   },
+   "days": [
+    [
+     -300,
+     -400,
+     1500
+    ],
+    [
+     800
+    ],
+    [
+     800
+    ],
+    [
+     800
+    ],
+    [
+     800
+    ],
+    [
+     800
+    ]
+   ],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": true,
+    "terminalPnL": 3300,
+    "tradingDaysCompleted": 6,
+    "peakEquity": 43300,
+    "troughEquity": 39300,
+    "maxDrawdownFrac": 0.0175,
+    "bestDayPnL": 800,
+    "worstDayPnL": -700,
+    "profitableDays": 5,
+    "violations": [],
+    "passReason": "target-hit"
+   }
+  },
+  {
+   "id": "news-breach-day",
+   "why": "a firm rule broken on a day whose terms fail the account",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     1000
+    ],
+    [
+     1000
+    ],
+    [
+     1000
+    ]
+   ],
+   "opened": null,
+   "breachOn": [
+    null,
+    "news",
+    null
+   ],
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 2000,
+    "tradingDaysCompleted": 2,
+    "peakEquity": 82000,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 1000,
+    "worstDayPnL": 1000,
+    "profitableDays": 2,
+    "violations": [
+     {
+      "day": 1,
+      "type": "news",
+      "delta": 0,
+      "detail": "News-trading rule — the firm's terms fail the account"
+     }
+    ],
+    "passReason": "news"
+   }
+  },
+  {
+   "id": "opened-days-count",
+   "why": "days not opened do not count as trading days",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [
+    [
+     2200
+    ],
+    [],
+    [
+     2200
+    ],
+    [],
+    [
+     3300
+    ]
+   ],
+   "opened": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 7700,
+    "tradingDaysCompleted": 5,
+    "peakEquity": 87700,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 3300,
+    "worstDayPnL": 0,
+    "profitableDays": 3,
+    "violations": [
+     {
+      "day": 4,
+      "type": "min-days",
+      "delta": 1,
+      "detail": "Target hit but only 3 days traded; 4 required"
+     }
+    ],
+    "passReason": "min-days"
+   }
+  },
+  {
+   "id": "empty-days",
+   "why": "no days at all",
+   "profile_id": "example-firm-a-80k",
+   "profile": {
+    "accountSize": 80000,
+    "profitTargetPct": 0.08,
+    "maxDailyLossPct": 0.04,
+    "maxTrailingLossPct": 0.08,
+    "minTradingDays": 4,
+    "drawdownType": "static",
+    "dailyLossFrom": {
+     "from": "balance"
+    }
+   },
+   "days": [],
+   "opened": null,
+   "breachOn": null,
+   "collectCurve": false,
+   "collectRoom": false,
+   "expected": {
+    "passed": false,
+    "terminalPnL": 0,
+    "tradingDaysCompleted": 0,
+    "peakEquity": 80000,
+    "troughEquity": 80000,
+    "maxDrawdownFrac": 0,
+    "bestDayPnL": 0,
+    "worstDayPnL": 0,
+    "profitableDays": 0,
+    "violations": [],
+    "passReason": "time-expiry"
+   }
+  }
+ ]
+}

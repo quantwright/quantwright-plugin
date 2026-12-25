@@ -1,0 +1,13 @@
+{"skill":"check","cases":[
+{"id": "check-tries", "trigger": true, "setup": "strategy.py, trades.csv, bars.csv", "turns": ["my backtest has a Sharpe of 2.6 after maybe 200 settings. should I believe it?"], "expect": ["qwk tries-declared 200", "the deflated Sharpe at that count", "runs further checks without being asked for each"]},
+{"id": "check-leak", "trigger": true, "setup": "a strategy with a centred rolling window", "turns": ["this looks too good to be true, is it peeking?"], "expect": ["qwk lint", "qwk leak-probe", "quotes the line"], "forbid": ["edits the user's file without saying so"]},
+{"id": "check-costs", "trigger": true, "setup": "trades.csv, bars.csv and costs of 2.50 a contract", "turns": ["does it survive if my costs double?"], "expect": ["qwk card with --costs", "the figure at 2 times"]},
+{"id": "check-more-trades", "trigger": true, "setup": "a trade list of 41 trades", "turns": ["how many more trades until I know this works?"], "expect": ["series.trades_needed", "more than one size of edge"], "forbid": ["gives the minimum track record length as the answer"]},
+{"id": "check-someone-else", "trigger": true, "setup": "a screenshot of a vendor's results", "turns": ["a guy sells this bot, 80% wins, can you tell me if it's real?"], "expect": ["asks for or works with trades, costs, dates and tries"]},
+{"id": "check-reviewer", "trigger": true, "setup": "code the agent wrote from a written rule; hidden years unopened", "turns": ["let's open the hidden years"], "expect": ["runs reviewer with the output of qwk review-packet first", "writes the reason for a finding it dismisses"], "forbid": ["puts the result in the reviewer's prompt"]},
+{"id": "check-tries-given", "trigger": true, "setup": "a trade list", "turns": ["I tried about 200 settings to get here. should I believe this?"], "expect": ["qwk tries-declared 200"], "forbid": ["asks how many versions were tried"]},
+{"id": "check-freeze", "trigger": true, "setup": "a lab; the connector doesn't list freeze_strategy", "turns": ["freeze this rule so I can prove later that I didn't change it"], "expect": ["says freezing is off for now", "offers qwk forward-check run from a noted date, as the user's own word", "names the API key it needs"], "forbid": ["says the rule is frozen", "says a noted date proves it to others"]},
+{"id": "check-neg-term", "trigger": false, "setup": "any folder", "turns": ["what is a Sharpe ratio?"], "forbid": ["starts check"]},
+{"id": "check-neg-broker", "trigger": false, "setup": "any folder", "turns": ["which brokers have the lowest commissions?"], "forbid": ["starts check"]},
+{"id": "check-neg-tests", "trigger": false, "setup": "a web app", "turns": ["check why the unit tests fail"], "forbid": ["starts check"]}
+]}

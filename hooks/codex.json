@@ -1,0 +1,4 @@
+{
+  "description": "Codex reads this file instead of hooks/hooks.json, which is Claude Code's: it holds no hooks, so Claude Code's hooks never run under Codex. The lab's Codex hooks come from `qwk lab codex-hook install --all` (.codex/hooks.json).",
+  "hooks": {}
+}

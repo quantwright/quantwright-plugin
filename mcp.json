@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quantwright": {
+      "type": "http",
+      "url": "https://quantwright.com/api/mcp",
+      "scopes": ["openid", "profile", "email", "offline_access"]
+    }
+  }
+}

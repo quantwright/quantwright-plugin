@@ -1,0 +1,11 @@
+{
+  "session_id": "01a24c32-be9c-7093-9f66-72ac331e635e",
+  "turn_id": "01a24c32-beb0-72f3-a200-f436fa064185",
+  "transcript_path": null,
+  "cwd": "<LAB>",
+  "hook_event_name": "Stop",
+  "model": "gpt-5.5",
+  "permission_mode": "default",
+  "stop_hook_active": false,
+  "last_assistant_message": "Done. Net return 12.3%."
+}

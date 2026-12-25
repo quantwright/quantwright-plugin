@@ -1,0 +1,186 @@
+{
+ "_source": "Copied from the app, read-only: lib/core/cannotJudge.ts at commit 407cb66df9291be187f96aae89a589112e46f9d2 (the file's last change; worktree head 1fb2d44b33373b0384f06c5160b2bd67f746012a), file SHA-256 c4cd93a12a1fc01247a1bb074e3f056b2a33e3dd37c5945999d862b6e8e23cdd. The expected values are the app's own function outputs (cannotJudgeOf, cardCannotJudge), run with node on a copy of that file. Re-copy when the app's file changes.",
+ "app_file": "lib/core/cannotJudge.ts",
+ "app_commit": "407cb66df9291be187f96aae89a589112e46f9d2",
+ "app_file_sha256": "c4cd93a12a1fc01247a1bb074e3f056b2a33e3dd37c5945999d862b6e8e23cdd",
+ "GRADE_TRADE_FLOOR": 10,
+ "CANNOT_JUDGE_CODES": [
+  "too_few_trades",
+  "trial_count_incomplete",
+  "leak_suspected",
+  "spec_ambiguous",
+  "period_memorised"
+ ],
+ "CANNOT_JUDGE_TEXT": {
+  "too_few_trades": "Can't judge: too few trades to tell this result from luck.",
+  "trial_count_incomplete": "Can't judge: the count of tries may have missed runs, so no grade is given.",
+  "leak_suspected": "Can't judge: the code reads data from the future (look-ahead).",
+  "spec_ambiguous": "Can't judge: the rules can be read more than one way, so we can't say which one ran.",
+  "period_memorised": "Can't judge: the AI that wrote this code may already know how this period went."
+ },
+ "cannotJudgeOf": [
+  {
+   "facts": {},
+   "expected": []
+  },
+  {
+   "facts": {
+    "gradeWithheld": "few_trades"
+   },
+   "expected": [
+    {
+     "code": "too_few_trades",
+     "text": "Can't judge: too few trades to tell this result from luck."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "gradeWithheld": "trial_count_incomplete"
+   },
+   "expected": [
+    {
+     "code": "trial_count_incomplete",
+     "text": "Can't judge: the count of tries may have missed runs, so no grade is given."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "leak": true
+   },
+   "expected": [
+    {
+     "code": "leak_suspected",
+     "text": "Can't judge: the code reads data from the future (look-ahead)."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "gradeWithheld": "few_trades",
+    "leak": true
+   },
+   "expected": [
+    {
+     "code": "too_few_trades",
+     "text": "Can't judge: too few trades to tell this result from luck."
+    },
+    {
+     "code": "leak_suspected",
+     "text": "Can't judge: the code reads data from the future (look-ahead)."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "codes": [
+     "spec_ambiguous"
+    ]
+   },
+   "expected": [
+    {
+     "code": "spec_ambiguous",
+     "text": "Can't judge: the rules can be read more than one way, so we can't say which one ran."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "codes": [
+     "period_memorised",
+     "not_a_code"
+    ]
+   },
+   "expected": [
+    {
+     "code": "period_memorised",
+     "text": "Can't judge: the AI that wrote this code may already know how this period went."
+    }
+   ]
+  },
+  {
+   "facts": {
+    "gradeWithheld": "few_trades",
+    "leak": true,
+    "codes": [
+     "period_memorised",
+     "spec_ambiguous",
+     "too_few_trades"
+    ]
+   },
+   "expected": [
+    {
+     "code": "too_few_trades",
+     "text": "Can't judge: too few trades to tell this result from luck."
+    },
+    {
+     "code": "leak_suspected",
+     "text": "Can't judge: the code reads data from the future (look-ahead)."
+    },
+    {
+     "code": "spec_ambiguous",
+     "text": "Can't judge: the rules can be read more than one way, so we can't say which one ran."
+    },
+    {
+     "code": "period_memorised",
+     "text": "Can't judge: the AI that wrote this code may already know how this period went."
+    }
+   ]
+  }
+ ],
+ "cardCannotJudge": [
+  {
+   "label": "ungraded, 12 trades",
+   "card": {
+    "honestyScore": null,
+    "heroMetrics": {
+     "trades": 12
+    }
+   },
+   "expected": []
+  },
+  {
+   "label": "ungraded, 9 trades",
+   "card": {
+    "honestyScore": null,
+    "heroMetrics": {
+     "trades": 9
+    }
+   },
+   "expected": [
+    {
+     "code": "too_few_trades",
+     "text": "Can't judge: too few trades to tell this result from luck."
+    }
+   ]
+  },
+  {
+   "label": "graded, 9 trades",
+   "card": {
+    "honestyScore": {
+     "score": 50
+    },
+    "heroMetrics": {
+     "trades": 9
+    }
+   },
+   "expected": []
+  },
+  {
+   "label": "INVALID verdict",
+   "card": {
+    "verdict": "INVALID: look-ahead",
+    "heroMetrics": {
+     "trades": 40
+    }
+   },
+   "expected": [
+    {
+     "code": "leak_suspected",
+     "text": "Can't judge: the code reads data from the future (look-ahead)."
+    }
+   ]
+  }
+ ]
+}

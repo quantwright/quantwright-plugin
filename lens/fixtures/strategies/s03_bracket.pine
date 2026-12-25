@@ -1,0 +1,11 @@
+//@version=6
+strategy("S03 bracket", overlay = true, initial_capital = 25000, process_orders_on_close = true)
+atr = ta.atr(14)
+var float sl = na
+var float tp = na
+entrySig = ta.crossover(close, ta.ema(close, 20))
+if entrySig and strategy.position_size == 0
+    sl := close - 2 * atr
+    tp := close + 3 * atr
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", stop = sl, limit = tp)

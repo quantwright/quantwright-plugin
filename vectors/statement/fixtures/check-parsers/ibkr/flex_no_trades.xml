@@ -1,0 +1,8 @@
+<FlexQueryResponse queryName="No trades section" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U3333333" fromDate="20261001" toDate="20261001">
+<AccountInformation accountId="U3333333" name="No Trades Person" />
+<CashReport><CashReportCurrency currency="USD" endingCash="1000" /></CashReport>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>

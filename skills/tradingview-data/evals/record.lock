@@ -1,0 +1,9 @@
+{
+ "schema": "qw-skill-record/1",
+ "skill": "tradingview-data",
+ "skill_sha256": "87699ec596a939fd578e65f38204c3bbd9b0404c8d945e7d44527daf96d2b83f",
+ "cases_sha256": "672e8935768fa696b6f1d968cdcc8ac7713a619ccbfb54e0ebc1474d46ba1d81",
+ "recorded_on": "2026-12-25",
+ "lift": "untested",
+ "result": null
+}

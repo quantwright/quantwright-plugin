@@ -1,0 +1,19 @@
+{
+  "name": "quantwright-core",
+  "version": "0.1.2",
+  "description": "The QuantWright skills and the keyless connector, for claude.ai and Cowork. No hooks and no local programs. Research software, not financial advice.",
+  "author": { "name": "QuantWright", "url": "https://quantwright.com" },
+  "homepage": "https://quantwright.com/docs/agent-api",
+  "repository": "https://github.com/quantwright/quantwright-plugin",
+  "license": "MIT",
+  "keywords": ["backtesting", "trading", "quant", "mcp", "research"],
+  "network": {
+    "hosts": ["quantwright.com"]
+  },
+  "mcpServers": {
+    "quantwright": {
+      "type": "http",
+      "url": "https://quantwright.com/api/mcp"
+    }
+  }
+}

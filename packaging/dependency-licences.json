@@ -1,0 +1,14 @@
+{
+  "_source": "Each package's own metadata, checked 23 December 2026.",
+  "runtime": {
+    "duckdb": "MIT", "pandera": "MIT", "pandas_market_calendars": "MIT", "python-calamine": "MIT",
+    "ibflex": "MIT", "keyring": "MIT", "numpy": "BSD-3-Clause", "pandas": "BSD-3-Clause",
+    "scipy": "BSD-3-Clause", "pyarrow": "Apache-2.0", "exchange_calendars": "Apache-2.0",
+    "pynacl": "Apache-2.0", "python-dateutil": "BSD-3-Clause"
+  },
+  "optional": {
+    "databento": "Apache-2.0", "edgartools": "MIT", "polars": "MIT", "statsmodels": "BSD-3-Clause",
+    "hmmlearn": "BSD-3-Clause", "scikit-learn": "BSD-3-Clause", "ruptures": "BSD-2-Clause"
+  },
+  "dev": { "pytest": "MIT", "cyclonedx-bom": "Apache-2.0", "build": "MIT" }
+}

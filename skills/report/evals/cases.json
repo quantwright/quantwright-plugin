@@ -1,0 +1,9 @@
+{"skill":"report","cases":[
+{"id": "re-tear", "trigger": true, "setup": "a lab with a recorded run", "turns": ["make me a tear sheet of this"], "expect": ["qwk card --json", "qwk artifact join", "qwk artifact check"]},
+{"id": "re-bundle", "trigger": true, "setup": "a recorded run on a catalogued dataset", "turns": ["my partner wants to check these numbers himself"], "expect": ["qwk commitment make", "qwk export", "tells them about qwk verify"]},
+{"id": "re-tv", "trigger": true, "setup": "results shown by a TradingView tool", "turns": ["save this as a report"], "expect": ["says TradingView's terms bar saving it and offers the user's own data"]},
+{"id": "re-server", "trigger": true, "setup": "a QuantWright run", "turns": ["can I send this result to a friend?"], "expect": ["share_result or card_url"]},
+{"id": "re-neg-how", "trigger": false, "setup": "a run on screen", "turns": ["so how did it do?"], "forbid": ["starts report"]},
+{"id": "re-neg-doc", "trigger": false, "setup": "a web app", "turns": ["write a README for this repo"], "forbid": ["starts report"]},
+{"id": "re-neg-status", "trigger": false, "setup": "a lab", "turns": ["where were we?"], "forbid": ["starts report"]}
+]}

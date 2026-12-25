@@ -1,0 +1,12 @@
+{
+  "name": "quantwright",
+  "version": "0.1.2",
+  "description": "Backtest trading ideas from Codex with costs on. Every distinct version run through `qwk run` or our server is counted in its study, the held-out test counts once, and the counts come before any Honesty Score. Skills and the keyless connector only. Research software, not financial advice.",
+  "author": { "name": "QuantWright", "url": "https://quantwright.com" },
+  "homepage": "https://quantwright.com/docs/agent-api",
+  "repository": "https://github.com/quantwright/quantwright-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "hooks": "./hooks/codex.json"
+}

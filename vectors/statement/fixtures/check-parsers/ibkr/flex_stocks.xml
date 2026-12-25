@@ -1,0 +1,14 @@
+<FlexQueryResponse queryName="Synthetic" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U0000000" fromDate="20261001" toDate="20261002" period="LastBusinessDay" whenGenerated="20261003;120000">
+<AccountInformation accountId="U0000000" acctAlias="Jane Q. Example" name="Jane Q. Example" street="1 Example Way" city="Exampleville" country="Nowhere" currency="USD" />
+<Trades>
+<Trade accountId="U0000000" currency="USD" assetCategory="STK" symbol="AAA" conid="1001" multiplier="1" dateTime="20261001;093000" tradeDate="20261001" quantity="100" tradePrice="50.00" ibCommission="-1.00" buySell="BUY" openCloseIndicator="O" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000000" currency="USD" assetCategory="STK" symbol="AAA" conid="1001" multiplier="1" dateTime="20261001;101500" tradeDate="20261001" quantity="-40" tradePrice="51.00" ibCommission="-1.00" buySell="SELL" openCloseIndicator="C" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000000" currency="USD" assetCategory="STK" symbol="AAA" conid="1001" multiplier="1" dateTime="20261001;110000" tradeDate="20261001" quantity="-60" tradePrice="49.50" ibCommission="-1.00" buySell="SELL" openCloseIndicator="C" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000000" currency="USD" assetCategory="STK" symbol="BBB" conid="1002" multiplier="1" dateTime="20261002;094500" tradeDate="20261002" quantity="-10" tradePrice="200.00" ibCommission="-1.00" buySell="SELL" openCloseIndicator="O" levelOfDetail="EXECUTION" />
+<Trade accountId="U0000000" currency="USD" assetCategory="STK" symbol="BBB" conid="1002" multiplier="1" dateTime="20261002;153000" tradeDate="20261002" quantity="10" tradePrice="198.00" ibCommission="-1.00" buySell="BUY" openCloseIndicator="C" levelOfDetail="EXECUTION" />
+</Trades>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>

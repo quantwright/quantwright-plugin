@@ -1,0 +1,152 @@
+{
+ "expected": {
+  "order": [
+   [
+    0,
+    "t0"
+   ],
+   [
+    1,
+    "t10"
+   ],
+   [
+    2,
+    "t5"
+   ],
+   [
+    3,
+    "t6"
+   ],
+   [
+    4,
+    "t1"
+   ],
+   [
+    5,
+    "t8"
+   ],
+   [
+    6,
+    "t9"
+   ],
+   [
+    7,
+    "t4"
+   ],
+   [
+    8,
+    "t11"
+   ],
+   [
+    9,
+    "t7"
+   ],
+   [
+    10,
+    "t2"
+   ],
+   [
+    11,
+    "t3"
+   ]
+  ]
+ },
+ "generator": {
+  "case": "12 trades with tied exits, shuffled; 4 forward"
+ },
+ "id": "court-order",
+ "input": {
+  "backtest": [
+   {
+    "entry": "2027-03-01T10:30",
+    "exit": "2027-03-01T16:00",
+    "id": "t10",
+    "side": "short",
+    "symbol": "SIM-A"
+   },
+   {
+    "entry": "2027-03-01T11:30",
+    "exit": "2027-03-01T16:00",
+    "id": "t5",
+    "side": "long",
+    "symbol": "SIM-B"
+   },
+   {
+    "entry": "2027-03-01T09:30",
+    "exit": "2027-03-01T16:00",
+    "id": "t0",
+    "side": "long",
+    "symbol": "SIM-A"
+   },
+   {
+    "entry": "2027-03-01T09:30",
+    "exit": "2027-03-02T16:00",
+    "id": "t6",
+    "side": "short",
+    "symbol": "SIM-A"
+   },
+   {
+    "entry": "2027-03-01T11:30",
+    "exit": "2027-03-04T16:00",
+    "id": "t8",
+    "side": "long",
+    "symbol": "SIM-A"
+   },
+   {
+    "entry": "2027-03-01T10:30",
+    "exit": "2027-03-02T16:00",
+    "id": "t1",
+    "side": "long",
+    "symbol": "SIM-B"
+   },
+   {
+    "entry": "2027-03-01T10:30",
+    "exit": "2027-03-05T16:00",
+    "id": "t4",
+    "side": "long",
+    "symbol": "SIM-A"
+   },
+   {
+    "entry": "2027-03-01T09:30",
+    "exit": "2027-03-05T16:00",
+    "id": "t9",
+    "side": "long",
+    "symbol": "SIM-B"
+   }
+  ],
+  "forward": [
+   {
+    "entry": "2027-03-01T11:30",
+    "exit": "2027-03-02T16:00",
+    "id": "t11",
+    "side": "short",
+    "symbol": "SIM-B"
+   },
+   {
+    "entry": "2027-03-01T10:30",
+    "exit": "2027-03-03T16:00",
+    "id": "t7",
+    "side": "short",
+    "symbol": "SIM-B"
+   },
+   {
+    "entry": "2027-03-01T09:30",
+    "exit": "2027-03-04T16:00",
+    "id": "t3",
+    "side": "short",
+    "symbol": "SIM-B"
+   },
+   {
+    "entry": "2027-03-01T11:30",
+    "exit": "2027-03-03T16:00",
+    "id": "t2",
+    "side": "short",
+    "symbol": "SIM-A"
+   }
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 42301,
+ "statistic": "court_order",
+ "tolerance": 1e-09
+}

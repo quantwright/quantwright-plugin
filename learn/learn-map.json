@@ -1,0 +1,90 @@
+{
+  "_note": "Static map from each card metric to its lesson slug in the course (course/lessons/<slug>/) and to a definition id. A metric whose lesson is not built yet has lesson null.",
+  "metrics": {
+    "sharpe": {
+      "label": "Sharpe ratio",
+      "lesson": "sharpe",
+      "definition": "def-sharpe"
+    },
+    "dsr": {
+      "label": "Deflated Sharpe",
+      "lesson": "best-of-many",
+      "definition": "def-dsr"
+    },
+    "pbo": {
+      "label": "Backtest overfitting",
+      "lesson": "overfitting",
+      "definition": "def-pbo"
+    },
+    "max_dd": {
+      "label": "Max drawdown",
+      "lesson": "drawdown",
+      "definition": "def-max_dd"
+    },
+    "trades": {
+      "label": "Number of trades",
+      "lesson": "sample-size",
+      "definition": "def-trades"
+    },
+    "tries": {
+      "label": "Tries",
+      "lesson": "best-of-many",
+      "definition": "def-tries"
+    },
+    "holdout": {
+      "label": "Hold-out",
+      "lesson": "held-out",
+      "definition": "def-holdout"
+    },
+    "cost_ladder": {
+      "label": "Cost ladder",
+      "lesson": "costs",
+      "definition": "def-cost_ladder"
+    },
+    "mc_band": {
+      "label": "Monte Carlo band",
+      "lesson": "monte-carlo",
+      "definition": "def-mc_band"
+    },
+    "walk_forward": {
+      "label": "Walk-forward",
+      "lesson": "out-of-sample",
+      "definition": "def-walk_forward"
+    },
+    "plateau": {
+      "label": "Plateau",
+      "lesson": "robustness",
+      "definition": "def-plateau"
+    },
+    "regime": {
+      "label": "Regime split",
+      "lesson": null,
+      "definition": "def-regime"
+    },
+    "strategy_return": {
+      "label": "Strategy return",
+      "lesson": "benchmarks",
+      "definition": "def-strategy_return"
+    },
+    "exposure": {
+      "label": "Time in market",
+      "lesson": "benchmarks",
+      "definition": "def-exposure"
+    },
+    "buy_hold_return": {
+      "label": "Buy and hold",
+      "lesson": "benchmarks",
+      "definition": "def-buy_hold_return"
+    },
+    "psr": {
+      "label": "Probabilistic Sharpe",
+      "lesson": "sampling-error",
+      "definition": "def-psr"
+    },
+    "sharpe_per_trade": {
+      "label": "Sharpe per trade",
+      "lesson": "sharpe",
+      "definition": "def-sharpe_per_trade"
+    }
+  }
+}

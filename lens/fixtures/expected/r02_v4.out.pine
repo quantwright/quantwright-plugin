@@ -1,0 +1,4 @@
+//@version=4
+strategy("R02 version 4", overlay = true)
+if crossover(close, sma(close, 20))
+    strategy.entry("L", strategy.long)

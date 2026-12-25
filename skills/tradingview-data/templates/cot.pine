@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: COT positioning, each report held back until it was published. Daily charts only.
+// request.* calls used: 1 of 40 (64 on Ultimate), plus what the library itself requests inside the call. Lite: 1.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// The feed has a report days before the CFTC publishes it. Until 11 December 2026 Tuesday's positions came out on Friday; since
+// 16 December Monday's come out on Wednesday and Wednesday's on Friday, all at 15:30 New York time, and holidays delay them.
+// The template holds every report for the same number of days. 8 covers both schedules and a holiday; fewer shows an
+// ordinary report sooner and one delayed by a holiday too early. Some came out weeks later: during government shutdowns, and
+// from 3 February to mid-March 2023 after the attack on the broker software of ION. Leave those weeks out of a test.
+//@version=6
+import TradingView/Request/4 as req // v4 was current on 25 Dec 2026; use the version number on the library's own page
+indicator("QW COT (template)", overlay = false)
+
+metricName = input.string("Noncommercial Positions", "COT metric name")
+direction = input.string("Long", "Direction", options = ["Long", "Short", "Spreading", "No direction"])
+withOptions = input.bool(false, "Include options")
+holdDays = input.int(8, "Days to hold each report", minval = 4)
+if not timeframe.isdaily or timeframe.multiplier != 1
+    runtime.error("Use this template on a daily chart.")
+
+// Shows each new value only on the first bar that opens `days` days or more after the bar on which the feed first had it.
+held(float raw, int days) =>
+    var array<float> values = array.new<float>()
+    var array<int> due = array.new<int>()
+    var float shown = na
+    if not na(raw) and (na(raw[1]) or raw != raw[1])
+        array.push(values, raw)
+        array.push(due, time + days * 86400000)
+    while array.size(due) > 0 and array.get(due, 0) <= time
+        shown := array.shift(values)
+        array.shift(due)
+    shown
+
+cot = held(req.commitmentOfTraders(metricName, direction, withOptions), holdDays)
+
+plot(cot, "COT (held until it was out)", style = plot.style_stepline)

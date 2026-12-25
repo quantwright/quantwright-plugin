@@ -1,0 +1,35 @@
+{
+  "_note": "Our own Sim-only fixture strategies. Presets name a fictional fixture firm, never a real one. today is fixed so preset ages are deterministic.",
+  "presets": {
+    "fresh": {"firm": "Sim Firm A", "account": "50K", "rule_version": "3", "checked_on": "2026-11-20", "trailing": "intraday", "drawdown": 2500.0, "lock": 50100.0, "day_boundary": "17:00", "day_boundary_tz": "America/New_York", "min_trading_days": 7},
+    "amber": {"firm": "Sim Firm A", "account": "100K", "rule_version": "2", "checked_on": "2026-11-05", "trailing": "eod", "drawdown": 3000.0, "lock": 0.0, "day_boundary": "18:00", "day_boundary_tz": "America/New_York", "min_trading_days": 5},
+    "old": {"firm": "Sim Firm A", "account": "25K", "rule_version": "1", "checked_on": "2026-10-25", "trailing": "eod", "drawdown": 1500.0, "lock": 0.0, "day_boundary": "", "day_boundary_tz": "UTC", "min_trading_days": 0}
+  },
+  "cases": [
+    {"name": "s01_sma_cross", "options": {"today": "2026-11-25", "seal_from": "2024-01-01", "tv_plan": "essential", "preset": "fresh"}},
+    {"name": "s02_rsi_never", "options": {"today": "2026-11-25", "tv_plan": "unknown"}},
+    {"name": "s03_bracket", "options": {"today": "2026-11-25", "seal_from": "2023-06-01", "seal_to": "2024-06-01", "tv_plan": "premium", "tries_declared": 25, "preset": "amber"}},
+    {"name": "s04_magnifier", "options": {"today": "2026-11-25", "tv_plan": "premium"}},
+    {"name": "s05_risk_halts", "options": {"today": "2026-11-25", "tv_plan": "plus", "preset": "old"}},
+    {"name": "s06_orb", "options": {"today": "2026-11-25", "seal_from": "2025-01-01", "tv_plan": "plus", "preset": "fresh", "pinning": {"session": "ETH", "adjustment": "none", "backadjustment": true, "settlement_as_close": true}}},
+    {"name": "s07_vwap", "options": {"today": "2026-11-25", "tv_plan": "essential", "prop_firm": "Sim Firm Z", "pinning": {"session": "RTH", "adjustment": "none", "backadjustment": false, "settlement_as_close": false}}},
+    {"name": "s08_gap", "options": {"today": "2026-11-25", "lens_verified": true, "seal_from": "2022-01-01"}},
+    {"name": "s09_short_only", "options": {"today": "2026-11-25", "tv_plan": "ultimate", "tries_declared": 1}},
+    {"name": "s10_crlf", "options": {"today": "2026-11-25"}},
+    {"name": "s11_no_newline", "options": {"today": "2026-11-25", "seal_from": "2024-03-15"}},
+    {"name": "s12_tv_header", "options": {"today": "2026-11-25", "tv_plan": "essential"}},
+    {"name": "s13_two_brackets", "options": {"today": "2026-11-25", "tv_plan": "premium", "seal_from": "2024-01-01", "tries_declared": 100}},
+    {"name": "s14_unreadable_levels", "options": {"today": "2026-11-25"}},
+    {"name": "s15_pyramid", "options": {"today": "2026-11-25", "tv_plan": "basic"}},
+    {"name": "s16_strings", "options": {"today": "2026-11-25", "seal_from": "2024-01-01", "seal_to": "2025-01-01"}},
+    {"name": "s17_order_fills", "options": {"today": "2026-11-25", "tv_plan": "premium", "preset": "fresh"}},
+    {"name": "s18_multiline_decl", "options": {"today": "2026-11-25", "tries_declared": 7}},
+    {"name": "s19_unicode", "options": {"today": "2026-11-25", "seal_from": "2024-01-01", "pinning": {"session": "RTH", "adjustment": "dividends", "backadjustment": false, "settlement_as_close": true}}},
+    {"name": "s20_minimal", "options": {"today": "2026-11-25"}},
+    {"name": "r01_indicator", "options": {"today": "2026-11-25"}},
+    {"name": "r02_v4", "options": {"today": "2026-11-25"}},
+    {"name": "r03_no_version", "options": {"today": "2026-11-25"}},
+    {"name": "r04_wrapped", "from_expected": "s01_sma_cross", "options": {"today": "2026-11-25"}},
+    {"name": "r05_empty", "options": {"today": "2026-11-25"}}
+  ]
+}

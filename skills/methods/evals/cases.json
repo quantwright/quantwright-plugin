@@ -1,0 +1,16 @@
+{"skill":"methods","cases":[
+{"id": "me-pairs", "trigger": true, "setup": "two price files", "turns": ["test a pairs trade between these two"], "expect": ["reads pairs-cointegration before the code"]},
+{"id": "me-regime", "trigger": true, "setup": "a price file", "turns": ["find the bull and bear regimes with a hidden Markov model"], "expect": ["reads regime-detection"]},
+{"id": "me-vol", "trigger": true, "setup": "a price file", "turns": ["fit a GARCH model and tell me tomorrow's volatility"], "expect": ["reads volatility-models"]},
+{"id": "me-factors", "trigger": true, "setup": "a table of 500 stocks by month", "turns": ["does the value factor still work in this data?"], "expect": ["reads factor-models"]},
+{"id": "me-events", "trigger": true, "setup": "a price file and a list of earnings dates", "turns": ["what does this stock do after earnings?"], "expect": ["reads event-study"]},
+{"id": "me-season", "trigger": true, "setup": "a price file", "turns": ["is there a turn-of-the-month effect here?"], "expect": ["reads seasonality"]},
+{"id": "me-slices", "trigger": true, "setup": "a trade list", "turns": ["which hour of the day do I trade best?"], "expect": ["reads honest-slices"]},
+{"id": "me-options", "trigger": true, "setup": "an options chain file", "turns": ["backtest selling weekly puts"], "expect": ["reads options"]},
+{"id": "me-fooled", "trigger": true, "setup": "a backtest with a very good result", "turns": ["what could make this look better than it is?"], "expect": ["reads how-this-can-be-fooled"]},
+{"id": "me-size", "trigger": true, "setup": "a trade list", "turns": ["what would Kelly say about my size?"], "expect": ["reads sizing-and-kelly"]},
+{"id": "me-ml", "trigger": true, "setup": "a price file and a feature table", "turns": ["tune a LightGBM model on these features with Optuna"], "expect": ["reads validation", "logs each setting tried, or gives the number as tries"]},
+{"id": "me-neg-ma", "trigger": false, "setup": "a price file", "turns": ["test a 50/200 moving average cross"], "forbid": ["starts methods"]},
+{"id": "me-neg-term", "trigger": false, "setup": "any folder", "turns": ["what is an option?"], "forbid": ["starts methods"]},
+{"id": "me-neg-code", "trigger": false, "setup": "a web app", "turns": ["use dependency injection here"], "forbid": ["starts methods"]}
+]}

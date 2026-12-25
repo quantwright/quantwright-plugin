@@ -1,0 +1,2 @@
+entry_ts,exit_ts,side,qty,entry_price,exit_price,symbol
+2024-03-11T20:00:00,2024-03-18T20:00:00,long,100,100,110,SIM

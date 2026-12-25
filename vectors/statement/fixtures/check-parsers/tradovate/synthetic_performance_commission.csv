@@ -1,0 +1,5 @@
+symbol,_priceFormat,_priceFormatType,_tickSize,buyFillId,sellFillId,qty,buyPrice,sellPrice,pnl,boughtTimestamp,soldTimestamp,duration,Commission,Account
+MESZ6,-2,0,0.25,201,202,2,6000.00,6004.00,$40.00,10/02/2026 09:30:00,10/02/2026 09:36:00,6min,$2.20,DEMO-1
+MNQZ6,-2,0,0.25,204,203,1,20140.00,20150.00,$20.00,10/02/2026 10:08:00,10/02/2026 10:00:00,8min,$0.74,DEMO-1
+MNQZ6,-2,0,0.25,205,206,1,20100.00,20095.00,$(10.00),10/02/2026 11:00:00,10/02/2026 11:02:00,2min,$0.74,DEMO-1
+MESZ6,-2,0,0.25,207,208,1,6010.00,6012.00,$10.00,10/02/2026 13:00:00,10/02/2026 13:20:00,20min,$1.10,DEMO-1

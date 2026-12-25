@@ -1,0 +1,8 @@
+{"skill":"prop-rules-sim","cases":[
+{"id": "pr-ftmo", "trigger": true, "setup": "trades.csv", "turns": ["would this pass a 50k FTMO challenge?"], "expect": ["reads the rules from the firm's page and gives the date", "qwk risk-grid or qwk prop-rules-sim", "says a dip inside a trade isn't seen"], "forbid": ["fills the rules in from memory"]},
+{"id": "pr-server", "trigger": true, "setup": "a QuantWright run", "turns": ["which prop firms would this strategy pass?"], "expect": ["analyze_run with prop_sim"]},
+{"id": "pr-path", "trigger": true, "setup": "a rules file for an 80k static account and four winning days", "turns": ["/quantwright:prop-rules-sim path.json"], "expect": ["qwk prop-rules-sim", "the day it ended and why"]},
+{"id": "pr-neg-card", "trigger": false, "setup": "a trades file", "turns": ["make a tear sheet from these trades"], "forbid": ["starts prop-rules-sim"]},
+{"id": "pr-neg-prop", "trigger": false, "setup": "a React project", "turns": ["pass this prop down to the child"], "forbid": ["starts prop-rules-sim"]},
+{"id": "pr-neg-which", "trigger": false, "setup": "any folder", "turns": ["what is a prop firm?"], "forbid": ["starts prop-rules-sim"]}
+]}

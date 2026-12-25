@@ -1,0 +1,10 @@
+# quantwright:begin
+data/raw/
+data/*.parquet
+data/*.csv
+statements/
+.quant/lab.toml.local
+.quant/state/
+.qwk/
+*.tvexport.*
+# quantwright:end

@@ -1,0 +1,163 @@
+name: windows-hooks
+# On native Windows, Git for Windows is optional. With it, Claude Code runs hooks in Git Bash; without
+# it, in PowerShell. Both legs build the wheel from this commit, install it, and in that leg's shell run the kit's hook
+# tests (the gate and h2 among them), then start every hooks/hooks.json command and every command of a lab's
+# .codex/hooks.json (written by the installed `qwk lab codex-hook install`) with one event on stdin
+# (.github/k8/hook_smoke.py), then, with no qwk anywhere and a python3 that can't import quantwright, a lab's Codex hooks
+# with their decisions asserted (.github/k8/hookrun_noqwk_smoke.py: hookrun.py's in-process path and its fail-open
+# paths, which the smoke above can't tell from a fallback to `qwk hook`), then `qwk doctor` with the network shut off.
+# ubuntu-latest is the control. Both Windows legs also install Codex CLI 0.163.0 from npm, with no login and no secret,
+# so the hook tests that start the `codex` binary with no model call run there (Codex starts hooks with PowerShell on
+# Windows whether or not Git Bash is installed).
+# Release gate: release/check_gates.py wants release/evidence/windows-hooks.md, the record of one green run of both legs
+# on a Windows runner, before the kit launch (not alpha). Every Windows sentence in the docs rests on that run.
+# It starts by hand only, so no push starts a run (Windows minutes count double). No secrets; nothing it runs reaches the network
+# except pip and uv fetching packages from PyPI and npm fetching Codex.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hooks:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, leg: windows-git-bash }
+          - { os: windows-latest, leg: windows-no-git-bash }
+          - { os: ubuntu-latest, leg: linux-bash }
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      QW_HOOK_JOBS: ${{ matrix.leg }}
+      LOGS: ${{ github.workspace }}/k8-logs
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5.4.2
+      - name: build the wheel from this commit and install it
+        run: |
+          New-Item -ItemType Directory -Force $env:LOGS | Out-Null
+          uv build --wheel --build-constraints release/build-constraints.txt --require-hashes --out-dir dist 2>&1 | Tee-Object "$env:LOGS/build.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $whl = (Get-ChildItem dist/quantwright-*.whl | Select-Object -First 1).FullName
+          "wheel: $(Split-Path -Leaf $whl) sha256 $((Get-FileHash -Algorithm SHA256 $whl).Hash.ToLower())" | Tee-Object "$env:LOGS/host.txt"
+          python -m pip install $whl pytest 2>&1 | Tee-Object "$env:LOGS/install.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "commit: $env:GITHUB_SHA" | Tee-Object -Append "$env:LOGS/host.txt"
+          "os: $env:ImageOS $env:ImageVersion" | Tee-Object -Append "$env:LOGS/host.txt"
+          "python: $(python --version 2>&1)" | Tee-Object -Append "$env:LOGS/host.txt"
+          "uv: $(uv --version 2>&1)" | Tee-Object -Append "$env:LOGS/host.txt"
+          "qwk: $((Get-Command qwk).Source)" | Tee-Object -Append "$env:LOGS/host.txt"
+          $py3 = (Get-Command python3 -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+          "python3 on the image: $py3" | Tee-Object -Append "$env:LOGS/host.txt"
+          if ($IsWindows -and -not $py3) {
+            # The README asks Windows users for a working python3 (python.org's install manager or the Store's app give
+            # one). The runner's Python has python.exe only, so a python3.exe beside it stands in for that alias.
+            $py = (Get-Command python).Source
+            Copy-Item $py (Join-Path (Split-Path $py) "python3.exe")
+            "python3 made beside $py (stands in for python.org's or the Store's python3)" | Tee-Object -Append "$env:LOGS/host.txt"
+          }
+      - name: the leg's shell
+        run: |
+          if ($env:QW_HOOK_JOBS -eq "windows-no-git-bash") {
+            $p = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch '\\Git\\' }) -join ';'
+            "PATH=$p" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+            "SMOKE_SHELL=pwsh" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+            "SMOKE_SHELL_PATH=$((Get-Command pwsh).Source)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          } elseif ($env:QW_HOOK_JOBS -eq "windows-git-bash") {
+            $bash = Join-Path (Split-Path (Split-Path (Get-Command git).Source)) "bin\bash.exe"
+            if (-not (Test-Path $bash)) { throw "Git Bash not found at $bash" }
+            "SMOKE_SHELL=bash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+            "SMOKE_SHELL_PATH=$bash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          } else {
+            "SMOKE_SHELL=bash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+            "SMOKE_SHELL_PATH=$((Get-Command bash).Source)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          }
+      - name: Codex CLI 0.163.0 (the project's version; no login, no secret)
+        if: ${{ startsWith(matrix.leg, 'windows-') }}
+        run: |
+          npm install -g @openai/codex@0.163.0 2>&1 | Tee-Object "$env:LOGS/codex-npm.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # the native codex.exe the npm package ships, first on PATH, so the tests start Codex itself (not cmd and node)
+          $exe = Get-ChildItem (Join-Path (npm root -g) "@openai") -Recurse -Filter codex.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($exe) { $exe.DirectoryName | Out-File -Append -Encoding utf8 $env:GITHUB_PATH }
+          $codex = if ($exe) { $exe.FullName } else { (Get-Command codex).Source }
+          "codex: $codex $(& $codex --version 2>&1)" | Tee-Object -Append "$env:LOGS/host.txt"
+      - name: hook tests
+        run: |
+          if ($env:QW_HOOK_JOBS -eq "windows-no-git-bash" -and (Get-Command sh -ErrorAction SilentlyContinue)) { throw "sh is still on PATH" }
+          "shell: $env:SMOKE_SHELL $env:SMOKE_SHELL_PATH" | Tee-Object -Append "$env:LOGS/host.txt"
+          "codex on PATH: $((Get-Command codex -ErrorAction SilentlyContinue).Source)" | Tee-Object -Append "$env:LOGS/host.txt"
+          python -m pytest -q -rs -p no:cacheprovider --junitxml="$env:LOGS/pytest.xml" `
+            tests/k2/test_kh_hooks.py tests/k2/test_k2_hooks.py tests/k2/test_km2_fail_open.py `
+            tests/k2/test_km2e_every_hook_fails_open.py tests/k2/test_km2d_artifact_fail_open.py `
+            tests/codex/test_codex_port.py tests/codex/test_km2_codex_fail_open.py tests/codex/test_codex.py `
+            tests/codex/test_codex_no_ask.py tests/kitfix/test_ks0_launcher.py `
+            tests/kitfix/test_krc3e_pretooluse_onfailure_continue.py tests/kitfix/test_krc3d_codex_hook_sandbox.py `
+            tests/kitfix/test_ksh_matcher.py tests/kiti/test_k0b_launcher.py `
+            tests/kiti/test_launcher_missing_deps.py tests/knext/test_kn5_search_cap.py `
+            tests/k2/test_k8_utf8_roundtrip.py tests/k2/test_k8_hung_qwk_killed.py tests/k2/test_hook_start.py `
+            tests/ka/test_ka26_two_folders.py tests/ka/test_ka28_records_that_came_along.py 2>&1 | Tee-Object "$env:LOGS/pytest.txt"
+          exit $LASTEXITCODE
+      - name: Claude Code hooks smoke (hooks/hooks.json)
+        if: ${{ !cancelled() }}
+        run: |
+          python .github/k8/hook_smoke.py --shell $env:SMOKE_SHELL --shell-path $env:SMOKE_SHELL_PATH --out "$env:LOGS/smoke-claude-code.json" 2>&1 | Tee-Object "$env:LOGS/smoke-claude-code.txt"
+          exit $LASTEXITCODE
+      - name: Codex hooks smoke (a lab's .codex/hooks.json from the installed qwk)
+        if: ${{ !cancelled() }}
+        run: |
+          $lab = Join-Path $env:RUNNER_TEMP "codex-lab"
+          New-Item -ItemType Directory -Force $lab | Out-Null
+          qwk lab init-file --lab $lab 2>&1 | Tee-Object "$env:LOGS/codex-install.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          qwk lab codex-hook install --lab $lab --server tradingview 2>&1 | Tee-Object -Append "$env:LOGS/codex-install.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $lab ".codex/hooks.json") "$env:LOGS/codex-hooks.json"
+          python .github/k8/hook_smoke.py --shell $env:SMOKE_SHELL --shell-path $env:SMOKE_SHELL_PATH --hooks (Join-Path $lab ".codex/hooks.json") --cwd $lab --out "$env:LOGS/smoke-codex.json" 2>&1 | Tee-Object "$env:LOGS/smoke-codex.txt"
+          exit $LASTEXITCODE
+      - name: Codex hooks with no qwk anywhere (hookrun's in-process path and fail-open, decisions asserted)
+        if: ${{ !cancelled() }}
+        run: |
+          $lab = Join-Path $env:RUNNER_TEMP "codex-lab-noqwk"
+          New-Item -ItemType Directory -Force $lab | Out-Null
+          qwk lab init-file --lab $lab 2>&1 | Tee-Object "$env:LOGS/noqwk-install.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          qwk lab codex-hook install --lab $lab --server tradingview 2>&1 | Tee-Object -Append "$env:LOGS/noqwk-install.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # first on PATH: a Python with no packages as python3; off PATH: every folder holding a qwk
+          $py = (Get-Command python).Source
+          $bare = Join-Path $env:RUNNER_TEMP "bare-venv"
+          & $py -m venv --without-pip $bare
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $bin = Join-Path $bare $(if ($IsWindows) { "Scripts" } else { "bin" })
+          if ($IsWindows) { Copy-Item (Join-Path $bin "python.exe") (Join-Path $bin "python3.exe") }
+          $sep = [IO.Path]::PathSeparator
+          $keep = $env:PATH -split $sep | Where-Object { $_ -and -not (Test-Path (Join-Path $_ "qwk")) -and -not (Test-Path (Join-Path $_ "qwk.exe")) }
+          $env:PATH = (@($bin) + $keep) -join $sep
+          "python3: $((Get-Command python3).Source); qwk: $((Get-Command qwk -ErrorAction SilentlyContinue).Source)" | Tee-Object "$env:LOGS/smoke-codex-noqwk.txt"
+          & $py .github/k8/hookrun_noqwk_smoke.py --shell $env:SMOKE_SHELL --shell-path $env:SMOKE_SHELL_PATH --hooks (Join-Path $lab ".codex/hooks.json") --cwd $lab --out "$env:LOGS/smoke-codex-noqwk.json" 2>&1 | Tee-Object -Append "$env:LOGS/smoke-codex-noqwk.txt"
+          exit $LASTEXITCODE
+      - name: qwk doctor, network shut off
+        if: ${{ !cancelled() }}
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+        run: |
+          qwk doctor 2>&1 | Tee-Object "$env:LOGS/doctor.txt"
+          $code = $LASTEXITCODE
+          if (-not (Select-String -Quiet -Path "$env:LOGS/doctor.txt" -Pattern "quantwright.com not reached")) { throw "doctor reached the network" }
+          exit $code
+      - name: upload the logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: windows-hooks-logs-${{ matrix.leg }}
+          path: k8-logs/
+          retention-days: 30

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "about": "One fingerprint rule set per known file shape. qwk reads this file; /check on quantwright.com (lib/check/parsers) reads its own copy, which can know other shapes. A header word is lower-cased with everything but letters and digits dropped (\"Market pos.\" is \"marketpos\"). A shape matches when ANY of its fingerprints matches; a fingerprint matches when ALL of its conditions hold and no word in forbid_headers is in the file. Of two shapes that match, the one whose fingerprint has more conditions wins. A shape with parser null is recognised so it can be refused, never read.",
+  "conditions": {
+    "magic_hex": "the file starts with these bytes (hex)",
+    "headers_all": "every word is a column of one header line (the first 40 lines are looked at)",
+    "headers_each_any": "for every group, at least one word of the group is a column of that same header line",
+    "first_line_regex": "the first non-blank line matches (case-insensitive)",
+    "text_regex_all": "every regex matches somewhere in the text (case-insensitive)"
+  },
+  "shapes": [
+    {
+      "id": "tradingview_trade_list",
+      "label": "TradingView List of trades",
+      "kind": "trades",
+      "parser": null,
+      "note": "Recognised only to be refused: /check never reads it as MT4, MT5, NinjaTrader, Tradovate or IBKR.",
+      "fingerprints": [
+        { "headers_all": ["trade", "type", "signal", "datetime"] },
+        { "headers_all": ["trade", "type", "signal", "dateandtime"] },
+        { "headers_all": ["tradenumber", "type", "signal", "dateandtime"] },
+        { "headers_all": ["trade", "type", "signal", "runup"] },
+        { "headers_all": ["trade", "type", "signal", "cumulativepl"] },
+        { "headers_all": ["trade", "type", "signal", "netplusd"] }
+      ]
+    },
+    {
+      "id": "tradovate",
+      "label": "Tradovate Performance, Orders or Fills export",
+      "kind": "trades",
+      "parser": "tradovate",
+      "defaults": { "times": "as in the file", "commission": "0 unless a Commission column exists" },
+      "forbid_headers": ["signal", "marketpos", "entrytime"],
+      "fingerprints": [
+        { "headers_all": ["boughttimestamp", "soldtimestamp", "pnl"] },
+        { "headers_each_any": [["contract", "symbol"], ["bs", "action", "side"], ["filledqty", "qty", "quantity"], ["avgfillprice", "fillprice", "avgprice", "decimalfillavg", "price"], ["filltime", "timestamp", "datetime"]] }
+      ]
+    },
+    {
+      "id": "ninjatrader_trades",
+      "label": "NinjaTrader Trades grid export",
+      "kind": "trades",
+      "parser": "ninjatrader",
+      "defaults": { "times": "the PC's clock, flagged until the user picks a zone", "language": "English or Korean headers" },
+      "forbid_headers": ["signal", "boughttimestamp"],
+      "fingerprints": [
+        { "headers_all": ["instrument", "marketpos", "qty", "entrytime", "exittime", "profit"] },
+        { "headers_all": ["종목", "매매구분", "수량", "진입시간", "청산시간", "익절"] }
+      ]
+    },
+    {
+      "id": "ibkr_flex",
+      "label": "IBKR Activity Flex Query (XML)",
+      "kind": "trades",
+      "parser": "ibkr_flex",
+      "defaults": { "section": "Trades only", "dropped": "the account-information block, at parse time" },
+      "fingerprints": [{ "text_regex_all": ["<FlexQueryResponse\\b"] }]
+    },
+    {
+      "id": "mt4_statement",
+      "label": "MetaTrader 4 statement (HTML)",
+      "kind": "trades",
+      "parser": "mt_html",
+      "fingerprints": [{ "text_regex_all": ["<tr\\b", "Closed Transactions"] }]
+    },
+    {
+      "id": "mt5_report",
+      "label": "MetaTrader 5 trade history report (HTML)",
+      "kind": "trades",
+      "parser": "mt_html",
+      "fingerprints": [{ "text_regex_all": ["<tr\\b", "\\bPositions\\b", "\\bDeals\\b"] }]
+    },
+    { "id": "ninjatrader_bars", "label": "NinjaTrader historical data (bars)", "kind": "bars", "parser": null, "fingerprints": [{ "first_line_regex": "^\\d{8} \\d{6};[\\d.]+;[\\d.]+;[\\d.]+;[\\d.]+;\\d+" }] },
+    { "id": "mt5_bars", "label": "MetaTrader 5 bars export", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["date", "time", "open", "high", "low", "close", "tickvol"] }] },
+    { "id": "kibot", "label": "Kibot bars", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["date", "time", "open", "high", "low", "close", "volume"] }, { "first_line_regex": "^\\d{2}/\\d{2}/\\d{4},\\d{2}:\\d{2},[\\d.]+,[\\d.]+,[\\d.]+,[\\d.]+,\\d+$" }] },
+    { "id": "firstrate", "label": "FirstRate Data bars", "kind": "bars", "parser": null, "fingerprints": [{ "first_line_regex": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},[\\d.]+,[\\d.]+,[\\d.]+,[\\d.]+,\\d+$" }] },
+    { "id": "tradingview_chart", "label": "TradingView chart data export", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["time", "open", "high", "low", "close"] }] },
+    { "id": "databento_csv", "label": "Databento CSV", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["tsevent", "rtype", "publisherid", "instrumentid"] }, { "magic_hex": "44424e" }] },
+    { "id": "lean", "label": "LEAN bars", "kind": "bars", "parser": null, "fingerprints": [{ "first_line_regex": "^\\d+,\\d+,\\d+,\\d+,\\d+,\\d+$" }] },
+    { "id": "stooq", "label": "Stooq bars", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["ticker", "per", "date", "open", "high", "low", "close", "vol"] }] },
+    { "id": "yahoo", "label": "Yahoo Finance bars", "kind": "bars", "parser": null, "fingerprints": [{ "headers_all": ["date", "open", "high", "low", "close", "adjclose", "volume"] }] },
+    { "id": "parquet", "label": "Parquet file", "kind": "other", "parser": null, "fingerprints": [{ "magic_hex": "50415231" }] },
+    { "id": "excel", "label": "Excel file", "kind": "other", "parser": null, "fingerprints": [{ "magic_hex": "504b0304" }, { "magic_hex": "d0cf11e0" }] }
+  ]
+}

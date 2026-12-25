@@ -1,0 +1,52 @@
+{
+  "_note": "Three worked example cases on qwk sim markets with recorded seeds. Synthetic, not real prices. Each case is defined in full here: the market, the rule and the bars each step uses. What a correct method gets on it is not in this file; it lives on our server and comes back only after you commit a guess (qwk learn commit, then qwk learn reveal). How to run the steps: README.md beside this file.",
+  "returns": "Bar t's return is ln(close[t] / close[t-1]), in log points of a synthetic price (no currency). The rules are gross: no costs.",
+  "warmup": 41,
+  "annualise": 252,
+  "cases": [
+    {
+      "id": "SIM-PLANTED",
+      "title": "A planted edge",
+      "sim": {"seed": 1101, "bars": 2000, "edge": 0.1},
+      "build": "qwk sim --seed 1101 --edge 0.1 --bars 2000 --out lab/SIM-PLANTED/market",
+      "holdout": "qwk sim --seed 1101 --edge 0.1 --bars 2000 --out lab/SIM-PLANTED/market --holdout",
+      "rule": "The one-day trend rule: for bar t, long if close[t-1] is above close[t-2], short if it is below, flat if equal (lookback 1). Fixed before any data is seen.",
+      "question": "Does the one-day trend rule have an edge on this market, and how strong does a correct method say it is?",
+      "edge_choice": "qwk sim plants r[t] = edge * r[t-1] + noise. For the one-day trend rule an edge is worth an annualised Sharpe of edge * sqrt(2/pi) / sqrt(1 - 2 * edge^2 / pi) * sqrt(252), gross: 1.27 at 0.1. In 400 fresh seeds (50000 to 50399; learn/tools/build_lab.py power) the rule cleared a one-sided 5% test (the kit's probabilistic Sharpe above 0.95) on 97% of the bars after the warm-up and on 90% of the visible ones alone; at edge 0 it did so on 7%. Smaller edges are not found reliably (0.08: 89%, 0.06: 68%). A larger one (0.12, a Sharpe of 1.52) adds little power and looks more impressive than a planted edge needs to, which invites an overclaim. Seed 1101 was not chosen on any result.",
+      "steps": "worked",
+      "faded": true,
+      "files": {"worked": "SIM-PLANTED/worked.py", "faded": "SIM-PLANTED/faded.py"}
+    },
+    {
+      "id": "SIM-ZERO",
+      "title": "A zero edge",
+      "sim": {"seed": 1104, "bars": 2000, "edge": 0.0},
+      "build": "qwk sim --seed 1104 --edge 0 --bars 2000 --out lab/SIM-ZERO/market",
+      "holdout": "qwk sim --seed 1104 --edge 0 --bars 2000 --out lab/SIM-ZERO/market --holdout",
+      "rule": "One family of 40 trend rules: for lookback n from 1 to 40, for bar t, long if close[t-1] is above close[t-1-n], short if it is below, flat if equal. The best is the one with the highest annualised Sharpe on the visible bars.",
+      "rules_tried": 40,
+      "question": "The best of 40 trend rules looks strong on the visible bars. Is it luck, and what will it do on the hold-out?",
+      "seed_choice": "Seed 1104 is the first seed from 1102 up (1103 is SIM-REPLICATE's) where the best of the 40, on its own, clears the kit's probabilistic Sharpe of 0.95 on the visible bars, as the question says. It was chosen on the visible bars only; the hold-out played no part. In 400 other zero-edge seeds (50000 to 50399) 40% did the same, so this is a common draw, not a rare one.",
+      "steps": "worked",
+      "faded": true,
+      "files": {"worked": "SIM-ZERO/worked.py", "faded": "SIM-ZERO/faded.py"}
+    },
+    {
+      "id": "SIM-REPLICATE",
+      "title": "Replicating a stated result (a textbook rule)",
+      "sim": {"seed": 1103, "bars": 2000, "edge": 0.05},
+      "build": "qwk sim --seed 1103 --edge 0.05 --bars 2000 --out lab/SIM-REPLICATE/market",
+      "holdout": "qwk sim --seed 1103 --edge 0.05 --bars 2000 --out lab/SIM-REPLICATE/market --holdout",
+      "rule": "The one-day trend rule, as in SIM-PLANTED (lookback 1). Fixed before any data is seen.",
+      "stated": {
+        "sharpe_annualised": 0.6338,
+        "source": "No published paper is replicated here. We found none whose market a qwk sim market can honestly rebuild, and we cite no paper we have not read. The rule is a textbook one, and the stated result is the textbook value for it: when returns follow r[t] = a * r[t-1] + Gaussian noise, the one-day trend rule's per-bar Sharpe is a * sqrt(2/pi) / sqrt(1 - 2 * a^2 / pi). At a = 0.05 that is 0.0399 per bar, or 0.6338 annualised over 252 bars, gross.",
+        "twin": "The twin is a qwk sim market built to the stated conditions: edge 0.05, 2,000 bars. The rule has nothing to choose, so the replication uses every bar after the warm-up: the visible ones and your one hold-out look."
+      },
+      "question": "A textbook result says the one-day trend rule earns an annualised Sharpe of 0.63 on a market with this edge. Does that stated result hold on its synthetic twin?",
+      "steps": "worked",
+      "faded": true,
+      "files": {"worked": "SIM-REPLICATE/worked.py", "faded": "SIM-REPLICATE/faded.py"}
+    }
+  ]
+}

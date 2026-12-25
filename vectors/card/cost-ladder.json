@@ -1,0 +1,681 @@
+{
+ "expected": {
+  "labels": [
+   "x0",
+   "x1",
+   "x1.5",
+   "x2"
+  ],
+  "values": [
+   0.168058658053,
+   -0.398923045364,
+   -0.681590866075,
+   -0.96299258887
+  ]
+ },
+ "generator": {
+  "costs": "commission and slippage",
+  "method": "default_rng(seed): entry 100 + 2 N(0,1), exit entry x (1.002 + 0.01 N(0,1)), every third trade short, rounded to 1e-4; one trade every 3 business days from 2026-01-05",
+  "trades": 80
+ },
+ "id": "card-cost-ladder",
+ "input": {
+  "capital": 100000.0,
+  "costs": {
+   "commission": {
+    "unit": "per_share",
+    "value": 0.01
+   },
+   "slippage": {
+    "unit": "bp_notional",
+    "value": 2.0
+   }
+  },
+  "trades": [
+   {
+    "entry_price": 98.2142,
+    "entry_ts": "2026-01-05T14:30:00",
+    "exit_price": 97.0484,
+    "exit_ts": "2026-01-07T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 101.1776,
+    "entry_ts": "2026-01-08T14:30:00",
+    "exit_price": 102.1139,
+    "exit_ts": "2026-01-12T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.3849,
+    "entry_ts": "2026-01-13T14:30:00",
+    "exit_price": 101.2226,
+    "exit_ts": "2026-01-15T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.4259,
+    "entry_ts": "2026-01-16T14:30:00",
+    "exit_price": 99.4424,
+    "exit_ts": "2026-01-20T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 98.0933,
+    "entry_ts": "2026-01-21T14:30:00",
+    "exit_price": 96.811,
+    "exit_ts": "2026-01-23T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.9101,
+    "entry_ts": "2026-01-26T14:30:00",
+    "exit_price": 100.6057,
+    "exit_ts": "2026-01-28T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.0369,
+    "entry_ts": "2026-01-29T14:30:00",
+    "exit_price": 98.8983,
+    "exit_ts": "2026-02-02T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.369,
+    "entry_ts": "2026-02-03T14:30:00",
+    "exit_price": 99.9688,
+    "exit_ts": "2026-02-05T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.2528,
+    "entry_ts": "2026-02-06T14:30:00",
+    "exit_price": 101.633,
+    "exit_ts": "2026-02-10T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.0267,
+    "entry_ts": "2026-02-11T14:30:00",
+    "exit_price": 100.1327,
+    "exit_ts": "2026-02-13T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 96.7275,
+    "entry_ts": "2026-02-16T14:30:00",
+    "exit_price": 95.9611,
+    "exit_ts": "2026-02-18T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.4808,
+    "entry_ts": "2026-02-19T14:30:00",
+    "exit_price": 100.6627,
+    "exit_ts": "2026-02-23T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.5544,
+    "entry_ts": "2026-02-24T14:30:00",
+    "exit_price": 101.8535,
+    "exit_ts": "2026-02-26T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.4656,
+    "entry_ts": "2026-02-27T14:30:00",
+    "exit_price": 100.9254,
+    "exit_ts": "2026-03-03T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.1571,
+    "entry_ts": "2026-03-04T14:30:00",
+    "exit_price": 99.0808,
+    "exit_ts": "2026-03-06T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.0759,
+    "entry_ts": "2026-03-09T14:30:00",
+    "exit_price": 99.8474,
+    "exit_ts": "2026-03-11T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 102.5731,
+    "entry_ts": "2026-03-12T14:30:00",
+    "exit_price": 104.1505,
+    "exit_ts": "2026-03-16T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.0212,
+    "entry_ts": "2026-03-17T14:30:00",
+    "exit_price": 97.6409,
+    "exit_ts": "2026-03-19T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.5059,
+    "entry_ts": "2026-03-20T14:30:00",
+    "exit_price": 100.1854,
+    "exit_ts": "2026-03-24T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 98.1759,
+    "entry_ts": "2026-03-25T14:30:00",
+    "exit_price": 98.1919,
+    "exit_ts": "2026-03-27T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 94.8903,
+    "entry_ts": "2026-03-30T14:30:00",
+    "exit_price": 95.4415,
+    "exit_ts": "2026-04-01T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.1697,
+    "entry_ts": "2026-04-02T14:30:00",
+    "exit_price": 98.2788,
+    "exit_ts": "2026-04-06T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.6386,
+    "entry_ts": "2026-04-07T14:30:00",
+    "exit_price": 98.9854,
+    "exit_ts": "2026-04-09T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.4901,
+    "entry_ts": "2026-04-10T14:30:00",
+    "exit_price": 99.1446,
+    "exit_ts": "2026-04-14T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.9732,
+    "entry_ts": "2026-04-15T14:30:00",
+    "exit_price": 100.8946,
+    "exit_ts": "2026-04-17T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.8062,
+    "entry_ts": "2026-04-20T14:30:00",
+    "exit_price": 99.5191,
+    "exit_ts": "2026-04-22T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.4312,
+    "entry_ts": "2026-04-23T14:30:00",
+    "exit_price": 100.2033,
+    "exit_ts": "2026-04-27T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 97.6821,
+    "entry_ts": "2026-04-28T14:30:00",
+    "exit_price": 98.4491,
+    "exit_ts": "2026-04-30T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 97.3342,
+    "entry_ts": "2026-05-01T14:30:00",
+    "exit_price": 95.4471,
+    "exit_ts": "2026-05-05T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 97.2448,
+    "entry_ts": "2026-05-06T14:30:00",
+    "exit_price": 96.9097,
+    "exit_ts": "2026-05-08T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 103.7486,
+    "entry_ts": "2026-05-11T14:30:00",
+    "exit_price": 105.6996,
+    "exit_ts": "2026-05-13T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 100.1215,
+    "entry_ts": "2026-05-14T14:30:00",
+    "exit_price": 100.3965,
+    "exit_ts": "2026-05-18T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.9097,
+    "entry_ts": "2026-05-19T14:30:00",
+    "exit_price": 103.4278,
+    "exit_ts": "2026-05-21T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.1019,
+    "entry_ts": "2026-05-22T14:30:00",
+    "exit_price": 99.3637,
+    "exit_ts": "2026-05-26T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 101.166,
+    "entry_ts": "2026-05-27T14:30:00",
+    "exit_price": 101.9439,
+    "exit_ts": "2026-05-29T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.6051,
+    "entry_ts": "2026-06-01T14:30:00",
+    "exit_price": 99.6323,
+    "exit_ts": "2026-06-03T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 102.7453,
+    "entry_ts": "2026-06-04T14:30:00",
+    "exit_price": 102.1472,
+    "exit_ts": "2026-06-08T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 98.6294,
+    "entry_ts": "2026-06-09T14:30:00",
+    "exit_price": 99.5128,
+    "exit_ts": "2026-06-11T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 103.087,
+    "entry_ts": "2026-06-12T14:30:00",
+    "exit_price": 103.4067,
+    "exit_ts": "2026-06-16T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.2133,
+    "entry_ts": "2026-06-17T14:30:00",
+    "exit_price": 100.8853,
+    "exit_ts": "2026-06-19T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.0804,
+    "entry_ts": "2026-06-22T14:30:00",
+    "exit_price": 100.0848,
+    "exit_ts": "2026-06-24T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 102.3236,
+    "entry_ts": "2026-06-25T14:30:00",
+    "exit_price": 101.1151,
+    "exit_ts": "2026-06-29T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 97.8305,
+    "entry_ts": "2026-06-30T14:30:00",
+    "exit_price": 97.5258,
+    "exit_ts": "2026-07-02T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 97.8263,
+    "entry_ts": "2026-07-03T14:30:00",
+    "exit_price": 95.1784,
+    "exit_ts": "2026-07-07T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.826,
+    "entry_ts": "2026-07-08T14:30:00",
+    "exit_price": 101.3088,
+    "exit_ts": "2026-07-10T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.9176,
+    "entry_ts": "2026-07-13T14:30:00",
+    "exit_price": 100.5372,
+    "exit_ts": "2026-07-15T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 95.0732,
+    "entry_ts": "2026-07-16T14:30:00",
+    "exit_price": 95.4791,
+    "exit_ts": "2026-07-20T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 97.7311,
+    "entry_ts": "2026-07-21T14:30:00",
+    "exit_price": 97.9479,
+    "exit_ts": "2026-07-23T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 96.8445,
+    "entry_ts": "2026-07-24T14:30:00",
+    "exit_price": 98.2598,
+    "exit_ts": "2026-07-28T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.625,
+    "entry_ts": "2026-07-29T14:30:00",
+    "exit_price": 99.4536,
+    "exit_ts": "2026-07-31T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.9058,
+    "entry_ts": "2026-08-03T14:30:00",
+    "exit_price": 98.8972,
+    "exit_ts": "2026-08-05T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.3263,
+    "entry_ts": "2026-08-06T14:30:00",
+    "exit_price": 97.3835,
+    "exit_ts": "2026-08-10T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 102.3156,
+    "entry_ts": "2026-08-11T14:30:00",
+    "exit_price": 101.5219,
+    "exit_ts": "2026-08-13T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.1918,
+    "entry_ts": "2026-08-14T14:30:00",
+    "exit_price": 97.8214,
+    "exit_ts": "2026-08-18T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 103.7655,
+    "entry_ts": "2026-08-19T14:30:00",
+    "exit_price": 104.9381,
+    "exit_ts": "2026-08-21T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 98.5395,
+    "entry_ts": "2026-08-24T14:30:00",
+    "exit_price": 99.1824,
+    "exit_ts": "2026-08-26T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.8068,
+    "entry_ts": "2026-08-27T14:30:00",
+    "exit_price": 102.8825,
+    "exit_ts": "2026-08-31T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.3256,
+    "entry_ts": "2026-09-01T14:30:00",
+    "exit_price": 101.3959,
+    "exit_ts": "2026-09-03T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 97.9397,
+    "entry_ts": "2026-09-04T14:30:00",
+    "exit_price": 97.8019,
+    "exit_ts": "2026-09-08T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 102.1778,
+    "entry_ts": "2026-09-09T14:30:00",
+    "exit_price": 104.6981,
+    "exit_ts": "2026-09-11T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.8872,
+    "entry_ts": "2026-09-14T14:30:00",
+    "exit_price": 97.4899,
+    "exit_ts": "2026-09-16T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 97.9364,
+    "entry_ts": "2026-09-17T14:30:00",
+    "exit_price": 98.0541,
+    "exit_ts": "2026-09-21T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.8064,
+    "entry_ts": "2026-09-22T14:30:00",
+    "exit_price": 99.3051,
+    "exit_ts": "2026-09-24T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.9665,
+    "entry_ts": "2026-09-25T14:30:00",
+    "exit_price": 100.8386,
+    "exit_ts": "2026-09-29T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 101.0084,
+    "entry_ts": "2026-09-30T14:30:00",
+    "exit_price": 102.5015,
+    "exit_ts": "2026-10-02T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 102.3506,
+    "entry_ts": "2026-10-05T14:30:00",
+    "exit_price": 102.0155,
+    "exit_ts": "2026-10-07T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 99.2428,
+    "entry_ts": "2026-10-08T14:30:00",
+    "exit_price": 98.0103,
+    "exit_ts": "2026-10-12T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 97.8646,
+    "entry_ts": "2026-10-13T14:30:00",
+    "exit_price": 97.7181,
+    "exit_ts": "2026-10-15T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 104.0275,
+    "entry_ts": "2026-10-16T14:30:00",
+    "exit_price": 102.9597,
+    "exit_ts": "2026-10-20T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.2896,
+    "entry_ts": "2026-10-21T14:30:00",
+    "exit_price": 99.9919,
+    "exit_ts": "2026-10-23T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.0464,
+    "entry_ts": "2026-10-26T14:30:00",
+    "exit_price": 98.8454,
+    "exit_ts": "2026-10-28T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 95.4594,
+    "entry_ts": "2026-10-29T14:30:00",
+    "exit_price": 95.2192,
+    "exit_ts": "2026-11-02T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 101.0957,
+    "entry_ts": "2026-11-03T14:30:00",
+    "exit_price": 99.5531,
+    "exit_ts": "2026-11-05T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 101.8366,
+    "entry_ts": "2026-11-06T14:30:00",
+    "exit_price": 101.719,
+    "exit_ts": "2026-11-10T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 102.1992,
+    "entry_ts": "2026-11-11T14:30:00",
+    "exit_price": 101.2982,
+    "exit_ts": "2026-11-13T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.0703,
+    "entry_ts": "2026-11-16T14:30:00",
+    "exit_price": 98.2328,
+    "exit_ts": "2026-11-18T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 99.7606,
+    "entry_ts": "2026-11-19T14:30:00",
+    "exit_price": 99.8423,
+    "exit_ts": "2026-11-23T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 98.8943,
+    "entry_ts": "2026-11-24T14:30:00",
+    "exit_price": 98.7301,
+    "exit_ts": "2026-11-26T20:00:00",
+    "qty": 10,
+    "side": "long"
+   },
+   {
+    "entry_price": 100.2092,
+    "entry_ts": "2026-11-27T14:30:00",
+    "exit_price": 101.1141,
+    "exit_ts": "2026-12-01T20:00:00",
+    "qty": 10,
+    "side": "short"
+   },
+   {
+    "entry_price": 102.8831,
+    "entry_ts": "2026-12-02T14:30:00",
+    "exit_price": 103.6276,
+    "exit_ts": "2026-12-04T20:00:00",
+    "qty": 10,
+    "side": "long"
+   }
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 43001,
+ "statistic": "cost_ladder",
+ "tolerance": 1e-09
+}

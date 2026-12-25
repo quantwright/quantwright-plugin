@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "_note": "The kit's own lint rules, read by pine/lint.py beside the app's generated lint-rules.json (which is not edited here). Same schema, plus `group`: `definitions` (statistics written by hand in your Python) and `overclaim` (claim words in a report, .md or .html). The overclaim words are the kit's banned copy words and the app's banned forecast phrases. Every rule has a planted must_catch and a must_pass twin.",
+ "rules": [
+  {
+   "id": "PY-DEF-001",
+   "group": "definitions",
+   "catches": "A Sharpe ratio written by hand: one line with a mean, a standard deviation and a square root of a number of periods (mean / std x sqrt(252)).",
+   "limits": "It reads one line at a time; a Sharpe built over several lines, or with other names, is not seen.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "^(?=.*\\bmean\\s*\\()(?=.*\\bstd\\s*\\()(?=.*\\bsqrt\\s*\\(\\s*\\d)",
+   "message": "A Sharpe written by hand (mean / std x sqrt(periods)): its sample, its costs and its annualising can differ from the card's. Read it from `qwk card --json` (metrics.sharpe; def-sharpe in learn/definitions.toml).",
+   "must_catch": "import numpy as np\nr = np.array([0.01, -0.02, 0.03])\nsharpe = r.mean() / r.std() * np.sqrt(252)\n",
+   "must_pass": "from quantwright import stats\nsharpe = stats.annualised_sharpe([0.01, -0.02, 0.03])\n"
+  },
+  {
+   "id": "PY-DEF-002",
+   "group": "definitions",
+   "catches": "A deflated or probabilistic Sharpe written by hand: a function named for it, or a normal CDF on a line that also uses skew or kurtosis.",
+   "limits": "It reads one line at a time and the names it knows; other spellings are not seen.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "\\bdef\\s+(?:deflated_sharpe\\w*|probabilistic_sharpe\\w*|dsr|psr)\\s*\\(|^(?=.*\\b(?:cdf|ndtr|erfc?)\\s*\\()(?=.*(?:skew|kurt))",
+   "message": "A deflated or probabilistic Sharpe written by hand: its variance and its number of tries can differ from the card's. Read it from `qwk card --json` (metrics.dsr and metrics.psr; def-dsr and def-psr in learn/definitions.toml).",
+   "must_catch": "from scipy.stats import norm\npsr = norm.cdf((sr - sr0) * ((n - 1) / (1 - skew * sr + (kurt - 1) / 4 * sr ** 2)) ** 0.5)\n",
+   "must_pass": "from quantwright import stats\nd = stats.deflated_sharpe(sr, n, sk, ku, 10)\n"
+  },
+  {
+   "id": "TXT-OC-001",
+   "group": "overclaim",
+   "catches": "The words guarantee, guaranteed and guarantees in a report.",
+   "language": "text",
+   "kind": "regex",
+   "pattern": "(?i)\\bguarantee[ds]?\\b",
+   "message": "A guarantee claims what a backtest can't show: it describes the past.",
+   "must_catch": "This rule makes guaranteed profit every month.\n",
+   "must_pass": "This rule made money on Sim data, after costs.\n"
+  },
+  {
+   "id": "TXT-OC-002",
+   "group": "overclaim",
+   "catches": "The word profitable in a report.",
+   "limits": "It flags the word even in a negative sentence; read the line.",
+   "language": "text",
+   "kind": "regex",
+   "pattern": "(?i)\\bprofitable\\b",
+   "message": "\"Profitable\" reads as a claim about what the rule will do; say what it did, on which data, after which costs.",
+   "must_catch": "A profitable strategy for futures.\n",
+   "must_pass": "Net of costs, the backtest ended above its start.\n"
+  },
+  {
+   "id": "TXT-OC-003",
+   "group": "overclaim",
+   "catches": "The word edge in a report, except edge case.",
+   "language": "text",
+   "kind": "regex",
+   "pattern": "(?i)\\bedge\\b",
+   "unless": "(?i)\\bedge[- ]cases?\\b",
+   "message": "\"Edge\" claims the effect is real; a backtest can only say how unlikely luck makes it (the deflated Sharpe, the court).",
+   "must_catch": "We found a real edge in gold.\n",
+   "must_pass": "An edge case: the first bar has no previous close.\n"
+  },
+  {
+   "id": "TXT-OC-004",
+   "group": "overclaim",
+   "catches": "The safety words verified safe, certified, tamper-proof and secure in a report.",
+   "language": "text",
+   "kind": "regex",
+   "pattern": "(?i)\\b(?:verified\\s+safe|certified|tamper-proof|secure)\\b",
+   "message": "A safety word: nothing here checks a strategy as safe; say what was compared, and with what.",
+   "must_catch": "A certified strategy.\n",
+   "must_pass": "A strategy tested on Sim data.\n"
+  },
+  {
+   "id": "TXT-OC-005",
+   "group": "overclaim",
+   "catches": "The app's banned forecast phrases (lib/api/words.ts BANNED_FORECAST_PHRASES), as patterns.",
+   "language": "text",
+   "kind": "regex",
+   "pattern": "(?i)\\bpass\\s+probabilit(?:y|ies)\\b|\\b(?:chances?|odds|probabilit(?:y|ies))\\s+of\\s+(?:you\\s+|it\\s+|them\\s+|the\\s+\\w+\\s+)?pass(?:ing)?\\b|\\byour\\s+chances\\b|\\b(?:will|would)\\s+you\\s+pass\\b|\\b(?:helps?|helped|helping)\\s+you\\s+pass\\b|\\bcertificat(?:e|es)\\b|\\buncontaminated\b",
+   "message": "A forecast of the future from the past: give counts out of the replays run, with the rules you typed.",
+   "must_catch": "Pass probabilit\u0079 is 60%.\n",
+   "must_pass": "4,087 of 10,000 reshuffled paths reached the target first.\n"
+  }
+ ]
+}

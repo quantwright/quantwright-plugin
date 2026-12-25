@@ -1,0 +1,18 @@
+{
+  "_note": "Template only: the manifest of a separate subscriber pack, which isn't released and isn't in this repository. The free plugin doesn't fetch it. release/check_extras.py checks a pack against it.",
+  "name": "quantwright-extras",
+  "version": "0.0.0",
+  "description": "Subscriber skills for the QuantWright kit.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "claude-code": ">=2.1.238" },
+  "dependencies": { "quantwright": ">=0.1.0 <1.0.0" },
+  "source": {
+    "type": "archive",
+    "url": "https://REPLACE-ME/quantwright-extras-0.0.0.tar.gz",
+    "sha256": "REPLACE-ME-AT-RELEASE",
+    "headersHelper": "qwk pack-header"
+  },
+  "network": { "hosts": ["quantwright.com"] },
+  "skills_policy": "user-started only; no auto skills",
+  "exclusions": ["tradingview", "tiingo", "mode-2"]
+}

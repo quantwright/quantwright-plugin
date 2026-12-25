@@ -1,0 +1,95 @@
+at,agency,event,source_url,date_read
+2026-01-22T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-01-22T15:00:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-01-28T14:00:00-05:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-02-20T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-02-20T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-03-13T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-03-13T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-03-18T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-04-09T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-04-09T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-04-29T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-04-30T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-04-30T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-05-28T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-05-28T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-06-17T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-06-25T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-06-25T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-07-29T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-07-30T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-07-30T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-08-26T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-08-26T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-09-16T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-09-30T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-09-30T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-10-28T14:00:00-04:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-10-29T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-10-29T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-11-06T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2026-11-10T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2026-11-25T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-11-25T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-12-04T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2026-12-09T14:00:00-05:00,FOMC,FOMC statement (last day of a two-day meeting; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2026-12-10T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2026-12-23T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2026-12-23T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-01-08T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-01-13T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-01-27T14:00:00-05:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-01-28T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-01-28T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-02-05T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-02-11T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-02-25T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-02-25T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-03-05T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-03-10T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-03-17T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-03-31T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-03-31T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-04-02T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-04-13T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-04-28T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-04-29T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-04-29T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-05-07T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-05-12T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-05-27T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-05-27T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-06-04T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-06-09T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-06-10T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-06-25T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-06-25T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-07-02T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-07-14T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-07-28T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-07-29T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-07-29T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-08-06T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-08-11T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-08-25T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-08-25T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-09-03T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-09-14T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-09-15T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-09-30T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-09-30T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-10-08T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-10-14T08:30:00-04:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-10-27T14:00:00-04:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-10-28T12:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-10-28T12:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-11-05T08:30:00-04:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-11-10T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-11-17T14:00:00-05:00,FOMC,FOMC statement (2027 dates tentative until confirmed at the meeting before; 2:00 pm ET read on the 28 Oct 2026 statement),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-27
+2027-11-24T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-11-24T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-12-03T08:30:00-05:00,BLS,Employment Situation,https://www.bls.gov/schedule/news_release/empsit.htm,2026-11-27
+2027-12-10T08:30:00-05:00,BLS,Consumer Price Index,https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-27
+2027-12-22T13:30:00+00:00,BEA,Gross Domestic Product,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27
+2027-12-22T13:30:00+00:00,BEA,Personal Income and Outlays,https://apps.bea.gov/API/signup/release_dates.json,2026-11-27

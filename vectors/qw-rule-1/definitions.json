@@ -1,0 +1,7505 @@
+{
+ "note": "The inputs of the qw.rule/1 vectors (quantwright/typedvectors.py writes vectors.json from them). The valid definitions are the app's builder cases (tests/fixtures/typed-rule/cases.json, BLD1); the invalid ones are those definitions with one or more fields broken on purpose. Synthetic: no market data.",
+ "valid": [
+  {
+   "id": "p1-01-ma-cross",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-02-rsi",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "RSI": {
+      "args": {
+       "len": {
+        "param": "rsi_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "ta.rsi"
+     }
+    },
+    "meta": {
+     "name": "SPYRSI",
+     "note": "indicator id is the original's I(name='RSI'); the original attribute was self.rsi",
+     "source": "tests/golden/api-beta-off/baseline.json .scenario.artifacts[4].data.generatedCode"
+    },
+    "params": {
+     "overbought_threshold": {
+      "t": "int",
+      "v": "70"
+     },
+     "oversold_threshold": {
+      "t": "int",
+      "v": "30"
+     },
+     "rsi_period": {
+      "t": "int",
+      "v": "14"
+     }
+    },
+    "rules": {
+     "entry": {
+      "when": {
+       "lt": [
+        {
+         "ind": "RSI"
+        },
+        {
+         "param": "oversold_threshold"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "ind": "RSI"
+        },
+        {
+         "param": "overbought_threshold"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-03-breakout",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.000011770547882220955"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.000036782962131940485"
+     }
+    },
+    "indicators": {
+     "hh": {
+      "args": {
+       "len": {
+        "param": "ENTRY_LOOKBACK"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "high"
+       }
+      },
+      "fn": "rolling_max"
+     },
+     "ll": {
+      "args": {
+       "len": {
+        "param": "EXIT_LOOKBACK"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "low"
+       }
+      },
+      "fn": "rolling_min"
+     }
+    },
+    "meta": {
+     "name": "DonchianES",
+     "note": "module-level constants lifted to params (the engine did not see them as params before)",
+     "source": "tests/fixtures/cards/r40_p2.json .card.generatedCode"
+    },
+    "params": {
+     "ENTRY_LOOKBACK": {
+      "t": "int",
+      "v": "100"
+     },
+     "EXIT_LOOKBACK": {
+      "t": "int",
+      "v": "20"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "int",
+        "v": "1"
+       }
+      },
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "hh"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "ll"
+        }
+       ]
+      }
+     },
+     "gate": {
+      "ge": [
+       {
+        "bar_index": "0"
+       },
+       {
+        "param": "ENTRY_LOOKBACK"
+       }
+      ]
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-04-date-gated",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "roc50": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "50"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "roc"
+     },
+     "sma200": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "200"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SPYSMA200ROC50",
+     "note": "no named params in the original: 200, 50 and the dates are inline, so structure",
+     "source": "tests/fixtures/export_date_gate_cards.json .cards[5].generatedCode"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "int",
+        "v": "1"
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "le": [
+          {
+           "ts": "2005-01-03T00:00:00Z"
+          },
+          {
+           "bar_time": "utc"
+          }
+         ]
+        },
+        {
+         "le": [
+          {
+           "bar_time": "utc"
+          },
+          {
+           "ts": "2024-09-30T00:00:00Z"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "sma200"
+          }
+         ]
+        },
+        {
+         "le": [
+          {
+           "ago": "1",
+           "ind": "roc50"
+          },
+          {
+           "lit": {
+            "t": "int",
+            "v": "0"
+           }
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "ind": "roc50"
+          },
+          {
+           "lit": {
+            "t": "int",
+            "v": "0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "or": [
+        {
+         "lt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "sma200"
+          }
+         ]
+        },
+        {
+         "lt": [
+          {
+           "ind": "roc50"
+          },
+          {
+           "lit": {
+            "t": "int",
+            "v": "0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-05-stops-targets",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.002"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0005"
+     }
+    },
+    "indicators": {
+     "ATR": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "param": "atr_len"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "ta.atr"
+     },
+     "EMA": {
+      "args": {
+       "len": {
+        "param": "ema_len"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "ta.ema"
+     },
+     "RSI": {
+      "args": {
+       "len": {
+        "param": "rsi_len"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "ta.rsi"
+     }
+    },
+    "meta": {
+     "name": "PineEmaPullback",
+     "source": "tests/fixtures/r103/p7.json .messages[9].artifacts[3].data.generatedCode"
+    },
+    "params": {
+     "atr_len": {
+      "t": "int",
+      "v": "14"
+     },
+     "ema_len": {
+      "t": "int",
+      "v": "50"
+     },
+     "rsi_len": {
+      "t": "int",
+      "v": "14"
+     },
+     "rsi_level": {
+      "t": "int",
+      "v": "45"
+     },
+     "sl_mult": {
+      "t": "float",
+      "v": "2"
+     },
+     "tp_mult": {
+      "t": "float",
+      "v": "3"
+     }
+    },
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.99"
+       }
+      },
+      "stop": {
+       "sub": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "sl_mult"
+          },
+          {
+           "ind": "ATR"
+          }
+         ]
+        }
+       ]
+      },
+      "target": {
+       "add": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "tp_mult"
+          },
+          {
+           "ind": "ATR"
+          }
+         ]
+        }
+       ]
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "EMA"
+          }
+         ]
+        },
+        {
+         "le": [
+          {
+           "ago": "1",
+           "ind": "RSI"
+          },
+          {
+           "param": "rsi_level"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "ind": "RSI"
+          },
+          {
+           "param": "rsi_level"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-06-pine-derived",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0"
+     }
+    },
+    "indicators": {
+     "direction": {
+      "args": {
+       "atr_period": {
+        "param": "atr_length"
+       },
+       "close": {
+        "src": "close"
+       },
+       "factor": {
+        "param": "factor"
+       },
+       "high": {
+        "src": "high"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "pine.supertrend",
+      "out": "direction"
+     },
+     "supertrend": {
+      "args": {
+       "atr_period": {
+        "param": "atr_length"
+       },
+       "close": {
+        "src": "close"
+       },
+       "factor": {
+        "param": "factor"
+       },
+       "high": {
+        "src": "high"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "pine.supertrend",
+      "out": "line"
+     }
+    },
+    "meta": {
+     "name": "BTCsupertrendLongOnly",
+     "note": "the supertrend line is registered but never read; it stays (it can move the warm-up start)",
+     "source": "tests/fixtures/runs/r85_pine_family.json .p12.stV1Card.generatedCode"
+    },
+    "params": {
+     "atr_length": {
+      "t": "int",
+      "v": "10"
+     },
+     "factor": {
+      "t": "float",
+      "v": "3"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9999"
+       }
+      },
+      "when": {
+       "lt": [
+        {
+         "sub": [
+          {
+           "ind": "direction"
+          },
+          {
+           "ago": "1",
+           "ind": "direction"
+          }
+         ]
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "0"
+         }
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "sub": [
+          {
+           "ind": "direction"
+          },
+          {
+           "ago": "1",
+           "ind": "direction"
+          }
+         ]
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "0"
+         }
+        }
+       ]
+      }
+     },
+     "gate": {
+      "and": [
+       {
+        "not": {
+         "isnan": {
+          "ind": "direction"
+         }
+        }
+       },
+       {
+        "not": {
+         "isnan": {
+          "ago": "1",
+          "ind": "direction"
+         }
+        }
+       }
+      ]
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-07-intraday",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "ema_fast": {
+      "args": {
+       "len": {
+        "param": "ema_fast_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "ta.ema"
+     },
+     "ema_slow": {
+      "args": {
+       "len": {
+        "param": "ema_slow_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "ta.ema"
+     }
+    },
+    "meta": {
+     "name": "TeslaEmaCrossIntraday",
+     "note": "16 * 60 folded to 960",
+     "source": "tests/golden/k0/ema-tsla-15m-tiingo-iex.json .stored[2].data.generatedCode"
+    },
+    "params": {
+     "ema_fast_period": {
+      "t": "int",
+      "v": "9"
+     },
+     "ema_slow_period": {
+      "t": "int",
+      "v": "21"
+     },
+     "flat_minutes_before_close": {
+      "t": "int",
+      "v": "30"
+     }
+    },
+    "rules": {
+     "entry": {
+      "when": {
+       "and": [
+        {
+         "not": {
+          "ge": [
+           {
+            "clock": "minute_of_day",
+            "tz": "America/New_York"
+           },
+           {
+            "sub": [
+             {
+              "lit": {
+               "t": "int",
+               "v": "960"
+              }
+             },
+             {
+              "param": "flat_minutes_before_close"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "crossover": [
+          {
+           "ind": "ema_fast"
+          },
+          {
+           "ind": "ema_slow"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "or": [
+        {
+         "ge": [
+          {
+           "clock": "minute_of_day",
+           "tz": "America/New_York"
+          },
+          {
+           "sub": [
+            {
+             "lit": {
+              "t": "int",
+              "v": "960"
+             }
+            },
+            {
+             "param": "flat_minutes_before_close"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "crossover": [
+          {
+           "ind": "ema_slow"
+          },
+          {
+           "ind": "ema_fast"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-08-multi-condition",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.002"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0005"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "param": "atr_len"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "pine.atr"
+     },
+     "rsi": {
+      "args": {
+       "len": {
+        "param": "rsi_len"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.rsi"
+     },
+     "rsi_cross": {
+      "args": {
+       "a": {
+        "ind": "rsi"
+       },
+       "b": {
+        "param": "rsi_level"
+       }
+      },
+      "fn": "pine.crossover"
+     },
+     "trend": {
+      "args": {
+       "len": {
+        "param": "ema_len"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.ema"
+     }
+    },
+    "meta": {
+     "name": "Btc4hEmaPullback",
+     "note": "the original's indicator names were trend/rsi/atr/rsi_cross; brackets are set on trades after the fill",
+     "source": "tests/fixtures/r94_a7/b3_code_tab.json .cards[0].generatedCode"
+    },
+    "params": {
+     "atr_len": {
+      "t": "int",
+      "v": "14"
+     },
+     "ema_len": {
+      "t": "int",
+      "v": "50"
+     },
+     "order_size": {
+      "t": "float",
+      "v": "0.9999"
+     },
+     "rsi_len": {
+      "t": "int",
+      "v": "14"
+     },
+     "rsi_level": {
+      "t": "int",
+      "v": "40"
+     },
+     "sl_mult": {
+      "t": "float",
+      "v": "2"
+     },
+     "tp_mult": {
+      "t": "float",
+      "v": "3"
+     }
+    },
+    "rules": {
+     "entry": {
+      "brackets": "after_fill",
+      "size": {
+       "param": "order_size"
+      },
+      "stop": {
+       "sub": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "sl_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        }
+       ]
+      },
+      "target": {
+       "add": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "tp_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        }
+       ]
+      },
+      "when": {
+       "and": [
+        {
+         "not": {
+          "isnan": {
+           "ind": "trend"
+          }
+         }
+        },
+        {
+         "not": {
+          "isnan": {
+           "ind": "rsi_cross"
+          }
+         }
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "trend"
+          }
+         ]
+        },
+        {
+         "eq": [
+          {
+           "ind": "rsi_cross"
+          },
+          {
+           "lit": {
+            "t": "float",
+            "v": "1"
+           }
+          }
+         ]
+        },
+        {
+         "not": {
+          "isnan": {
+           "ind": "atr"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "p1-09-costs-per-share",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0"
+     },
+     "spread_per_fill": {
+      "t": "float",
+      "v": "0.015"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "param": "atr_period"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "wilder_atr_ewm"
+     },
+     "highest_high": {
+      "args": {
+       "len": {
+        "param": "entry_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "high"
+       }
+      },
+      "fn": "rolling_max"
+     },
+     "lowest_low": {
+      "args": {
+       "len": {
+        "param": "exit_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "low"
+       }
+      },
+      "fn": "rolling_min"
+     },
+     "sma_fast": {
+      "args": {
+       "len": {
+        "param": "fast_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_slow": {
+      "args": {
+       "len": {
+        "param": "slow_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyBreakoutAtrStop",
+     "note": "per-share commission and slippage are run arguments (spreadPerFill), not part of the rule",
+     "source": "tests/fixtures/r99_p5_dates_and_drawdown.json .cards.v1.data.generatedCode"
+    },
+    "params": {
+     "atr_mult": {
+      "t": "int",
+      "v": "2"
+     },
+     "atr_period": {
+      "t": "int",
+      "v": "14"
+     },
+     "entry_lookback": {
+      "t": "int",
+      "v": "20"
+     },
+     "exit_lookback": {
+      "t": "int",
+      "v": "10"
+     },
+     "fast_ma": {
+      "t": "int",
+      "v": "50"
+     },
+     "slow_ma": {
+      "t": "int",
+      "v": "200"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "risk_units": {
+        "distance": {
+         "mul": [
+          {
+           "param": "atr_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        },
+        "reanchor": "fill_next_bar",
+        "risk": {
+         "lit": {
+          "t": "float",
+          "v": "0.01"
+         }
+        }
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "highest_high"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "ind": "sma_fast"
+          },
+          {
+           "ind": "sma_slow"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "lowest_low"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b01-short-bollinger-time-exit",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.0005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "bb_mid": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "basis"
+     },
+     "bb_up": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "upper"
+     }
+    },
+    "meta": {
+     "name": "b01-short-bollinger-time-exit",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "k": {
+      "t": "float",
+      "v": "2"
+     },
+     "n": {
+      "t": "int",
+      "v": "20"
+     }
+    },
+    "rules": {
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_up"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_mid"
+        }
+       ]
+      }
+     },
+     "side": "short",
+     "time_exit": {
+      "bars": {
+       "lit": {
+        "t": "int",
+        "v": "10"
+       }
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b02-both-macd-weekdays",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.002"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0005"
+     }
+    },
+    "indicators": {
+     "macd": {
+      "args": {
+       "fast": {
+        "lit": {
+         "t": "int",
+         "v": "12"
+        }
+       },
+       "signal": {
+        "lit": {
+         "t": "int",
+         "v": "9"
+        }
+       },
+       "slow": {
+        "lit": {
+         "t": "int",
+         "v": "26"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.macd",
+      "out": "macd"
+     },
+     "macd_signal": {
+      "args": {
+       "fast": {
+        "lit": {
+         "t": "int",
+         "v": "12"
+        }
+       },
+       "signal": {
+        "lit": {
+         "t": "int",
+         "v": "9"
+        }
+       },
+       "slow": {
+        "lit": {
+         "t": "int",
+         "v": "26"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.macd",
+      "out": "signal"
+     }
+    },
+    "meta": {
+     "name": "b02-both-macd-weekdays",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "macd"
+        },
+        {
+         "ind": "macd_signal"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "macd_signal"
+        },
+        {
+         "ind": "macd"
+        }
+       ]
+      }
+     },
+     "gate": {
+      "lt": [
+       {
+        "clock": "day_of_week",
+        "tz": "UTC"
+       },
+       {
+        "lit": {
+         "t": "int",
+         "v": "5"
+        }
+       }
+      ]
+     },
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "macd_signal"
+        },
+        {
+         "ind": "macd"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "macd"
+        },
+        {
+         "ind": "macd_signal"
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b03-stoch-volume-within",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.0005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "d": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "3"
+        }
+       },
+       "src": {
+        "ind": "k"
+       }
+      },
+      "fn": "sma"
+     },
+     "k": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "3"
+        }
+       },
+       "src": {
+        "ind": "k_raw"
+       }
+      },
+      "fn": "sma"
+     },
+     "k_raw": {
+      "args": {
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "14"
+        }
+       },
+       "low": {
+        "src": "low"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.stoch"
+     },
+     "vol_avg": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "20"
+        }
+       },
+       "src": {
+        "src": "volume"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "b03-stoch-volume-within",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "lookback": {
+      "t": "int",
+      "v": "5"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.95"
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "within": {
+          "bars": {
+           "param": "lookback"
+          },
+          "cond": {
+           "lt": [
+            {
+             "ind": "k"
+            },
+            {
+             "lit": {
+              "t": "int",
+              "v": "20"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "crossover": [
+          {
+           "ind": "k"
+          },
+          {
+           "ind": "d"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "volume"
+          },
+          {
+           "ind": "vol_avg"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "ind": "k"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "80"
+         }
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b04-vwap-flat-by-max-trades",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "vwap": {
+      "args": {},
+      "fn": "qw.session_vwap",
+      "opts": {
+       "tz": "America/New_York"
+      }
+     }
+    },
+    "meta": {
+     "name": "b04-vwap-flat-by-max-trades",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "max_trades_per_day": {
+       "t": "int",
+       "v": "2"
+      },
+      "tz": "America/New_York"
+     },
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b05-orb-prior-day-loss-usd",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b06-trail-breakeven",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.002"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0005"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "14"
+        }
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "pine.atr"
+     },
+     "ema_fast": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "20"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.ema"
+     },
+     "ema_slow": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "50"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.ema"
+     }
+    },
+    "meta": {
+     "name": "b06-trail-breakeven",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "be_mult": {
+      "t": "float",
+      "v": "1.5"
+     },
+     "stop_mult": {
+      "t": "float",
+      "v": "3"
+     },
+     "trail_mult": {
+      "t": "float",
+      "v": "3"
+     }
+    },
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "stop": {
+       "sub": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "stop_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        }
+       ]
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "ema_fast"
+        },
+        {
+         "ind": "ema_slow"
+        }
+       ]
+      }
+     },
+     "manage": {
+      "breakeven": {
+       "trigger": {
+        "mul": [
+         {
+          "param": "be_mult"
+         },
+         {
+          "ind": "atr"
+         }
+        ]
+       }
+      },
+      "trail": {
+       "distance": {
+        "mul": [
+         {
+          "param": "trail_mult"
+         },
+         {
+          "ind": "atr"
+         }
+        ]
+       }
+      }
+     },
+     "short_entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "stop": {
+       "add": [
+        {
+         "src": "close"
+        },
+        {
+         "mul": [
+          {
+           "param": "stop_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        }
+       ]
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "ema_slow"
+        },
+        {
+         "ind": "ema_fast"
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b07-htf-daily-filter",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "14"
+        }
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "pine.atr"
+     },
+     "day_sma": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "10"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma",
+      "htf": "1d"
+     },
+     "ema_fast": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "9"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.ema"
+     },
+     "ema_slow": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "21"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.ema"
+     }
+    },
+    "meta": {
+     "name": "b07-htf-daily-filter",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "risk_units": {
+        "distance": {
+         "mul": [
+          {
+           "lit": {
+            "t": "int",
+            "v": "2"
+           }
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        },
+        "reanchor": "none",
+        "risk": {
+         "lit": {
+          "t": "float",
+          "v": "0.01"
+         }
+        }
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "crossover": [
+          {
+           "ind": "ema_fast"
+          },
+          {
+           "ind": "ema_slow"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "day_sma"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "ema_slow"
+        },
+        {
+         "ind": "ema_fast"
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "b08-futures-limits-pct",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.000012"
+     },
+     "mode": "stated",
+     "per_fill_usd": {
+      "t": "float",
+      "v": "2.5"
+     },
+     "slippage": {
+      "t": "float",
+      "v": "0.000037"
+     }
+    },
+    "indicators": {
+     "rsi": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "int",
+         "v": "14"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.rsi"
+     }
+    },
+    "meta": {
+     "name": "b08-futures-limits-pct",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "contracts": {
+      "t": "int",
+      "v": "5"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "contracts"
+      },
+      "when": {
+       "lt": [
+        {
+         "ind": "rsi"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "30"
+         }
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "ind": "rsi"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "50"
+         }
+        }
+       ]
+      }
+     },
+     "limits": {
+      "daily_loss_pct": {
+       "t": "float",
+       "v": "0.2"
+      },
+      "max_trades_per_day": {
+       "t": "int",
+       "v": "3"
+      },
+      "tz": "America/New_York"
+     },
+     "short_entry": {
+      "size": {
+       "param": "contracts"
+      },
+      "when": {
+       "gt": [
+        {
+         "ind": "rsi"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "70"
+         }
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "lt": [
+        {
+         "ind": "rsi"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "50"
+         }
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "id": "not-an-object",
+   "def": [
+    "qw.rule/1"
+   ]
+  },
+  {
+   "id": "missing-parts",
+   "def": {
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "schema-v0",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/0"
+   }
+  },
+  {
+   "id": "unknown-top-field",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1",
+    "extra": "x"
+   }
+  },
+  {
+   "id": "json-number",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": 50
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "non-ascii-text",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "vwap": {
+      "args": {},
+      "fn": "qw.session_vwap",
+      "opts": {
+       "tz": "America/New_York"
+      }
+     }
+    },
+    "meta": {
+     "name": "b04-vwap-flat-by-max-trades",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "Europe/Z\u00fcrich"
+     },
+     "limits": {
+      "max_trades_per_day": {
+       "t": "int",
+       "v": "2"
+      },
+      "tz": "America/New_York"
+     },
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "float-not-canonical",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.0005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "bb_mid": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "basis"
+     },
+     "bb_up": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "upper"
+     }
+    },
+    "meta": {
+     "name": "b01-short-bollinger-time-exit",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "k": {
+      "t": "float",
+      "v": "2.0"
+     },
+     "n": {
+      "t": "int",
+      "v": "20"
+     }
+    },
+    "rules": {
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_up"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_mid"
+        }
+       ]
+      }
+     },
+     "side": "short",
+     "time_exit": {
+      "bars": {
+       "lit": {
+        "t": "int",
+        "v": "10"
+       }
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "int-not-canonical",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.0005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "bb_mid": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "basis"
+     },
+     "bb_up": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "upper"
+     }
+    },
+    "meta": {
+     "name": "b01-short-bollinger-time-exit",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "k": {
+      "t": "float",
+      "v": "2"
+     },
+     "n": {
+      "t": "int",
+      "v": "020"
+     }
+    },
+    "rules": {
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_up"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_mid"
+        }
+       ]
+      }
+     },
+     "side": "short",
+     "time_exit": {
+      "bars": {
+       "lit": {
+        "t": "int",
+        "v": "10"
+       }
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "bad-param-name",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     },
+     "qw_x": {
+      "t": "int",
+      "v": "1"
+     },
+     "2x": {
+      "t": "int",
+      "v": "2"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "unknown-indicator-ref",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "lt": [
+        {
+         "ind": "NOPE"
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "1"
+         }
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "unknown-param-ref",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "nope"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "float-window",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "lit": {
+         "t": "float",
+         "v": "2.5"
+        }
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "unknown-function",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "hma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "wrong-args-and-out",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma",
+      "out": "line"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "multi-output-unnamed",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.0005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "bb_mid": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb",
+      "out": "basis"
+     },
+     "bb_up": {
+      "args": {
+       "len": {
+        "param": "n"
+       },
+       "mult": {
+        "param": "k"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "pine.bb"
+     }
+    },
+    "meta": {
+     "name": "b01-short-bollinger-time-exit",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {
+     "k": {
+      "t": "float",
+      "v": "2"
+     },
+     "n": {
+      "t": "int",
+      "v": "20"
+     }
+    },
+    "rules": {
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.5"
+       }
+      },
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_up"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "bb_mid"
+        }
+       ]
+      }
+     },
+     "side": "short",
+     "time_exit": {
+      "bars": {
+       "lit": {
+        "t": "int",
+        "v": "10"
+       }
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "opts-bad",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "tz": "Mars",
+       "start": "25:00"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "htf-reads-indicator",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "ind": "sma_short"
+       }
+      },
+      "fn": "sma",
+      "htf": "1d"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "htf-not-allowed",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close",
+      "htf": "1h"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "indicator-cycle",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "ind": "sma_short"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "ind": "sma_long"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "ago-in-indicator-arg",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close",
+        "ago": "1"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "side-wrong",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "flat"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "side-short-with-long-entry",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "short"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "brackets-missing",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "after-fill-one-level",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "after_fill",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "risk-units-with-stop",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0"
+     },
+     "spread_per_fill": {
+      "t": "float",
+      "v": "0.015"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "param": "atr_period"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "wilder_atr_ewm"
+     },
+     "highest_high": {
+      "args": {
+       "len": {
+        "param": "entry_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "high"
+       }
+      },
+      "fn": "rolling_max"
+     },
+     "lowest_low": {
+      "args": {
+       "len": {
+        "param": "exit_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "low"
+       }
+      },
+      "fn": "rolling_min"
+     },
+     "sma_fast": {
+      "args": {
+       "len": {
+        "param": "fast_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_slow": {
+      "args": {
+       "len": {
+        "param": "slow_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyBreakoutAtrStop",
+     "note": "per-share commission and slippage are run arguments (spreadPerFill), not part of the rule",
+     "source": "tests/fixtures/r99_p5_dates_and_drawdown.json .cards.v1.data.generatedCode"
+    },
+    "params": {
+     "atr_mult": {
+      "t": "int",
+      "v": "2"
+     },
+     "atr_period": {
+      "t": "int",
+      "v": "14"
+     },
+     "entry_lookback": {
+      "t": "int",
+      "v": "20"
+     },
+     "exit_lookback": {
+      "t": "int",
+      "v": "10"
+     },
+     "fast_ma": {
+      "t": "int",
+      "v": "50"
+     },
+     "slow_ma": {
+      "t": "int",
+      "v": "200"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "risk_units": {
+        "distance": {
+         "mul": [
+          {
+           "param": "atr_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        },
+        "reanchor": "fill_next_bar",
+        "risk": {
+         "lit": {
+          "t": "float",
+          "v": "0.01"
+         }
+        }
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "highest_high"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "ind": "sma_fast"
+          },
+          {
+           "ind": "sma_slow"
+          }
+         ]
+        }
+       ]
+      },
+      "stop": {
+       "src": "low"
+      },
+      "brackets": "on_order"
+     },
+     "exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "lowest_low"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "crossover-with-ago",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short",
+         "ago": "1"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "within-nested",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "within": {
+        "bars": {
+         "lit": {
+          "t": "int",
+          "v": "3"
+         }
+        },
+        "cond": {
+         "within": {
+          "bars": {
+           "lit": {
+            "t": "int",
+            "v": "2"
+           }
+          },
+          "cond": {
+           "gt": [
+            {
+             "src": "close"
+            },
+            {
+             "src": "open"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "within-zero-bars",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "within": {
+        "bars": {
+         "lit": {
+          "t": "int",
+          "v": "0"
+         }
+        },
+        "cond": {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "src": "open"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "and-one-condition",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "src": "open"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "two-keys-node",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "src": "open"
+        }
+       ],
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "src": "open"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "unknown-operator",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "xor": [
+        {
+         "src": "close"
+        },
+        {
+         "src": "open"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "bad-clock-ts-bar",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long",
+     "gate": {
+      "and": [
+       {
+        "gt": [
+         {
+          "clock": "hour",
+          "tz": "UTC"
+         },
+         {
+          "lit": {
+           "t": "int",
+           "v": "1"
+          }
+         }
+        ]
+       },
+       {
+        "gt": [
+         {
+          "ts": "2024-01-01"
+         },
+         {
+          "bar_time": "local"
+         }
+        ]
+       },
+       {
+        "gt": [
+         {
+          "bar_index": "1"
+         },
+         {
+          "src": "vwap"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "manage-and-after-fill",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "after_fill",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      },
+      "target": {
+       "ind": "orb_hi"
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "300"
+      },
+      "tz": "America/New_York"
+     },
+     "side": "long",
+     "manage": {
+      "trail": {
+       "distance": {
+        "lit": {
+         "t": "float",
+         "v": "1.5"
+        }
+       }
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "bad-manage-time-exit",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long",
+     "manage": {
+      "stop": {}
+     },
+     "time_exit": {
+      "bars": {
+       "param": "position_fraction"
+      }
+     }
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "bad-flat-by",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "vwap": {
+      "args": {},
+      "fn": "qw.session_vwap",
+      "opts": {
+       "tz": "America/New_York"
+      }
+     }
+    },
+    "meta": {
+     "name": "b04-vwap-flat-by-max-trades",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "9:30",
+      "tz": "New York"
+     },
+     "limits": {
+      "max_trades_per_day": {
+       "t": "int",
+       "v": "2"
+      },
+      "tz": "America/New_York"
+     },
+     "short_entry": {
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "vwap"
+        },
+        {
+         "src": "close"
+        }
+       ]
+      }
+     },
+     "short_exit": {
+      "when": {
+       "crossover": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "vwap"
+        }
+       ]
+      }
+     },
+     "side": "both"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "limits-both-and-bad",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "tz": "UTC",
+      "daily_loss_usd": {
+       "t": "int",
+       "v": "0"
+      },
+      "daily_loss_pct": {
+       "t": "float",
+       "v": "100"
+      },
+      "max_trades_per_day": {
+       "t": "float",
+       "v": "1.5"
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "limits-too-few",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0002"
+     }
+    },
+    "indicators": {
+     "orb_hi": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "high"
+     },
+     "orb_lo": {
+      "args": {
+       "minutes": {
+        "lit": {
+         "t": "int",
+         "v": "30"
+        }
+       }
+      },
+      "fn": "qw.orb",
+      "opts": {
+       "start": "09:30",
+       "tz": "America/New_York"
+      },
+      "out": "low"
+     },
+     "pdc": {
+      "args": {},
+      "fn": "qw.prior_day",
+      "opts": {
+       "tz": "America/New_York"
+      },
+      "out": "close"
+     }
+    },
+    "meta": {
+     "name": "b05-orb-prior-day-loss-usd",
+     "source": "hand-typed block case (BLD1)"
+    },
+    "params": {},
+    "rules": {
+     "entry": {
+      "brackets": "on_order",
+      "size": {
+       "lit": {
+        "t": "float",
+        "v": "0.9"
+       }
+      },
+      "stop": {
+       "ind": "orb_lo"
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "orb_hi"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "pdc"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "flat_by": {
+      "at": "15:45",
+      "tz": "America/New_York"
+     },
+     "limits": {
+      "tz": "UTC"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "costs-stated-bad",
+   "def": {
+    "costs": {
+     "mode": "stated",
+     "commission": {
+      "t": "float",
+      "v": "-0.1"
+     },
+     "fee": {
+      "t": "int",
+      "v": "1"
+     },
+     "borrow_rate_per_year": {
+      "t": "int",
+      "v": "1"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "costs-default-with-figures",
+   "def": {
+    "costs": {
+     "mode": "market_default",
+     "commission": {
+      "t": "int",
+      "v": "0"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "costs-unknown-mode",
+   "def": {
+    "costs": {
+     "mode": "zero"
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "meta-not-object",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": "x",
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "expression-empty",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {}
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "series-src-and-ind",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "src": "close",
+         "ind": "sma_long"
+        },
+        {
+         "src": "open",
+         "ago": "x"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "arith-three-args",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "add": [
+          {
+           "src": "close"
+          },
+          {
+           "src": "open"
+          },
+          {
+           "src": "high"
+          }
+         ]
+        },
+        {
+         "lit": {
+          "t": "int",
+          "v": "1"
+         }
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "exit-shape",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "gt": [
+        {
+         "src": "close"
+        },
+        {
+         "src": "open"
+        }
+       ]
+      },
+      "at": "x"
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "entry-unknown-field",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0.00005"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0.0001"
+     }
+    },
+    "indicators": {
+     "sma_long": {
+      "args": {
+       "len": {
+        "param": "long_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_short": {
+      "args": {
+       "len": {
+        "param": "short_sma_period"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyGoldenCross",
+     "note": "ta.trend.sma_indicator typed as sma: the same pandas rolling mean",
+     "source": "tests/golden/k0/golden-cross-spy-1d-tiingo-two-trades.json .stored[1].data.generatedCode"
+    },
+    "params": {
+     "long_sma_period": {
+      "t": "int",
+      "v": "200"
+     },
+     "position_fraction": {
+      "t": "float",
+      "v": "0.999999"
+     },
+     "short_sma_period": {
+      "t": "int",
+      "v": "50"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "param": "position_fraction"
+      },
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_short"
+        },
+        {
+         "ind": "sma_long"
+        }
+       ]
+      },
+      "qty": {
+       "lit": {
+        "t": "int",
+        "v": "1"
+       }
+      }
+     },
+     "exit": {
+      "when": {
+       "crossover": [
+        {
+         "ind": "sma_long"
+        },
+        {
+         "ind": "sma_short"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  },
+  {
+   "id": "risk-units-shape",
+   "def": {
+    "costs": {
+     "commission": {
+      "t": "float",
+      "v": "0"
+     },
+     "mode": "stated",
+     "slippage": {
+      "t": "float",
+      "v": "0"
+     },
+     "spread_per_fill": {
+      "t": "float",
+      "v": "0.015"
+     }
+    },
+    "indicators": {
+     "atr": {
+      "args": {
+       "close": {
+        "src": "close"
+       },
+       "high": {
+        "src": "high"
+       },
+       "len": {
+        "param": "atr_period"
+       },
+       "low": {
+        "src": "low"
+       }
+      },
+      "fn": "wilder_atr_ewm"
+     },
+     "highest_high": {
+      "args": {
+       "len": {
+        "param": "entry_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "high"
+       }
+      },
+      "fn": "rolling_max"
+     },
+     "lowest_low": {
+      "args": {
+       "len": {
+        "param": "exit_lookback"
+       },
+       "shift": {
+        "lit": {
+         "t": "int",
+         "v": "1"
+        }
+       },
+       "src": {
+        "src": "low"
+       }
+      },
+      "fn": "rolling_min"
+     },
+     "sma_fast": {
+      "args": {
+       "len": {
+        "param": "fast_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     },
+     "sma_slow": {
+      "args": {
+       "len": {
+        "param": "slow_ma"
+       },
+       "src": {
+        "src": "close"
+       }
+      },
+      "fn": "sma"
+     }
+    },
+    "meta": {
+     "name": "SpyBreakoutAtrStop",
+     "note": "per-share commission and slippage are run arguments (spreadPerFill), not part of the rule",
+     "source": "tests/fixtures/r99_p5_dates_and_drawdown.json .cards.v1.data.generatedCode"
+    },
+    "params": {
+     "atr_mult": {
+      "t": "int",
+      "v": "2"
+     },
+     "atr_period": {
+      "t": "int",
+      "v": "14"
+     },
+     "entry_lookback": {
+      "t": "int",
+      "v": "20"
+     },
+     "exit_lookback": {
+      "t": "int",
+      "v": "10"
+     },
+     "fast_ma": {
+      "t": "int",
+      "v": "50"
+     },
+     "slow_ma": {
+      "t": "int",
+      "v": "200"
+     }
+    },
+    "rules": {
+     "entry": {
+      "size": {
+       "risk_units": {
+        "distance": {
+         "mul": [
+          {
+           "param": "atr_mult"
+          },
+          {
+           "ind": "atr"
+          }
+         ]
+        },
+        "reanchor": "later",
+        "risk": {
+         "lit": {
+          "t": "float",
+          "v": "0.01"
+         }
+        },
+        "extra": {
+         "lit": {
+          "t": "int",
+          "v": "1"
+         }
+        }
+       }
+      },
+      "when": {
+       "and": [
+        {
+         "gt": [
+          {
+           "src": "close"
+          },
+          {
+           "ind": "highest_high"
+          }
+         ]
+        },
+        {
+         "gt": [
+          {
+           "ind": "sma_fast"
+          },
+          {
+           "ind": "sma_slow"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "exit": {
+      "when": {
+       "lt": [
+        {
+         "src": "close"
+        },
+        {
+         "ind": "lowest_low"
+        }
+       ]
+      }
+     },
+     "side": "long"
+    },
+    "schema": "qw.rule/1"
+   }
+  }
+ ],
+ "numbers": [
+  0.1,
+  0.2,
+  0.3,
+  0.3333333333333333,
+  2,
+  2.5,
+  -2.5,
+  100,
+  1e-06,
+  1e-07,
+  1.5e-07,
+  5e-05,
+  1.2e-05,
+  3.6782962131940485e-05,
+  0.999999,
+  0.9999,
+  1000000000000000,
+  10000000000000000,
+  15000000000000000,
+  100000000000000000000,
+  123456789012345680000,
+  1e+21,
+  1e+22,
+  5e-324,
+  2.2250738585072014e-308,
+  1.7976931348623157e+308,
+  -1e-300,
+  0.015,
+  1.1770547882220955e-05,
+  5.3126881714e-20,
+  1.8e+24,
+  7.5499649e-16,
+  11308685640000000,
+  1.467315191403e-25,
+  7e-15,
+  4.626034e-27,
+  5.2650700719e-29,
+  1.96364053059369e-29,
+  1.0813624854e-21,
+  7.47795825e+26,
+  6.931766651105136e-19,
+  5972430000000000000,
+  -1.96992e-30,
+  3.4777e-07,
+  926047375193000,
+  544928357470000000,
+  6.31703882711,
+  3.381158e+24,
+  1.943780616857112e-22,
+  8.39526541997e-11,
+  -1.5473e+22,
+  -78000000000000000000,
+  -1089.31362,
+  0.68316,
+  -4.47e-17,
+  7047361060000,
+  7602100000000,
+  3.536501359194517e+22,
+  447.10198,
+  -2.2e-19,
+  8.646895946003497e-26,
+  76757.061015815,
+  -5e-22,
+  5e-10,
+  90000000000000,
+  4554345.68,
+  0.27122024,
+  314.9865,
+  7.617498957552e-07,
+  -9.465945384e-17,
+  1.807559e-10,
+  -5.3630985296e+27,
+  494.7337,
+  87215.37394449115,
+  7.92400986e+26,
+  -4.51439e-16,
+  450000000000,
+  85500000000000,
+  -7.739075578284e-14,
+  8.75104e-24,
+  3.979133947286754e-23,
+  434.631,
+  6.77995348349e-22,
+  -38694.336405,
+  -9.767106943764e-31,
+  1.9450661e-18,
+  300,
+  7.878e-06,
+  213.105849,
+  8000,
+  -8e-09,
+  7.353308e+28,
+  -440,
+  -1.65781731018797e-09,
+  77152.94,
+  -106228441232820,
+  6.650860738e-06,
+  280676273396.2387,
+  8.5352019849233e-08,
+  -38845674670000000000,
+  70789429000000000,
+  -1.45101e-23,
+  9329056000000000,
+  1.4423335203901e+24,
+  -7.3735768721e+21,
+  1.28336001188e-18,
+  -2.7e-22,
+  6.5542732389e-14,
+  1.92e-10,
+  -8.108e-27,
+  79900973,
+  7.29772645747e+28,
+  -5.18101e-27,
+  9000000,
+  511983860000000,
+  6.351557737216354e-29,
+  3.23e-16,
+  -1e-18,
+  2.09e-09,
+  3e+27,
+  31606000000000000,
+  -2.470498734619e+22,
+  920000000000000000000,
+  452160000,
+  6.6688015e-08,
+  3000000,
+  -3.515585013665259e-08,
+  8.40499161277e-17,
+  5e-14,
+  5000000000,
+  6.83682614e+24,
+  8659154642400,
+  -5e+22,
+  95870.35,
+  100225940000000,
+  91410110518336290000,
+  2.49976e-11,
+  0.00456833,
+  1.13796831807e-25,
+  -2.850441008340567e-16,
+  71341271350,
+  2e-24,
+  8.62e-14,
+  165000000000000000000,
+  -786725163459778000000,
+  3.36647115647793e-24,
+  -2188077301252.6,
+  4600000,
+  -7772853011270000,
+  -1400,
+  8.0765e-09,
+  474424136104062.2,
+  900000000,
+  4e+26,
+  -7.5744668e+24,
+  669500000,
+  3.59e-21,
+  2.19e+25,
+  7.93272800045e-14,
+  36000000000000000000,
+  -309.607606381,
+  1.8474544980563e-07,
+  8510027208.83,
+  7.880648181308061e-15,
+  5.726652978919446e-12,
+  -640,
+  -3.45300973625854e-30,
+  6.958890206e-29,
+  5434.97990351,
+  0.00033767322264611723,
+  5.49601e-21,
+  60000000000000000,
+  141672711800,
+  0.0924,
+  -1.1105393548496e-10,
+  -99768055.56,
+  0.00374780070502311,
+  470138120000000,
+  0.0005415638324338943,
+  60000000,
+  -7.207e-17,
+  1516300,
+  5122457860000000000,
+  -5.0796e+27,
+  -7.25295e-19,
+  4.429428523872e-13,
+  -7.1641758363694e-28,
+  1.53e-29,
+  9.900703968,
+  -4.68594e+24,
+  3.648218081798405e-17,
+  1.20295120403171e-08,
+  6.8166116648e-17,
+  -8.932542e+29,
+  -0.01575,
+  8.00241724588e-12,
+  6.53967e-17,
+  439.9817851372063,
+  8712635,
+  2370410785080,
+  8.974747e-09,
+  249000000000000000,
+  -8.28167831e-20,
+  -8.242e-30,
+  1130000000000000,
+  48229482677000000000,
+  6.91918942378834e+26,
+  2.2e-10,
+  6.086585833691061e-27,
+  -0.0008274613749235869,
+  -7.74552e-09,
+  -1.1915974249131977e-10,
+  458387791000,
+  2.315954147e+29,
+  -5198291650000000000,
+  8.6423e-09,
+  3382000000000000,
+  8.0705403e-05,
+  0.0084413,
+  5.4e-13,
+  -8.6932863341644e+24,
+  -27159141283482000000,
+  8.50864e-10,
+  6.55531224329e-30,
+  20.8196255,
+  9778454836.9,
+  -1.4905846770853,
+  -7.0185804926e-28,
+  0.00048,
+  3.408e-12,
+  1.5908189816e-16,
+  -3746034428000000,
+  -6.965906939e-29,
+  -2.00079e-05,
+  2.70833350950852e-08,
+  47866450000,
+  -173800000000,
+  826.159998,
+  26840188.517,
+  9.15e-22,
+  32577497651800000000,
+  4.8096977150999e-29,
+  9.0688794e+27,
+  -99900000000000,
+  -6.8e+21,
+  5.9712447273e-30,
+  8.5991173e-20,
+  -5.723066062201e-06,
+  856621871003881.1,
+  -948645352153.1075,
+  3.763299675192684e-19,
+  3.7e-20,
+  -3.12981879e-19,
+  3200000000000000,
+  9.147833900060505e-18,
+  -6.2040746026e-22,
+  -5.374231599271297e-29,
+  2.19058e-25,
+  -56.762266,
+  805.5865745991468,
+  2.09e-28,
+  6.8475901e+21,
+  99490568,
+  8.518e-21,
+  25130000000000000000,
+  9.659847021102906e-05,
+  7,
+  450920123610,
+  8.701719522941857e-28,
+  7.9e+24,
+  2.9158306471e+27,
+  8.832297646440565e+21,
+  -3.066910321e-25,
+  58000000000,
+  4.3e-17,
+  1.44597e-20,
+  2.734817085e+26,
+  -77812000000000000,
+  6.543899288e-17,
+  9.13904661778361e-16,
+  769.12,
+  3.56e+27,
+  432300000000000000000,
+  4.598284894601e-22,
+  -2.4894774263e-07,
+  -5.2e-29,
+  -9.03e-18,
+  4599000000000000,
+  0.00437092,
+  4952800329774.62,
+  4.1119303158484e-21,
+  8.734851e+23,
+  4.2891582544e-06,
+  9.854256433900445e-08,
+  -55401.483,
+  -317370000,
+  438280000000000000000,
+  -3.3266915846616032e-18,
+  5.58e+23,
+  -3.550927103e+27,
+  -282137323170900,
+  -5.29031e-25,
+  3179504000,
+  -0.005,
+  72387,
+  -3456397028640000,
+  7105872987.3,
+  1.9923201110214e-25,
+  6.85367e+27,
+  2.273028411436826e-07,
+  1.889941368718e-25,
+  4.8143867031e-26,
+  1.84901e-28,
+  7.262297e-14,
+  -2.14740884955972e-11,
+  5.1951207756e-09,
+  -5.784578687e+24,
+  7.65781e-30,
+  -4.738e-19,
+  9.0865e-23,
+  2.10056e-27,
+  -76.619098,
+  -2.105267823e+21,
+  7.4e-22,
+  -4.655532117467373e+28,
+  3.26693016e-06,
+  -7.571442329790444e-15,
+  3.4334769798e-07,
+  1.8e-13,
+  -8.029e-18,
+  -73445104600000000,
+  4.91e+29,
+  0.0437355277129,
+  -142068800000000000,
+  5729700000000000000,
+  105.93340964988,
+  8.04361282382e-06,
+  8.61e+24,
+  -20600000000,
+  6.181188e-30,
+  -5.45098055e-23,
+  -8.9903e-20,
+  3.17543342244e-22,
+  -6.21e-08,
+  1.235802e-16,
+  -9.828469e+28,
+  1.9538200041e+28,
+  6.5075952e-14,
+  -97065858729.184,
+  8017627270892260,
+  -4.581e-18,
+  4.8228e+24,
+  4.73633e-25,
+  6167107,
+  -9.1890774e+24,
+  -860200000000000000,
+  0.00079177157,
+  -3433508500000,
+  -2.85674931e-08,
+  -0.05,
+  35291966300000000000,
+  7.109002,
+  -36967000,
+  695630435.366,
+  8.9075056929e-26,
+  -5.85628227098e+27,
+  301181000000000000000,
+  -5.86008992745e-06,
+  9.548497088253499e+21,
+  1071364.17646,
+  73.04336,
+  7.975683128e-22,
+  4.819216423202306e-22,
+  583800000000000000,
+  -3.7363162404e-19,
+  9.1513363877311,
+  7.8689564e-10,
+  1.8219461664557e-31,
+  2.9295679414644836e-23,
+  2.755795340053737e-27,
+  4365.23821,
+  7.8e-30,
+  7591364046.09308,
+  8.4402957465e-19,
+  -2.2743413e-23,
+  6.1324811e+26,
+  60825000000000000000,
+  2.463627471588552e-23,
+  557,
+  66.29179196897894,
+  8e+28,
+  -7556000000,
+  2.64e-14,
+  -485162800,
+  3100000000000000000,
+  4.606e+27,
+  0.0001061629,
+  1000000,
+  4e-11,
+  4.611523e+24,
+  54.876428027637,
+  -6.472205e-25,
+  5.373977e-20,
+  4.8944389e-05,
+  4760778162,
+  2.050417335703969e+26,
+  -5.507093030028e-13,
+  -0.792545662,
+  310000000000,
+  4.0859513916075e-09,
+  1.05108066e+23,
+  4.9351931666e-19,
+  600000000,
+  7.6682e+26,
+  5.77749946155e-06,
+  460400000000000000,
+  8.7e+25,
+  2.5e-22,
+  1e+22,
+  0.437877,
+  5.98417e+26,
+  5.87714e-22,
+  6.309e+28,
+  3.13e-18,
+  5426853476090,
+  4.420681751798838e-26,
+  3.27569484944e+23,
+  3.460378996097e-21,
+  4.6e-06
+ ],
+ "borrow": [
+  {
+   "id": "refuse_zero",
+   "rate": {
+    "t": "float",
+    "v": "0"
+   },
+   "market": "equity"
+  },
+  {
+   "id": "refuse_negative",
+   "rate": {
+    "t": "float",
+    "v": "-0.01"
+   },
+   "market": "equity"
+  },
+  {
+   "id": "refuse_one_or_more",
+   "rate": {
+    "t": "int",
+    "v": "1"
+   },
+   "market": "equity"
+  },
+  {
+   "id": "refuse_crypto",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "crypto"
+  },
+  {
+   "id": "refuse_currency_or_metal",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "forex"
+  },
+  {
+   "id": "take_equity",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": "equity"
+  },
+  {
+   "id": "take_market_unknown",
+   "rate": {
+    "t": "float",
+    "v": "0.035"
+   },
+   "market": null
+  }
+ ]
+}

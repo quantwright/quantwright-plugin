@@ -1,0 +1,7 @@
+﻿Trade number,Type,Date and time,Signal,Price USD,Size (qty),Size (value),Net PnL USD,Return %,Commission USD,Favorable excursion USD,Favorable excursion %,Adverse excursion USD,Adverse excursion %,Cumulative PnL USD,Cumulative PnL %,Duration (bars)
+1,Exit long,2011-03-14,Close entry(s) order Long,101.86,100,10437,-271.61,-2.60,20.61,120.43,1.15,-318.52,-3.05,-271.61,-0.27,9
+1,Entry long,2011-03-01,Long,104.37,100,10437,-271.61,-2.60,20.61,120.43,1.15,-318.52,-3.05,-271.61,-0.27,9
+2,Exit long,2011-05-02,Close entry(s) order Long,108.24,95,9897.1,365.61,3.69,20.09,512.43,5.18,-81.7,-0.83,94,0.09,14
+2,Entry long,2011-04-12,Long,104.18,95,9897.1,365.61,3.69,20.09,512.43,5.18,-81.7,-0.83,94,0.09,14
+3,Exit long,2011-07-20,Close entry(s) order Long,110.47,90,10027.8,-105.47,-1.05,19.97,61.28,0.61,-152.37,-1.52,-11.47,-0.01,3
+3,Entry long,2011-07-15,Long,111.42,90,10027.8,-105.47,-1.05,19.97,61.28,0.61,-152.37,-1.52,-11.47,-0.01,3

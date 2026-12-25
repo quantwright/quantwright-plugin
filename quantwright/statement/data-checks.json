@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "about": "The quality rules. qwk reads this file; the browser /check and the server's bar-sanity check (lib/core/dataCheck.ts) read their own copy. engine \"statement\" rules run in lib/check/parsers on a trade-history file; their `skip` words are the text of the partial-read line (\"Read 212 of 215 rows; 3 rows had <skip> and were skipped.\"). engine \"bars\" rules run in lib/core/dataCheck.ts. An id that is not in this file is reported as not checked, never as a pass.",
+  "rules": [
+    { "id": "statement.no_close_time", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "no close time", "planted_fixture": "planted/no_close_time.csv" },
+    { "id": "statement.unreadable_time", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "a time we couldn't read", "planted_fixture": "planted/unreadable_time.csv" },
+    { "id": "statement.unreadable_pnl", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "a P&L we couldn't read", "planted_fixture": "planted/unreadable_pnl.csv" },
+    { "id": "statement.unreadable_direction", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "a direction we couldn't read", "planted_fixture": "planted/unreadable_direction.csv" },
+    { "id": "statement.unreadable_fill", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "a quantity or price we couldn't read", "planted_fixture": "planted/unreadable_fill.csv" },
+    { "id": "statement.unknown_contract", "engine": "statement", "applies_to": "row", "action": "skip", "skip": "a contract with no known dollar value per point", "planted_fixture": "planted/unknown_contract.csv" },
+    { "id": "bars.gaps", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "reports": ["missingTradingDays", "largestGapDays"], "planted_fixture": null },
+    { "id": "bars.duplicates", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "planted_fixture": null },
+    { "id": "bars.order", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "planted_fixture": null },
+    { "id": "bars.broken_bars", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "reports": ["badBars"], "planted_fixture": null },
+    { "id": "bars.bad_ticks", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "planted_fixture": null },
+    { "id": "bars.stale", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "planted_fixture": null },
+    { "id": "bars.zero_volume", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "planted_fixture": null },
+    { "id": "bars.volume_units", "engine": "bars", "implemented_in": "lib/core/dataCheck.ts", "reports": ["volumeUnit"], "planted_fixture": null }
+  ]
+}

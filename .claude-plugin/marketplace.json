@@ -1,0 +1,15 @@
+{
+  "name": "quantwright",
+  "owner": { "name": "QuantWright", "url": "https://quantwright.com" },
+  "metadata": {
+    "description": "QuantWright's Claude Code plugin: a backtest engine for your agent that counts every version run through it."
+  },
+  "plugins": [
+    {
+      "name": "quantwright",
+      "source": "./",
+      "description": "Backtest trading ideas from Claude Code with costs on. Every distinct version run through `qwk run` or our server is counted in its study, the held-out test counts once, and the counts come before any Honesty Score. Research software, not financial advice.",
+      "category": "finance"
+    }
+  ]
+}

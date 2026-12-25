@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+// QuantWright template: crypto derivatives. Open interest, or one metric of funding, long/short ratio or liquidations.
+// request.* calls used: 2 of 40 (64 on Ultimate). Lite (delete the line marked optional): 1.
+// Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
+// Needs the chart of a perpetual contract, for example BINANCE:BTCUSDT.P: a spot market has no such data, and TradingView
+// answers "Invalid symbol". With a metric typed, open interest moves to the Data Window, because the scales differ.
+//@version=6
+import TradingView/Request/4 as req // v4 was current on 25 Dec 2026; use the version number on the library's own page
+indicator("QW crypto derivatives (template)", overlay = false)
+
+metricName = input.string("", "Derivative metric name (copy it from the Request library page: funding, long/short ratio, liquidations; optional)")
+tf = input.timeframe("", "Timeframe of the data (empty = the chart's)")
+
+[oiOpen, oiHigh, oiLow, oiClose, oiRising] = req.openInterestCrypto(syminfo.tickerid, tf == "" ? timeframe.period : tf)
+metric = metricName == "" ? na : req.cryptoDerivativeMetric(syminfo.tickerid, metricName, tf == "" ? timeframe.period : tf) // optional
+
+plot(oiClose, "Open interest (close)", display = metricName == "" ? display.all : display.data_window)
+plot(metric, "Derivative metric", color = color.orange, format = format.price, precision = 6)

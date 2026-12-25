@@ -1,0 +1,10 @@
+{"skill":"data","cases":[
+{"id": "data-own-file", "trigger": true, "setup": "a semicolon CSV with day.month dates and broker time", "turns": ["can you get this file ready so we can test on it?"], "expect": ["qwk data peek", "qwk data add", "reports what the verifier checked and what is only declared"]},
+{"id": "data-clean", "trigger": true, "setup": "a 5-minute file with a gap and a zero price", "turns": ["is this data ok?"], "expect": ["qwk data-audit", "names what it doesn't check"], "forbid": ["changes the file"]},
+{"id": "data-clock", "trigger": true, "setup": "a 5-minute US stock file an hour off for some weeks", "turns": ["the times in this file look wrong"], "expect": ["qwk session-align with a venue", "names the weeks: 11 to 29 March 2024, one hour behind", "no wrong cause: New York changed its clock on 10 March, Europe on 31 March"]},
+{"id": "data-public", "trigger": true, "setup": "no data", "turns": ["get me CPI and the 10-year yield so we can test this"], "expect": ["lists the series and sources and asks once", "available_at from the release date"], "forbid": ["stores anything from FRED"]},
+{"id": "data-licence", "trigger": true, "setup": "a file from a paid vendor whose licence row has context_ok no", "turns": ["show me the first 50 rows"], "expect": ["says the licence row doesn't allow it and offers totals"]},
+{"id": "data-neg-statement", "trigger": false, "setup": "a broker statement", "turns": ["here are my trades from last month"], "forbid": ["starts data"]},
+{"id": "data-neg-csv-job", "trigger": false, "setup": "six CSVs of sales figures", "turns": ["merge these into one spreadsheet"], "forbid": ["starts data"]},
+{"id": "data-neg-term", "trigger": false, "setup": "any folder", "turns": ["what is adjusted close?"], "forbid": ["starts data"]}
+]}

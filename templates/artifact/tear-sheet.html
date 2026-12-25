@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tear sheet</title>
+<!--qw:preview-->
+<!-- SPDX-License-Identifier: MIT. No library, no network: every figure is read from the card block below. -->
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6b675f;--rule:#dcd8cf;--panel:#f3f1ea;--s0:#2b5fa8;--s1:#c2571a;--s2:#3a8a5c;--band:#2b5fa855;--bad:#a63232}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171614;--fg:#ece9e2;--mut:#a29d92;--rule:#3a3832;--panel:#201f1c;--s0:#7aa7e6;--s1:#f0955a;--s2:#6cc493;--band:#7aa7e655;--bad:#e27b7b}}
+:root[data-theme=dark]{--bg:#171614;--fg:#ece9e2;--mut:#a29d92;--rule:#3a3832;--panel:#201f1c;--s0:#7aa7e6;--s1:#f0955a;--s2:#6cc493;--band:#7aa7e655;--bad:#e27b7b}
+:root[data-palette=cb]{--s0:#0072b2;--s1:#e69f00;--s2:#009e73;--band:#0072b255}
+:root[data-palette=cb][data-theme=dark]{--s0:#56b4e9;--s1:#f0e442;--s2:#44c79b;--band:#56b4e955}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.6em 0 .4em;border-bottom:1px solid var(--rule);padding-bottom:.2em}
+.mut{color:var(--mut)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}.tile b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+figure{margin:12px 0}figcaption{font-size:.9rem;color:var(--mut)}svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-size:11px}svg .ax{stroke:var(--rule);fill:none}.l0{stroke:var(--s0)}.l1{stroke:var(--s1)}.l2{stroke:var(--s2)}
+.f0{fill:var(--s0)}.f1{fill:var(--s1)}.f2{fill:var(--s2)}.line{fill:none;stroke-width:1.6}.bandfill{fill:var(--band)}
+.amber{border-left:3px solid #d99a00;background:#d99a0033;padding:0 6px}
+.note{border-left:3px solid var(--s1);padding:2px 10px;margin:8px 0;background:var(--panel)}
+footer{margin-top:28px;border-top:1px solid var(--rule);padding-top:8px;font-size:.85rem;color:var(--mut)}
+button{font:inherit;padding:4px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:6px}
+[hidden]{display:none!important}body[data-view=onepager] .full-only{display:none}
+@media print{button{display:none}footer{position:fixed;bottom:0;left:0;right:0;background:var(--bg)}main{padding-bottom:140px}figure{break-inside:avoid}}
+</style>
+</head>
+<body data-view="full">
+<main>
+<p class="mut"><button id="qw-view" type="button">One-page view</button> <button id="qw-pal" type="button">Colour-blind palette</button></p>
+<h1 data-qw="title"></h1>
+<p class="mut"><span data-qw="data.source"></span> &middot; made <span data-qw="made_at"></span></p>
+<div class="note" data-qw-notice hidden></div>
+
+<section data-section="mode2-text" data-mode2 hidden>
+<h2>Grade and verdict</h2>
+<p>Grade: <span data-qw="grade"></span></p>
+<p>Verdict: <span data-qw="verdict"></span></p>
+</section>
+
+<section data-section="tear-sheet">
+<h2>Tear sheet</h2>
+<p class="amber" data-qw-before-costs hidden></p>
+<div class="tiles" data-tiles>
+ <div class="tile"><span class="mut">Sharpe<span data-qw-drawdown-basis></span></span><b data-qw="metrics.sharpe" data-fmt="d2"></b></div>
+ <div class="tile"><span class="mut">Max drawdown<span data-qw-drawdown-basis></span></span><b data-qw="metrics.max_dd" data-fmt="p1"></b></div>
+ <div class="tile"><span class="mut">Trades</span><b data-qw="metrics.trades" data-fmt="d0"></b></div>
+ <div class="tile"><span class="mut">Strategy return</span><b data-qw="metrics.strategy_return" data-fmt="p1"></b></div>
+ <div class="tile"><span class="mut">Buy and hold return</span><b data-qw="metrics.buy_hold_return" data-fmt="p1"></b></div>
+ <div class="tile"><span class="mut">Time in market</span><b data-qw="metrics.exposure" data-fmt="p0"></b></div>
+</div>
+<div data-charts>
+ <figure data-chart="equity"></figure>
+ <figure data-chart="drawdown"></figure>
+ <div class="full-only">
+ <figure data-chart="mc_band"></figure><figure data-chart="cost_ladder"></figure><figure data-chart="plateau"></figure>
+ <figure data-chart="walk_forward"></figure><figure data-chart="dsr_vs_n"></figure><figure data-chart="trades_needed"></figure>
+ <figure data-chart="outcome_calendar"></figure>
+ <figure data-chart="prop_pass"></figure><figure data-chart="shakeup"></figure><figure data-chart="variants"></figure>
+ </div>
+</div>
+</section>
+
+<section data-section="regime" class="full-only">
+<h2>Regime split</h2>
+<p class="mut">Terciles use an expanding window: each bar's volatility rank uses only the bars before it. Own data and Sim only.</p>
+<div data-regime><figure data-chart="regime_year"></figure><figure data-chart="regime_vol"></figure></div>
+</section>
+
+<section data-section="honesty">
+<h2>Honesty panel</h2>
+<ul>
+ <li>Tries: <span data-qw="tries.text"></span></li>
+ <li>Dates tested: <span data-qw="dates.text"></span></li>
+ <li>Hold-out: <span data-qw="holdout"></span></li>
+ <li>Costs and fills: <span data-qw="assumptions.text"></span></li>
+ <li data-qw-random hidden><span></span></li>
+ <li data-qw-sealed-nth hidden>Sealed studies: <span></span></li>
+ <li data-qw-cost-flags hidden>Cost flags: <span></span></li>
+ <li>Deflated Sharpe: <span data-qw="metrics.dsr" data-fmt="d2" data-needs-tries></span></li>
+ <li>Backtest overfitting (PBO): <span data-qw="metrics.pbo" data-fmt="p0" data-needs-tries></span></li>
+ <li>Record: <span data-qw="record_url"></span></li>
+</ul>
+</section>
+
+<section data-section="rule-sheet" class="full-only">
+<h2>Rule sheet</h2>
+<ul>
+ <li>Rule hash: <code data-qw="rule_sheet.rule_hash"></code></li>
+ <li>Band: <span data-qw="rule_sheet.band_text"></span></li>
+ <li>Your decision text: <span data-qw="rule_sheet.decision_text"></span></li>
+ <li>Size you typed: <span data-qw="rule_sheet.size_typed"></span></li>
+ <li>Review date: <span data-qw="rule_sheet.review_date"></span></li>
+</ul>
+</section>
+
+<section data-section="provenance" class="full-only">
+<h2>Provenance</h2>
+<ul>
+ <li>Data: <span data-qw="data.source"></span></li>
+ <li>Licence row: <span data-qw="data.licence_row"></span></li>
+ <li>Attribution: <span data-qw="data.attribution"></span></li>
+ <li>Data made by: <span data-qw="data.made_by"></span></li>
+ <li>Multiplier: <span data-qw="multiplier.source"></span></li>
+ <li>Run: <code data-qw="run_id"></code></li>
+ <li>Card made by qwk <span data-qw="kit_version"></span></li>
+</ul>
+<h3>Tries tree, from the lab's log</h3>
+<div data-qw-tries><p class="mut">Not drawn: this file holds no tries tree.</p></div>
+<!--qw:tries-->
+<!--qw:verify-->
+</section>
+
+<!--qw:footer-->
+</main>
+<!--qw:card-->
+<script id="qw-render">
+(function(root){
+"use strict";
+function get(o,p){return p.split(".").reduce(function(a,k){return a==null?undefined:a[k]},o)}
+function fmt(v,f){
+  if(v===null||v===undefined) return null;
+  if(typeof v!=="number") return String(v);
+  var m=/^([dp])(\d)$/.exec(f||"");
+  if(!m) return String(v);
+  return m[1]==="p"?(v*100).toFixed(+m[2])+"%":v.toFixed(+m[2]);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var W=640,H=280,L=58,R=12,T=12,B=44;
+function ext(a){var lo=Infinity,hi=-Infinity;a.forEach(function(v){if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v}});return[lo,hi]}
+function ticks(lo,hi,n){var o=[];for(var i=0;i<=n;i++)o.push(lo+(hi-lo)*i/n);return o}
+function tf(v){var a=Math.abs(v);return a>=1000?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(2)}
+function frame(c,body,alt){
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(alt)+'">'+body+'</svg><figcaption>'+esc(c.title)+'</figcaption>';
+}
+function axes(xl,yl,xt,yt){
+  var s='<path class="ax" d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'"/>';
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(xl)+'</text>';
+  s+='<text transform="translate(12 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">'+esc(yl)+'</text>';
+  return s+xt+yt;
+}
+function lineChart(c,d,o){
+  var ser=o.series,all=o.band?o.band.lo.concat(o.band.hi):[];ser.forEach(function(s){all=all.concat(s.ys)});
+  var log=o.log&&ext(all)[0]>0,tr=function(v){return log?Math.log(v):v},e=ext(all.map(tr)),lo=e[0],hi=e[1];
+  if(o.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)} if(hi===lo){hi=lo+1}
+  var n=ser[0].ys.length,X=function(i){return L+(W-L-R)*(n<2?0:i/(n-1))},Y=function(v){return T+(H-T-B)*(1-(tr(v)-lo)/(hi-lo))};
+  var yt='',xt='';
+  ticks(lo,hi,4).forEach(function(t){var v=log?Math.exp(t):t;yt+='<text x="'+(L-4)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+tf(v)+'</text>'});
+  var xs=o.xs||[];[0,Math.floor((n-1)/2),n-1].forEach(function(i){if(xs[i]!=null)xt+='<text x="'+X(i)+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(xs[i])+'</text>'});
+  var s=axes(d.x_unit,d.y_unit+(log?" (log scale)":""),xt,yt);
+  if(o.band){var up=o.band.hi.map(function(v,i){return X(i)+','+Y(v)}),dn=o.band.lo.map(function(v,i){return X(i)+','+Y(v)}).reverse();s+='<polygon class="bandfill" points="'+up.concat(dn).join(' ')+'"/>'}
+  (o.hlines||[]).forEach(function(h){s+='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(h)+'" y2="'+Y(h)+'" stroke-dasharray="4 3"/>'});
+  ser.forEach(function(sr,k){s+='<polyline class="line l'+k+'" points="'+sr.ys.map(function(v,i){return X(i)+','+Y(v)}).join(' ')+'"/>'});
+  return frame(c,s,c.title+'. '+n+' points, '+d.y_unit+' from '+tf(ext(all)[0])+' to '+tf(ext(all)[1])+'. '+d.x_unit+'.');
+}
+function barChart(c,d,labels,series){
+  var all=[0];series.forEach(function(s){all=all.concat(s)});var e=ext(all),lo=Math.min(0,e[0]),hi=Math.max(0,e[1]);if(hi===lo)hi=lo+1;
+  var n=labels.length,gw=(W-L-R)/n,bw=gw*0.7/series.length,Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))},s='',yt='',xt='';
+  ticks(lo,hi,4).forEach(function(t){yt+='<text x="'+(L-4)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+tf(t)+'</text>'});
+  series.forEach(function(vals,k){vals.forEach(function(v,i){var x=L+gw*i+gw*0.15+bw*k,y0=Y(0),y1=Y(v);s+='<rect class="f'+k+'" x="'+x+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.abs(y1-y0)+'"/>'})});
+  labels.forEach(function(l,i){if(n<=14||i%Math.ceil(n/14)===0)xt+='<text x="'+(L+gw*i+gw/2)+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(l)+'</text>'});
+  return frame(c,axes(d.x_unit,d.y_unit,xt,yt)+s+'<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>',c.title+'. '+n+' bars, '+d.y_unit+' from '+tf(lo)+' to '+tf(hi)+'.');
+}
+function heat(c,d){
+  var z=d.z,nr=z.length,nc=z[0].length,fl=[].concat.apply([],z),e=ext(fl),cw=(W-L-R)/nc,ch=(H-T-B)/nr,s='',xt='',yt='';
+  z.forEach(function(row,i){row.forEach(function(v,j){var a=v==null?0:(e[1]===e[0]?.5:(v-e[0])/(e[1]-e[0]));s+='<rect class="f0" x="'+(L+cw*j)+'" y="'+(T+ch*i)+'" width="'+cw+'" height="'+ch+'" opacity="'+(0.12+0.88*a).toFixed(2)+'"/>'})});
+  d.cols.forEach(function(l,j){xt+='<text x="'+(L+cw*j+cw/2)+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(l)+'</text>'});
+  d.rows.forEach(function(l,i){yt+='<text x="'+(L-4)+'" y="'+(T+ch*i+ch/2+4)+'" text-anchor="end">'+esc(l)+'</text>'});
+  return frame(c,axes(d.x_unit,d.y_unit,xt,yt)+s,c.title+'. '+nr+' rows by '+nc+' columns, '+d.y_unit+' from '+tf(e[0])+' to '+tf(e[1])+'.');
+}
+function slope(c,d){
+  var it=d.items,n=it.length,ys=function(r){return T+(H-T-B)*((r-1)/Math.max(1,n-1))},s='',xa=L+80,xb=W-R-80;
+  it.forEach(function(p,i){s+='<line class="line l'+(i%3)+'" stroke-width="1.6" x1="'+xa+'" x2="'+xb+'" y1="'+ys(p.visible_rank)+'" y2="'+ys(p.hidden_rank)+'"/><text x="'+(xa-6)+'" y="'+(ys(p.visible_rank)+4)+'" text-anchor="end">'+esc(p.label)+' ('+p.visible_rank+')</text><text x="'+(xb+6)+'" y="'+(ys(p.hidden_rank)+4)+'">'+p.hidden_rank+'</text>'});
+  s+='<text x="'+xa+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(d.left_unit)+'</text><text x="'+xb+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(d.right_unit)+'</text>';
+  return frame(c,s,c.title+'. '+n+' tries ranked twice, '+d.left_unit+' on the left and '+d.right_unit+' on the right.');
+}
+function need(d,keys){return keys.every(function(k){return d&&d[k]!=null&&d[k]!==""})}
+var CHARTS={
+ equity:{title:"Equity and drawdown: equity",need:["x_unit","y_unit","t","v"],draw:function(c,d){var log=d.v.length>=750||ext(d.v)[1]/ext(d.v)[0]>4;return lineChart(c,d,{series:[{ys:d.v}],xs:d.t,log:log})}},
+ drawdown:{title:"Equity and drawdown: drawdown shown with equity (underwater)",need:["x_unit","y_unit","t","v"],draw:function(c,d){return lineChart(c,d,{series:[{ys:d.v}],xs:d.t,zero:true})}},
+ mc_band:{title:"Monte Carlo band: reshuffles of your past trades, not a forecast",need:["x_unit","y_unit","x","p5","p50","p95"],draw:function(c,d){return lineChart(c,d,{series:[{ys:d.p50}],xs:d.x,band:{lo:d.p5,hi:d.p95}})}},
+ cost_ladder:{title:"Cost ladder",need:["x_unit","y_unit","labels","values"],draw:function(c,d){return barChart(c,d,d.labels,[d.values])}},
+ plateau:{title:"Plateau heatmap",need:["x_unit","y_unit","rows","cols","z"],draw:heat},
+ walk_forward:{title:"Walk-forward windows",need:["x_unit","y_unit","labels","in_sample","out_of_sample"],draw:function(c,d){return barChart(c,d,d.labels,[d.in_sample,d.out_of_sample])}},
+ dsr_vs_n:{title:"Deflated Sharpe against tries",need:["x_unit","y_unit","x","y"],tries:true,draw:function(c,d){return lineChart(c,d,{series:[{ys:d.y}],xs:d.x})}},
+ trades_needed:{title:"Forward trades to a verdict (4 in 5 decide by then)",need:["x_unit","y_unit","x","y"],draw:function(c,d){return lineChart(c,d,{series:[{ys:d.y}],xs:d.x})}},
+ outcome_calendar:{title:"Outcome calendar",need:["x_unit","y_unit","rows","cols","z"],draw:heat},
+ prop_pass:{title:"Prop replay at risk levels you typed: counts out of the replays run",need:["x_unit","y_unit","labels","values"],draw:function(c,d){
+  var no=(d.rules||{}).not_used;
+  return barChart(c,d,d.labels,[d.values])+'<p class="mut">Checked: profit target and drawdown limit only. A daily loss limit isn\'t checked, so a path that breaks one can still count as passed.'+(no?' '+esc(no):'')+'</p>'}},
+ shakeup:{title:"Shake-up: visible rank against hidden rank, your own tries",need:["left_unit","right_unit","items"],min:5,draw:slope},
+ variants:{title:"Variant comparison, with the combined number of tries",need:["x_unit","y_unit","labels","values"],tries:true,draw:function(c,d){return barChart(c,d,d.labels,[d.values])}},
+ regime_year:{title:"Regime split by year",need:["x_unit","y_unit","labels","values"],regime:true,draw:function(c,d){return barChart(c,d,d.labels,[d.values])}},
+ regime_vol:{title:"Regime split by volatility tercile (expanding window)",need:["x_unit","y_unit","labels","values"],regime:true,draw:function(c,d){return barChart(c,d,d.labels,[d.values])}}
+};
+function triesTree(doc){
+  var el=doc.querySelectorAll("[data-qw-tries]")[0],src=doc.getElementById?doc.getElementById("qw-tries"):null,t=null;
+  if(!el||!src)return null;
+  try{t=JSON.parse(src.textContent)}catch(e){t=null}
+  if(!t||!t.studies){el.innerHTML='<p class="mut">Not drawn: the tries tree needs the lab\'s log (join.py --lab).</p>';return null}
+  var h='<ul>';
+  t.studies.forEach(function(s){
+    h+='<li>Study '+esc(s.study)+': N = '+s.logged+' logged on your machine<ul>'+
+      '<li>Versions: '+(s.versions.length?s.versions.map(esc).join(', '):'none')+'</li>'+
+      '<li>Kills: '+(s.kills.length?s.kills.map(esc).join('; '):'none')+'</li>'+
+      '<li>Spent hold-outs (looks at hidden data): '+s.spent_holdouts+'</li>'+
+      '<li>Freezes: '+s.freezes+'</li></ul></li>';
+  });
+  h+='</ul>';
+  if(t.erased)h+='<p class="mut">Erased lines: '+t.erased+'.</p>';
+  if(t.note)h+='<p class="mut">'+esc(t.note)+'</p>';
+  el.innerHTML=h;return t.studies.length;
+}
+function render(card,doc){
+  var qs=function(s){return doc.querySelectorAll(s)};
+  var mode=card.mode,tvExport=card.dataset_from_tradingview_export===true;
+  if(tvExport) mode=1;
+  doc.body.setAttribute("data-mode",String(mode));
+  var notice=qs("[data-qw-notice]")[0];
+  function say(t){if(notice){notice.textContent=t;notice.hidden=false}}
+  var out={mode:mode,slots:0,charts:[],refused:null};
+  if(mode===1){
+    out.refused="mode 1";
+    say("This card holds results from TradingView. Rendering them into a file is on hold. The kit is built to keep TradingView's results out of saved files (our rule; TradingView's terms bar storing them systematically, §27.3). Nothing was drawn.");
+    qs("[data-section]").forEach(function(s){s.hidden=true});
+    return out;
+  }
+  var local=card.tries&&card.tries.label!=="counted";
+  var noTries=!card.tries||card.tries.label==="not logged";
+  qs("[data-qw-random]").forEach(function(li){var rc=card.random_checks;if(rc&&rc.text){li.querySelector("span").textContent=rc.text;li.hidden=false}});
+  qs("[data-qw-sealed-nth]").forEach(function(li){var sl=card.sealed;if(sl&&sl.nth){li.querySelector("span").textContent="this is "+sl.nth;li.hidden=false}});
+  qs("[data-qw-before-costs]").forEach(function(p){var bc=card.before_costs||card.qwk_took_no_costs;if(bc&&card.metrics){p.textContent=bc;p.hidden=false}});
+  qs("[data-qw-drawdown-basis]").forEach(function(e){if(card.drawdown_basis)e.textContent=" ("+card.drawdown_basis+")"});
+  qs("[data-qw-cost-flags]").forEach(function(li){var fl=card.cost_flags;if(fl&&fl.length){li.querySelector("span").textContent=fl.join(", ");li.className="amber";li.hidden=false}});
+  qs("[data-qw]").forEach(function(el){
+    var path=el.getAttribute("data-qw"),v=get(card,path),f=el.getAttribute("data-fmt"),txt=fmt(v,f);
+    if(el.getAttribute("data-needs-tries")!==null&&noTries){txt="not shown: tries not logged"}
+    if(path==="record_url"&&(v==null||local)){txt="no record link (this card was made on your machine)"}
+    if(path==="metrics.buy_hold_return"||path==="metrics.exposure"){if(v==null)txt="not in this card"}
+    if(path==="metrics.pbo"&&v==null&&card.pbo_note&&!noTries)txt=card.pbo_note;
+    el.textContent=txt==null?"not in this card":txt; out.slots++;
+  });
+  if(mode===2){
+    say("Statistics only, as text. Charts are not drawn for this data under its current licence.");
+    qs("[data-charts]").forEach(function(s){s.hidden=true});qs("[data-regime]").forEach(function(s){s.hidden=true});
+    if(card.grade||card.verdict)qs("[data-mode2]").forEach(function(s){s.hidden=false});
+    return out;
+  }
+  out.tries=triesTree(doc);
+  qs("[data-chart]").forEach(function(el){
+    var id=el.getAttribute("data-chart"),def=CHARTS[id],d=card.series&&card.series[id];
+    var skip=function(why){el.innerHTML='<figcaption>Not drawn: '+esc(def.title)+' ('+esc(why)+')</figcaption>';out.charts.push({id:id,drawn:false,why:why})};
+    if(!d)return skip("no data in this card");
+    if(def.regime&&(d.window!=="expanding"||mode===1||mode===2))return skip("terciles must use an expanding window");
+    if(def.tries&&noTries)return skip("tries not logged");
+    if(!need(d,def.need))return skip("axis units or data missing");
+    if(def.min&&d.items&&d.items.length<def.min)return skip("not enough tries to draw a shake-up ("+d.items.length+")");
+    el.innerHTML=def.draw({title:def.title},d);out.charts.push({id:id,drawn:true});
+  });
+  return out;
+}
+root.QW={render:render,fmt:fmt,CHARTS:CHARTS};
+if(typeof document!=="undefined"&&document.getElementById){
+  var cb=document.getElementById("qw-card");
+  if(cb){try{render(JSON.parse(cb.textContent),document)}catch(e){document.body.setAttribute("data-error",String(e))}}
+  var v=document.getElementById("qw-view"),p=document.getElementById("qw-pal");
+  if(v)v.onclick=function(){document.body.setAttribute("data-view",document.body.getAttribute("data-view")==="full"?"onepager":"full")};
+  if(p)p.onclick=function(){var r=document.documentElement;if(r.getAttribute("data-palette")==="cb")r.removeAttribute("data-palette");else r.setAttribute("data-palette","cb")};
+}
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

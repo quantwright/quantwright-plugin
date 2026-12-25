@@ -1,0 +1,9 @@
+{
+ "schema": "qw-skill-record/1",
+ "skill": "data",
+ "skill_sha256": "6033cc1436c7e7eafe4cfefbfbb34ff57d3e174129b226a9a9efd818f7338c7c",
+ "cases_sha256": "d21c60776783da492c70660b15c5ada0e2316a6a8f4b2fd880ba025dbde832fe",
+ "recorded_on": "2026-12-25",
+ "lift": "untested",
+ "result": null
+}

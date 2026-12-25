@@ -1,0 +1,1745 @@
+{
+ "_source": "answer-notes/parts-vector/make_vector.py: NumPy alone, not the app's code and not the kit's. Bars and regimes: case \"daily\" of robustness-regime-vectors.json.",
+ "seed": 20261203,
+ "draws": 1000,
+ "exits": [
+  {
+   "entryIndex": 85,
+   "exitIndex": 94,
+   "direction": "long",
+   "entryPrice": 54.22448793812001,
+   "exitPrice": 54.260135271158916,
+   "grossReturnPct": 0.0006574028523713693,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 5.740285237136936e-05,
+   "size": 100
+  },
+  {
+   "entryIndex": 99,
+   "exitIndex": 104,
+   "direction": "long",
+   "entryPrice": 54.94018442915069,
+   "exitPrice": 55.08661311243301,
+   "grossReturnPct": 0.00266523829149401,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.00206523829149401,
+   "size": 50
+  },
+  {
+   "entryIndex": 99,
+   "exitIndex": 110,
+   "direction": "long",
+   "entryPrice": 54.94018442915069,
+   "exitPrice": 54.57001982115809,
+   "grossReturnPct": -0.006737593108555262,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.007337593108555262,
+   "size": 50
+  },
+  {
+   "entryIndex": 113,
+   "exitIndex": 116,
+   "direction": "short",
+   "entryPrice": 56.017742612213986,
+   "exitPrice": 55.55220394558085,
+   "grossReturnPct": 0.00831055742206277,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": -0.01168944257793723,
+   "size": 10
+  },
+  {
+   "entryIndex": 113,
+   "exitIndex": 125,
+   "direction": "short",
+   "entryPrice": 56.017742612213986,
+   "exitPrice": 55.97865257938937,
+   "grossReturnPct": 0.0006978152099991197,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": -0.0015221847900008805,
+   "size": 90
+  },
+  {
+   "entryIndex": 127,
+   "exitIndex": 127,
+   "direction": "long",
+   "entryPrice": 57.425963247293005,
+   "exitPrice": 58.481038119590956,
+   "grossReturnPct": 0.01837278493273997,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.01737278493273997,
+   "size": 30
+  },
+  {
+   "entryIndex": 127,
+   "exitIndex": 135,
+   "direction": "long",
+   "entryPrice": 57.425963247293005,
+   "exitPrice": 55.50644999797897,
+   "grossReturnPct": -0.03342587813543585,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0.004,
+   "returnPct": -0.030025878135435852,
+   "size": 70
+  },
+  {
+   "entryIndex": 141,
+   "exitIndex": 143,
+   "direction": "short",
+   "entryPrice": 59.10079116125707,
+   "exitPrice": 57.69037262336611,
+   "grossReturnPct": 0.023864630408121257,
+   "commissionPaid": 0.0009,
+   "dividendPct": -0.001,
+   "returnPct": 0.021964630408121254,
+   "size": 25
+  },
+  {
+   "entryIndex": 141,
+   "exitIndex": 147,
+   "direction": "short",
+   "entryPrice": 59.10079116125707,
+   "exitPrice": 56.23466682626884,
+   "grossReturnPct": 0.048495532439963074,
+   "commissionPaid": 0.0007,
+   "dividendPct": -0.002,
+   "returnPct": 0.04579553243996307,
+   "size": 25
+  },
+  {
+   "entryIndex": 141,
+   "exitIndex": 151,
+   "direction": "short",
+   "entryPrice": 59.10079116125707,
+   "exitPrice": 54.06226665712682,
+   "grossReturnPct": 0.08525308046016833,
+   "commissionPaid": 0.0005,
+   "dividendPct": -0.003,
+   "returnPct": 0.08175308046016833,
+   "size": 50
+  },
+  {
+   "entryIndex": 155,
+   "exitIndex": 159,
+   "direction": "long",
+   "entryPrice": 54.497819429457635,
+   "exitPrice": 62.660787872004825,
+   "grossReturnPct": 0.1497852304552001,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.1487852304552001
+  },
+  {
+   "entryIndex": 155,
+   "exitIndex": 162,
+   "direction": "long",
+   "entryPrice": 54.497819429457635,
+   "exitPrice": 62.722792856531136,
+   "grossReturnPct": 0.15092298211527466,
+   "commissionPaid": 0.0004,
+   "dividendPct": 0,
+   "returnPct": 0.15052298211527465,
+   "size": 60
+  },
+  {
+   "entryIndex": 169,
+   "exitIndex": 175,
+   "direction": "long",
+   "entryPrice": 61.92631449255351,
+   "exitPrice": 64.39048592434432,
+   "grossReturnPct": 0.03979199233771813,
+   "commissionPaid": 0.0011,
+   "dividendPct": 0,
+   "returnPct": 0.03869199233771813,
+   "size": 20
+  },
+  {
+   "entryIndex": 169,
+   "exitIndex": 175,
+   "direction": "long",
+   "entryPrice": 61.92631449255351,
+   "exitPrice": 64.39048592434432,
+   "grossReturnPct": 0.03979199233771813,
+   "commissionPaid": 0.0003,
+   "dividendPct": 0,
+   "returnPct": 0.03949199233771813,
+   "size": 80
+  },
+  {
+   "entryIndex": 183,
+   "exitIndex": 183,
+   "direction": "short",
+   "entryPrice": 63.15996726745567,
+   "exitPrice": 64.29731161217947,
+   "grossReturnPct": -0.018007361212009965,
+   "commissionPaid": 0.0008,
+   "dividendPct": 0,
+   "returnPct": -0.018807361212009963,
+   "size": 40
+  },
+  {
+   "entryIndex": 197,
+   "exitIndex": 206,
+   "direction": "long",
+   "entryPrice": 57.88241574893711,
+   "exitPrice": 59.90218693257553,
+   "grossReturnPct": 0.034894382991876194,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.03429438299187619,
+   "size": 100
+  },
+  {
+   "entryIndex": 211,
+   "exitIndex": 216,
+   "direction": "long",
+   "entryPrice": 62.129901386246125,
+   "exitPrice": 60.328692809410335,
+   "grossReturnPct": -0.028991009749687602,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.0295910097496876,
+   "size": 50
+  },
+  {
+   "entryIndex": 211,
+   "exitIndex": 222,
+   "direction": "long",
+   "entryPrice": 62.129901386246125,
+   "exitPrice": 62.90067422696112,
+   "grossReturnPct": 0.012405827524548885,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.011805827524548885,
+   "size": 50
+  },
+  {
+   "entryIndex": 225,
+   "exitIndex": 228,
+   "direction": "short",
+   "entryPrice": 60.173754309479,
+   "exitPrice": 56.44749963224661,
+   "grossReturnPct": 0.061924915937069946,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": 0.04192491593706994,
+   "size": 10
+  },
+  {
+   "entryIndex": 225,
+   "exitIndex": 237,
+   "direction": "short",
+   "entryPrice": 60.173754309479,
+   "exitPrice": 55.00387874645813,
+   "grossReturnPct": 0.08591578874124661,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": 0.08369578874124661,
+   "size": 90
+  },
+  {
+   "entryIndex": 239,
+   "exitIndex": 239,
+   "direction": "long",
+   "entryPrice": 55.02366924442528,
+   "exitPrice": 55.31097017690275,
+   "grossReturnPct": 0.005221406286106234,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.004221406286106234,
+   "size": 30
+  },
+  {
+   "entryIndex": 239,
+   "exitIndex": 247,
+   "direction": "long",
+   "entryPrice": 55.02366924442528,
+   "exitPrice": 54.61481282001477,
+   "grossReturnPct": -0.0074305554323229606,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0.004,
+   "returnPct": -0.00403055543232296,
+   "size": 70
+  },
+  {
+   "entryIndex": 253,
+   "exitIndex": 255,
+   "direction": "short",
+   "entryPrice": 55.98196067584059,
+   "exitPrice": 55.94852285648734,
+   "grossReturnPct": 0.0005972963245584051,
+   "commissionPaid": 0.0009,
+   "dividendPct": -0.001,
+   "returnPct": -0.001302703675441595,
+   "size": 25
+  },
+  {
+   "entryIndex": 253,
+   "exitIndex": 259,
+   "direction": "short",
+   "entryPrice": 55.98196067584059,
+   "exitPrice": 56.85007053195412,
+   "grossReturnPct": -0.0155069569845947,
+   "commissionPaid": 0.0007,
+   "dividendPct": -0.002,
+   "returnPct": -0.0182069569845947,
+   "size": 25
+  },
+  {
+   "entryIndex": 253,
+   "exitIndex": 263,
+   "direction": "short",
+   "entryPrice": 55.98196067584059,
+   "exitPrice": 57.50781656169761,
+   "grossReturnPct": -0.0272562065964852,
+   "commissionPaid": 0.0005,
+   "dividendPct": -0.003,
+   "returnPct": -0.0307562065964852,
+   "size": 50
+  },
+  {
+   "entryIndex": 267,
+   "exitIndex": 271,
+   "direction": "long",
+   "entryPrice": 56.74677903365832,
+   "exitPrice": 56.99195268907413,
+   "grossReturnPct": 0.004320485842383981,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.003320485842383981
+  },
+  {
+   "entryIndex": 267,
+   "exitIndex": 274,
+   "direction": "long",
+   "entryPrice": 56.74677903365832,
+   "exitPrice": 55.790704004099425,
+   "grossReturnPct": -0.01684809333392856,
+   "commissionPaid": 0.0004,
+   "dividendPct": 0,
+   "returnPct": -0.01724809333392856,
+   "size": 60
+  },
+  {
+   "entryIndex": 281,
+   "exitIndex": 287,
+   "direction": "long",
+   "entryPrice": 56.3920082079495,
+   "exitPrice": 56.44620249032208,
+   "grossReturnPct": 0.000961027707556239,
+   "commissionPaid": 0.0011,
+   "dividendPct": 0,
+   "returnPct": -0.00013897229244376106,
+   "size": 20
+  },
+  {
+   "entryIndex": 281,
+   "exitIndex": 287,
+   "direction": "long",
+   "entryPrice": 56.3920082079495,
+   "exitPrice": 56.44620249032208,
+   "grossReturnPct": 0.000961027707556239,
+   "commissionPaid": 0.0003,
+   "dividendPct": 0,
+   "returnPct": 0.0006610277075562391,
+   "size": 80
+  },
+  {
+   "entryIndex": 295,
+   "exitIndex": 295,
+   "direction": "short",
+   "entryPrice": 55.61333021763326,
+   "exitPrice": 56.042664781944126,
+   "grossReturnPct": -0.007719993797004054,
+   "commissionPaid": 0.0008,
+   "dividendPct": 0,
+   "returnPct": -0.008519993797004055,
+   "size": 40
+  },
+  {
+   "entryIndex": 309,
+   "exitIndex": 318,
+   "direction": "long",
+   "entryPrice": 54.81831213297308,
+   "exitPrice": 54.9702720851738,
+   "grossReturnPct": 0.002772065506725374,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.0021720655067253743,
+   "size": 100
+  },
+  {
+   "entryIndex": 323,
+   "exitIndex": 328,
+   "direction": "long",
+   "entryPrice": 54.91636634244683,
+   "exitPrice": 55.169029154206314,
+   "grossReturnPct": 0.004600865435705259,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.004000865435705259,
+   "size": 50
+  },
+  {
+   "entryIndex": 323,
+   "exitIndex": 334,
+   "direction": "long",
+   "entryPrice": 54.91636634244683,
+   "exitPrice": 56.07284117160961,
+   "grossReturnPct": 0.021058837395599994,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.020458837395599994,
+   "size": 50
+  },
+  {
+   "entryIndex": 337,
+   "exitIndex": 340,
+   "direction": "short",
+   "entryPrice": 56.04655524944244,
+   "exitPrice": 56.52343323843256,
+   "grossReturnPct": -0.008508604799486896,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": -0.028508604799486897,
+   "size": 10
+  },
+  {
+   "entryIndex": 337,
+   "exitIndex": 349,
+   "direction": "short",
+   "entryPrice": 56.04655524944244,
+   "exitPrice": 55.55916566548547,
+   "grossReturnPct": 0.008696155933005656,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": 0.006476155933005656,
+   "size": 90
+  },
+  {
+   "entryIndex": 351,
+   "exitIndex": 351,
+   "direction": "long",
+   "entryPrice": 55.74352131729672,
+   "exitPrice": 55.898983179542164,
+   "grossReturnPct": 0.0027888776771123336,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.0017888776771123336,
+   "size": 30
+  },
+  {
+   "entryIndex": 351,
+   "exitIndex": 359,
+   "direction": "long",
+   "entryPrice": 55.74352131729672,
+   "exitPrice": 56.743068533702214,
+   "grossReturnPct": 0.017931181826781106,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0.004,
+   "returnPct": 0.021331181826781107,
+   "size": 70
+  },
+  {
+   "entryIndex": 365,
+   "exitIndex": 367,
+   "direction": "short",
+   "entryPrice": 55.284516181321216,
+   "exitPrice": 53.821913412362306,
+   "grossReturnPct": 0.026455920572080016,
+   "commissionPaid": 0.0009,
+   "dividendPct": -0.001,
+   "returnPct": 0.024555920572080014,
+   "size": 25
+  },
+  {
+   "entryIndex": 365,
+   "exitIndex": 371,
+   "direction": "short",
+   "entryPrice": 55.284516181321216,
+   "exitPrice": 54.558975450362155,
+   "grossReturnPct": 0.013123760160610676,
+   "commissionPaid": 0.0007,
+   "dividendPct": -0.002,
+   "returnPct": 0.010423760160610676,
+   "size": 25
+  },
+  {
+   "entryIndex": 365,
+   "exitIndex": 375,
+   "direction": "short",
+   "entryPrice": 55.284516181321216,
+   "exitPrice": 55.40026619035275,
+   "grossReturnPct": -0.0020937147871911144,
+   "commissionPaid": 0.0005,
+   "dividendPct": -0.003,
+   "returnPct": -0.005593714787191114,
+   "size": 50
+  },
+  {
+   "entryIndex": 379,
+   "exitIndex": 383,
+   "direction": "long",
+   "entryPrice": 56.61138981793177,
+   "exitPrice": 57.22688694171903,
+   "grossReturnPct": 0.010872319612126757,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.009872319612126756
+  },
+  {
+   "entryIndex": 379,
+   "exitIndex": 386,
+   "direction": "long",
+   "entryPrice": 56.61138981793177,
+   "exitPrice": 56.73860297653472,
+   "grossReturnPct": 0.0022471301095430274,
+   "commissionPaid": 0.0004,
+   "dividendPct": 0,
+   "returnPct": 0.0018471301095430274,
+   "size": 60
+  },
+  {
+   "entryIndex": 393,
+   "exitIndex": 399,
+   "direction": "long",
+   "entryPrice": 54.614843494442255,
+   "exitPrice": 56.29688344917206,
+   "grossReturnPct": 0.03079821980815467,
+   "commissionPaid": 0.0011,
+   "dividendPct": 0,
+   "returnPct": 0.02969821980815467,
+   "size": 20
+  },
+  {
+   "entryIndex": 393,
+   "exitIndex": 399,
+   "direction": "long",
+   "entryPrice": 54.614843494442255,
+   "exitPrice": 56.29688344917206,
+   "grossReturnPct": 0.03079821980815467,
+   "commissionPaid": 0.0003,
+   "dividendPct": 0,
+   "returnPct": 0.030498219808154668,
+   "size": 80
+  },
+  {
+   "entryIndex": 407,
+   "exitIndex": 407,
+   "direction": "short",
+   "entryPrice": 55.7529938975402,
+   "exitPrice": 56.7007714643138,
+   "grossReturnPct": -0.01699958155638015,
+   "commissionPaid": 0.0008,
+   "dividendPct": 0,
+   "returnPct": -0.01779958155638015,
+   "size": 40
+  },
+  {
+   "entryIndex": 421,
+   "exitIndex": 430,
+   "direction": "long",
+   "entryPrice": 60.20736011313727,
+   "exitPrice": 57.78876026128844,
+   "grossReturnPct": -0.04017116590569614,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.04077116590569614,
+   "size": 100
+  },
+  {
+   "entryIndex": 435,
+   "exitIndex": 440,
+   "direction": "long",
+   "entryPrice": 56.880589623095254,
+   "exitPrice": 56.28888483635496,
+   "grossReturnPct": -0.010402578290082398,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.011002578290082398,
+   "size": 50
+  },
+  {
+   "entryIndex": 435,
+   "exitIndex": 446,
+   "direction": "long",
+   "entryPrice": 56.880589623095254,
+   "exitPrice": 53.32270297356032,
+   "grossReturnPct": -0.06255010141614858,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.06315010141614859,
+   "size": 50
+  },
+  {
+   "entryIndex": 449,
+   "exitIndex": 452,
+   "direction": "short",
+   "entryPrice": 55.58535026849083,
+   "exitPrice": 54.96142620236413,
+   "grossReturnPct": 0.011224613375880321,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": -0.00877538662411968,
+   "size": 10
+  },
+  {
+   "entryIndex": 449,
+   "exitIndex": 461,
+   "direction": "short",
+   "entryPrice": 55.58535026849083,
+   "exitPrice": 55.57356346167119,
+   "grossReturnPct": 0.0002120487999571763,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": -0.002007951200042824,
+   "size": 90
+  },
+  {
+   "entryIndex": 463,
+   "exitIndex": 463,
+   "direction": "long",
+   "entryPrice": 59.136365047567736,
+   "exitPrice": 59.406325201281106,
+   "grossReturnPct": 0.0045650447655385396,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.0035650447655385395,
+   "size": 30
+  },
+  {
+   "entryIndex": 463,
+   "exitIndex": 471,
+   "direction": "long",
+   "entryPrice": 59.136365047567736,
+   "exitPrice": 60.09722436849166,
+   "grossReturnPct": 0.01624819719898296,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0.004,
+   "returnPct": 0.01964819719898296,
+   "size": 70
+  },
+  {
+   "entryIndex": 477,
+   "exitIndex": 479,
+   "direction": "short",
+   "entryPrice": 62.45302118308715,
+   "exitPrice": 60.858965932745676,
+   "grossReturnPct": 0.025524069454836207,
+   "commissionPaid": 0.0009,
+   "dividendPct": -0.001,
+   "returnPct": 0.023624069454836204,
+   "size": 25
+  },
+  {
+   "entryIndex": 477,
+   "exitIndex": 483,
+   "direction": "short",
+   "entryPrice": 62.45302118308715,
+   "exitPrice": 61.99916756410461,
+   "grossReturnPct": 0.007267120315156972,
+   "commissionPaid": 0.0007,
+   "dividendPct": -0.002,
+   "returnPct": 0.004567120315156972,
+   "size": 25
+  },
+  {
+   "entryIndex": 477,
+   "exitIndex": 487,
+   "direction": "short",
+   "entryPrice": 62.45302118308715,
+   "exitPrice": 61.188168709527034,
+   "grossReturnPct": 0.020252862865546284,
+   "commissionPaid": 0.0005,
+   "dividendPct": -0.003,
+   "returnPct": 0.016752862865546284,
+   "size": 50
+  },
+  {
+   "entryIndex": 491,
+   "exitIndex": 495,
+   "direction": "long",
+   "entryPrice": 61.25044258061197,
+   "exitPrice": 61.51869674649407,
+   "grossReturnPct": 0.004379628204792985,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.0033796282047929846
+  },
+  {
+   "entryIndex": 491,
+   "exitIndex": 498,
+   "direction": "long",
+   "entryPrice": 61.25044258061197,
+   "exitPrice": 61.60851970096999,
+   "grossReturnPct": 0.00584611482417885,
+   "commissionPaid": 0.0004,
+   "dividendPct": 0,
+   "returnPct": 0.0054461148241788495,
+   "size": 60
+  },
+  {
+   "entryIndex": 505,
+   "exitIndex": 511,
+   "direction": "long",
+   "entryPrice": 61.24678414546288,
+   "exitPrice": 62.40116675515929,
+   "grossReturnPct": 0.018848052608847476,
+   "commissionPaid": 0.0011,
+   "dividendPct": 0,
+   "returnPct": 0.017748052608847476,
+   "size": 20
+  },
+  {
+   "entryIndex": 505,
+   "exitIndex": 511,
+   "direction": "long",
+   "entryPrice": 61.24678414546288,
+   "exitPrice": 62.40116675515929,
+   "grossReturnPct": 0.018848052608847476,
+   "commissionPaid": 0.0003,
+   "dividendPct": 0,
+   "returnPct": 0.018548052608847475,
+   "size": 80
+  },
+  {
+   "entryIndex": 519,
+   "exitIndex": 519,
+   "direction": "short",
+   "entryPrice": 62.793551907899996,
+   "exitPrice": 62.819110753423246,
+   "grossReturnPct": -0.00040702977848328104,
+   "commissionPaid": 0.0008,
+   "dividendPct": 0,
+   "returnPct": -0.001207029778483281,
+   "size": 40
+  },
+  {
+   "entryIndex": 533,
+   "exitIndex": 542,
+   "direction": "long",
+   "entryPrice": 63.58571785370729,
+   "exitPrice": 63.33779932289965,
+   "grossReturnPct": -0.0038989656667559602,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.00449896566675596,
+   "size": 100
+  },
+  {
+   "entryIndex": 547,
+   "exitIndex": 552,
+   "direction": "long",
+   "entryPrice": 63.697179581647106,
+   "exitPrice": 64.50076546958897,
+   "grossReturnPct": 0.012615721657060597,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.012015721657060597,
+   "size": 50
+  },
+  {
+   "entryIndex": 547,
+   "exitIndex": 558,
+   "direction": "long",
+   "entryPrice": 63.697179581647106,
+   "exitPrice": 65.29959783359763,
+   "grossReturnPct": 0.02515681640027001,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.02455681640027001,
+   "size": 50
+  },
+  {
+   "entryIndex": 561,
+   "exitIndex": 564,
+   "direction": "short",
+   "entryPrice": 66.05329355110257,
+   "exitPrice": 65.17767100895242,
+   "grossReturnPct": 0.013256304039899636,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": -0.006743695960100365,
+   "size": 10
+  },
+  {
+   "entryIndex": 561,
+   "exitIndex": 573,
+   "direction": "short",
+   "entryPrice": 66.05329355110257,
+   "exitPrice": 64.28796537401823,
+   "grossReturnPct": 0.026725816112690648,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": 0.024505816112690648,
+   "size": 90
+  },
+  {
+   "entryIndex": 575,
+   "exitIndex": 575,
+   "direction": "long",
+   "entryPrice": 64.93071060295932,
+   "exitPrice": 64.55323306511677,
+   "grossReturnPct": -0.00581354391992972,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": -0.00681354391992972,
+   "size": 30
+  },
+  {
+   "entryIndex": 575,
+   "exitIndex": 583,
+   "direction": "long",
+   "entryPrice": 64.93071060295932,
+   "exitPrice": 64.17716038001689,
+   "grossReturnPct": -0.01160545165677107,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0.004,
+   "returnPct": -0.00820545165677107,
+   "size": 70
+  },
+  {
+   "entryIndex": 589,
+   "exitIndex": 591,
+   "direction": "short",
+   "entryPrice": 64.86682545977122,
+   "exitPrice": 64.60120392674693,
+   "grossReturnPct": 0.004094874863099562,
+   "commissionPaid": 0.0009,
+   "dividendPct": -0.001,
+   "returnPct": 0.0021948748630995626,
+   "size": 25
+  },
+  {
+   "entryIndex": 589,
+   "exitIndex": 595,
+   "direction": "short",
+   "entryPrice": 64.86682545977122,
+   "exitPrice": 64.05196159226212,
+   "grossReturnPct": 0.012562104923948603,
+   "commissionPaid": 0.0007,
+   "dividendPct": -0.002,
+   "returnPct": 0.009862104923948603,
+   "size": 25
+  },
+  {
+   "entryIndex": 589,
+   "exitIndex": 599,
+   "direction": "short",
+   "entryPrice": 64.86682545977122,
+   "exitPrice": 64.38205322603997,
+   "grossReturnPct": 0.007473346048542107,
+   "commissionPaid": 0.0005,
+   "dividendPct": -0.003,
+   "returnPct": 0.003973346048542106,
+   "size": 50
+  },
+  {
+   "entryIndex": 603,
+   "exitIndex": 607,
+   "direction": "long",
+   "entryPrice": 65.75277153990575,
+   "exitPrice": 68.90718948340913,
+   "grossReturnPct": 0.04797391607422874,
+   "commissionPaid": 0.001,
+   "dividendPct": 0,
+   "returnPct": 0.04697391607422874
+  },
+  {
+   "entryIndex": 603,
+   "exitIndex": 610,
+   "direction": "long",
+   "entryPrice": 65.75277153990575,
+   "exitPrice": 70.0294264176092,
+   "grossReturnPct": 0.06504143897733528,
+   "commissionPaid": 0.0004,
+   "dividendPct": 0,
+   "returnPct": 0.06464143897733528,
+   "size": 60
+  },
+  {
+   "entryIndex": 617,
+   "exitIndex": 623,
+   "direction": "long",
+   "entryPrice": 78.01913890687739,
+   "exitPrice": 72.18596891427848,
+   "grossReturnPct": -0.07476588532412931,
+   "commissionPaid": 0.0011,
+   "dividendPct": 0,
+   "returnPct": -0.07586588532412931,
+   "size": 20
+  },
+  {
+   "entryIndex": 617,
+   "exitIndex": 623,
+   "direction": "long",
+   "entryPrice": 78.01913890687739,
+   "exitPrice": 72.18596891427848,
+   "grossReturnPct": -0.07476588532412931,
+   "commissionPaid": 0.0003,
+   "dividendPct": 0,
+   "returnPct": -0.0750658853241293,
+   "size": 80
+  },
+  {
+   "entryIndex": 631,
+   "exitIndex": 631,
+   "direction": "short",
+   "entryPrice": 69.8650738228658,
+   "exitPrice": 69.74565078688809,
+   "grossReturnPct": 0.0017093381491370963,
+   "commissionPaid": 0.0008,
+   "dividendPct": 0,
+   "returnPct": 0.0009093381491370962,
+   "size": 40
+  },
+  {
+   "entryIndex": 645,
+   "exitIndex": 654,
+   "direction": "long",
+   "entryPrice": 71.98970043840654,
+   "exitPrice": 72.68768334856996,
+   "grossReturnPct": 0.009695594035157962,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.009095594035157962,
+   "size": 100
+  },
+  {
+   "entryIndex": 659,
+   "exitIndex": 664,
+   "direction": "long",
+   "entryPrice": 67.09178606957069,
+   "exitPrice": 68.04292807875555,
+   "grossReturnPct": 0.014176728104966285,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": 0.013576728104966285,
+   "size": 50
+  },
+  {
+   "entryIndex": 659,
+   "exitIndex": 670,
+   "direction": "long",
+   "entryPrice": 67.09178606957069,
+   "exitPrice": 64.55712599528502,
+   "grossReturnPct": -0.03777899237407922,
+   "commissionPaid": 0.0006,
+   "dividendPct": 0,
+   "returnPct": -0.03837899237407923,
+   "size": 50
+  },
+  {
+   "entryIndex": 673,
+   "exitIndex": 676,
+   "direction": "short",
+   "entryPrice": 65.13829708439427,
+   "exitPrice": 61.71485076355516,
+   "grossReturnPct": 0.0525565830559499,
+   "commissionPaid": 0.02,
+   "dividendPct": 0,
+   "returnPct": 0.0325565830559499,
+   "size": 10
+  },
+  {
+   "entryIndex": 673,
+   "exitIndex": 685,
+   "direction": "short",
+   "entryPrice": 65.13829708439427,
+   "exitPrice": 64.0131601070504,
+   "grossReturnPct": 0.01727304869339963,
+   "commissionPaid": 0.00222,
+   "dividendPct": 0,
+   "returnPct": 0.015053048693399629,
+   "size": 90
+  }
+ ],
+ "trades": [
+  {
+   "entry": 85,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": 5.740285237136936e-05,
+   "cost": 0.0006
+  },
+  {
+   "entry": 99,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": -0.002636177408530626,
+   "cost": 0.0006
+  },
+  {
+   "entry": 113,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": -0.0025389105687945155,
+   "cost": 0.003998
+  },
+  {
+   "entry": 127,
+   "side": 1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 0.3
+    },
+    {
+     "held": 8,
+     "share": 0.7
+    }
+   ],
+   "net": -0.015806279214983107,
+   "cost": -0.0020800000000000003
+  },
+  {
+   "entry": 141,
+   "side": -1,
+   "parts": [
+    {
+     "held": 2,
+     "share": 0.25
+    },
+    {
+     "held": 6,
+     "share": 0.25
+    },
+    {
+     "held": 10,
+     "share": 0.5
+    }
+   ],
+   "net": 0.05781658094210525,
+   "cost": 0.0029000000000000002
+  },
+  {
+   "entry": 155,
+   "side": 1,
+   "parts": [
+    {
+     "held": 4,
+     "share": 0.5
+    },
+    {
+     "held": 7,
+     "share": 0.5
+    }
+   ],
+   "net": 0.14965410628523737,
+   "cost": 0.0007
+  },
+  {
+   "entry": 169,
+   "side": 1,
+   "parts": [
+    {
+     "held": 6,
+     "share": 0.2
+    },
+    {
+     "held": 6,
+     "share": 0.8
+    }
+   ],
+   "net": 0.039331992337718134,
+   "cost": 0.00046
+  },
+  {
+   "entry": 183,
+   "side": -1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 1.0
+    }
+   ],
+   "net": -0.018807361212009963,
+   "cost": 0.0008
+  },
+  {
+   "entry": 197,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": 0.03429438299187619,
+   "cost": 0.0006
+  },
+  {
+   "entry": 211,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": -0.008892591112569358,
+   "cost": 0.0006
+  },
+  {
+   "entry": 225,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": 0.07951870146082894,
+   "cost": 0.003998
+  },
+  {
+   "entry": 239,
+   "side": 1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 0.3
+    },
+    {
+     "held": 8,
+     "share": 0.7
+    }
+   ],
+   "net": -0.001554966916794202,
+   "cost": -0.0020800000000000003
+  },
+  {
+   "entry": 253,
+   "side": -1,
+   "parts": [
+    {
+     "held": 2,
+     "share": 0.25
+    },
+    {
+     "held": 6,
+     "share": 0.25
+    },
+    {
+     "held": 10,
+     "share": 0.5
+    }
+   ],
+   "net": -0.020255518463251673,
+   "cost": 0.0029000000000000002
+  },
+  {
+   "entry": 267,
+   "side": 1,
+   "parts": [
+    {
+     "held": 4,
+     "share": 0.5
+    },
+    {
+     "held": 7,
+     "share": 0.5
+    }
+   ],
+   "net": -0.0069638037457722905,
+   "cost": 0.0007
+  },
+  {
+   "entry": 281,
+   "side": 1,
+   "parts": [
+    {
+     "held": 6,
+     "share": 0.2
+    },
+    {
+     "held": 6,
+     "share": 0.8
+    }
+   ],
+   "net": 0.0005010277075562391,
+   "cost": 0.00046
+  },
+  {
+   "entry": 295,
+   "side": -1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 1.0
+    }
+   ],
+   "net": -0.008519993797004055,
+   "cost": 0.0008
+  },
+  {
+   "entry": 309,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": 0.0021720655067253743,
+   "cost": 0.0006
+  },
+  {
+   "entry": 323,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": 0.012229851415652627,
+   "cost": 0.0006
+  },
+  {
+   "entry": 337,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": 0.0029776798597564006,
+   "cost": 0.003998
+  },
+  {
+   "entry": 351,
+   "side": 1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 0.3
+    },
+    {
+     "held": 8,
+     "share": 0.7
+    }
+   ],
+   "net": 0.015468490581880474,
+   "cost": -0.0020800000000000003
+  },
+  {
+   "entry": 365,
+   "side": -1,
+   "parts": [
+    {
+     "held": 2,
+     "share": 0.25
+    },
+    {
+     "held": 6,
+     "share": 0.25
+    },
+    {
+     "held": 10,
+     "share": 0.5
+    }
+   ],
+   "net": 0.005948062789577116,
+   "cost": 0.0029000000000000002
+  },
+  {
+   "entry": 379,
+   "side": 1,
+   "parts": [
+    {
+     "held": 4,
+     "share": 0.5
+    },
+    {
+     "held": 7,
+     "share": 0.5
+    }
+   ],
+   "net": 0.005859724860834892,
+   "cost": 0.0007
+  },
+  {
+   "entry": 393,
+   "side": 1,
+   "parts": [
+    {
+     "held": 6,
+     "share": 0.2
+    },
+    {
+     "held": 6,
+     "share": 0.8
+    }
+   ],
+   "net": 0.030338219808154668,
+   "cost": 0.00046
+  },
+  {
+   "entry": 407,
+   "side": -1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 1.0
+    }
+   ],
+   "net": -0.01779958155638015,
+   "cost": 0.0008
+  },
+  {
+   "entry": 421,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": -0.04077116590569614,
+   "cost": 0.0006
+  },
+  {
+   "entry": 435,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": -0.037076339853115495,
+   "cost": 0.0006
+  },
+  {
+   "entry": 449,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": -0.0026846947424505095,
+   "cost": 0.003998
+  },
+  {
+   "entry": 463,
+   "side": 1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 0.3
+    },
+    {
+     "held": 8,
+     "share": 0.7
+    }
+   ],
+   "net": 0.014823251468949635,
+   "cost": -0.0020800000000000003
+  },
+  {
+   "entry": 477,
+   "side": -1,
+   "parts": [
+    {
+     "held": 2,
+     "share": 0.25
+    },
+    {
+     "held": 6,
+     "share": 0.25
+    },
+    {
+     "held": 10,
+     "share": 0.5
+    }
+   ],
+   "net": 0.015424228875271437,
+   "cost": 0.0029000000000000002
+  },
+  {
+   "entry": 491,
+   "side": 1,
+   "parts": [
+    {
+     "held": 4,
+     "share": 0.5
+    },
+    {
+     "held": 7,
+     "share": 0.5
+    }
+   ],
+   "net": 0.004412871514485917,
+   "cost": 0.0007
+  },
+  {
+   "entry": 505,
+   "side": 1,
+   "parts": [
+    {
+     "held": 6,
+     "share": 0.2
+    },
+    {
+     "held": 6,
+     "share": 0.8
+    }
+   ],
+   "net": 0.018388052608847474,
+   "cost": 0.00046
+  },
+  {
+   "entry": 519,
+   "side": -1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 1.0
+    }
+   ],
+   "net": -0.001207029778483281,
+   "cost": 0.0008
+  },
+  {
+   "entry": 533,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": -0.00449896566675596,
+   "cost": 0.0006
+  },
+  {
+   "entry": 547,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": 0.018286269028665304,
+   "cost": 0.0006
+  },
+  {
+   "entry": 561,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": 0.021380864905411547,
+   "cost": 0.003998
+  },
+  {
+   "entry": 575,
+   "side": 1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 0.3
+    },
+    {
+     "held": 8,
+     "share": 0.7
+    }
+   ],
+   "net": -0.007787879335718665,
+   "cost": -0.0020800000000000003
+  },
+  {
+   "entry": 589,
+   "side": -1,
+   "parts": [
+    {
+     "held": 2,
+     "share": 0.25
+    },
+    {
+     "held": 6,
+     "share": 0.25
+    },
+    {
+     "held": 10,
+     "share": 0.5
+    }
+   ],
+   "net": 0.005000917971033095,
+   "cost": 0.0029000000000000002
+  },
+  {
+   "entry": 603,
+   "side": 1,
+   "parts": [
+    {
+     "held": 4,
+     "share": 0.5
+    },
+    {
+     "held": 7,
+     "share": 0.5
+    }
+   ],
+   "net": 0.05580767752578201,
+   "cost": 0.0007
+  },
+  {
+   "entry": 617,
+   "side": 1,
+   "parts": [
+    {
+     "held": 6,
+     "share": 0.2
+    },
+    {
+     "held": 6,
+     "share": 0.8
+    }
+   ],
+   "net": -0.07522588532412931,
+   "cost": 0.00046
+  },
+  {
+   "entry": 631,
+   "side": -1,
+   "parts": [
+    {
+     "held": 0,
+     "share": 1.0
+    }
+   ],
+   "net": 0.0009093381491370962,
+   "cost": 0.0008
+  },
+  {
+   "entry": 645,
+   "side": 1,
+   "parts": [
+    {
+     "held": 9,
+     "share": 1.0
+    }
+   ],
+   "net": 0.009095594035157962,
+   "cost": 0.0006
+  },
+  {
+   "entry": 659,
+   "side": 1,
+   "parts": [
+    {
+     "held": 5,
+     "share": 0.5
+    },
+    {
+     "held": 11,
+     "share": 0.5
+    }
+   ],
+   "net": -0.01240113213455647,
+   "cost": 0.0006
+  },
+  {
+   "entry": 673,
+   "side": -1,
+   "parts": [
+    {
+     "held": 3,
+     "share": 0.1
+    },
+    {
+     "held": 12,
+     "share": 0.9
+    }
+   ],
+   "net": 0.016803402129654657,
+   "cost": 0.003998
+  }
+ ],
+ "zero_open": [
+  100,
+  137,
+  174,
+  248,
+  285,
+  322,
+  396,
+  433,
+  470,
+  507,
+  544,
+  581,
+  618,
+  655,
+  692
+ ],
+ "matched_entry": {
+  "net_return": {
+   "trades": 43,
+   "value": 0.33107248087567537,
+   "baseline_p5": -0.38821652094920234,
+   "baseline_p50": -0.02710913365325661,
+   "baseline_p95": 0.3338986023701786,
+   "percentile": 94.7
+  },
+  "expectancy": {
+   "trades": 43,
+   "value": 0.007699360020364543,
+   "baseline_p5": -0.00902829118486517,
+   "baseline_p50": -0.0006304449686803863,
+   "baseline_p95": 0.0077650837760506655,
+   "percentile": 94.7
+  },
+  "sharpe": {
+   "trades": 43,
+   "value": 0.22489330207296007,
+   "baseline_p5": -0.27308928417363876,
+   "baseline_p50": -0.020737942038181172,
+   "baseline_p95": 0.2407332245276779,
+   "percentile": 93.7
+  },
+  "profit_factor": {
+   "trades": 43,
+   "value": 2.1599147942189973,
+   "baseline_p5": 0.44793363200707004,
+   "baseline_p50": 0.9409458916153561,
+   "baseline_p95": 1.9825638616005112,
+   "percentile": 96.0
+  },
+  "win_rate": {
+   "trades": 43,
+   "value": 0.5813953488372093,
+   "baseline_p5": 0.37209302325581395,
+   "baseline_p50": 0.4883720930232558,
+   "baseline_p95": 0.6046511627906976,
+   "percentile": 88.7
+  },
+  "max_drawdown": {
+   "trades": 43,
+   "value": -0.09833178205764231,
+   "baseline_p5": -0.4632004996115232,
+   "baseline_p50": -0.210804967634021,
+   "baseline_p95": -0.08605079514673902,
+   "percentile": 93.1
+  }
+ },
+ "matched_entry_zero_open": {
+  "net_return": {
+   "trades": 43,
+   "value": 0.33107248087567537,
+   "baseline_p5": -0.3822216487378424,
+   "baseline_p50": -0.040876093779844525,
+   "baseline_p95": 0.3511948138126393,
+   "percentile": 94.3
+  },
+  "expectancy": {
+   "trades": 43,
+   "value": 0.007699360020364543,
+   "baseline_p5": -0.008888875552042846,
+   "baseline_p50": -0.0009506068320894076,
+   "baseline_p95": 0.008167321251456727,
+   "percentile": 94.3
+  },
+  "sharpe": {
+   "trades": 43,
+   "value": 0.22489330207296007,
+   "baseline_p5": -0.26462194957420043,
+   "baseline_p50": -0.02785539845709181,
+   "baseline_p95": 0.23361768545161501,
+   "percentile": 94.5
+  },
+  "profit_factor": {
+   "trades": 43,
+   "value": 2.1599147942189973,
+   "baseline_p5": 0.44999127300782316,
+   "baseline_p50": 0.918276994806552,
+   "baseline_p95": 1.9909709573063843,
+   "percentile": 96.9
+  },
+  "win_rate": {
+   "trades": 43,
+   "value": 0.5813953488372093,
+   "baseline_p5": 0.37209302325581395,
+   "baseline_p50": 0.4883720930232558,
+   "baseline_p95": 0.6046511627906976,
+   "percentile": 88.6
+  },
+  "max_drawdown": {
+   "trades": 43,
+   "value": -0.09833178205764231,
+   "baseline_p5": -0.4511694970515363,
+   "baseline_p50": -0.21367918455533405,
+   "baseline_p95": -0.0852719652971602,
+   "percentile": 92.1
+  }
+ }
+}

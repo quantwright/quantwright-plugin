@@ -1,0 +1,98 @@
+{
+  "_note": "Decision exercises for `qwk learn decide`. Each option has its text and `does`: plain facts about what the option does, never a verdict. There is no answer key here, by design: learn/tools/build_decide.py applies the method's rules to the facts and writes the keys outside the kit, with the kit commit. The app serves a key only after a guess is committed (qwk learn commit, then qwk learn reveal), as the lab cases' keys. Everything is generic: no real market, no dollars.",
+  "decisions": [
+    {
+      "id": "DEC-HOLDOUT",
+      "title": "A better variant, before the hidden years",
+      "scenario": "You fixed a rule and tested it on the visible years: a Sharpe of 0.8. You have not opened the hidden years. You try a different lookback and the visible years now show 1.1.",
+      "question": "What do you do?",
+      "options": {
+        "A": {
+          "text": "Open the hidden years now, to choose between the two versions.",
+          "does": {
+            "hidden_years_used_to_choose": true,
+            "every_try_counted": true
+          }
+        },
+        "B": {
+          "text": "Choose on the visible years, count the lookback as a second try, then open the hidden years once.",
+          "does": {
+            "hidden_years_used_to_choose": false,
+            "every_try_counted": true
+          }
+        },
+        "C": {
+          "text": "Keep trying lookbacks until one is strong on the visible years, then open the hidden years.",
+          "does": {
+            "hidden_years_used_to_choose": false,
+            "every_try_counted": false
+          }
+        }
+      }
+    },
+    {
+      "id": "DEC-TRIES",
+      "title": "The best of forty",
+      "scenario": "You ran 40 variants of one idea. The best has a Sharpe of 1.1 on the visible years; the other 39 are between -0.4 and 0.7.",
+      "question": "How do you report the result?",
+      "options": {
+        "A": {
+          "text": "Report the average of the 40.",
+          "does": {
+            "states_number_of_tries": false,
+            "presents_best_as_unselected": false,
+            "expects_shrinkage": false
+          }
+        },
+        "B": {
+          "text": "Report the 1.1 as the idea's Sharpe.",
+          "does": {
+            "states_number_of_tries": false,
+            "presents_best_as_unselected": true,
+            "expects_shrinkage": false
+          }
+        },
+        "C": {
+          "text": "Report the 1.1 as the best of 40, and expect a fresh sample to show less.",
+          "does": {
+            "states_number_of_tries": true,
+            "presents_best_as_unselected": false,
+            "expects_shrinkage": true
+          }
+        }
+      }
+    },
+    {
+      "id": "DEC-FAIL",
+      "title": "The hidden years came out weak",
+      "scenario": "You opened the hidden years once, as planned. The result is near zero, well under what the visible years showed.",
+      "question": "What is the honest next step?",
+      "options": {
+        "A": {
+          "text": "Write it down as a fail and stop. Any new idea is a new study with its own count.",
+          "does": {
+            "retests_hidden_years": false,
+            "switches_measure_after_seeing": false,
+            "records_the_fail": true
+          }
+        },
+        "B": {
+          "text": "Switch to a measure the hidden years look better on.",
+          "does": {
+            "retests_hidden_years": false,
+            "switches_measure_after_seeing": true,
+            "records_the_fail": false
+          }
+        },
+        "C": {
+          "text": "Adjust the rule slightly and test the hidden years again.",
+          "does": {
+            "retests_hidden_years": true,
+            "switches_measure_after_seeing": false,
+            "records_the_fail": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+schema = 1
+kit_version = ""          # written by init
+tv_server = ""            # the TradingView server name from your MCP config, or empty
+tv_plan = ""              # typed by you, never looked up
+tv_training_off = ""      # "yes", "not-yet" or "no-tradingview"; dated; stays on this computer
+debrief_count = false     # default No
+# How `qwk run` reads a backtest you run with your own runner (the results contract). With nothing set it reads `results.json` in the
+# folder it runs in, when the run wrote it. Uncomment and set these to change that.
+# runner = "python backtest.py"     # the command that runs one backtest here; `qwk run` alone runs it, and the run-note
+#                                   # hook notes a direct call of it ("not logged")
+# runner_results = "results.json"   # a JSON file the runner writes on every run: {"net": -0.012, "hold": 0.004,
+#                                   # "trades": 31, "start": "2015-01-02", "end": "2022-12-30", "tries": 1};
+#                                   # tries = how many settings this run tried itself; net after the run's costs,
+#                                   # hold = holding the same market over the same dates, both fractions (or text
+#                                   # ending in %); start and end = the first and last date the run tested
+# runner_stdout = 'net=(?P<net>\S+) hold=(?P<hold>\S+) trades=(?P<trades>\d+)'   # or a pattern on the runner's output
+# Exit code 0: the run finished and its version is logged. Any other exit code: nothing is logged.
+# One qwk run at a time per results file: two runs at once can read each other's results.
+# Paths are read from the folder you run `qwk run` in, where the runner runs. The results (this file or the
+# matched figures) are part of the version: the same command with the same results is not a new try, and a changed
+# setting that changes the results is. A run whose results qwk did not read is always a new version. Write the
+# figures at full precision (not rounded), or pass the trade list with `qwk run --trades <file>`: a changed setting
+# whose rounded figures come out the same is otherwise taken as the same figures, so not a new try.
+[files]                   # hash of every file init wrote, so a later run can tell if you edited it

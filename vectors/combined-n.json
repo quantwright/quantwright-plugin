@@ -1,0 +1,21 @@
+{
+ "expected": {
+  "n": 76
+ },
+ "generator": {
+  "case": "10, 25 and 40 tries, two weight sets"
+ },
+ "id": "combined-n",
+ "input": {
+  "rules": [
+   10,
+   25,
+   40
+  ],
+  "weight_sets": 2
+ },
+ "schema": "qw-vector-1",
+ "seed": 0,
+ "statistic": "combined_n",
+ "tolerance": 1e-09
+}

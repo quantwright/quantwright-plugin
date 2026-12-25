@@ -1,0 +1,3 @@
+//@version=5
+strategy("S20 minimal")
+strategy.entry("L", strategy.long)

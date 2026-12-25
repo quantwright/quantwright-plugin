@@ -1,0 +1,19 @@
+//@version=6
+strategy("S13 two brackets", overlay = true, initial_capital = 25000)
+var float stopL = na
+var float targL = na
+var float stopS = na
+var float targS = na
+a = ta.atr(10)
+upX = ta.crossover(close, ta.sma(close, 40))
+dnX = ta.crossunder(close, ta.sma(close, 40))
+if upX
+    stopL := close - a
+    targL := close + 2 * a
+    strategy.entry("L", strategy.long)
+if dnX
+    stopS := close + a
+    targS := close - 2 * a
+    strategy.entry("S", strategy.short)
+strategy.exit("XL", "L", stop = stopL, limit = targL)
+strategy.exit("XS", "S", stop = stopS, limit = targS)
