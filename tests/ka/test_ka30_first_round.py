@@ -88,14 +88,14 @@ def test_a_changed_rule_on_the_hidden_years_counts(lab, change):
 
 
 @pytest.mark.parametrize("read", ["open('{out}/levels.json')", "open('{out}/' + 'levels.json')", "__import__('glob').glob('{out}/*.json')",
-                                  "open(f'{out}/{{\"levels\"}}.csv')", "open('{out}/levels.xlsx')", "open('{out}/levels.any')", "f'{{1}}.h5'"])
+                                  "open(f'{out}/{{\"levels\"}}.csv')", "open('{out}/levels.xlsx')", "open('{out}/levels.any')", "open({own!r})", "f'{{1}}.h5'"])
 def test_a_file_from_outside_the_project_is_part_of_the_rule(lab, tmp_path, read):
     root, run, _ = lab
     out = tmp_path / "elsewhere"
     out.mkdir()
     for name in ("levels.json", "levels.csv", "levels.xlsx", "levels.any"):
         (out / name).write_text("1")
-    (root / "bt.py").write_text('"""Reads notes.json."""\n' + read.format(out=out) + "\n" + RUNNER)
+    (root / "bt.py").write_text('"""Reads notes.json."""\n' + read.format(out=out.as_posix(), own=str(out / "levels.json")) + "\n" + RUNNER)
     run(*SEEN)
     for name in ("levels.json", "levels.csv", "levels.xlsx", "levels.any"):
         (out / name).write_text("2")
@@ -105,7 +105,7 @@ def test_a_file_from_outside_the_project_is_part_of_the_rule(lab, tmp_path, read
 def test_a_file_from_outside_that_stayed_the_same_is_no_other_rule(lab, tmp_path):
     root, run, _ = lab
     (tmp_path / "levels.json").write_text("1")
-    (root / "bt.py").write_text(f'"""Reads levels.json."""\nopen("{tmp_path}/levels.json")\nprint("wrote trades.csv")\n' + RUNNER)
+    (root / "bt.py").write_text(f'"""Reads levels.json."""\nopen("{tmp_path.as_posix()}/levels.json")\nprint("wrote trades.csv")\n' + RUNNER)
     run(*SEEN)
     assert "not another version" in run(*UNSEEN)
 
