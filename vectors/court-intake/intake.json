@@ -44,7 +44,7 @@
    {
     "capped_by_gaps": false,
     "late": [],
-    "line": "Looks like luck. (numbers you sent; we checked the timing and the maths)",
+    "line": "Not shown to be better than luck. (numbers you sent; we checked the timing and the maths)",
     "missing": [],
     "n": 1443,
     "n_more": null,
@@ -76,7 +76,7 @@
      "2031-W36",
      "2031-W43"
     ],
-    "line": "Clock running since 2028-12-28, no verdict yet. Likely decided within 1 more trades (about 1 weeks). The edge is probably between zero and the claim. 33 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
+    "line": "Clock running since 2028-12-28, no verdict yet. Most rules that keep their claimed edge, or have none, get a verdict before this point, so the edge is probably in between. The check is planned for up to 1 more trade (about 1 week). 33 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
     "missing": [
      "2029-W11",
      "2029-W22",
@@ -131,7 +131,7 @@
    {
     "capped_by_gaps": true,
     "late": [],
-    "line": "Clock running since 2028-12-28, no verdict yet. Likely decided within 1 more trades (about 1 weeks). The edge is probably between zero and the claim. 3 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
+    "line": "Clock running since 2028-12-28, no verdict yet. Most rules that keep their claimed edge, or have none, get a verdict before this point, so the edge is probably in between. The check is planned for up to 1 more trade (about 1 week). 3 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
     "missing": [
      "2031-W37",
      "2031-W38",
@@ -146,7 +146,7 @@
    {
     "capped_by_gaps": false,
     "late": [],
-    "line": "Looks like luck. 37 weeks missing. (numbers you sent; we checked the timing and the maths)",
+    "line": "Not shown to be better than luck. 37 weeks missing. (numbers you sent; we checked the timing and the maths)",
     "missing": [
      "2029-W04",
      "2029-W08",
@@ -195,7 +195,7 @@
    {
     "capped_by_gaps": true,
     "late": [],
-    "line": "Clock running since 2028-12-28, no verdict yet. Likely decided within 1 more trades (about 1 weeks). The edge is probably between zero and the claim. 22 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
+    "line": "Clock running since 2028-12-28, no verdict yet. Most rules that keep their claimed edge, or have none, get a verdict before this point, so the edge is probably in between. The check is planned for up to 1 more trade (about 1 week). 22 of 150 weeks missing or late; holding up needs 90% on time. (numbers you sent; we checked the timing and the maths)",
     "missing": [
      "2029-W09",
      "2029-W10",
@@ -229,7 +229,7 @@
    {
     "capped_by_gaps": false,
     "late": [],
-    "line": "Can't reach its claim: after 3 versions, the backtest edge is within luck. 1 week missing. (numbers you sent; we checked the timing and the maths)",
+    "line": "Can't reach its claim: with the 3 versions counted for this freeze, the backtest isn't shown to be better than luck. 1 week missing. (numbers you sent; we checked the timing and the maths)",
     "missing": [
      "2029-W07"
     ],

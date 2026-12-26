@@ -50,7 +50,7 @@
    "block_weeks": "chosen by the kit authors for coverage (no market source)",
    "method": "chosen by the kit authors for coverage (no market source)"
   },
-  "court-freeze-b4-refused": {
+  "court-freeze-b4-few": {
    "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
    "block_weeks": "chosen by the kit authors for coverage (no market source)",
    "method": "chosen by the kit authors for coverage (no market source)"
@@ -112,6 +112,36 @@
    "n_eff": "chosen by the kit authors for coverage (no market source)"
   },
   "court-ledger-drift": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-few-trades": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-ledger-few-weeks": {
    "backtest_beta": "chosen by the kit authors for coverage (no market source)",
    "backtest_mean": "chosen by the kit authors for coverage (no market source)",
    "backtest_rate": "chosen by the kit authors for coverage (no market source)",
@@ -201,37 +231,7 @@
    "method": "chosen by the kit authors for coverage (no market source)",
    "n_eff": "chosen by the kit authors for coverage (no market source)"
   },
-  "court-ledger-refused-trades": {
-   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
-   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
-   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
-   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
-   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
-   "forward_beta": "chosen by the kit authors for coverage (no market source)",
-   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
-   "forward_mean": "chosen by the kit authors for coverage (no market source)",
-   "forward_rate": "chosen by the kit authors for coverage (no market source)",
-   "forward_sd": "chosen by the kit authors for coverage (no market source)",
-   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
-   "method": "chosen by the kit authors for coverage (no market source)",
-   "n_eff": "chosen by the kit authors for coverage (no market source)"
-  },
   "court-ledger-refused-unpriced": {
-   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
-   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
-   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
-   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
-   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
-   "forward_beta": "chosen by the kit authors for coverage (no market source)",
-   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
-   "forward_mean": "chosen by the kit authors for coverage (no market source)",
-   "forward_rate": "chosen by the kit authors for coverage (no market source)",
-   "forward_sd": "chosen by the kit authors for coverage (no market source)",
-   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
-   "method": "chosen by the kit authors for coverage (no market source)",
-   "n_eff": "chosen by the kit authors for coverage (no market source)"
-  },
-  "court-ledger-refused-weeks": {
    "backtest_beta": "chosen by the kit authors for coverage (no market source)",
    "backtest_mean": "chosen by the kit authors for coverage (no market source)",
    "backtest_rate": "chosen by the kit authors for coverage (no market source)",
@@ -261,12 +261,31 @@
    "method": "chosen by the kit authors for coverage (no market source)",
    "n_eff": "chosen by the kit authors for coverage (no market source)"
   },
+  "court-ledger-turned": {
+   "case": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)"
+  },
   "court-lifetime": {
    "cases": "chosen by the kit authors for coverage (no market source)",
    "method": "chosen by the kit authors for coverage (no market source)"
   },
   "court-log-e": {
    "source": "the acceptance values in the court's written specification"
+  },
+  "court-normal-range": {
+   "days_between": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-normal-range-few": {
+   "days_between": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-normal-range-no-account": {
+   "days_between": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
   },
   "court-order": {
    "case": "chosen by the kit authors for coverage (no market source)"

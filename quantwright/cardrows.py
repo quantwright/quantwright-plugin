@@ -97,6 +97,17 @@ DIRECTION = ("This counts tries as if each were unrelated to the others; close v
              "'Luck' here means a deflated Sharpe at or below 0.8, our luck line.")
 
 
+NOT_AN_EDGE = "That is not how likely the rule is to have an edge or to make money."
+
+
+def luck_words(share: float, tries: int = 1) -> str:
+    """What a Probabilistic (`tries` 1) or Deflated Sharpe says, as the server says it (lib/luckShareWords.ts): how often a rule whose
+    true Sharpe is only what luck gives would show a lower one. "True Sharpe" has to stay: of the lucky top ones themselves far fewer do."""
+    pct = "Under 1%" if share < 0.01 else "Over 99%" if share > 0.99 else f"{share * 100:.0f}%"
+    of = "rules with no edge" if tries <= 1 else f"rules with a true Sharpe as high as luck alone gives the top one of {tries:,} tries"
+    return f"{pct} of {of} would look worse than this{' by luck alone' if tries <= 1 else ''}, over as many trades. {NOT_AN_EDGE}"
+
+
 def deflated_sharpe_at(r, tries: float) -> float:
     """The deflated Sharpe of these returns at N tries, as summarizeConfidence computes it (Lo variance)."""
     n = len(r)

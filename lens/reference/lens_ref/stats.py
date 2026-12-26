@@ -221,7 +221,7 @@ def noise(rets: list[float]) -> dict | None:
 
 # ── the whole table ─────────────────────────────────────────────────────────────────────────
 def lens_stats(run: dict) -> dict:
-    """run: {initial_capital, pointvalue, first_index, trimmed_profit, bars: [{time, high, low, close, equity,
+    """run: {initial_capital, pointvalue, first_index, trimmed_profit, trimmed_before_seal, bars: [{time, high, low, close, equity,
     position_size, levels: [[stop, target], ...]?, conds: {name: bool}?}], trades: [{entry_time, exit_time,
     entry_price, size, profit, commission, exit_bar}], settings: {seal_date, seal_to, seal_open, tries_declared,
     prop: {dd, trailing, lock, boundary, tz, min_days}?}}"""
@@ -317,18 +317,18 @@ def lens_stats(run: dict) -> dict:
     rets, oos = [], []
     comm = is_net = oos_net = cdd = cddp = 0.0
     first_index = run.get("first_index", 0)  # trades TradingView trimmed: counted, their details gone
-    ntr = first_index + len(run["trades"])
+    ntr = (run.get("trimmed_before_seal", first_index) if seal_on else first_index) + len(run["trades"])
     cpk = ceq = ic + run.get("trimmed_profit", 0.0)
     for tr in run["trades"]:
         et, pr = tr["entry_time"], tr["profit"]
         rr = pr / (tr["entry_price"] * abs(tr["size"]) * pv)
-        comm += tr.get("commission", 0.0)
         if not (seal > 0 and et >= seal):
             rets.append(rr)
             is_net += pr
         elif not seal_open:
             ntr -= 1
         if not (seal > 0 and et >= seal) or seal_open:
+            comm += tr.get("commission", 0.0)
             ceq += pr
             cdd = max(cdd, cpk - ceq)
             cddp = max(cddp, (cpk - ceq) / cpk)

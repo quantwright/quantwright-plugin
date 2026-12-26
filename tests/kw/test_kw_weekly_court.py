@@ -16,6 +16,7 @@ import pyarrow.parquet as pq
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kx"))
+from frozen_rule import UNIT, frozen  # noqa: E402
 from test_kx_rule_vs_you import freeze_it, make_bars, planted  # noqa: E402
 
 from quantwright import cli, courtintake, fillscourt, rulevsyou  # noqa: E402
@@ -35,7 +36,7 @@ def no_network(monkeypatch):
 def case(tmp_path):
     bars = make_bars()
     S, trades, want, skipped = planted(bars)
-    rec = freeze_it(tmp_path)
+    rec = {**freeze_it(tmp_path), **UNIT}
     return {"bars": bars, "S": S, "trades": trades, "rec": rec, "lab": tmp_path,
             "rule": {**rec, "bars": bars}, "stmt": {"statement": {"trades": trades}}}
 
@@ -92,43 +93,25 @@ def test_a_late_entry_beyond_one_bar_counts_late(case):
     assert sum(w["late_fills"] for w in ws) == 1
 
 
-def reference(case, trades=None):
-    """The weekly sums written the long way: each trade's own R by its close's ISO week, the rule's R from its bars,
-    a missed signal as minus the rule's R."""
-    S, trades = case["S"], trades or case["trades"]
-    net, base = {}, {}
-    for s, t in zip([S[k] for k in (0, 2, 4, 7, 8)], trades[:5]):
-        unit = s["entry"] * 0.01
-        yours, rules = (t["closePrice"] - t["openPrice"]) / unit, (s["exit"] - s["entry"]) / unit
+def reference(trades):
+    """The weekly net sums written the long way: each trade's own R (1% of its entry price) by its close's ISO week."""
+    net = {}
+    for t in trades:
         w = iso(t["closeTime"])
-        net[w] = net.get(w, 0.0) + yours
-        base[w] = base.get(w, 0.0) + yours - rules
-    for t in trades[5:]:
-        r = (t["closePrice"] - t["openPrice"]) / (t["openPrice"] * 0.01)
-        w = iso(t["closeTime"])
-        net[w] = net.get(w, 0.0) + r
-        base[w] = base.get(w, 0.0) + r
-    for k in (1, 3, 5, 6):
-        s = S[k]
-        w = iso(s["signal"])
-        base[w] = base.get(w, 0.0) - (s["exit"] - s["entry"]) / (s["entry"] * 0.01)
-    return net, base
+        net[w] = net.get(w, 0.0) + (t["closePrice"] - t["openPrice"]) / (t["openPrice"] * 0.01)
+    return net
 
 
-def test_net_and_baseline_sums_equal_the_reference_to_1e_9(case):
-    net, base = reference(case)
-    got = {w["iso_week"]: w for w in weeks(case)}
-    for w in set(net) | set(base):
-        assert abs(got[w]["net_sum"] - net.get(w, 0.0)) <= 1e-9
-        assert abs(got[w]["baseline_sum"] - base.get(w, 0.0)) <= 1e-9
-    assert abs(sum(w["baseline_sum"] for w in got.values()) - sum(base.values())) <= 1e-9
+def test_net_sums_equal_the_reference_to_1e_9(case):
+    net = reference(case["trades"])
+    for w in weeks(case):
+        assert abs(w["net_sum"] - net.get(w["iso_week"], 0.0)) <= 1e-9
 
 
-def test_a_missed_signal_gives_minus_the_rules_r(case):
+def test_a_missed_signal_is_counted_and_adds_nothing_to_the_sums(case):
     s = case["S"][1]
     w = {x["iso_week"]: x for x in weeks(case)}[iso(s["signal"])]
-    assert w["missed"] == 1 and w["k"] == 0 and w["net_sum"] == 0.0
-    assert abs(w["baseline_sum"] + (s["exit"] - s["entry"]) / (s["entry"] * 0.01)) <= 1e-9
+    assert (w["missed"], w["k"], w["net_sum"], w["baseline_sum"]) == (1, 0, 0.0, 0.0)
 
 
 def test_a_quiet_week_sends_a_zero_row(case):
@@ -147,12 +130,13 @@ def holiday(case, week="2020-W10"):
     return {**case["rec"], "bars": {k: v[keep] for k, v in bars.items()}}
 
 
-def test_a_holiday_week_is_absent_and_not_missing(case):
+def test_a_week_without_bars_is_missing_as_our_server_counts_it_and_says_why(case):
     rule = holiday(case, "2020-W12")             # a quiet week with no bars at all
     res = fillscourt.ruleVsYou(rule, case["stmt"])
     assert "2020-W12" not in {w["iso_week"] for w in res["weeks"]} and "2020-W12" in res["no_bars"]
     out = fillscourt.weekly_bodies("fz", rule, case["stmt"], b"x", "2020-W07", "2020-W15")
-    assert "2020-W12" not in out["missing"] and "2020-W12" not in {b["iso_week"] for b in out["bodies"]}
+    assert out["missing"] == ["2020-W12"] and "2020-W12" not in {b["iso_week"] for b in out["bodies"]}
+    assert "2020-W12: no bars in your file (counted as missing)" in fillscourt.summary(out)
 
 
 def test_missing_means_a_week_with_bars_that_got_no_row(case):
@@ -166,14 +150,10 @@ def test_missing_means_a_week_with_bars_that_got_no_row(case):
 def test_net_is_after_commission_and_swap(case):
     t = [dict(x) for x in case["trades"]]
     t[0].update(profit=100.0, commission=-4.0, swap=-1.0, taxes=0.0)   # money per price unit = 100 / the move
-    s0 = case["S"][0]
-    move = t[0]["closePrice"] - t[0]["openPrice"]
-    unit = s0["entry"] * 0.01
-    want = move / unit + (-5.0) / (abs(100.0 / move) * unit)
+    move, unit = t[0]["closePrice"] - t[0]["openPrice"], t[0]["openPrice"] * 0.01
     ws = {w["iso_week"]: w for w in fillscourt.ruleVsYou(case["rule"], {"statement": {"trades": t}})["weeks"]}
-    got = ws[iso(t[0]["closeTime"])]["net_sum"]
-    net, _ = reference(case)
-    assert abs(got - (net[iso(t[0]["closeTime"])] - move / unit + want)) <= 1e-9
+    w = iso(t[0]["closeTime"])
+    assert abs(ws[w]["net_sum"] - (reference(t)[w] - 5.0 / (abs(100.0 / move) * unit))) <= 1e-9
     res = fillscourt.ruleVsYou(case["rule"], {"statement": {"trades": t}})
     assert res["costs"] == "in_statement"
 
@@ -188,14 +168,13 @@ def test_the_costs_absent_line(case):
 
 def test_one_r_is_the_stop_distance_when_the_freeze_has_one(case):
     rule = {**case["rule"], "rule": {**case["rec"]["rule"], "params": {**case["rec"]["rule"]["params"], "stop": 5.0}}}
-    s = case["S"][1]
-    w = {x["iso_week"]: x for x in fillscourt.ruleVsYou(rule, case["stmt"])["weeks"]}[iso(s["signal"])]
-    assert abs(w["baseline_sum"] + (s["exit"] - s["entry"]) / 5.0) <= 1e-9
+    ws = fillscourt.ruleVsYou(rule, case["stmt"])["weeks"]
+    assert abs(sum(w["net_sum"] for w in ws) - sum((t["closePrice"] - t["openPrice"]) / 5.0 for t in case["trades"])) <= 1e-9
 
 
 def test_mode_2_keeps_aggregates_only(case, tmp_path):
     (tmp_path / "m2").mkdir()
-    rec2 = freeze_it(tmp_path / "m2", 2)
+    rec2 = {**freeze_it(tmp_path / "m2", 2), **UNIT}
     ws = fillscourt.ruleVsYou({**rec2, "bars": case["bars"]}, case["stmt"])["weeks"]
     assert ws and all(set(w) == KEYS for w in ws)
     blob = json.dumps(ws)
@@ -216,7 +195,6 @@ def test_the_fills_court_runs_end_to_end_on_fixtures_and_sends_nothing(case, tmp
     pq.write_table(pa.table({"session_date": pa.array(bars["session_date"].astype("datetime64[D]")),
                              **{k: pa.array(bars[k]) for k in ("open", "high", "low", "close", "volume")}}),
                    tmp_path / "bars.parquet")
-    (tmp_path / "rule.json").write_text(json.dumps({**case["rec"], "bars": str(tmp_path / "bars.parquet")}))
     (tmp_path / "stmt.csv").write_text("not a real statement")
     monkeypatch.setattr("quantwright.statement.read", lambda b, off=None, order=None: {"format": "synthetic",
                                                                           "statement": {"trades": case["trades"]}})
@@ -228,7 +206,8 @@ def test_the_fills_court_runs_end_to_end_on_fixtures_and_sends_nothing(case, tmp
             self.stored.append(body)
     srv = Server()
     out, err = io.StringIO(), io.StringIO()
-    argv = ["fills", "court", "--freeze-id", case["rec"]["freeze_id"], "--rule", str(tmp_path / "rule.json"),
+    rec = frozen(tmp_path, params=case["rec"]["rule"]["params"])
+    argv = ["fills", "court", "--freeze-id", rec["freeze_id"], "--bars", str(tmp_path / "bars.parquet"), "--lab", str(tmp_path),
             "--statement", str(tmp_path / "stmt.csv"), "--from-week", "2020-W07", "--to-week", "2020-W15"]
     assert cli.main(argv, cli.Deps(out=out, err=err, court_server=srv)) == 0, err.getvalue()
     text = out.getvalue()

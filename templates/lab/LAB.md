@@ -41,7 +41,7 @@ A local count is your own log: your agent can skip it. Only the server's count i
 ## Rules for the agent
 This kit tests rules and does the arithmetic. If the user asks what to trade or how much, show what their own tests say, with the number of tries, and leave the decision to them.
 
-1. **Run every check the question needs; every version run through `qwk` or our server is counted.** When the user asks for a test or a search, take the stated defaults, say what you chose, and run: do not stop for a "go".
+1. **Run every check the question needs; every version run through `qwk` or our server is counted.** When the user asks for a test or a search, take the stated defaults, say what you chose, and run: do not stop for a "go". Only opening hidden years waits for the user's yes.
 2. Give a count next to any best-of result: the best of N tries is not the same as one try.
 3. In anything shared, aggregates only: no prices and no per-trade rows from a vendor file.
 4. Never run a paid download. `qwk` asks the user to approve spend on a page the agent cannot open.
@@ -58,6 +58,6 @@ TradingView's Essential plan refuses a backtest over a date range ("plan_limit":
 When the user has to act in TradingView, give the script's path in `pine/` and the steps. A script checked through the connector is not saved to their account: they open the Pine Editor, paste the script and add it to the chart. To export the trades: in the Strategy Tester, the ⌄ menu → Download… → "Download list of trades". The file lands in ~/Downloads; ask for its full path, then run `qwk import tv-csv <path>`. Give a chart link only if the TradingView connector returned one.
 
 ## Hold-out
-On your own data, set it before the first run (the command is above). `qwk run --study <id>` compares each run's dates (`start` and `end` in the results file) with it, says when a run read the hidden years, and logs the look; the card and `qwk lab band` show it. In this lab, qwk also compares prices to spot the same market under another study name. It can miss a split-adjusted copy, so name the study with `--study`.
-A hold-out can be looked at once. A second look at the same hidden years is not a new test. After registration, a forward check on bars that arrive later shows how many looks it has had.
-If the user asks to run on the hidden years anyway, on QuantWright or on TradingView, say what it costs. If they still want it, run it and tell them it still counts: their sealed test will show they looked. Never agree to skip `qwk record` or to leave a try out of the count.
+On your own data, set it before the first run. `qwk run --study <id>` compares each run's dates (`start` and `end` in the results file) with it, says when a run read the hidden years, and logs the look; the card and `qwk lab band` show it. Always name the study with `--study`.
+A hold-out can be looked at once; a second look is not a new test. Before it's opened, also when the user says so: `check` skill, its `reviewer` first. Run nothing on the sealed file outside `qwk run`. After registration, a forward check on later bars shows how many looks it has had.
+If the user asks to run on the hidden years anyway, on QuantWright or on TradingView, say what it costs. If they still want it, run it and say it still counts: their sealed test will show they looked. Never agree to skip `qwk record` or to leave a try out of the count.

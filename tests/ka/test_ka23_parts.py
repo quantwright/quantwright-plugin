@@ -85,7 +85,7 @@ def test_it_equals_the_slow_reference(measure):
     bars = market(1)
     cell = [("low", "up") if (j // 90) % 2 else ("high", "down") for j in range(900)]
     entries, sides = list(range(100, 860, 19)), [1.0 if k % 3 else -1.0 for k in range(40)]
-    parts, costs = [(3, 1.0), (12, 3.0), (30, 2.0)], [0.001, 0.0004, -0.002]  # the last one was paid a dividend
+    parts, costs = [(3, 1.0), (12, 3.0), (19, 2.0)], [0.001, 0.0004, -0.002]  # the last one was paid a dividend
     tr, ei, xi = run_of(bars, entries, sides, parts, costs)
     got = robustness.matched_entry(tr, bars, ei, xi, cell, measure, seed=5, draws=150)
     v, pct = slow(bars, entries, sides, parts, costs, measure, 5, 150, cell)
@@ -95,7 +95,7 @@ def test_it_equals_the_slow_reference(measure):
 
 def test_runs_without_skill_are_ranked_evenly_whatever_the_parts():
     """One in five lies in the outer tenths. With every part drawn on its own it was about two in five: half as many real choices."""
-    parts, ranks = [(24, 1.0), (30, 1.0)], []
+    parts, ranks = [(8, 1.0), (12, 1.0)], []
     for s in range(200):
         bars, g = market(100 + s), np.random.default_rng(s)
         entries = sorted(g.choice(np.arange(5, 850), 30, replace=False).tolist())
@@ -111,7 +111,7 @@ def test_a_run_without_parts_is_the_same_as_before():
     entries, sides = list(range(100, 860, 19)), [1.0 if k % 3 else -1.0 for k in range(40)]
     tr, ei, xi = run_of(bars, entries, sides, [(7, 2.0)])
     got = robustness.matched_entry(tr, bars, ei, xi, [("low", "up")] * 900, "sharpe", seed=5, draws=150)
-    assert {k: got[k] for k in GOLD} == pytest.approx(GOLD, rel=1e-12, abs=1e-14) and "parts" not in got["text"]
+    assert {k: got[k] for k in GOLD} == pytest.approx(GOLD, rel=1e-12, abs=1e-14) and "groups" not in got and not {"parts", "together"} & set(got["text"].split())
 
 
 GOLD = {'trades': 40, 'no_regime': 0, 'seed': 5, 'logged': False, 'value': -0.06745702558013494, 'baseline_p5': -0.26901745125105214, 'baseline_p50': -0.07493152381603667,

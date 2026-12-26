@@ -22,7 +22,7 @@ DATA = json.loads(VEC.read_text())
 
 
 # The app's tests/frozenStatsParity.test.ts pins the same digest: the two copies are one file.
-SHA256 = "7b6a8510789fdc9ffc6978cb4d3ea314c0ac207f5b67029173dc3fba9f59b1ae"
+SHA256 = "2f39b055d15b1eae368a481910527aa48fc8bde612b26a6e07bfdc36522f71a2"
 
 
 def test_the_vector_file_is_the_one_the_app_has():
@@ -52,4 +52,4 @@ def test_the_vector_is_a_real_freeze_not_a_refusal():
     for c in DATA["cases"]:
         s = c["expected"]["stats"]
         assert s["n_bt"] >= 30 and s["b_bt"] >= 5 and s["s2_bt"] > 1e-6
-    assert [c["expected"]["unit_mode"] for c in DATA["cases"]] == ["R", "SU"]
+    assert [c["expected"]["unit_mode"] for c in DATA["cases"]] == ["R", "SU", "R", "SU"]

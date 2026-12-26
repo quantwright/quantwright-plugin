@@ -105,6 +105,18 @@ def test_the_diff_counts_what_was_planted_and_the_r_differences_equal_the_refere
     assert doc["text"].startswith("Your record shows: 4 signals not taken, 2 trades the rule didn't make; 3 exits earlier")
 
 
+def test_every_day_that_differs_is_listed_in_the_text_too(tmp_path):
+    bars = make_bars()
+    S, trades, _, skipped = planted(bars)
+    extra = [t["openTime"][:10] for t in trades[-2:]]
+    doc = rulevsyou.run(freeze_it(tmp_path)["freeze_id"], trades, bars, tmp_path)
+    assert doc["trades_the_rule_didnt_make_on"] == [{"opened": d, "side": "long"} for d in sorted(extra)]
+    assert f"Trades the rule didn't make, by the day they opened: {', '.join(sorted(extra))}." in doc["text"]
+    assert f"Signals not taken: {', '.join(s['signal'] for s in skipped)}." in doc["text"]
+    ours = rulevsyou.run(freeze_it(tmp_path, 2)["freeze_id"], trades, bars, tmp_path)  # a rule on our data: counts alone
+    assert "trades_the_rule_didnt_make_on" not in ours and not any(d in ours["text"] for d in extra)
+
+
 def test_no_advice_word_and_a_descriptive_size_passes(tmp_path):
     bars = make_bars()
     _, trades, _, _ = planted(bars)

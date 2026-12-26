@@ -18,11 +18,11 @@ import json
 import math
 import os
 import re
-import urllib.error
 import urllib.parse
 import urllib.request
 
 from . import court
+from .server import NoAnswer, ask
 from .util import Refused
 
 FIELDS = ("freeze_id", "iso_week", "net_sum", "k", "baseline_sum", "statement_sha256",
@@ -36,6 +36,7 @@ LICENCE_REFUSED = ("Nothing was sent: a dataset's licence row doesn't let weekly
                    "machine (qwk data ls shows the row).")
 NEEDS_SOURCE = "Say which dataset or licence row the numbers come from (--dataset or --licence-row). Nothing was sent."
 UNREACHABLE = "Our server is unreachable. Nothing was sent; your numbers stay on this machine."
+NO_ANSWER = "Our server's answer didn't arrive. It may have the week already; run the command again, a week it has is never counted twice."
 LOCAL_ID = ("{id} is the id of a rule's local copy, not of a freeze on our server: send the freeze id qwk rule-freeze "
             "printed. Nothing was sent.")
 _WEEK = re.compile(r"^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$")
@@ -136,8 +137,8 @@ def send(body: dict, licence_rows: list[str], sources: list[str] | None = None, 
         return UNREACHABLE
     try:
         res = server.court_week(dict(body))
-    except OSError:
-        return UNREACHABLE
+    except OSError as e:
+        return NO_ANSWER if isinstance(e, NoAnswer) else UNREACHABLE
     except Refused as e:  # no key set; nothing left the machine
         return e.text
     if isinstance(res, dict) and res.get("ok") is False:  # the server's refusal, as it said it
@@ -147,9 +148,20 @@ def send(body: dict, licence_rows: list[str], sources: list[str] | None = None, 
 
 SENT = "Sent: the week's sums, counts and statement fingerprint. Your trades and prices stayed on this machine."
 
+TOO_MANY = "Too many requests in a minute."  # how the server's refusal begins when many weeks are sent at once
+
 
 def was_sent(text: str) -> bool:
     return text.startswith(SENT)
+
+
+def state_line(server, freeze_id: str | None) -> str | None:
+    """The server's state from the weeks that arrived, or None when it doesn't say."""
+    try:
+        st = server.court_state(freeze_id) if freeze_id and hasattr(server, "court_state") else None
+    except (OSError, Refused):
+        return None
+    return "State: " + st["line"] if isinstance(st, dict) and isinstance(st.get("line"), str) else None
 
 
 # ---------- the server client (built like commitment.HttpServer) ----------
@@ -161,6 +173,13 @@ MCP_PROTOCOL = "2026-07-28"
 
 def _default_opener(req, timeout=None):  # looked up at call time, so tests can shut it (tests/conftest.py)
     return urllib.request.urlopen(req, timeout=timeout)
+
+
+def _rpc_message(text: str) -> dict:
+    """The JSON-RPC message of an MCP answer: plain JSON, or the first `data:` line of an event stream."""
+    if not text.strip().startswith("{"):
+        text = next((ln[6:] for ln in text.splitlines() if ln.startswith("data: ")), "")
+    return json.loads(text)
 
 
 class HttpServer:
@@ -180,26 +199,9 @@ class HttpServer:
             raise Refused(NO_TOKEN)
         return t
 
-    def _open(self, req, timeout: int) -> str:
-        with (self.opener or _default_opener)(req, timeout=timeout) as r:
-            return r.read().decode("utf-8")
-
     def _call(self, req) -> dict:
-        try:
-            text = self._open(req, 20)
-        except urllib.error.HTTPError as e:  # a refusal has a body that says why
-            try:
-                out = json.loads(e.read().decode("utf-8"))
-            except (ValueError, OSError):
-                raise OSError(f"HTTP {e.code}") from None
-            return {**out, "ok": False} if isinstance(out, dict) else {"ok": False, "error": f"HTTP {e.code}"}
-        try:
-            out = json.loads(text)
-        except ValueError:
-            raise OSError("the answer was not JSON") from None
-        if not isinstance(out, dict):
-            raise OSError("the answer was not a JSON object")
-        return out
+        status, out = ask(self.opener or _default_opener, req, 20)
+        return out if status == 200 else {**out, "ok": False}
 
     def _headers(self, **extra) -> dict:
         return {"Authorization": "Bearer " + self._token(), "Content-Type": "application/json",
@@ -230,25 +232,13 @@ class HttpServer:
                                                               "MCP-Protocol-Version": MCP_PROTOCOL,
                                                               "Mcp-Method": "tools/call",
                                                               "Mcp-Name": "freeze_strategy"}))
-        try:
-            text = self._open(req, 60)
-        except urllib.error.HTTPError as e:  # e.g. a 401 for a key the server didn't take: say so, with its code
-            try:
-                body = json.loads(e.read().decode("utf-8"))
-            except (ValueError, OSError):
-                raise OSError(f"HTTP {e.code}") from None
-            msg = (body.get("message") or body.get("error_description") or body.get("error")) if isinstance(body, dict) else None
-            return {"status": "refused", "reason": f"http_{e.code}", "message": str(msg or f"HTTP {e.code}")}
-        data = text.strip()
-        if not data.startswith("{"):  # an SSE answer: the first `data:` line holds the JSON-RPC message
-            data = next((ln[6:] for ln in text.splitlines() if ln.startswith("data: ")), "")
-        try:
-            msg = json.loads(data)
-        except ValueError:
-            raise OSError("the answer was not JSON") from None
-        sc = (msg.get("result") or {}).get("structuredContent") if isinstance(msg, dict) else None
+        status, msg = ask(self.opener or _default_opener, req, 60, _rpc_message)
+        if status != 200:  # e.g. a 401 for a key the server didn't take: say so, with its code
+            why = msg.get("message") or msg.get("error_description") or msg.get("error")
+            return {"status": "refused", "reason": f"http_{status}", "message": str(why or f"HTTP {status}")}
+        sc = (msg.get("result") or {}).get("structuredContent")
         if not isinstance(sc, dict):
-            err = (msg.get("error") or {}).get("message") if isinstance(msg, dict) else None
+            err = (msg.get("error") or {}).get("message")
             return {"status": "refused", "reason": "rpc_error", "message": str(err or "The server gave no answer.")}
         return sc
 
@@ -266,6 +256,9 @@ def frozen_from_row(row: dict) -> dict:
          "N0": None, "N1": None, "day_one": None}
     if int(row.get("block_weeks") or 1) > 1:
         f["block_weeks"] = int(row["block_weeks"])
+    if court.too_few(f):
+        f["day_one"] = "too_few"
+        return f
     if c <= 0:
         f["day_one"] = "within_luck"
         return f

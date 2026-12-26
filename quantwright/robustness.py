@@ -33,6 +33,8 @@ none is logged as a try:
     matched_entry    the measure against seeded random entries, one per trade, on bars in the same regime cell as its
                      entry, with its side, bars held and cost: the baseline's percentiles, where the run sits in it,
                      and the run minus the baseline's median. A trade closed in parts is one trade, with one random entry.
+                     Trades that were open together are moved together (open_groups), as far apart as they were;
+                     under 10 groups there is no baseline.
     monte_carlo      the iid and regime-stratified bands beside the card's reshuffle band (card.mc_band), seeded.
 """
 from __future__ import annotations
@@ -101,6 +103,10 @@ MATCHED_TEXT = ("Matched entries: {draws} sets of random entries, one for each t
                 "that many bars later, or at that bar's close for a trade held within one bar); seed {seed}. A baseline, not a try: not logged.")
 MATCHED_PARTS = (" Some trades were closed in parts: the {rows} rows of the trade list are {n} trades here, and a random entry closes the "
                  "same shares after the same number of bars.")
+MATCHED_GROUPS = (" Trades that were open together are moved together, as far apart as they were: the {n} trades are {groups} here, "
+                  "matched on the regime of each group's first entry that has one.")
+MATCHED_FEW_GROUPS = ("Too few separate groups (fewer than 10: {g}). Trades that were open together can only be moved together, and the {n} trades "
+                      "are {groups} here, which leaves too few places to compare with.")
 MATCHED_NO_BASELINE = "No baseline: every set of random entries returned the same, so the Sharpe ratio has no value."
 MC_UNIT = "Sum of net returns per trade (% of entry notional)"
 
@@ -354,9 +360,28 @@ def _baseline_return(o, c, j: int, parts: list, side: float, cost: float) -> flo
     return side * sum(w * ((o[j + h] if h else c[j]) / o[j] - 1.0) for h, w in parts) - cost
 
 
-def matched_candidates(tr: dict, bars: dict, ei, xi, cell: list, parts: list | None = None) -> tuple[list, list]:
-    """(the trades that can be matched, each one's candidate bars): the bars in the same regime cell as the trade's
-    entry bar, with room for the same number of bars held (its longest part), and positive prices to enter and leave at."""
+def open_groups(ei, xi) -> list[list[int]]:
+    """The trades in groups that were open together, as positions in the list: a trade joins the group while one of it is still open
+    at its entry bar, or entered on that bar too, on either side. One that opens on the bar where the last one closes starts a new
+    group. Each group holds its trades in the order of entry, and the groups are in the order of their first trade in the list."""
+    groups: list[list[int]] = []
+    last_exit = last_entry = -1
+    for k in sorted(range(len(ei)), key=lambda k: (int(ei[k]), k)):
+        if groups and (ei[k] < last_exit or ei[k] == last_entry):
+            groups[-1].append(k)
+            last_exit = max(last_exit, int(xi[k]))
+        else:
+            groups.append([k])
+            last_exit = int(xi[k])
+        last_entry = int(ei[k])
+    return sorted(groups, key=min)
+
+
+def matched_candidates(bars: dict, ei, xi, cell: list, parts: list) -> tuple[list[tuple[int, list[int]]], list[np.ndarray]]:
+    """(the groups of trades that can be matched, each with the trade it is placed by, the bars that trade can move to). A group is placed by
+    its first entry that has a regime, so a chain that began before there was one is not lost whole. Its bars are those in the same regime
+    cell, with room before it for the group's first entry and after it for its last exit, and positive prices to enter and leave each
+    trade at."""
     o, c = np.asarray(bars["open"], dtype=float), np.asarray(bars["close"], dtype=float)
     nb = len(o)
     by_cell: dict = {}
@@ -364,17 +389,20 @@ def matched_candidates(tr: dict, bars: dict, ei, xi, cell: list, parts: list | N
         if g is not None:
             by_cell.setdefault(g, []).append(j)
     keep, cands = [], []
-    for k in range(len(tr["net"])):
-        g = cell[ei[k]]
-        if g is None:
+    for ks in open_groups(ei, xi):
+        first = next((k for k in ks if cell[int(ei[k])] is not None), None)
+        if first is None:
             continue
-        js = np.array(by_cell[g], dtype=np.int64)
-        js = js[js + int(xi[k] - ei[k]) < nb]
-        js = js[o[js] > 0]
-        for h in {h for h, _ in parts[k]} if parts else {int(xi[k] - ei[k])}:
-            js = js[(o[js + h] if h else c[js]) > 0]
+        start = int(ei[first])
+        js = np.array(by_cell[cell[start]], dtype=np.int64)
+        js = js[(js + int(ei[ks[0]]) - start >= 0) & (js + max(int(xi[k]) for k in ks) - start < nb)]
+        for k in ks:
+            at = int(ei[k]) - start
+            js = js[o[js + at] > 0]
+            for h in {h for h, _ in parts[k]}:
+                js = js[(o[js + at + h] if h else c[js + at]) > 0]
         if len(js):
-            keep.append(k)
+            keep.append((first, ks))
             cands.append(js)
     return keep, cands
 
@@ -382,25 +410,32 @@ def matched_candidates(tr: dict, bars: dict, ei, xi, cell: list, parts: list | N
 def matched_entry(tr: dict, bars: dict, ei, xi, cell: list, measure: str, seed: int = SEED,
                   draws: int = MATCHED_DRAWS) -> dict:
     """The run's measure against a matched random-entry baseline: `draws` sets of entries, one per trade, each drawn
-    uniformly (seeded) from that trade's candidate bars, with the trade's side, bars held and cost; a trade closed in parts is one trade (in_parts). `percentile` is the
-    share of baseline sets below the run's value (ties count half), x 100; `difference` is the run's value minus the
+    uniformly (seeded) from that trade's candidate bars, with the trade's side, bars held and cost; a trade closed in parts is one trade (in_parts), and
+    trades open together are moved together (open_groups): one draw for the group, all of it as far apart as in the run. Under MIN_TRADES groups there is no
+    baseline: a few long chains leave so few places that the run is often one of the random sets itself. `percentile` is the
+    share of baseline sets below the run's value (ties, but for rounding, count half), x 100; `difference` is the run's value minus the
     baseline's median. Baseline percentiles are nearest-rank (inverted CDF), so an infinite value stays one."""
     listed = len(tr["net"])
     tr, ei, xi, parts = in_parts(tr, ei, xi)
-    keep, cands = matched_candidates(tr, bars, ei, xi, cell, parts)
+    groups, cands = matched_candidates(bars, ei, xi, cell, parts)
+    place = {k: (g, int(ei[k]) - int(ei[first])) for g, (first, ks) in enumerate(groups) for k in ks}  # each trade's group, and its bars after the entry the group is placed by
+    keep = sorted(place)
     base = {"label": MATCHED_LABEL, "trades": len(keep), "no_regime": len(tr["net"]) - len(keep), "seed": seed,
-            "logged": False}
+            "logged": False, **({"groups": len(groups)} if len(groups) < len(keep) else {})}
     if len(keep) < MIN_TRADES:
         return {**base, "value": None, "text": REGIME_FEW.format(n=len(keep))}
+    said = "1 group" if len(groups) == 1 else f"{len(groups)} groups"
+    if len(groups) < MIN_TRADES:
+        return {**base, "value": None, "text": MATCHED_FEW_GROUPS.format(g=len(groups), n=len(keep), groups=said)}
     v = measure_value([float(tr["net"][k]) for k in keep], measure)
     if math.isnan(v):
         return {**base, "value": None, "text": REGIME_NO_VALUE}
     o, c = np.asarray(bars["open"], dtype=float), np.asarray(bars["close"], dtype=float)
-    u = np.random.default_rng(seed).random((draws, len(keep)))
+    u = np.random.default_rng(seed).random((draws, len(groups)))
     b = []
     for d in range(draws):
-        r = [_baseline_return(o, c, int(js[int(u[d, i] * len(js))]), parts[k], float(tr["side"][k]),
-                              float(tr["cost"][k])) for i, (k, js) in enumerate(zip(keep, cands))]
+        start = [int(js[int(u[d, g] * len(js))]) for g, js in enumerate(cands)]
+        r = [_baseline_return(o, c, start[place[k][0]] + place[k][1], parts[k], float(tr["side"][k]), float(tr["cost"][k])) for k in keep]
         x = measure_value(r, measure)
         if not math.isnan(x):
             b.append(x)
@@ -408,10 +443,12 @@ def matched_entry(tr: dict, bars: dict, ei, xi, cell: list, measure: str, seed: 
         return {**base, "value": v, "text": MATCHED_NO_BASELINE}
     b = np.array(b)
     p5, p50, p95 = (float(x) for x in np.percentile(b, [5, 50, 95], method="inverted_cdf"))
-    pct = 100.0 * (float(np.sum(b < v)) + 0.5 * float(np.sum(b == v))) / len(b)
+    tied = np.array([x == v or abs(x - v) <= 1e-9 * max(1.0, abs(v)) for x in b])  # a set that lands where the run was, but for rounding
+    pct = 100.0 * (float(np.sum((b < v) & ~tied)) + 0.5 * float(np.sum(tied))) / len(b)
     return {**base, "value": v, "baseline_p5": p5, "baseline_p50": p50, "baseline_p95": p95, "difference": v - p50,
             "percentile": pct, "draws": len(b), "text": MATCHED_TEXT.format(draws=len(b), seed=seed) + (
-                MATCHED_PARTS.format(rows=listed, n=len(tr["net"])) if len(tr["net"]) < listed else "")}
+                MATCHED_PARTS.format(rows=listed, n=len(tr["net"])) if len(tr["net"]) < listed else "") + (
+                MATCHED_GROUPS.format(n=len(keep), groups=said) if len(groups) < len(keep) else "")}
 
 
 def monte_carlo(tr: dict, ei, cell: list, seed: int = SEED) -> dict:

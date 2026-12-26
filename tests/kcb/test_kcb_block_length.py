@@ -22,6 +22,7 @@ from quantwright.util import Refused
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests" / "kx"))
+from frozen_rule import UNIT  # noqa: E402
 from test_kx_rule_vs_you import freeze_it, make_bars, planted  # noqa: E402
 
 
@@ -78,7 +79,7 @@ def _ledger(inp: dict, b: int) -> dict:
 def test_one_week_blocks_are_byte_identical_on_every_shipped_court_fixture():
     files = sorted(p for p in (ROOT / "vectors/court").glob("*.json") if not p.name.startswith("freeze-b")) \
         + [ROOT / "vectors/court-intake/intake.json"]                 # freeze-b*: b > 1 by design
-    assert len(files) == 27
+    assert len(files) == 31
     for p in files:
         v = json.loads(p.read_text(encoding="utf-8"))
         inp = v["input"]
@@ -110,9 +111,9 @@ def test_freeze_sums_backtest_weeks_into_blocks_stores_b_and_is_slower():
     assert f1["day_one"] is None and f4["day_one"] is None and f4["N0"] > f1["N0"]   # the slower verdict
     # the five-week floor counts blocks: 16 weeks are 4 or 5 blocks of 4 weeks, never 16
     xs, zs = _backtest(24002, weeks=12)
-    with pytest.raises(Refused, match="fewer than 5 blocks of 4 weeks"):
-        court.freeze(xs, zs, 60, 1, block_weeks=4)
-    court.freeze(xs, zs, 60, 1)
+    f = court.freeze(xs, zs, 60, 1, block_weeks=4)
+    assert f["day_one"] == "too_few" and f"{f['B_bt']} blocks of 4 weeks, and a verdict needs at least 30 trades in 5 blocks." in court.day_one_text(f)
+    assert court.freeze(xs, zs, 60, 1)["day_one"] != "too_few"
 
 
 def test_the_ledger_moves_only_when_a_block_closes_and_equals_the_block_sums():
@@ -222,7 +223,7 @@ def test_the_rule_freeze_stores_b_and_how_it_was_chosen(tmp_path):
 def test_the_fills_court_counts_your_long_holds_by_close_week(tmp_path):
     bars = make_bars()
     _, trades, _, _ = planted(bars)
-    rec = freeze_it(tmp_path)
+    rec = {**freeze_it(tmp_path), **UNIT}
     older = {k: v for k, v in rec.items() if k not in ("block_weeks", "block_basis")}   # a freeze from before block lengths
     base = fillscourt.ruleVsYou({**older, "bars": bars}, {"trades": trades})
     assert base["block_weeks"] == 1
@@ -310,7 +311,8 @@ def test_rule_freeze_with_no_holds_says_so_and_uses_one_week(tmp_path):
 def test_rule_freeze_refuses_b_above_26_weeks_with_the_servers_line_and_freezes_nothing(tmp_path):
     """The kit caps b as the server does. 26 weeks (182 days) freezes; 27 weeks is refused, word for
     word the server's line, and no freeze is logged. Red once: with the cap taken out, b = 27 was frozen."""
-    assert court.BLOCK_TOO_LONG == "holds are too long for a weekly court; b would exceed 26 weeks"
+    assert court.BLOCK_TOO_LONG == ("These trades are held too long to be judged by the week: one block would need more than "
+                                    "26 weeks. Nothing was frozen.")
     code, out = _freeze_cli(tmp_path, "--max-hold-days", "182", "--json")
     assert code == 0 and json.loads(out)["block_weeks"] == 26
     before = len(freeze.records(tmp_path))

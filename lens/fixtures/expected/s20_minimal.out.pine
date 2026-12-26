@@ -176,6 +176,7 @@ var int lens_t1 = 0
 var float lens_eq_prev = na
 var float lens_eq_last = na
 var bool lens_settled = false
+var int lens_sealed_n = 0
 var int lens_rn = 0
 var float lens_rmean = 0.0
 var float lens_rm2 = 0.0
@@ -271,11 +272,13 @@ if lens_in_window
 if not lens_in_window and lens_nbars > 0 and not lens_settled
     lens_eq_last := strategy.equity
     lens_settled := strategy.position_size == 0
+    lens_sealed_n := strategy.closedtrades
     // an order that still filled on or after seal_date belongs to the hold-out
     if strategy.closedtrades > 0
         for i = strategy.closedtrades.first_index to strategy.closedtrades - 1
             if strategy.closedtrades.entry_time(i) >= seal_date
                 lens_eq_last := lens_eq_last - strategy.closedtrades.profit(i)
+                lens_sealed_n -= 1
 
 // ── The table, drawn on the last bar ─────────────────────────────────────────────────────
 var table lens_t = table.new(position.bottom_right, 2, 48, bgcolor = color.new(color.black, 10), border_color = color.new(color.gray, 60), border_width = 1)
@@ -325,22 +328,20 @@ if barstate.islast or barstate.islastconfirmedhistory
         for i = kept_from to nclosed - 1
             ceq := ceq - strategy.closedtrades.profit(i)
     float cpeak = ceq
-    int ntr = nclosed
+    int ntr = lens_in_window ? nclosed : lens_sealed_n // sealed: trades after seal_to aren't in the figures
     if nclosed > 0
         for i = kept_from to nclosed - 1
             int et = strategy.closedtrades.entry_time(i)
             float pr = strategy.closedtrades.profit(i)
             float rr = pr / (strategy.closedtrades.entry_price(i) * math.abs(strategy.closedtrades.size(i)) * syminfo.pointvalue)
-            comm += strategy.closedtrades.commission(i)
             bool in_is = not (seal_date > 0 and et >= seal_date)
             bool in_oos = seal_date > 0 and et >= seal_date and (lens_seal_to == 0 or et < lens_seal_to)
             if in_is
                 array.push(rets, rr)
                 array.push(is_rets, rr)
                 is_net += pr
-            else if not lens_seal_open
-                ntr -= 1
             if in_is or lens_seal_open
+                comm += strategy.closedtrades.commission(i)
                 ceq += pr
                 cdd := math.max(cdd, cpeak - ceq)
                 cddp := math.max(cddp, (cpeak - ceq) / cpeak)

@@ -8,7 +8,7 @@ description: "Use when the user wants to learn or practise: \"explain overfittin
 All of it runs on synthetic prices (`qwk sim`); say so, and use R or points, not money.
 
 ## A backtest that is only luck (one minute)
-`qwk sim --seed 20261125 --edge 0` makes a market with no edge in it and holds back the last 600 bars. Search a family of rules on it, log each with `qwk run`, and keep the best. Show its backtest, then the number of tries, then the deflated Sharpe (`qwk card --json`), then the same rule on the bars held back (`qwk sim --seed 20261125 --edge 0 --holdout`, once). Same seed, same numbers.
+`qwk sim --seed 20261125 --edge 0` makes a market with no edge in it and holds back the last 600 bars. Search a family of rules on it, log each with `qwk run`, and keep the best. Show its backtest, then the number of tries, then the deflated Sharpe with the card's own sentence for it (`qwk card --json`, `luck.dsr`), then the same rule on the bars held back (`qwk sim --seed 20261125 --edge 0 --holdout`, once). Same seed, same numbers.
 
 ## Three worked cases
 `$(qwk path learn/lab/cases.json)` has `SIM-PLANTED`, `SIM-ZERO` and `SIM-REPLICATE`, each with the `build` line for its market; `$(qwk path learn/lab/README.md)` has the order. Copy `$(qwk path learn/lab)` to `lab/` if it isn't there.

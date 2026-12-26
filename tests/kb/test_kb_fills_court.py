@@ -9,6 +9,7 @@ import hashlib
 import json
 
 import pytest
+from frozen_rule import lab_args
 from kb_fixtures import FLEX, run
 
 from quantwright import courtintake, fillscourt, kbcli
@@ -40,13 +41,11 @@ class Server:
 
 @pytest.fixture
 def rule(tmp_path):
-    p = tmp_path / "rule.json"
-    p.write_text(json.dumps({"freeze_id": "f-1"}))
-    return p
+    return lab_args(tmp_path)
 
 
 def args(rule, *extra):
-    return ["fills", "court", "--freeze-id", "f-1", "--rule", str(rule), "--statement", str(STATEMENT),
+    return ["fills", "court", *rule, "--statement", str(STATEMENT),
             "--from-week", "2029-W01", "--to-week", "2029-W06", *extra]
 
 
@@ -93,8 +92,24 @@ def test_nothing_is_sent_without_send_and_without_a_server(rule, monkeypatch):
 
 
 def test_a_rule_with_no_frozen_copy_or_no_bars_says_so(rule):
-    code, _, err = run(args(rule, "--send"), court_server=Server())  # {"freeze_id": "f-1"} names no freeze in the lab
+    code, _, err = run(args(["--freeze-id", "f-2", *rule[2:]], "--send"), court_server=Server())
     assert code == 2 and "freeze a rule first" in err
+    code, _, err = run(args([*rule[:2], *rule[4:]], "--send"), court_server=Server())
+    assert code == 2 and "--bars" in err
+
+
+def test_too_many_weeks_at_once_stop_and_say_how_to_go_on(rule, monkeypatch):
+    monkeypatch.setattr(fillscourt, "ruleVsYou", fake_diff)
+
+    class Busy(Server):
+        def court_week(self, body):
+            if len(self.stored) == 2:
+                return {"ok": False, "error": "Too many requests in a minute. Wait a minute and send again. Nothing was kept."}
+            return super().court_week(body)
+    srv = Busy()
+    code, out, _ = run(args(rule, "--send"), court_server=srv)
+    assert code == 2 and [b["iso_week"] for b in srv.stored] == ["2029-W01", "2029-W02"]
+    assert "2029-W04: Too many requests" in out and "--from-week 2029-W04" in out and "2029-W05: Sent" not in out
 
 
 def test_a_tradingview_statement_is_refused(rule, tmp_path, monkeypatch):
@@ -102,7 +117,7 @@ def test_a_tradingview_statement_is_refused(rule, tmp_path, monkeypatch):
     tv = tmp_path / "tv.csv"
     tv.write_text("Trade #,Type,Signal,Date/Time,Price USD,Contracts,Profit USD\n1,Entry Long,L,2029-01-02 10:00,1,1,0\n")
     srv = Server()
-    code, _, err = run(["fills", "court", "--freeze-id", "f-1", "--rule", str(rule), "--statement", str(tv), "--send"], court_server=srv)
+    code, _, err = run(["fills", "court", *rule, "--statement", str(tv), "--send"], court_server=srv)
     assert code == 2 and "TradingView" in err and srv.stored == []
 
 
@@ -118,17 +133,6 @@ def test_a_diff_week_missing_a_number_is_refused_whole(monkeypatch):
         return {"weeks": [{"iso_week": "2029-W01", "net_sum": 1.0}]}
     with pytest.raises(Refused):
         fillscourt.weekly_bodies("f", {}, {}, b"x", diff=diff)
-
-
-def test_a_rule_file_with_a_key_twice_is_refused_not_read_as_the_last(tmp_path, monkeypatch):
-    """`fills court --rule` reads the rule with the duplicate-key hook, as every qw.rule/1 read does."""
-    monkeypatch.setattr(fillscourt, "ruleVsYou", fake_diff)
-    p = tmp_path / "dup.json"
-    p.write_text('{"freeze_id": "f-1", "freeze_id": "f-2"}')
-    srv = Server()
-    code, out, err = run(args(p, "--send"), court_server=srv)
-    assert code == 2 and srv.stored == []
-    assert "`freeze_id` two values" in (out + err) and "Nothing was run or counted" in (out + err)
 
 
 def test_court_is_the_only_fills_command():

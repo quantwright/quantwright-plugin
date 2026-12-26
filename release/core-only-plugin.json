@@ -1,6 +1,6 @@
 {
   "name": "quantwright-core",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The QuantWright skills and the keyless connector, for claude.ai and Cowork. No hooks and no local programs. Research software, not financial advice.",
   "author": { "name": "QuantWright", "url": "https://quantwright.com" },
   "homepage": "https://quantwright.com/docs/agent-api",

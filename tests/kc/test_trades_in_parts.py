@@ -235,7 +235,7 @@ def test_a_list_with_one_exit_per_trade_is_the_same_to_the_bit(tmp_path):
 
 
 # A card's sentences, which are tested where they are made; what is left are its figures and series.
-WORDS = ("kit_version", "inputs", "report", "notes", "dates", "costs_note", "buy_hold_note", "look_ahead", "qwk_took_no_costs", "before_costs")
+WORDS = ("kit_version", "inputs", "report", "notes", "dates", "costs_note", "buy_hold_note", "look_ahead", "qwk_took_no_costs", "before_costs", "luck")
 # The figures of ec54bdb, where each row was a trade. Taken again since: the cards on e060b35, without their sentences; the slices when a Monday
 # written as a date stopped being called a Sunday, the only change in them.
 GOLD = {

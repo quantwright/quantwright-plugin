@@ -50,7 +50,7 @@ OWN = "own code"  # the default: any strategy; its structure hash is the code's 
 OWN_NOT_WRITTEN = ("Freeze {id} is your own code, not a rule qwk knows how to write, so your file is the rule. Check a copy of it "
                    "against the freeze with `qwk verify-export <file>`. Nothing was written.")
 OWN_NOT_REPLAYED = ("Freeze {id} is your own code; qwk can replay only the rules it knows ({known}). Nothing was compared. The "
-                    "weekly figures of your own code go with `qwk court send`.")
+                    "weeks of your own code come from a trade list: `qwk fills court --trades <file> --bars <file>`.")
 _NUM = r"(?P<v>[-+0-9.eE]+)"
 
 
@@ -178,13 +178,15 @@ if inWindow and longOn and strategy.position_size == 0
 if strategy.position_size > 0 and (not longOn or not inWindow)
     strategy.close("L")
 """,
-    "ninjascript": """using NinjaTrader.NinjaScript.Indicators;
+    "ninjascript": """using NinjaTrader.Cbi;
+using NinjaTrader.NinjaScript.Indicators;
 
 namespace NinjaTrader.NinjaScript.Strategies
 {
     public class FrozenRule : Strategy
     {
         // 1R is RPct percent of the entry price. It measures results; the rule places no stop.
+        // Fills: decided at a bar's close, filled at the next bar's open. The frozen rule trades at the close itself.
         private int Fast; private int Slow; private double RPct; private int Qty;
         private SMA fastMa; private SMA slowMa;
 
@@ -193,8 +195,10 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (State == State.SetDefaults)
             {
                 {params}
+                Name = "FrozenRule";
                 Calculate = Calculate.OnBarClose;
                 EntriesPerDirection = 1;
+                IsExitOnSessionCloseStrategy = false; // true, NinjaTrader's default, closes every trade at the session's end
             }
             else if (State == State.DataLoaded)
             {
@@ -216,6 +220,8 @@ namespace NinjaTrader.NinjaScript.Strategies
     "mql5": """#property strict
 #include <Trade/Trade.mqh>
 // 1R is RPct percent of the entry price. It measures results; the rule places no stop.
+// Fills: decided at a bar's close, filled on the first tick of the next bar. The frozen rule trades at the close itself.
+// Run it on a symbol nothing else trades: it takes any open position there for its own and closes it.
 {params}
 CTrade trade;
 int fastH, slowH;
@@ -244,6 +250,7 @@ void OnTick()
     "lean": """from AlgorithmImports import *
 
 # 1R is R_PCT percent of the entry price. It measures results; the rule places no stop.
+# Fills: decided at a bar's close, filled at the next open. The frozen rule trades at the close itself.
 {params}
 
 

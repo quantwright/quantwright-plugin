@@ -81,7 +81,7 @@ button{font:inherit;padding:4px 10px;border:1px solid var(--rule);background:var
  <li data-qw-random hidden><span></span></li>
  <li data-qw-sealed-nth hidden>Sealed studies: <span></span></li>
  <li data-qw-cost-flags hidden>Cost flags: <span></span></li>
- <li>Deflated Sharpe: <span data-qw="metrics.dsr" data-fmt="d2" data-needs-tries></span></li>
+ <li>Deflated Sharpe: <span data-qw="metrics.dsr" data-fmt="d2" data-needs-tries></span><span data-qw-luck hidden></span></li>
  <li>Backtest overfitting (PBO): <span data-qw="metrics.pbo" data-fmt="p0" data-needs-tries></span></li>
  <li>Record: <span data-qw="record_url"></span></li>
 </ul>
@@ -235,6 +235,7 @@ function render(card,doc){
   qs("[data-qw-sealed-nth]").forEach(function(li){var sl=card.sealed;if(sl&&sl.nth){li.querySelector("span").textContent="this is "+sl.nth;li.hidden=false}});
   qs("[data-qw-before-costs]").forEach(function(p){var bc=card.before_costs||card.qwk_took_no_costs;if(bc&&card.metrics){p.textContent=bc;p.hidden=false}});
   qs("[data-qw-drawdown-basis]").forEach(function(e){if(card.drawdown_basis)e.textContent=" ("+card.drawdown_basis+")"});
+  qs("[data-qw-luck]").forEach(function(e){var w=card.luck&&card.luck.dsr;if(w&&!noTries){e.textContent=". "+w;e.hidden=false}});
   qs("[data-qw-cost-flags]").forEach(function(li){var fl=card.cost_flags;if(fl&&fl.length){li.querySelector("span").textContent=fl.join(", ");li.className="amber";li.hidden=false}});
   qs("[data-qw]").forEach(function(el){
     var path=el.getAttribute("data-qw"),v=get(card,path),f=el.getAttribute("data-fmt"),txt=fmt(v,f);

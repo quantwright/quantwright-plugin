@@ -2,9 +2,9 @@
 
 ```gate-evidence
 gate: hooks_reference_reread
-commit: 478951954f6803efd05095b32a989fd4efce6ce5
-files_sha256: c3169b5420a2aa3fb91302a7f5eeedc31e0c356b87796f093073e570efb30bac
-date: 2026-12-25
+commit: b7f7ad9ba5d11af3e9bb645f8f4e7f48fea9fbed
+files_sha256: 4e2315c372e019c0147fec3bb05df6cd922f2b2a47e261050933c37dcf0d59cb
+date: 2026-12-26
 result: pass
 ```
 
@@ -30,3 +30,7 @@ gets a Bash call, which it handles as any other. No change was needed.
 Read for 6ad4215. The one change to hook code since then lets the `inbox` hook also look at raw files of tables that aren't bars. It uses nothing new from either page.
 Since then the `inbox` hook also compares files named outside qwk's folders with the raw files, and cuts a shell command outside quotes. It reads the same
 input fields (`tool_name`, `tool_input`, `cwd`) and gives the same `deny` as before, so nothing new from either page is used.
+For 0.1.3, compared with 0.1.2: the `search-cap` hook counts the settings of `qwk run --each` before they run and says so in its question, and the check of
+figures at a reply's end also knows the runs of `qwk run`. Both read the same input fields and answer with the same `ask`, note and `block` as before, so nothing new from either page is used.
+The `run-note` hook now asks before `qwk run` opens hidden years, and denies such a run outside `qwk run`. It reads `permission_mode` and answers `ask` or `deny`,
+as `search-cap` and `inbox` do.

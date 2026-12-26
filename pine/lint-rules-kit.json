@@ -1,7 +1,19 @@
 {
  "version": 1,
- "_note": "The kit's own lint rules, read by pine/lint.py beside the app's generated lint-rules.json (which is not edited here). Same schema, plus `group`: `definitions` (statistics written by hand in your Python) and `overclaim` (claim words in a report, .md or .html). The overclaim words are the kit's banned copy words and the app's banned forecast phrases. Every rule has a planted must_catch and a must_pass twin.",
+ "_note": "The kit's own lint rules, read by pine/lint.py beside the app's generated lint-rules.json (which is not edited here). Same schema, plus `group`: `look-ahead`, `definitions` (statistics written by hand in your Python) and `overclaim` (claim words in a report, .md or .html). The overclaim words are the kit's banned copy words and the app's banned forecast phrases. Every rule has a planted must_catch and a must_pass twin.",
  "rules": [
+  {
+   "id": "PY-LA-101",
+   "group": "look-ahead",
+   "catches": "A slice around the current row that ends after it, such as c[i - 3:i + 4].",
+   "limits": "It reads one line at a time and needs the same name on both sides of the colon: c[i:i + 4] and c[(i - 3):(i + 4)] aren't seen. Two honest uses are flagged too: a pivot acted on only once its later rows are known, and a train/test split such as bars[t - train:t + test]. Read the line.",
+   "language": "python",
+   "kind": "regex",
+   "pattern": "\\[\\s*(?:max\\s*\\(\\s*(?:0\\s*,\\s*)?)?([A-Za-z_][\\w.]*)\\s*-[^\\[\\]:]*:\\s*(?:min\\s*\\((?:[^\\[\\]:]*,)?\\s*)?\\1\\s*\\+\\s*(?![01]\\s*[\\],:)])[\\w(]",
+   "message": "a slice around this row reads the rows after it. Right only if nothing acts on it before those rows are known.",
+   "must_catch": "for i in range(3, len(c) - 4):\n    if c[i] < sum(c[i - 3:i + 4]) / 7 or c[i] < min(c[max(0, i - 3):min(len(c), i + 4)]):\n        buy(i)\n",
+   "must_pass": "for i in range(60, len(c)):\n    w = X[i - 60:i + 1, 0]\n    if c[i] > max(h[i - 20:i]) or c[i] > sum(c[i - 6:i + 1]) / 7:\n        buy(i)\n"
+  },
   {
    "id": "PY-DEF-001",
    "group": "definitions",

@@ -8,6 +8,10 @@ matched random entries), and sends them with the run's commitment to the API's `
 `qwk pine render --frozen` and `qwk verify-export`) with the server's freeze id, and print "Frozen". Offline, without a
 key, or when the server refuses, nothing is logged as frozen.
 
+The server asks for the person's passkey first: it answers with a link, and wants the same freeze again with that link's
+id. The kit keeps the id beside the local freeze id (.quant/pending-freezes/), so running the same command again finishes
+the freeze; a link that expired or was used is replaced by a new one.
+
 What leaves the machine: the eight statistics and b, the commitment, the code hash (from the commitment record), the
 SHA-256 of the trade list file, the symbol and timeframe you name, the rule's family ("own code" unless you name a known one)
 and the parameters you give, and the kit's own
@@ -27,9 +31,12 @@ import secrets
 from pathlib import Path
 
 from . import __version__, court, kitroot
+from .server import NoAnswer
 from .util import NOT_CHECKED, OK, Refused, canonical, file_sha256, lab_dir
 
 NEEDS_SERVER = "A freeze needs our server's clock; nothing was frozen."
+NO_ANSWER = ("Our server's answer didn't arrive. It may have your freeze already: run the same command again. The same freeze is kept once, and "
+             "you see its answer.")
 NOT_OFFERED = ("QuantWright's server doesn't take freezes yet; nothing was frozen. The run's fingerprint stays in .quant/commitments/, and "
                "docs/freeze-a-rule.md says when to try again.")
 NEEDS_INPUTS = ("A freeze is made on our server from your run: give --study, --commitment, --trades, --bars, --symbol "
@@ -38,8 +45,12 @@ NO_COMMITMENT = ("No commitment record {run} in .quant/commitments/ (qwk commitm
                  "Nothing was frozen.")
 NOT_THAT_RULE = ("These trades aren't {family} {params} on these bars: {other}. Leave --family out to freeze them as your own "
                  "code. Nothing was frozen.")
-REFUSE_PIECES = ("Freeze refused: this run opens or closes positions in more than one piece, or enters more than once on the same bar, and a "
-                 "freeze can't count those yet. The run and its figures are fine. Nothing was frozen.")  # the app's sentence
+CONFIRM = ("Nothing is frozen yet: confirm with your passkey at\n{url}\nthen run the same command again. "
+           "The link works until {until}.")
+WITHDRAWN = "This rule was frozen before and withdrawn on {on}. It stays on your record. Nothing was frozen."
+NO_UNIT = "Freeze {id} was logged without its backtest's unit, so its weeks can't be counted. Freeze the rule again. Nothing was sent."
+NEEDS_RISK = ("This rule was frozen in R (its trades had a risk column), and a trade in this list has none. Nothing was sent.")
+LINK_GONE = ("human_key_not_found", "human_key_mismatch", "human_key_used")  # the kept link can't confirm this freeze any more
 NS = 10**9
 DAY_NS = 86400 * NS
 
@@ -110,9 +121,38 @@ def random_entry_x(bars: dict, j: int, hold: int, t: dict, unit: str, s_ret: flo
     return net / t["risk"] if unit == "R" else net / (s_ret if s_ret and s_ret > 0 else 1)
 
 
-def _freeze_trades(tr: dict, pnl, mult: float) -> list[dict]:
-    """The trade list as the freeze reads it: net return, risk and cost as fractions of the entry notional."""
-    out = []
+def _bar_of(at, bars: dict):
+    """Each time as the bar it falls in (its day on daily bars); a time outside the bars stands for itself."""
+    import numpy as np
+
+    from . import card
+    if "session_date" in bars:
+        return at // DAY_NS * DAY_NS
+    starts = np.asarray(card._bar_ts(bars))
+    i = np.searchsorted(starts, at, "right") - 1
+    gaps, times = np.unique(np.diff(starts), return_counts=True)  # a bar is as long as most gaps: one stray bar changes nothing
+    inside = (i >= 0) & (at - starts[i] < (gaps[times.argmax()] if len(gaps) else 1))
+    return np.where(inside, starts[i], at)
+
+
+def positions(tr, bars: dict) -> list[list[int]]:
+    """The rows of `tr` (tradelist.read_trades) that are one trade for the freeze: the same side and entry bar, as in the app
+    (lib/core/positions.ts). A trade with a part still open, or one that can't be read, isn't whole and is left out (`tr.notes` says so)."""
+    import numpy as np
+
+    from . import card, tradelist
+    every, row = tr.every, {int(k): i for i, k in enumerate(tr.kept)}
+    told = np.flatnonzero(~np.isnan(every["side"]) & (np.asarray(every["entry_ts"]) < card.OPEN))
+    names = [every["symbol"][k] for k in told] if every.get("symbol") else None
+    of = tradelist.by_trade({"side": every["side"][told], "symbol": names}, _bar_of(np.asarray(every["entry_ts"])[told], bars))
+    whole = [[int(told[i]) for i in ks] for ks in of]
+    return [[row[k] for k in ks] for ks in whole if all(k in row for k in ks)]
+
+
+def _freeze_trades(tr: dict, pnl, mult: float, of: list[list[int]] | None = None) -> list[dict]:
+    """The trades as the freeze reads them: net return, risk and cost as fractions of the entry notional. A trade closed in pieces
+    (`of`: the rows of each trade) is one, in the week of its last exit; its fractions are its pieces', weighted by notional."""
+    rows = []
     for k in range(len(tr["entry_ts"])):
         notional = float(tr["entry_price"][k]) * float(tr["qty"][k]) * mult
         if not notional > 0:
@@ -121,72 +161,119 @@ def _freeze_trades(tr: dict, pnl, mult: float) -> list[dict]:
         gross = side * (float(tr["exit_price"][k]) / float(tr["entry_price"][k]) - 1)
         ret = float(pnl[k]) / notional
         risk = float(tr["risk"][k]) / notional if "risk" in tr and float(tr["risk"][k]) > 0 else None
-        out.append({"entry": int(tr["entry_ts"][k]), "exit": int(tr["exit_ts"][k]), "side": side, "ret": ret,
-                    "risk": risk, "cost": gross - ret})
+        rows.append({"entry": int(tr["entry_ts"][k]), "exit": int(tr["exit_ts"][k]), "side": side, "ret": ret,
+                     "risk": risk, "cost": gross - ret, "notional": notional})
+    out = []
+    for ks in of if of is not None else [[k] for k in range(len(rows))]:
+        legs = [rows[k] for k in ks]
+        total = sum(t["notional"] for t in legs)
+
+        def mean(key):
+            if len(legs) == 1 or any(t[key] is None for t in legs):
+                return legs[0][key] if len(legs) == 1 else None
+            return sum(t["notional"] * t[key] for t in legs) / total
+        t = {"entry": min(t["entry"] for t in legs), "exit": max(t["exit"] for t in legs), "side": legs[0]["side"],
+             "ret": mean("ret"), "risk": mean("risk"), "cost": mean("cost")}
+        if len(legs) > 1:  # its random entries are closed in the same shares after the same holds
+            t["pieces"] = [(x["notional"] / total, x["exit"]) for x in legs]
+        out.append(t)
     return sorted(out, key=lambda t: (t["exit"], t["entry"], "", t["side"]))  # the court's trade order (4.5)
-
-
-def in_pieces(every: dict, bars: dict) -> bool:
-    """Whether two rows of the list have the same side and entry bar: the app's test (lib/core/sweepReRun.ts, reRunInPieces). `every`
-    is each row as it was written (tradelist.read_trades), also those left out for a blank price: a piece that can't be read is one too.
-
-    It goes away with section D, when the app and the kit get one rule for the week a trade in parts belongs to."""
-    import numpy as np
-
-    from . import card, tradelist
-    told = np.flatnonzero(~np.isnan(every["side"]) & (np.asarray(every["entry_ts"]) < card.OPEN))
-    side, at = every["side"][told], np.asarray(every["entry_ts"])[told]
-    names = [every["symbol"][k] for k in told] if every.get("symbol") else None
-    if "session_date" in bars:
-        at = at // DAY_NS * DAY_NS
-    else:  # the bar a time falls in; a time outside the bars stands for itself
-        starts = np.asarray(card._bar_ts(bars))
-        i = np.searchsorted(starts, at, "right") - 1
-        gaps, times = np.unique(np.diff(starts), return_counts=True)  # a bar is as long as most gaps: one stray bar changes nothing
-        inside = (i >= 0) & (at - starts[i] < (gaps[times.argmax()] if len(gaps) else 1))
-        at = np.where(inside, starts[i], at)
-    return len(tradelist.by_trade({"side": side, "symbol": names}, at)) < len(at)
 
 
 def stats_from_files(trades_path: Path, bars_path: Path, seed_id: str, n_eff: float, block_weeks: int) -> dict:
     """The statistics of the in-sample trades on their own bars. Raises Refused where the court refuses a freeze."""
     from . import card
-    from .data import specs
-    tr = card.read_trades(Path(trades_path))
     bars = card.read_bars(Path(bars_path))
+    return stats_of(trades_of(card.read_trades(Path(trades_path)), bars), bars, seed_id, n_eff, block_weeks)
+
+
+def trades_of(tr, bars: dict) -> list[dict]:
+    """The list's whole trades as the freeze reads them, net of the costs in it."""
+    from . import card
+    from .data import specs
     mult = specs.multiplier(tr["symbol"][0]) if tr["symbol"] else 1.0  # as card.py reads it
-    trades = _freeze_trades(tr, card.net_pnl(tr, None, None, mult), mult)
+    return _freeze_trades(tr, card.net_pnl(tr, None, None, mult), mult, positions(tr, bars))
+
+
+class Matched:
+    """A trade's matched random entries (4.5) on `bars`, in the freeze's unit: at the freeze for the backtest's trades, and every
+    week for the trades since. `seed_id` is the local freeze id; the trades since go on counting where the backtest's stopped."""
+
+    def __init__(self, bars: dict, seed_id: str, unit: str, s_ret: float | None):
+        from . import card
+        self.bars, self.seed_id, self.unit, self.s_ret = bars, seed_id, unit, s_ret
+        self.daily = "session_date" in bars
+        ts = [int(v) for v in card._bar_ts(bars)]
+        self.days = [_iso_day(v) for v in ts]
+        self.day_idx, d = [], -1
+        for i, x in enumerate(self.days):
+            d = d if i > 0 and x == self.days[i - 1] else d + 1
+            self.day_idx.append(d)
+        self.weeks = [court.iso_week(x) for x in self.days]
+        self.keyed = [self._key(v) for v in ts]
+
+    def _key(self, ns: int) -> int:
+        return (ns // DAY_NS) * DAY_NS if self.daily else ns   # daily bars: compare on the day
+
+    def _bar(self, ns: int) -> int:
+        return bisect.bisect_left(self.keyed, self._key(ns))
+
+    def of(self, i: int, t: dict, x: float) -> tuple[float, float] | None:
+        """(b, z) of trade i, court.baseline_z; None when too few entries can be matched."""
+        n = len(self.keyed)
+        entry, exit_bar = self._bar(t["entry"]), self._bar(t["exit"])
+        if entry >= n or exit_bar >= n:
+            return None
+        hold = exit_bar - entry
+        last = bisect.bisect_right(self.weeks, court.iso_week(_iso_day(t["exit"]))) - 1
+        if hold < 0 or last < 0:
+            return None
+        win = (court.window_daily(n, entry, hold, last, 1.0) if self.daily
+               else court.window_intraday(self.day_idx, ["session"] * n, entry, hold, last))
+        picks = court.draw_entries(court.baseline_seed(self.seed_id, i), len(win["candidates"])) if win else None
+        if not picks:
+            return None
+        pieces = [(share, min(hold, max(0, self._bar(out) - entry))) for share, out in t.get("pieces") or ()] or [(1.0, hold)]
+
+        def at(j: int) -> float:
+            if len(pieces) == 1:
+                return random_entry_x(self.bars, j, hold, t, self.unit, self.s_ret)
+            return sum(share * random_entry_x(self.bars, j, h, t, self.unit, self.s_ret) for share, h in pieces)
+        return court.baseline_z(x, [at(win["candidates"][k]) for k in picks])
+
+
+def weekly_sums(rec: dict, trades: list[dict], bars: dict) -> dict[str, dict]:
+    """The trades since the freeze as the court counts them, by the ISO week of their exit: {week: {net_sum, k, baseline_sum}}. A
+    trade's x is in the freeze's own unit and its baseline part is x minus its matched random entries, exactly as the backtest's
+    statistics were made and as the server does it for a freeze on its own data (lib/core/courtStates.ts). A trade with no matched
+    entries adds nothing to baseline_sum."""
+    unit = rec.get("unit_mode")
+    if unit not in ("R", "SU") or not isinstance(rec.get("n_bt"), int):
+        raise Refused(NO_UNIT.format(id=rec.get("freeze_id")))
+    if unit == "R" and any(t["risk"] is None for t in trades):
+        raise Refused(NEEDS_RISK)
+    matched = Matched(bars, rec["freeze_id"], unit, rec.get("unit_ret"))
+    out: dict[str, dict] = {}
+    for j, t in enumerate(sorted(trades, key=lambda t: (t["exit"], t["entry"], "", t["side"]))):
+        x = _x(t, unit, rec.get("unit_ret"))
+        bz = matched.of(rec["n_bt"] + j, t, x)
+        w = out.setdefault(court.iso_week(_iso_day(t["exit"])), {"net_sum": 0.0, "k": 0, "baseline_sum": 0.0})
+        w["net_sum"] += x
+        w["k"] += 1
+        w["baseline_sum"] += bz[1] if bz else 0.0
+    return out
+
+
+def stats_of(trades: list[dict], bars: dict, seed_id: str, n_eff: float, block_weeks: int) -> dict:
+    """stats_from_files on trades already read."""
+    from . import card
     unit, s_ret = _units(trades)
-    daily = "session_date" in bars
-    bar_ns = [int(v) for v in card._bar_ts(bars)]
-    days = [_iso_day(v) for v in bar_ns]
-    day_idx, d = [], -1
-    for i, x in enumerate(days):
-        d = d if i > 0 and x == days[i - 1] else d + 1
-        day_idx.append(d)
-    weeks = [court.iso_week(x) for x in days]
-    trading_days = len(set(days))
-    key = (lambda ns: (ns // DAY_NS) * DAY_NS) if daily else (lambda ns: ns)   # daily bars: compare on the day
-    keyed = [key(v) for v in bar_ns]
+    matched = Matched(bars, seed_id, unit, s_ret)
+    trading_days = len(set(matched.days))
     xs = [_x(t, unit, s_ret) for t in trades]
     z: list[tuple[str, float, float]] = []
     for i, t in enumerate(trades):
-        entry = bisect.bisect_left(keyed, key(t["entry"]))
-        exit_bar = bisect.bisect_left(keyed, key(t["exit"]))
-        if entry >= len(keyed) or exit_bar >= len(keyed):
-            continue
-        hold = exit_bar - entry
-        last = bisect.bisect_right(weeks, court.iso_week(_iso_day(t["exit"]))) - 1
-        if hold < 0 or last < 0:
-            continue
-        win = (court.window_daily(len(keyed), entry, hold, last, 1.0) if daily
-               else court.window_intraday(day_idx, ["session"] * len(keyed), entry, hold, last))
-        if not win:
-            continue
-        picks = court.draw_entries(court.baseline_seed(seed_id, i), len(win["candidates"]))
-        if not picks:
-            continue
-        bz = court.baseline_z(xs[i], [random_entry_x(bars, win["candidates"][p], hold, t, unit, s_ret) for p in picks])
+        bz = matched.of(i, t, xs[i])
         if bz:
             z.append((_iso_day(t["exit"]), bz[1], bz[0]))
     xb = court.blocks((_iso_day(t["exit"]), xs[i]) for i, t in enumerate(trades))
@@ -200,9 +287,8 @@ def stats_from_files(trades_path: Path, bars_path: Path, seed_id: str, n_eff: fl
     try:
         f = court.freeze(xb, [zacc[w] for w in sorted(zacc)], trading_days, n_eff, False, block_weeks)
     except Refused as e:
-        code = court.REFUSAL_CODES.get(e.text)  # the app's cannot_judge code, when the refusal has one
-        raise Refused(e.text + " Nothing was frozen." + (f" cannot_judge: {code}" if code else ""))
-    return {"unit_mode": unit, "stats": {"n_bt": f["n_bt"], "b_bt": f["B_bt"], "m_bt": f["m_bt"], "s2_bt": f["s2_bt"],
+        raise Refused(e.text + " Nothing was frozen.")
+    return {"unit_mode": unit, "unit_ret": s_ret, "stats": {"n_bt": f["n_bt"], "b_bt": f["B_bt"], "m_bt": f["m_bt"], "s2_bt": f["s2_bt"],
                                          "q_bt": f["q_bt"], "r_bt": f["r_bt"], "beta_bt": f["beta_bt"],
                                          "s2z_bt": f["s2z_bt"]}}
 
@@ -238,31 +324,65 @@ def read_commitment(run: str, lab=None) -> dict:
     return rec
 
 
-def run(a, deps, params: dict, holds) -> int:
+def normal_of(trades: list[dict], bars: dict, seed_sha: str) -> dict | None:
+    """What normal looks like for the rule (normalrange.py), worked out and kept on this machine. The list doesn't say what a trade
+    did to the account, so the range has no fall from a high."""
+    from . import card, normalrange
+    ts = card._bar_ts(bars)
+    return normalrange.normal_range([{"exit": _iso_day(t["exit"]), "ret": t["ret"], "account": None} for t in trades],
+                                    _iso_day(int(ts[0])), _iso_day(int(ts[-1])), int(seed_sha[:8], 16))
+
+
+def _pending_file(a, asked: dict) -> Path:
+    """Where the link of this one freeze is kept: the name is the hash of everything that was asked for."""
+    return lab_dir(a.lab) / "pending-freezes" / (hashlib.sha256(canonical(asked)).hexdigest()[:24] + ".json")
+
+
+def _pending(p: Path) -> dict:
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return rec if isinstance(rec, dict) and all(isinstance(rec.get(k), str) for k in ("local_id", "confirmation_id")) else {}
+
+
+def _ask(server, args: dict, confirmation_id: str | None) -> dict:
+    """freeze_strategy with the kept link, and once more without it when that link can't confirm any more."""
+    ans = server.freeze_strategy({**args, "confirmation_id": confirmation_id} if confirmation_id else args)
+    if confirmation_id and isinstance(ans, dict) and (ans.get("status") == "expired" or ans.get("reason") in LINK_GONE):
+        ans = server.freeze_strategy(args)
+    return ans if isinstance(ans, dict) else {}
+
+
+def run(a, deps, params: dict) -> int:
     """`qwk rule-freeze`: b first (the kit's cap), then the statistics, then the server; the local record only after it
     says "frozen"."""
-    from . import freeze
+    from . import card, freeze, normalrange
     p = freeze.norm_params(a.family, params)
+    bars = card.read_bars(Path(a.bars)) if a.trades and a.bars else None
+    listed = card.read_trades(Path(a.trades)) if bars else None
+    trades = trades_of(listed, bars) if bars else []
+    holds = [(t["exit"] - t["entry"]) / DAY_NS for t in trades]
     b = court.block_length(a.max_hold_days, list(holds or ()))
     if b > court.MAX_BLOCK_WEEKS:  # the server's cap and its exact line; nothing is logged
         raise Refused(court.BLOCK_TOO_LONG)
     if not all((a.study, a.commitment, a.trades, a.bars, a.symbol, a.timeframe)):
         raise Refused(NEEDS_INPUTS)
-    from . import card
-    listed = card.read_trades(Path(a.trades), open_ok=True)
-    if in_pieces(listed.every, card.read_bars(Path(a.bars))):
-        raise Refused(REFUSE_PIECES)
     if a.family != freeze.OWN:
         from . import rulevsyou
-        other = rulevsyou.differs_from({"family": a.family, "params": p}, card.read_bars(Path(a.bars)),
-                                       card.read_trades(Path(a.trades)))
+        other = rulevsyou.differs_from({"family": a.family, "params": p}, bars, listed)
         if other:
             raise Refused(NOT_THAT_RULE.format(family=a.family, params=json.dumps(p), other=other))
     basis = "max_hold" if a.max_hold_days is not None else ("p95_hold" if holds else "no holds given")
     commitment = read_commitment(a.commitment, a.lab)
-    local_id = "fz-" + secrets.token_hex(6)
     n_eff = max(1, int(a.versions or 1))
-    made = stats_from_files(Path(a.trades), Path(a.bars), local_id, n_eff, b)
+    waiting = _pending_file(a, {"study": a.study, "commitment": commitment["run_commitment"], "trades": file_sha256(Path(a.trades)),
+                                "bars": file_sha256(Path(a.bars)), "symbol": a.symbol, "timeframe": a.timeframe, "family": a.family,
+                                "params": p, "data_mode": a.data_mode, "block_weeks": b, "versions": n_eff, "decision": a.decision})
+    kept = _pending(waiting)
+    local_id = kept.get("local_id") or "fz-" + secrets.token_hex(6)  # it seeds the random entries: the same for the same freeze
+    made = stats_of(trades, bars, local_id, n_eff, b)
+    normal = normal_of(trades, bars, file_sha256(Path(a.trades)))
     args = payload(study=a.study, commitment=commitment, trades_path=Path(a.trades), symbol=a.symbol,
                    timeframe=a.timeframe, made=made, block_weeks=b, block_basis=basis, family=a.family, params=p,
                    data_mode=a.data_mode, local_id=local_id, n_eff=n_eff, decision=a.decision)
@@ -270,34 +390,52 @@ def run(a, deps, params: dict, holds) -> int:
     try:
         if server is None:
             raise OSError("no server client")
-        ans = server.freeze_strategy(args)
-    except OSError:
-        print(NEEDS_SERVER, file=deps.out)
+        ans = _ask(server, args, kept.get("confirmation_id"))
+    except OSError as e:
+        print(NO_ANSWER if isinstance(e, NoAnswer) else NEEDS_SERVER, file=deps.out)
         return NOT_CHECKED
     except Refused as e:  # no key: nothing left the machine
         print(f"{NEEDS_SERVER} {e.text}", file=deps.out)
         return NOT_CHECKED
-    if not isinstance(ans, dict) or ans.get("status") != "frozen" or not isinstance(ans.get("freeze_id"), str):
-        a_ = ans if isinstance(ans, dict) else {}
-        code = a_.get("reason") or a_.get("status") or "no_answer"
-        if code == "freeze_off" or str(a_.get("message")).endswith("freeze_strategy not found"):  # the server's word where the tool isn't listed
+    if ans.get("status") in ("pending_confirmation", "pending") and isinstance(ans.get("confirmation_id"), str):
+        waiting.parent.mkdir(parents=True, exist_ok=True)
+        waiting.write_text(json.dumps({"local_id": local_id, "confirmation_id": ans["confirmation_id"]}) + "\n", encoding="utf-8")
+        if a.json:
+            print(json.dumps({k: ans.get(k) for k in ("status", "url", "expires_at", "verdict_estimate")}, indent=1), file=deps.out)
+            return NOT_CHECKED
+        if ans.get("verdict_estimate"):
+            print(ans["verdict_estimate"], file=deps.out)
+        until = str(ans.get("expires_at") or "")[:16].replace("T", " ")
+        print(CONFIRM.format(url=ans.get("url"), until=f"{until} UTC"), file=deps.out)
+        return NOT_CHECKED
+    if ans.get("status") != "frozen" or not isinstance(ans.get("freeze_id"), str):
+        code = ans.get("reason") or ans.get("status") or "no_answer"
+        if code == "freeze_off" or str(ans.get("message")).endswith("freeze_strategy not found"):  # the server's word where the tool isn't listed
             print(NOT_OFFERED, file=deps.out)
             return NOT_CHECKED
-        print(f"{NEEDS_SERVER} The server said: {a_.get('message') or 'no answer'} ({code})", file=deps.out)
+        print(f"{NEEDS_SERVER} The server said: {ans.get('message') or 'no answer'} ({code})", file=deps.out)
         return NOT_CHECKED
-    rec = freeze.freeze_rule(a.family, p, a.data_mode, a.lab, holds_days=holds, max_hold_days=a.max_hold_days,
+    if ans.get("withdrawn_at"):
+        raise Refused(WITHDRAWN.format(on=str(ans["withdrawn_at"])[:10]))
+    kept_here = [e for e in freeze.records(a.lab) if e.get("server_freeze_id") == ans["freeze_id"]]
+    # the same freeze asked for again: the first record stays the one, for its id seeded what the server holds
+    rec = kept_here[0] if kept_here else freeze.freeze_rule(a.family, p, a.data_mode, a.lab, holds_days=holds, max_hold_days=a.max_hold_days,
                              code_hash=commitment["code_hash"],
                              freeze_id=local_id, frozen_at=str(ans.get("frozen_at") or "")[:10] or None,
-                             server={"server_freeze_id": ans["freeze_id"], "study_id": a.study})
+                             server={"server_freeze_id": ans["freeze_id"], "study_id": a.study, "normal_range": normal,
+                                     "unit_mode": made["unit_mode"], "unit_ret": made["unit_ret"], "n_bt": made["stats"]["n_bt"]})
+    normal = rec.get("normal_range") or normal
+    waiting.unlink(missing_ok=True)
     note = freeze.NO_HOLDS_LINE if rec["block_basis"] == "no holds given" else None
     if a.json:
-        print(json.dumps(dict(rec, block_note=note, server_state=ans.get("state_text")), indent=1), file=deps.out)
+        print(json.dumps(dict(rec, block_note=note, server_state=ans.get("state_text"), normal_text=normalrange.normal_text(normal)), indent=1), file=deps.out)
         return OK
     print(f"Frozen {ans['freeze_id']} on {rec['frozen_at']} on our server; the forward clock started there. "
-          f"Your machine keeps its hashes as {local_id} "
+          f"Your machine keeps its hashes as {rec['freeze_id']} "
           + ("(your own code: qwk verify-export)." if a.family == freeze.OWN else "(qwk pine render, qwk verify-export)."), file=deps.out)
     if ans.get("state_text"):
         print(f"State: {ans['state_text']}", file=deps.out)
     if note:
         print(note, file=deps.out)
+    print(normalrange.normal_text(normal), file=deps.out)
     return OK

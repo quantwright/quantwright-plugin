@@ -12,6 +12,7 @@ file that can't be read.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.request
 from pathlib import Path
@@ -51,8 +52,11 @@ def load(path: Path | None = None) -> list[dict]:
 
 def fetch_online(url: str = URL, timeout: float = 3) -> tuple[str | None, list[dict]]:
     """The served file, with a short timeout. Raises OSError (the network) or ValueError (the shape)."""
-    with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 (a fixed https URL)
-        return parse(json.loads(r.read().decode("utf-8")))
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 (a fixed https URL)
+            return parse(json.loads(r.read().decode("utf-8")))
+    except http.client.HTTPException as e:  # the answer was cut off
+        raise OSError(str(e)) from None
 
 
 def latest(fetch=None, packaged=None) -> tuple[str | None, list[dict], bool]:

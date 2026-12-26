@@ -1,0 +1,599 @@
+{
+ "expected": {
+  "check_texts": [
+   null,
+   "Since the freeze it looks normal: its last 10 trades and its last 13 weeks stayed inside those limits. That is about how often it trades, its losses in a row and its falls, not about whether it beats luck.",
+   "Since the freeze it looks normal: its last 30 trades and its last 26 weeks stayed inside those limits. That is about how often it trades, its losses in a row and its falls, not about whether it beats luck.",
+   "Since the freeze something is unusual for this rule: fewer than 1 trade in its last 13 weeks. A rule that hasn't changed can get this sentence too: of the made-up rules in our tests about 1 in 10 did at least once within two years, about 3 in 10 of those that trade in bursts, and more of the very active ones. So it is a reason to look, not a verdict."
+  ],
+  "checks": [
+   null,
+   {
+    "next": {
+     "drop": null,
+     "losing_run": "inside",
+     "trades": 10
+    },
+    "pace": {
+     "trades": "inside",
+     "weeks": 13
+    }
+   },
+   {
+    "next": {
+     "drop": null,
+     "losing_run": "inside",
+     "trades": 30
+    },
+    "pace": {
+     "trades": "inside",
+     "weeks": 26
+    }
+   },
+   {
+    "next": {
+     "drop": null,
+     "losing_run": "inside",
+     "trades": 10
+    },
+    "pace": {
+     "trades": "fewer",
+     "weeks": 13
+    }
+   }
+  ],
+  "range": {
+   "next": [
+    {
+     "drop_pct": null,
+     "losing_run": 10,
+     "trades": 10
+    },
+    {
+     "drop_pct": null,
+     "losing_run": 14,
+     "trades": 30
+    }
+   ],
+   "pace": [
+    {
+     "fewest": 1,
+     "most": 13,
+     "weeks": 13
+    },
+    {
+     "fewest": 5,
+     "most": 25,
+     "weeks": 26
+    }
+   ],
+   "schema": "qw.normal/1",
+   "trades": 34,
+   "weeks": 65
+  },
+  "text": "What normal looks like, from this rule's own 34 backtest trades: 1 to 13 trades in 13 weeks; among its last 30 trades, up to 14 losses in a row. These limits are wide because they allow for two years of looking every week and for how little one backtest shows."
+ },
+ "generator": {
+  "days_between": 12,
+  "method": "exits 0 to 2 x days_between days apart, normal returns",
+  "trades": 34
+ },
+ "id": "court-normal-range-no-account",
+ "input": {
+  "first": "2022-01-03",
+  "last": "2023-04-16",
+  "seed": 4000000034,
+  "since": [
+   {
+    "trades": [
+     {
+      "account": null,
+      "exit": "2023-02-05",
+      "ret": 0.0107055476
+     },
+     {
+      "account": null,
+      "exit": "2023-02-09",
+      "ret": -0.0190889497
+     },
+     {
+      "account": null,
+      "exit": "2023-03-03",
+      "ret": 0.0136309309
+     },
+     {
+      "account": null,
+      "exit": "2023-03-24",
+      "ret": -0.0117523115
+     },
+     {
+      "account": null,
+      "exit": "2023-04-07",
+      "ret": 0.0091993601
+     }
+    ],
+    "weeks": null
+   },
+   {
+    "trades": [
+     {
+      "account": null,
+      "exit": "2022-10-29",
+      "ret": -0.0166754753
+     },
+     {
+      "account": null,
+      "exit": "2022-11-02",
+      "ret": 0.0037806903
+     },
+     {
+      "account": null,
+      "exit": "2022-11-20",
+      "ret": 0.0041897063
+     },
+     {
+      "account": null,
+      "exit": "2022-12-08",
+      "ret": -0.0121165723
+     },
+     {
+      "account": null,
+      "exit": "2022-12-25",
+      "ret": 0.006340394
+     },
+     {
+      "account": null,
+      "exit": "2023-01-16",
+      "ret": -0.004767367
+     },
+     {
+      "account": null,
+      "exit": "2023-02-04",
+      "ret": 0.0093538943
+     },
+     {
+      "account": null,
+      "exit": "2023-02-05",
+      "ret": 0.0107055476
+     },
+     {
+      "account": null,
+      "exit": "2023-02-09",
+      "ret": -0.0190889497
+     },
+     {
+      "account": null,
+      "exit": "2023-03-03",
+      "ret": 0.0136309309
+     },
+     {
+      "account": null,
+      "exit": "2023-03-24",
+      "ret": -0.0117523115
+     },
+     {
+      "account": null,
+      "exit": "2023-04-07",
+      "ret": 0.0091993601
+     }
+    ],
+    "weeks": [
+     1200,
+     1214
+    ]
+   },
+   {
+    "trades": [
+     {
+      "account": null,
+      "exit": "2022-01-15",
+      "ret": -0.0206317762
+     },
+     {
+      "account": null,
+      "exit": "2022-02-06",
+      "ret": 0.0360857959
+     },
+     {
+      "account": null,
+      "exit": "2022-02-22",
+      "ret": 0.0193757304
+     },
+     {
+      "account": null,
+      "exit": "2022-03-15",
+      "ret": 0.0027533281
+     },
+     {
+      "account": null,
+      "exit": "2022-03-20",
+      "ret": 0.0194375678
+     },
+     {
+      "account": null,
+      "exit": "2022-04-03",
+      "ret": -0.0167690425
+     },
+     {
+      "account": null,
+      "exit": "2022-04-19",
+      "ret": -0.0560845816
+     },
+     {
+      "account": null,
+      "exit": "2022-05-03",
+      "ret": 0.019365228
+     },
+     {
+      "account": null,
+      "exit": "2022-05-03",
+      "ret": 0.0309511715
+     },
+     {
+      "account": null,
+      "exit": "2022-05-25",
+      "ret": -0.0424412181
+     },
+     {
+      "account": null,
+      "exit": "2022-05-31",
+      "ret": -0.0195511482
+     },
+     {
+      "account": null,
+      "exit": "2022-06-18",
+      "ret": -0.0101814209
+     },
+     {
+      "account": null,
+      "exit": "2022-07-09",
+      "ret": -0.0202553105
+     },
+     {
+      "account": null,
+      "exit": "2022-08-01",
+      "ret": 0.0078991995
+     },
+     {
+      "account": null,
+      "exit": "2022-08-04",
+      "ret": -0.001093229
+     },
+     {
+      "account": null,
+      "exit": "2022-08-17",
+      "ret": -0.0104444619
+     },
+     {
+      "account": null,
+      "exit": "2022-08-25",
+      "ret": 0.0359132618
+     },
+     {
+      "account": null,
+      "exit": "2022-09-17",
+      "ret": -0.0146025584
+     },
+     {
+      "account": null,
+      "exit": "2022-09-23",
+      "ret": 0.0178807588
+     },
+     {
+      "account": null,
+      "exit": "2022-09-23",
+      "ret": -0.0178060447
+     },
+     {
+      "account": null,
+      "exit": "2022-09-29",
+      "ret": -0.0067895149
+     },
+     {
+      "account": null,
+      "exit": "2022-10-17",
+      "ret": -0.0067250968
+     },
+     {
+      "account": null,
+      "exit": "2022-10-29",
+      "ret": -0.0166754753
+     },
+     {
+      "account": null,
+      "exit": "2022-11-02",
+      "ret": 0.0037806903
+     },
+     {
+      "account": null,
+      "exit": "2022-11-20",
+      "ret": 0.0041897063
+     },
+     {
+      "account": null,
+      "exit": "2022-12-08",
+      "ret": -0.0121165723
+     },
+     {
+      "account": null,
+      "exit": "2022-12-25",
+      "ret": 0.006340394
+     },
+     {
+      "account": null,
+      "exit": "2023-01-16",
+      "ret": -0.004767367
+     },
+     {
+      "account": null,
+      "exit": "2023-02-04",
+      "ret": 0.0093538943
+     },
+     {
+      "account": null,
+      "exit": "2023-02-05",
+      "ret": 0.0107055476
+     },
+     {
+      "account": null,
+      "exit": "2023-02-09",
+      "ret": -0.0190889497
+     },
+     {
+      "account": null,
+      "exit": "2023-03-03",
+      "ret": 0.0136309309
+     },
+     {
+      "account": null,
+      "exit": "2023-03-24",
+      "ret": -0.0117523115
+     },
+     {
+      "account": null,
+      "exit": "2023-04-07",
+      "ret": 0.0091993601
+     }
+    ],
+    "weeks": [
+     1154,
+     1214
+    ]
+   },
+   {
+    "trades": [
+     {
+      "account": null,
+      "exit": "2022-11-20",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2022-12-08",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2022-12-25",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-01-16",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-02-04",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-02-05",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-02-09",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-03-03",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-03-24",
+      "ret": -0.03
+     },
+     {
+      "account": null,
+      "exit": "2023-04-07",
+      "ret": -0.03
+     }
+    ],
+    "weeks": [
+     1234,
+     1254
+    ]
+   }
+  ],
+  "trades": [
+   {
+    "account": null,
+    "exit": "2022-01-15",
+    "ret": -0.0206317762
+   },
+   {
+    "account": null,
+    "exit": "2022-02-06",
+    "ret": 0.0360857959
+   },
+   {
+    "account": null,
+    "exit": "2022-02-22",
+    "ret": 0.0193757304
+   },
+   {
+    "account": null,
+    "exit": "2022-03-15",
+    "ret": 0.0027533281
+   },
+   {
+    "account": null,
+    "exit": "2022-03-20",
+    "ret": 0.0194375678
+   },
+   {
+    "account": null,
+    "exit": "2022-04-03",
+    "ret": -0.0167690425
+   },
+   {
+    "account": null,
+    "exit": "2022-04-19",
+    "ret": -0.0560845816
+   },
+   {
+    "account": null,
+    "exit": "2022-05-03",
+    "ret": 0.019365228
+   },
+   {
+    "account": null,
+    "exit": "2022-05-03",
+    "ret": 0.0309511715
+   },
+   {
+    "account": null,
+    "exit": "2022-05-25",
+    "ret": -0.0424412181
+   },
+   {
+    "account": null,
+    "exit": "2022-05-31",
+    "ret": -0.0195511482
+   },
+   {
+    "account": null,
+    "exit": "2022-06-18",
+    "ret": -0.0101814209
+   },
+   {
+    "account": null,
+    "exit": "2022-07-09",
+    "ret": -0.0202553105
+   },
+   {
+    "account": null,
+    "exit": "2022-08-01",
+    "ret": 0.0078991995
+   },
+   {
+    "account": null,
+    "exit": "2022-08-04",
+    "ret": -0.001093229
+   },
+   {
+    "account": null,
+    "exit": "2022-08-17",
+    "ret": -0.0104444619
+   },
+   {
+    "account": null,
+    "exit": "2022-08-25",
+    "ret": 0.0359132618
+   },
+   {
+    "account": null,
+    "exit": "2022-09-17",
+    "ret": -0.0146025584
+   },
+   {
+    "account": null,
+    "exit": "2022-09-23",
+    "ret": 0.0178807588
+   },
+   {
+    "account": null,
+    "exit": "2022-09-23",
+    "ret": -0.0178060447
+   },
+   {
+    "account": null,
+    "exit": "2022-09-29",
+    "ret": -0.0067895149
+   },
+   {
+    "account": null,
+    "exit": "2022-10-17",
+    "ret": -0.0067250968
+   },
+   {
+    "account": null,
+    "exit": "2022-10-29",
+    "ret": -0.0166754753
+   },
+   {
+    "account": null,
+    "exit": "2022-11-02",
+    "ret": 0.0037806903
+   },
+   {
+    "account": null,
+    "exit": "2022-11-20",
+    "ret": 0.0041897063
+   },
+   {
+    "account": null,
+    "exit": "2022-12-08",
+    "ret": -0.0121165723
+   },
+   {
+    "account": null,
+    "exit": "2022-12-25",
+    "ret": 0.006340394
+   },
+   {
+    "account": null,
+    "exit": "2023-01-16",
+    "ret": -0.004767367
+   },
+   {
+    "account": null,
+    "exit": "2023-02-04",
+    "ret": 0.0093538943
+   },
+   {
+    "account": null,
+    "exit": "2023-02-05",
+    "ret": 0.0107055476
+   },
+   {
+    "account": null,
+    "exit": "2023-02-09",
+    "ret": -0.0190889497
+   },
+   {
+    "account": null,
+    "exit": "2023-03-03",
+    "ret": 0.0136309309
+   },
+   {
+    "account": null,
+    "exit": "2023-03-24",
+    "ret": -0.0117523115
+   },
+   {
+    "account": null,
+    "exit": "2023-04-07",
+    "ret": 0.0091993601
+   }
+  ]
+ },
+ "schema": "qw-vector-1",
+ "seed": 42602,
+ "statistic": "court_normal_range",
+ "tolerance": 1e-09
+}

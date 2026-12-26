@@ -70,10 +70,10 @@ def ref_counts(pnl, mult, dd, target, trailing=True, lock=0.0, n_paths=10000, se
                 level = (peak - dd) if trailing else -dd
                 if lock > 0:
                     level = min(level, lock)
-                if eq <= level:
+                if round(eq, 6) <= round(level, 6):
                     outcome = "breached"
                     break
-                if eq >= target:
+                if round(eq, 6) >= target:
                     outcome = "passed"
                     break
             passed += outcome == "passed"
@@ -197,6 +197,105 @@ def test_bad_levels_and_missing_rules_are_refused_with_nothing_computed():
         propreplay.rules_from()
     with pytest.raises(Refused, match="Too few trades"):
         propreplay.replay([5.0], propreplay.Rules(100.0, 200.0), [1.0])
+
+
+# ---- a daily loss limit ----
+
+def day_counts(days, mult, dd, target, daily, trailing=False):
+    """Plain loops over the kit's own reshuffles of whole days."""
+    rng, n = np.random.default_rng(propreplay.SEED), dict(passed=0, breached=0, daily_limit_reached=0, neither=0)
+    for _ in range(20):
+        for path in rng.permuted(np.tile(np.arange(len(days)), (500, 1)), axis=1):
+            eq = peak = 0.0
+            end = None
+            for d in path:
+                today = 0.0
+                for x in days[d]:
+                    today, eq = today + x * mult, eq + x * mult
+                    peak = max(peak, eq)
+                    end = ("daily_limit_reached" if today <= -daily else "breached" if eq <= (peak if trailing else 0) - dd else
+                           "passed" if eq >= target else None)
+                    if end:
+                        break
+                if end:
+                    break
+            n[end or "neither"] += 1
+    return n
+
+
+def day_list(path, days, at="T1{h}:00:00Z"):
+    rows = [f"2024-0{1 + d // 28}-{1 + d % 28:02d}{at.format(h=h)},long,1,1000,{1000 + x}" for d, day in enumerate(days) for h, x in enumerate(day)]
+    path.write_text("entry_ts,exit_ts,side,qty,entry_price,exit_price\n" + "".join(f"2023-12-{1 + k % 28:02d}T{k // 28:02d}:00:00Z,{r}\n" for k, r in enumerate(rows)))
+    return path
+
+
+DAYS = [[-60, -50, 80], [40], [-90, 200], [30, 30], [-45], [120, -110], [-70], [55, -20, 10], [90], [-30, -30, -30]]
+
+
+@pytest.mark.parametrize("trailing", ["static", "trailing"])
+def test_a_daily_limit_is_counted_per_day_and_equals_the_reference(tmp_path, sandbox, trailing):
+    path = day_list(tmp_path / "t.csv", DAYS)
+    code, out, err = run(["risk-grid", "--trades", str(path), "--prop-drawdown", "260", "--prop-target", "200", "--prop-daily", "110",
+                          "--prop-trailing", trailing, "--risk-levels", "2,1,0.5", "--lab", str(tmp_path)])
+    assert code == 0, err
+    g = json.loads(out)
+    assert (g["trades"], g["days"], g["rules"]["daily_loss"]) == (19, 10, 110) and [r["risk_multiple"] for r in g["rows"]] == [2, 1, 0.5, 0.999]
+    for r in g["rows"]:
+        want = day_counts(DAYS, r["risk_multiple"], 260, 200, 110, trailing == "trailing")
+        assert {k: r[k] for k in want} == want and sum(want.values()) == r["of"] == 10000
+        assert "isn't checked" not in r["text"] and ("Added by qwk" in r["text"]) == (r["risk_multiple"] == 0.999)
+    assert g["rows"][1]["daily_limit_reached"] > 0 == g["rows"][3]["daily_limit_reached"]  # a day at exactly the limit reaches it
+    assert not BANNED.search(out) and "same time" not in g["read_on"]
+
+
+def test_a_day_that_breaks_the_limit_does_not_undo_a_pass_before_it():
+    (r,) = propreplay.replay([[100.0], [-100.0]], propreplay.Rules(1000.0, 100.0, trailing=False, daily=100.0), [1.0])
+    assert r["passed"] + r["daily_limit_reached"] == 10000 and 4800 < r["passed"] < 5200
+
+
+@pytest.mark.parametrize("daily", [None, 0.2])
+def test_an_amount_reached_to_the_cent_is_reached(daily):
+    lost, won = 0.1 - 0.3, 0.3 - 0.1  # a hair inside 0.2 in floating point
+    assert -0.2 < lost and won < 0.2
+    (r,) = propreplay.replay([[lost], [won]], propreplay.Rules(5.0 if daily else 0.2, 0.2, trailing=False, daily=daily), [1.0])
+    assert r["passed"] + r["daily_limit_reached" if daily else "breached"] == 10000 and 4800 < r["passed"] < 5200
+    assert propreplay.largest_within([np.array([lost])], 0.2) == 0.999 and propreplay.largest_within([np.array([-1e-13])], 0.2) is None
+
+
+def test_with_one_trade_a_day_and_a_limit_no_day_reaches_the_counts_are_those_without_one():
+    plain = propreplay.replay(PNL, propreplay.Rules(2500.0, 3000.0), [1.0, 2.0])
+    daily = propreplay.replay([[x] for x in PNL], propreplay.Rules(2500.0, 3000.0, daily=1e9), [1.0, 2.0])
+    assert [[r[k] for k in ("passed", "breached", "neither")] for r in plain] == [[r[k] for k in ("passed", "breached", "neither")] for r in daily]
+
+
+@pytest.mark.parametrize("days, limit, want", [([[-59.9]], 2500, 41.7), ([[-50.0]], 100, 1.99), ([[-3.0]], 1000, 333), ([[-0.1]], 1e6, 9_990_000), ([[-7000.0]], 100, 0.0142),
+                                               ([[50.0, -80.0, -20.0, 90.0]], 100, 1.99), ([[5.0, -4.0], [0.0]], 100, None)])
+def test_the_largest_size_stays_under_the_limit(days, limit, want):
+    got = propreplay.largest_within([np.array(d) for d in days], limit)
+    assert got == want
+    if got:
+        assert got * -min(np.cumsum(d).min() for d in days) < limit
+
+
+def test_the_parts_of_a_trade_count_on_the_day_each_closed_and_equal_times_are_said(tmp_path, sandbox):
+    path = tmp_path / "t.csv"
+    path.write_text("entry_ts,exit_ts,side,qty,entry_price,exit_price\n2024-01-02,2024-01-03,long,1,100,90\n2024-01-02,2024-01-04,long,1,100,70\n"
+                    "2024-01-03,2024-01-04,long,1,50,95\n2024-01-05,2024-01-08,long,1,10,12\n")
+    code, out, err = run(["risk-grid", "--trades", str(path), "--prop-drawdown", "90", "--prop-target", "80", "--prop-daily", "35", "--lab", str(tmp_path)])
+    assert code == 0, err
+    g = json.loads(out)
+    assert (g["trades"], g["days"]) == (3, 3) and "Some exits of one day have the same time" in g["read_on"]
+    assert g["rows"][0]["daily_limit_reached"] == 0 and g["rows"][1]["risk_multiple"] == 1.16  # 10 lost on the 3rd, 30 then 45 won on the 4th
+
+
+def test_a_daily_limit_that_isnt_an_amount_is_refused_and_no_losing_day_is_said(tmp_path, sandbox):
+    path = day_list(tmp_path / "t.csv", [[5], [6], [7]])
+    base = ["risk-grid", "--trades", str(path), "--prop-drawdown", "90", "--prop-target", "80", "--lab", str(tmp_path), "--prop-daily"]
+    for bad in ("0", "-5", "nan"):
+        code, out, err = run([*base, bad])
+        assert code != 0 and "daily loss limit must be a number above 0" in out + err
+    g = json.loads(run([*base, "10"])[1])
+    assert len(g["rows"]) == 1 and "none reaches a daily loss limit" in g["no_losing_day"]
 
 
 # ---- the card series ----

@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
-import http.client
 import io
 import json
 import struct
@@ -119,7 +118,7 @@ class SealServerStub:
 
     def __init__(self):
         self.requests, self.keys, self.confirmed, self.released, self.holdout_spends = [], {}, set(), {}, []
-        self.down = False
+        self.down = self.late = False
         self.study_n = UNSET  # when set, the deposit and release answers carry sealed_study_n
         self.registered_code = {}  # study -> code_hash registered at create_study or the freeze 
 
@@ -132,6 +131,8 @@ class SealServerStub:
     def __call__(self, req, timeout=None):
         if self.down:
             raise urllib.error.URLError("unreachable")
+        if self.late:
+            raise TimeoutError("timed out")
         path = urllib.parse.urlsplit(req.full_url).path
         body = json.loads(req.data)
         self.requests.append({"path": path, "body": body, "raw": req.data})
@@ -417,7 +418,22 @@ def test_different_data_at_open_is_refused_and_spends_nothing(tmp_path):
     assert r.server.holdout_spends == [] and "S1" not in r.server.released
 
 
-def test_an_answer_lost_on_the_way_is_never_called_nothing_spent(tmp_path, monkeypatch):
+def test_a_late_answer_never_reads_as_nothing_spent(tmp_path):
+    r = Rig(tmp_path)
+    r.server.late = True
+    code, text = r.sealed_fetch()
+    assert code == 2 and seal.NO_ANSWER_AT_FETCH.format(date=SEAL) in text and seal.load("S1", r.home) is None
+    (tmp_path / "b").mkdir()
+    r = Rig(tmp_path / "b")
+    r.sealed_fetch()
+    r.server.late = True
+    code, text = r.run(["unseal", "S1"])
+    assert code == 2 and seal.NO_ANSWER_OPEN.format(study="S1") in text and "nothing was spent" not in text
+    r.server.late, r.server.down = False, True
+    assert seal.UNREACHABLE_OPEN in r.run(["unseal", "S1"])[1]
+
+
+def test_a_key_that_never_came_is_named_when_asked_again(tmp_path, monkeypatch):
     r = Rig(tmp_path)
     r.sealed_fetch()
     r.server.passkey_confirm("S1")
@@ -425,10 +441,9 @@ def test_an_answer_lost_on_the_way_is_never_called_nothing_spent(tmp_path, monke
 
     def lost(self, *a):
         real(self, *a)  # our server did it
-        raise http.client.IncompleteRead(b"{")
+        raise seal.NoAnswer("cut off")
     monkeypatch.setattr(seal.HttpSealServer, "open", lost)
-    code, text = r.run(["unseal", "S1"])
-    assert code == 2 and seal.UNREACHABLE_OPEN.format(study="S1") in text and "spent" not in text
+    assert seal.NO_ANSWER_OPEN.format(study="S1") in r.run(["unseal", "S1"])[1]
     monkeypatch.setattr(seal.HttpSealServer, "open", real)
     code, text = r.run(["unseal", "S1"])
     assert code == 2 and "but the key never reached this computer" in text and "They stay open" not in text

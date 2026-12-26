@@ -87,14 +87,23 @@ LAB_MISSING = ("This folder has a `.quant/` folder but its lab file `.quant/lab.
                "recreate it.")
 PLAN_SAVED = ("The approved plan's fingerprint is saved on this computer (register event {seq}). When you create "
               "the study, you may offer the approved plan as decision_text; send it only if the user agrees.")
-SEARCH_CAP_ASK = ("Search cap reached: study '{study}' has {n} version{s} logged and the cap you set is {cap}. Each "
+SEARCH_CAP_MANY = "This one command runs {k} settings and would go past your cap. "
+SEARCH_CAP_UNKNOWN = "This one command runs several settings, how many can't be read from it, and may go past your cap. "
+SEARCH_CAP_ASK = ("Search cap{reached}: study '{study}' has {n} version{s} logged and the cap you set is {cap}. Each "
                   "extra version makes the best result more likely to be luck. Yes runs it past the cap, counted; no "
                   "stops here, and the agent reports what you have.")
-SEARCH_CAP_NOTE = ("Search cap reached: study '{study}' has {n} version{s} logged; the user set the cap at {cap}. Ask the "
+SEARCH_CAP_NOTE = ("Search cap{reached}: study '{study}' has {n} version{s} logged; the user set the cap at {cap}. Ask the "
                    "user before running more versions: each extra one makes the best result more likely to be luck.")
 RUN_NOTE = ("Not logged: this runs the lab's backtest runner (`{runner}`) directly, so it is not counted as a version. "
             "Run it as `qwk run -- <the same command>`: it logs the version and prints the count. A run with the same "
             "command and the same figures as a logged one is not a new try.")
+
+OPENS_ASK = ("This may open the hidden years of study '{study}' (from {date}). They can be opened once: what comes after is no longer a test on "
+             "unseen days. Yes runs it, and qwk logs the look if the result states its dates (start and end); no keeps them closed.")
+OPENS_DENY = ("Not run: nothing shows that this stops before the hidden years of study '{study}' (from {date}), and outside `qwk run` nobody would "
+              "log that they were read. They open once, on the user's yes. To stay before them: name an end before {date}, or use a copy of the file "
+              "that stops there. To open them: the second reader of the `check` skill first, then the user's yes, then "
+              "`qwk run --study {study} --trades <trades.csv> -- <the same command>`.")
 
 # Tool names are compared in their documented form, through common.tv_tool_name: the hosted server's
 # `mcp-tv-run-pine-backtest` is `run_pine_backtest` here.
@@ -256,7 +265,7 @@ def _budget_path(env: dict, now: dt.datetime) -> Path:
 
 def h1_pre(ev: dict, env: dict, now: dt.datetime, codex: bool = False) -> Result:
     """Asks before a TradingView call that changes something there, before one the kit doesn't know, and before a backtest.
-    A tool TradingView's docs mark read-only goes ahead without our ask, except where nobody is there to see it."""
+    A tool TradingView's docs mark read-only goes ahead without our ask, except where nobody is there to see it, or the same script went there within the hour: a repeat after a timeout can cost the user their Pine."""
     lab = _lab(ev, env)
     cfg = _cfg(lab)
     if not is_tv_tool(ev.get("tool_name", ""), cfg):
@@ -285,6 +294,7 @@ def h1_pre(ev: dict, env: dict, now: dt.datetime, codex: bool = False) -> Result
         tries = graph.tries(lab) + 1  # a try is a run whose result came back
         parts.append(f"This call counts as try {tries} on study '{study}'." if study else
                      f"This call counts as try {tries} logged on this machine.")
+    again = False
     src = _source(ev.get("tool_input") or {})
     if src:
         h = sha256_hex(src)
@@ -292,11 +302,12 @@ def h1_pre(ev: dict, env: dict, now: dt.datetime, codex: bool = False) -> Result
         if recent:
             m = int((now - parse_iso(recent[-1]["ts"])).total_seconds() // 60)
             if m < 60:
+                again = True
                 parts.append(REPEAT.format(m=m))
     reason = " ".join(parts)
     if codex:  # Codex has no ask, and its own approval prompt is the person's: a note
         return Result(0, _context("PreToolUse", reason))
-    if optout or free:  # no decision, so the user's own rules decide
+    if (optout or free) and not again:  # no decision, so the user's own rules decide
         return Result(0, _context("PreToolUse", reason)) if reason else Result()
     # Claude Code 2.1.345's dialog shows the matching ask rule, not this reason, so the agent gets the line too
     return Result(0, _pre("ask", reason, reason))
@@ -935,15 +946,31 @@ def learn_reveal(ev: dict, env: dict, now: dt.datetime) -> Result:
 
 
 # ---- a note when the lab's runner is called directly, not through `qwk run` ----
-def run_note(ev: dict, env: dict, now: dt.datetime) -> Result:
-    """PreToolUse on a shell call. One note, never a decision, when the command runs the runner named in lab.toml
-    (`runner`) other than through `qwk run`. Without a lab or a runner it says nothing."""
+def _nobody_to_ask(ev: dict, env: dict) -> bool:
+    return ev.get("permission_mode") in UNATTENDED or str(env.get("CLAUDE_CODE_ENTRYPOINT") or "").startswith("sdk")  # `claude -p` is sdk-cli
+
+
+def run_note(ev: dict, env: dict, now: dt.datetime, codex: bool = False) -> Result:
+    """PreToolUse on a shell call. A command that runs a script over the file of a study's unopened hidden years, where nothing shows that it stops
+    before them (hiddenyears.opens): outside `qwk run` it is refused, because nothing would log it, and the reason names the way; through it
+    the person is asked, and where nobody can be it goes ahead, logged. Else one note when the command runs the runner named in lab.toml
+    (`runner`) other than through `qwk run`."""
     if ev.get("tool_name") not in SHELL_TOOLS:
         return Result()
     lab = _lab(ev, env)
+    command, found = str((ev.get("tool_input") or {}).get("command", "")), None
+    if any(next((h / "seals").glob("*.json"), None) for h in qwk_homes(lab=lab)):  # numpy loads only where something is hidden
+        from .. import hiddenyears
+        found = hiddenyears.opens(command, lab)
+    if found:
+        said = {"study": found["study"], "date": found["date"]}
+        if not found["logged"]:
+            return Result(0, _pre("deny", OPENS_DENY.format(**said)))
+        if not (codex or _nobody_to_ask(ev, env)):
+            return Result(0, _pre("ask", OPENS_ASK.format(**said)))
     runner_cmd = str(_cfg(lab).get("runner") or "") if lab else ""
     from .. import runner
-    if not runner_cmd or not runner.direct_call(str((ev.get("tool_input") or {}).get("command", "")), runner_cmd):
+    if not runner_cmd or not runner.direct_call(command, runner_cmd):
         return Result()
     return Result(0, _context("PreToolUse", RUN_NOTE.format(runner=runner_cmd)))
 
@@ -957,16 +984,16 @@ def search_cap(ev: dict, env: dict, now: dt.datetime, codex: bool = False) -> Re
     if not lab:
         return Result()
     from .. import records, runner
-    for study in runner.runs_via_qwk(str((ev.get("tool_input") or {}).get("command", ""))):
+    for study, settings in runner.runs_via_qwk(str((ev.get("tool_input") or {}).get("command", ""))):
         cap = runner.search_cap(study, lab)
         n = records.logged_tries(study, lab)
-        if cap is None or n < cap:
+        if cap is None or settings is not None and n + settings <= cap:
             continue
-        unattended = (ev.get("permission_mode") in UNATTENDED  # `claude -p` is sdk-cli; the Agent SDK is sdk-ts, sdk-py
-                      or str(env.get("CLAUDE_CODE_ENTRYPOINT") or "").startswith("sdk"))
-        if codex or unattended:
-            return Result(0, _context("PreToolUse", SEARCH_CAP_NOTE.format(study=study, n=n, s="" if n == 1 else "s", cap=cap)))
-        return Result(0, _pre("ask", SEARCH_CAP_ASK.format(study=study, n=n, s="" if n == 1 else "s", cap=cap)))
+        said = {"study": study, "n": n, "s": "" if n == 1 else "s", "cap": cap, "reached": "" if n < cap else " reached"}
+        many = "" if n >= cap else SEARCH_CAP_UNKNOWN if settings is None else SEARCH_CAP_MANY.format(k=settings)
+        if codex or _nobody_to_ask(ev, env):
+            return Result(0, _context("PreToolUse", many + SEARCH_CAP_NOTE.format(**said)))
+        return Result(0, _pre("ask", many + SEARCH_CAP_ASK.format(**said)))
     return Result()
 
 
@@ -994,7 +1021,7 @@ HANDLERS = {
     "run-note": run_note, "run-turn": run_turn, "search-cap": search_cap,
 }
 CODEX_ONLY = {"tv-codex": tv_codex}  # run by the user's `.codex/hooks.json`, never by the plugin's hooks.json
-CODEX_AWARE = {"h1-pre", "h8", "h12", "search-cap"}
+CODEX_AWARE = {"h1-pre", "h8", "h12", "run-note", "search-cap"}
 
 
 @contextlib.contextmanager

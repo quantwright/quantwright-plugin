@@ -116,8 +116,7 @@ FINDINGS = {"qwk data universe", "qwk lint", "qwk artifact check", "qwk graph ve
 # Spans that are not a line to run.
 NOT_RUN = {
     "qwk rule-freeze": "named only; a freeze needs our server's freeze_strategy, which the stub does not serve",
-    "qwk fills court": "named only; it needs a rule frozen on our server first",
-    "qwk court send": "named only; it needs a rule frozen on our server first",
+    "qwk fills court --send": "named only; it needs a rule frozen on our server first",
 }
 
 # Lines that fail as written. Each is a defect in the docs or in qwk, kept here until it is fixed; the test fails

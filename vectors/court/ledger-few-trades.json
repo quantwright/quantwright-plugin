@@ -1,6 +1,40 @@
 {
  "expected": {
-  "refused": "Freeze refused: the backtest has fewer than 30 trades."
+  "frozen": {
+   "B_bt": 8,
+   "E_N": 0.0,
+   "N0": null,
+   "N1": null,
+   "N_cap": 365.4,
+   "beta_bt": -0.00640578482413793,
+   "c": 0.11587544377241382,
+   "c_z": 0.12228122859655176,
+   "day_one": "too_few",
+   "m_bt": 0.11587544377241382,
+   "n_bt": 29,
+   "n_eff": 1,
+   "q_bt": 4.655172413793103,
+   "r_bt": 0.725,
+   "rho_x": null,
+   "rho_z": null,
+   "s2_bt": 1.1289890702241483,
+   "s2z_bt": 0.9638398857577491
+  },
+  "lines": [
+   "Can't be judged yet: the backtest has 29 trades in 8 weeks, and a verdict needs at least 30 trades in 5 weeks. The rule and its date are kept; when you have a longer run of it, freeze that one."
+  ],
+  "rows": [
+   {
+    "freeze_id": "SIM-ledger-few-trades",
+    "n": 8,
+    "n_more": null,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "qualifier": false,
+    "row_hash": "c4ca525873dc9edc89f59d0560d169038c8713d7d317b8079705c39128e6a32e",
+    "settle_date": "2029-01-05",
+    "state": "cant_reach"
+   }
+  ]
  },
  "generator": {
   "backtest_beta": 0.0,
@@ -17,9 +51,9 @@
   "method": "_court_weeks: Poisson(5 rate) trades a week, t3 shape, b = beta + 0.12 N(0,1); rounded to 1e-10",
   "n_eff": 1
  },
- "id": "court-ledger-refused-trades",
+ "id": "court-ledger-few-trades",
  "input": {
-  "freeze_id": "SIM-ledger-refused-trades",
+  "freeze_id": "SIM-ledger-few-trades",
   "n_eff": 1,
   "since": "2029-01-01",
   "trading_days": 40,

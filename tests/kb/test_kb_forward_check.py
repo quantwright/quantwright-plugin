@@ -96,3 +96,73 @@ def test_the_net_is_money_only_where_the_contract_is_known(lab, tmp_path, symbol
         r + (f",{symbols[k]}" if symbols else "") + (f",{pnl[k]}" if pnl else "") + "\n" for k, r in enumerate(rows)))
     r = forwardcheck.forward_check(f, "2026-11-01T00:00:00Z", "s", str(lab))
     assert (r["net_pnl"], r.get("net_unit")) == (net, unit) and says in r["text"]
+
+
+def _frozen(lab, n=40):
+    from quantwright import freeze, normalrange
+    days = [f"2028-{1 + i // 28:02d}-{1 + i % 28:02d}" for i in range(0, 7 * n, 7)]
+    normal = normalrange.normal_range([{"exit": d, "ret": 0.01 if i % 3 else -0.01, "account": None} for i, d in enumerate(days)], days[0], days[-1], 7)
+    return freeze.freeze_rule(freeze.OWN, {}, 3, str(lab), freeze_id="fz-normal", code_hash="a" * 64, server={"server_freeze_id": "11", "normal_range": normal})
+
+
+def _check(lab, tmp_path, results, *extra):
+    import json
+    rows = [f"2029-03-{5 + i:02d}T15:00:00,2029-03-{5 + i:02d}T16:00:00,long,1,100,101,{r}" for i, r in enumerate(results)]
+    f = trades_file(tmp_path, TRADES.splitlines()[0] + "\n" + "\n".join(rows) + "\n")
+    code, out, err = run(["forward-check", "run", "--trades", str(f), "--registered-at", REG, "--freeze-id", "fz-normal", "--lab", str(lab), *extra])
+    assert code == 0, err
+    return json.loads(out)
+
+
+def test_a_frozen_rules_trades_since_are_compared_with_what_normal_looks_like(lab, tmp_path):
+    _frozen(lab)
+    assert _check(lab, tmp_path, [1, -1, 1])["text"].count("that takes 10 trades or 13 whole weeks (with --bars) since the freeze.") == 1
+    ok = _check(lab, tmp_path, [1, -1] * 5)
+    assert ok["normal_check"] == {"pace": None, "next": {"trades": 10, "losing_run": "inside", "drop": None}}
+    assert "Since the freeze it looks normal: its last 10 trades stayed inside those limits." in ok["text"]
+    odd = _check(lab, tmp_path, [-1] * 10)
+    assert odd["normal_check"]["next"]["losing_run"] == "outside" and "So it is a reason to look, not a verdict." in odd["text"]
+    assert "Described, not a verdict" in odd["text"]
+
+
+def test_how_often_it_trades_is_compared_over_whole_weeks_the_bars_cover(lab, tmp_path):
+    import datetime as dt
+    _frozen(lab)
+    day = dt.date(2029, 3, 1)
+    bars = tmp_path / "bars.csv"
+    bars.write_text("session_date,open,high,low,close,volume\n" + "".join(
+        f"{d},1,1,1,1,1\n" for i in range(110) if (d := day + dt.timedelta(days=i)).weekday() < 5))
+    r = _check(lab, tmp_path, [1, -1], "--bars", str(bars))
+    assert r["normal_check"] == {"pace": {"weeks": 13, "trades": "fewer"}, "next": None}
+    assert "trades in its last 13 weeks" in r["text"] and "unusual for this rule: fewer than " in r["text"]
+
+
+def test_a_rule_that_has_not_changed_seldom_leaves_the_limits():
+    """Two years of weekly looks at made-up rules that go on as in their backtest: about 1 in 10 leaves the limits once, and the text says so."""
+    import datetime as dt
+
+    import numpy as np
+
+    from quantwright import normalrange
+    rng, first = np.random.default_rng(11), dt.date(2020, 1, 6)
+
+    def weeks_of(n, start):
+        return [{"exit": (first + dt.timedelta(days=7 * (start + w) + int(rng.integers(0, 5)))).isoformat(), "ret": float(r), "account": float(r)}
+                for w in range(n) for r in rng.normal(0.002, 0.012, int(rng.poisson(2)))]
+
+    left = 0
+    for rule in range(25):
+        r = normalrange.normal_range(weeks_of(104, 1), first.isoformat(), (first + dt.timedelta(days=7 * 105 + 3)).isoformat(), rule)
+        w0 = normalrange._week(first.isoformat()) + 110
+        since = [dict(t, week=normalrange._week(t["exit"])) for t in weeks_of(104, 110)]
+        looks = [normalrange.normal_check(r, [t for t in since if t["week"] < w0 + k], (w0, w0 + k - 1)) for k in range(1, 105)]
+        left += any(c and ("outside" in (c["next"] or {}).values() or (c["pace"] or {}).get("trades") in ("fewer", "more")) for c in looks)
+    assert left <= 6
+
+
+def test_the_whole_weeks_start_after_the_freeze_and_end_with_a_friday():
+    at = lambda s: forwardcheck._utc_ns(s)  # noqa: E731
+    assert forwardcheck._whole_weeks(at("2029-03-01T00:00:00Z"), at("2029-03-08T00:00:00Z")) is None
+    a, b = forwardcheck._whole_weeks(at("2029-03-01T00:00:00Z"), at("2029-03-09T00:00:00Z"))
+    assert a == b
+    assert forwardcheck._whole_weeks(at("2029-03-01T00:00:00Z"), at("2029-03-15T00:00:00Z")) == (a, a)

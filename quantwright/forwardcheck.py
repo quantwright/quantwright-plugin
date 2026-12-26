@@ -25,6 +25,12 @@ SECOND_REFUSED = ("You already looked at these hidden years, so they are no long
 NS = 10**9
 
 
+def not_yet_normal(normal: dict, bars_given: bool) -> str:
+    """What it takes before the trades can be compared with the range."""
+    after = [f"{x['trades']} trades" for x in normal["next"][:1]] + [f"{x['weeks']} whole weeks{'' if bars_given else ' (with --bars)'}" for x in normal["pace"][:1]]
+    return f"Too few trades and weeks yet to say whether it looks normal: that takes {' or '.join(after)} since the freeze."
+
+
 def _same_window(e: dict, window: str) -> bool:
     return (e.get("kind") == "holdout_look"
             and ((e.get("params") or {}).get("window") == window or str(e.get("label", "")).endswith(f" on {window}")))
@@ -55,20 +61,36 @@ def _utc_ns(stamp: str) -> int:
     return int(t.timestamp()) * NS
 
 
+def _day(ns: int) -> str:
+    return _dt.datetime.fromtimestamp(int(ns) // NS, _dt.timezone.utc).date().isoformat()
+
+
+def _whole_weeks(since: int, last: int) -> tuple[int, int] | None:
+    """The first and the last whole week after `since` that the bars cover to its Friday, or None."""
+    from .court import iso_week, week_ordinal
+    first = week_ordinal(iso_week(_day(since))) + 1
+    end = _dt.date.fromisoformat(_day(last))
+    until = week_ordinal(iso_week(end.isoformat())) - (0 if end.weekday() >= 4 else 1)
+    return (first, until) if until >= first else None
+
+
 def forward_looks(study: str, lab=None) -> int:
     root = records._root(lab)
     return sum(1 for e in graph.read(root) if e.get("type") == "keep" and e.get("by") == BY and e.get("study") == study)
 
 
-def forward_check(trades: Path, registered_at: str, study: str = "default", lab=None, bars: Path | None = None) -> dict:
-    """Your frozen rule's trades that opened after registration, described. Earlier trades are left out and counted.
+def forward_check(trades: Path, registered_at: str, study: str = "default", lab=None, bars: Path | None = None,
+                  freeze_id: str | None = None) -> dict:
+    """Your frozen rule's trades that opened after registration, described. Earlier trades are left out and counted. With `freeze_id`
+    they are compared with what normal looks like for that rule (normalrange.py); how often it trades needs `bars`.
 
     `net_pnl` is the list's own `pnl`, else side x price change x quantity x the contract's multiplier, before costs. Where the multiplier
     isn't known it is points times quantity; `net_unit`, for a list without `pnl`, says which: "money" or "points"."""
     import numpy as np
 
-    from . import card
+    from . import card, freeze, normalrange
     from .data import specs
+    normal = freeze.find(freeze_id, lab).get("normal_range") if freeze_id else None
     tr = card.read_trades(Path(trades))
     t0 = _utc_ns(registered_at)
     names, given = sorted(set(tr["symbol"] or [""])), "pnl" in tr
@@ -78,10 +100,11 @@ def forward_check(trades: Path, registered_at: str, study: str = "default", lab=
     keep = tr["entry_ts"] > t0
     n, left_out = int(keep.sum()), int((~keep).sum())
     pnl = tr["net"][keep]
-    bars_after = None
+    bars_after = weeks = None
     if bars is not None:
         b = card.read_bars(Path(bars))
         bars_after = int((card._bar_ts(b) > t0).sum())
+        weeks = _whole_weeks(t0, int(card._bar_ts(b)[-1]))
     if given:
         how = ""
     elif known:
@@ -106,5 +129,10 @@ def forward_check(trades: Path, registered_at: str, study: str = "default", lab=
         body = f"{n} trade{'s' if n != 1 else ''} opened after you registered; net {res['net_pnl']:{'g' if given else '.10g'}}{how}."
     if left_out:
         body += f" {left_out} earlier trade{'s' if left_out != 1 else ''} left out."
+    if freeze_id:
+        since = [{"exit": _day(x), "ret": float(p), "account": None} for x, p in zip(tr["exit_ts"][keep], pnl)]
+        check = normalrange.normal_check(normal, since, weeks) if normal else None
+        res["normal_check"] = check
+        body += " " + (normalrange.normal_check_text(normal, check) if check else not_yet_normal(normal, bars is not None) if normal else normalrange.NO_NORMAL_TEXT)
     res["text"] = f"{head} {body} Described, not a verdict; it adds no try."
     return res

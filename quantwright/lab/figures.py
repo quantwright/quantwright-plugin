@@ -31,6 +31,8 @@ RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-]*$")
 TV_SOURCE = re.compile(r"tradingview", re.I)
 WHOLE = frozenset(("card", "figures", "summary", "metrics", "result"))  # what holds the run's own figures
 SIDES = ("long", "short")
+OWN = {"net": ("net", "net_return", "return", "total_return", "strategy_return"), "trades": ("trades", "number_of_trades"),
+       "hold": ("buy_hold", "buy_and_hold", "buy_hold_return", "buy_and_hold_return")}  # `qwk run`'s figures (runner.FIGURES)
 FILLER = frozenset("side sides trade trades of the for on".split())
 # A side counts as named where the text speaks of its trades. "In short", "in the long run", "short-term" and "long-only" name none.
 NAMED = r"(?P<{0}>long|short)(?:\s+(?:side|trade|position|leg|signal)s?(?![\w-])|\s+(?:entry|entries)\b|s\b)"
@@ -45,9 +47,12 @@ SIDE_LINE = re.compile(r"\s*(?:[-*\u2022]\s+|\d+[.)]\s+)?\**(?:the\s+)?(long|sho
 HEADING = re.compile(r"\s*#|\s*\*\*[^*]+\*\*:?\s*$")
 ITEM = re.compile(r"\s*(?:[-*\u2022]\s|\d+[.)]\s|\|)")
 
+OWN_RUN = "*own_run"  # marks a run `qwk run` logged: the record holds what the user's own script gave, and no more
 NO_RUN_ID = "{label} {num} is tagged {role} but names no run id. Name the run it came from, or tag it cited or proposed."
 CITED_WITH_RUN = "{label} {num} is tagged cited but carries a run id. A cited figure names its paper or page, never a run."
 MISMATCH = "{label} {num} doesn't match run {run} ({rec})."
+NOT_ITS_OWN = "{label} {num} isn't what run {run}'s own results say ({rec})."
+CAN_BE_RIGHT = "It can still be right: the card counts by account size, and a part of the run or other costs give other figures. Say which it is."
 WHICH_SIDE = ' If it is the {side} side\'s, write "{side} {label}".'
 UNCHECKED = "Not checked against a record: {items}."
 
@@ -131,12 +136,27 @@ def _leaves(obj: dict, out: dict, part: str = "") -> None:
                 out.setdefault("*" + name, []).append(v)
 
 
+def _own_run(figures: dict) -> dict:
+    """A `qwk run`'s net, hold and trades by the names a reply gives them. It has no side of its own: a side's figure can't be told."""
+    out: dict = {}
+    for name, called in OWN.items():
+        if isinstance(v := figures.get(name), (int, float)) and not isinstance(v, bool):
+            for k in called:
+                out[k] = [v]
+                out[OWN_RUN] = [1]
+                out.update({f"{s}_{k}": [] for s in SIDES})
+    return out
+
+
 def record(lab: Path | None) -> dict[str, dict]:
     """Run id -> {name: [numbers]}, from the lab's `run` events (whitelisted fields only, written by H6)."""
     runs: dict[str, dict] = {}
     if not lab:
         return runs
     for ev in graph.read(lab):
+        if isinstance(ev.get("figures"), dict) and isinstance(ev.get("run_id"), str):  # `qwk run`, on the user's own files
+            runs.setdefault(ev["run_id"], {}).update(_own_run(ev["figures"]))
+            continue
         res = ev.get("result") if ev.get("type") == "run" else None
         if not isinstance(res, dict):
             continue
@@ -151,7 +171,7 @@ def _same(claim: dict, rec) -> bool:
     nd = len(claim["text"].split(".")[1]) if "." in claim["text"] else 0
     want = float(claim["text"])
     cands = [rec] + ([rec * 100] if claim["pct"] else [])
-    return any(round(c, nd) == round(want, nd) or abs(round(c, nd) - want) < 10 ** -(nd + 6) for c in cands)
+    return any(abs(c - want) <= 0.5 * 10 ** -nd + 1e-9 * max(1.0, abs(c)) for c in cands)  # a half may be rounded either way
 
 
 def _compare(f: dict, rec: dict) -> str | None:
@@ -200,10 +220,17 @@ def check(text: str, runs: dict[str, dict]) -> tuple[list[str], list[str], list[
         rec = _compare(f, run)
         if rec is None:
             unchecked.append(f"{f['label']} {f['num']}")
+        elif rec and OWN_RUN in run:  # never stopped: a year's return, or the card's, carries the same name
+            if f["role"] == "observed":
+                notes.append(NOT_ITS_OWN.format(run=rid, rec=rec, **shown))
+            else:
+                unchecked.append(f"{f['label']} {f['num']}")
         elif rec:
             its = [s for s in SIDES if not f["side"] and any(_same(f, v) for v in run.get(f"{s}_{f['key']}") or ())]
             reasons.append(MISMATCH.format(run=rid, rec=rec, **shown)
                            + (WHICH_SIDE.format(side=its[0], label=f["label"].lower()) if len(its) == 1 else ""))
+    if any(" own results say (" in n for n in notes):
+        notes.append(CAN_BE_RIGHT)
     return reasons, unchecked, notes
 
 

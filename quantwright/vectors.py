@@ -8,6 +8,7 @@ mismatch.
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 from pathlib import Path
 
@@ -342,9 +343,9 @@ COURT_LEDGERS = [
      dict(weeks=10, rate=1.0, mean=0.3, sd=1.0, beta=0.3, gap_every=0), {}),
     ("ledger-day-one-slow", 42107, dict(weeks=150, rate=0.2, mean=0.12, sd=1.2, beta=0.0), 1,
      dict(weeks=10, rate=0.2, mean=0.1, sd=1.2, beta=0.0, gap_every=0), {}),
-    ("ledger-refused-trades", 42108, dict(weeks=8, rate=0.7, mean=0.3, sd=1.2, beta=0.0), 1,
+    ("ledger-few-trades", 42108, dict(weeks=8, rate=0.7, mean=0.3, sd=1.2, beta=0.0), 1,
      dict(weeks=1, rate=1.0, mean=0.0, sd=1.0, beta=0.0, gap_every=0), {"take_trades": 29}),
-    ("ledger-refused-weeks", 42109, dict(weeks=4, rate=4.0, mean=0.3, sd=1.2, beta=0.0), 1,
+    ("ledger-few-weeks", 42109, dict(weeks=4, rate=4.0, mean=0.3, sd=1.2, beta=0.0), 1,
      dict(weeks=1, rate=1.0, mean=0.0, sd=1.0, beta=0.0, gap_every=0), {}),
     ("ledger-refused-spread", 42110, dict(weeks=20, rate=1.0, mean=0.3, sd=0.0, beta=0.0), 1,
      dict(weeks=1, rate=1.0, mean=0.0, sd=1.0, beta=0.0, gap_every=0), {}),
@@ -411,6 +412,14 @@ def generate_court(d: Path, prov: dict) -> list[Path]:
             {"x_blocks": xb, "z_blocks": zb, "trading_days": 5 * len(xb), "n_eff": n_eff,
              "unpriced": bool(extra.get("unpriced")), "freeze_id": f"SIM-{vid}", "since": "2029-01-01",
              "weeks": fwd})
+    rng = np.random.default_rng(42120)
+    xb, zb = _bt(_court_weeks(rng, weeks=120, rate=2.0, mean=0.3, sd=1.2))
+    turned = _court_weeks(rng, start="2029-01-01", weeks=80, rate=2.0, mean=0.3, sd=1.2) + \
+        _court_weeks(rng, start="2030-07-15", weeks=120, rate=2.0, mean=-0.3, sd=1.2)
+    put("ledger-turned", "court_ledger", 42120, {"case": "80 weeks as the backtest, then 120 weeks with its edge the other way round",
+                                                 "method": "_court_weeks, rounded to 1e-10"},
+        {"x_blocks": xb, "z_blocks": zb, "trading_days": 5 * len(xb), "n_eff": 10, "unpriced": False,
+         "freeze_id": "SIM-ledger-turned", "since": "2029-01-01", "weeks": [dict(w, days=5 * (j + 1)) for j, w in enumerate(turned)]})
     for vid, seed, wk, mean in (("check-shown", 42201, 80, 0.4), ("check-not-yet", 42202, 30, 0.15),
                                 ("check-negative", 42203, 40, -0.1)):
         rng = np.random.default_rng(seed)
@@ -443,15 +452,29 @@ def generate_court(d: Path, prov: dict) -> list[Path]:
         {"kind": "intraday", "days": days, "sessions": sessions, "freeze_id": "SIM-intraday",
          "cases": [{"i": 0, "entry": 65, "hold": 4, "last": 129}, {"i": 1, "entry": 64, "hold": 2, "last": 129},
                    {"i": 2, "entry": 2, "hold": 3, "last": 129}, {"i": 3, "entry": 60, "hold": 30, "last": 80}]})
-    for vid, seed, b in (("freeze-b2", 42501, 2), ("freeze-b4", 42502, 4), ("freeze-b4-refused", 42503, 4)):
+    for vid, seed, b in (("freeze-b2", 42501, 2), ("freeze-b4", 42502, 4), ("freeze-b4-few", 42503, 4)):
         rng = np.random.default_rng(seed)
-        xb, zb = _bt(_court_weeks(rng, weeks=12 if vid.endswith("refused") else 120, rate=2.0, mean=0.6, sd=1.0))
+        xb, zb = _bt(_court_weeks(rng, weeks=12 if vid.endswith("few") else 120, rate=2.0, mean=0.6, sd=1.0))
         put(vid, "court_freeze_blocks", seed, {"backtest_weeks": len(xb), "block_weeks": b,
                                                "method": "_court_weeks, rounded to 1e-10"},
             {"x_blocks": xb, "z_blocks": zb, "trading_days": 5 * len(xb), "n_eff": 3, "block_weeks": b,
              "block_length": [{"max_hold": 7}, {"max_hold": 7.01}, {"max_hold": 14}, {"max_hold": 15.5},
                               {"holds": [2] * 95 + [40] * 5}, {"holds": [2] * 94 + [40] * 6}, {"holds": []},
                               {"max_hold": 3, "holds": [30] * 10}, {"holds": [0.04, 1, 3]}, {"max_hold": 183}]})
+    for vid, seed, n, gap, known in (("normal-range", 42601, 120, 5, True), ("normal-range-no-account", 42602, 34, 12, False),
+                                     ("normal-range-few", 42603, 19, 5, True)):
+        rng = np.random.default_rng(seed)
+        first, at, tr = _dt.date(2022, 1, 3), 0, []
+        for _ in range(n):
+            at += int(rng.integers(0, 2 * gap))
+            ret = round(float(rng.normal(0.002, 0.02)), 10)
+            tr.append({"exit": (first + _dt.timedelta(days=at)).isoformat(), "ret": ret, "account": round(ret / 2, 10) if known else None})
+        last = (first + _dt.timedelta(days=at + 9)).isoformat()
+        w = court.week_ordinal(court.iso_week(last))
+        put(vid, "court_normal_range", seed, {"trades": n, "days_between": gap, "method": "exits 0 to 2 x days_between days apart, normal returns"},
+            {"trades": tr, "first": first.isoformat(), "last": last, "seed": 4_000_000_000 + n,
+             "since": [{"trades": tr[-m:], "weeks": wk} for m, wk in ((5, None), (12, [w - 14, w]), (min(n, 34), [w - 60, w]))]
+             + [{"trades": [dict(t, ret=-0.03, account=-0.03 if known else None) for t in tr[-10:]], "weeks": [w + 20, w + 40]}]})
     put("iso-week", "court_iso_week", 0, {"case": "year edges (ISO weeks 1, 52, 53)"},
         {"days": ["2026-01-01", "2026-12-28", "2026-12-31", "2027-01-03", "2027-01-04", "2020-12-31", "2021-01-03",
                   "2024-12-30", "2029-01-05"]})

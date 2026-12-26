@@ -88,6 +88,8 @@ def _parser() -> argparse.ArgumentParser:
     rn_ = sub.add_parser("run", help="run one backtest with your own runner (after --), log the version and print the "
                          "facts: version, versions logged since when, net vs holding, trades")
     rn_.add_argument("--study", default="default")
+    rn_.add_argument("--each", action="append", default=[], metavar="NAME=V1,V2", help="run once per value, put into the command where "
+                     "{NAME} stands (also in --trades, --code and --bars); with several --each, every combination. Each run is a version and a try")
     rn_.add_argument("--label", help="a name for the version (default: the command)")
     rn_.add_argument("--code", action="append", default=[], help="another file whose bytes make the version (the files "
                      "the command names are read already)")
@@ -320,17 +322,17 @@ def _parser() -> argparse.ArgumentParser:
     cts = ct.add_subparsers(dest="kcmd", required=True)
     cs = cts.add_parser("send", help="send one settled week's sums and counts (never trades or prices)",
                         description="Send one settled week's sums and counts (never trades or prices). The week's "
-                        "numbers come from `qwk fills court --freeze-id <id> --rule <rule.json> --statement <file>`, "
-                        "which prints every week's fields from your own statement and sends them itself with --send; "
+                        "numbers come from `qwk fills court --freeze-id <id> --bars <file> --trades <file>`, "
+                        "which works out every week since the freeze and sends them itself with --send; "
                         "never type a number here that you did not read from it.")
     cs.add_argument("--freeze-id", required=True, help="the id `qwk rule-freeze` printed (Frozen <id> ...)")
     cs.add_argument("--week", required=True, help="the ISO week, YYYY-Www")
     cs.add_argument("--net-sum", type=float, required=True, help="net R (or SU) summed over the week's trades, after "
                     "costs (qwk fills court gives it)")
     cs.add_argument("--k", type=int, required=True, help="the week's trade count")
-    cs.add_argument("--baseline-sum", type=float, required=True, help="your R minus the rule's R on the matched "
-                    "signals (qwk fills court gives it)")
-    cs.add_argument("--statement-sha256", required=True, help="SHA-256 of the statement the week was counted from")
+    cs.add_argument("--baseline-sum", type=float, required=True, help="the same trades, each minus its matched "
+                    "random entries (qwk fills court gives it)")
+    cs.add_argument("--statement-sha256", required=True, help="SHA-256 of the file the week was counted from")
     for f, h in (("missed", "signals in the week none of your trades matched"),
                  ("extra", "trades closed in the week that match no signal"),
                  ("early", "fills more than one bar before the rule's"),
@@ -524,13 +526,15 @@ def _parser() -> argparse.ArgumentParser:
     from . import propcli
     said = ("your own past trades reshuffled through a firm's rules (profit target and drawdown limit only) at risk multiples "
             "you type: counts out of 10,000, in the order typed")
-    rg = sub.add_parser("risk-grid", help=said, description=said)
+    said_grid = said + ". --prop-daily adds the firm's daily loss limit, and the largest size that stays under it"
+    rg = sub.add_parser("risk-grid", help=said_grid, description=said_grid)
     rg.add_argument("--trades", required=True)
     rg.add_argument("--bars")
     rg.add_argument("--costs")
     rg.add_argument("--multiplier", type=float, help="point value, if qwk's contract table doesn't know the symbol")
     rg.add_argument("--lab")
     propcli.add_rule_args(rg)
+    rg.add_argument("--prop-daily", type=float, help="the firm's daily loss limit, in the firm's dollars (a fixed amount): your days are reshuffled whole")
     propcli.add_rule_args(c, with_levels=True)
     propcli.add_rule_args(tvc, with_levels=True)
     # `data-audit`, `session-align`, `prop-rules-sim`. One block.
@@ -593,9 +597,15 @@ def utf8_stdio() -> None:
 
 
 def _say_where_to_get_help(kind, error, trace) -> None:
-    """sys.excepthook: the normal traceback, then where to ask. It only prints."""
+    """sys.excepthook: the normal traceback, then where to ask. It only prints. Where the reader closed the output (`qwk ... | head`), no fault."""
+    if issubclass(kind, BrokenPipeError):
+        from .runner import close_output
+        close_output()
+        if sys.argv[1:2] == ["run"]:
+            print("qwk run: its output was closed, so it stopped there. Every run that finished is logged; with --each, the same command again goes on.", file=sys.stderr)
+        return
     sys.__excepthook__(kind, error, trace)
-    if not issubclass(kind, (KeyboardInterrupt, BrokenPipeError)):
+    if not issubclass(kind, KeyboardInterrupt):
         print("qwk stopped on an error it didn't expect. Nothing was sent to us. For help, send the text above to "
               "support@quantwright.com; take out anything you don't want to share.", file=sys.stderr)
 
@@ -662,8 +672,9 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
             return int(e.code or 0) if e.code in (0, None) else NOT_CHECKED
         from . import runner
         try:
-            return runner.run(argv[cut + 1:], study=a.study, label=a.label, lab=a.lab, code=a.code, trades=a.trades, bars=a.bars, capital=a.capital,
-                              out=deps.out, err=deps.err)
+            kw = {"study": a.study, "label": a.label, "lab": a.lab, "code": a.code, "trades": a.trades, "bars": a.bars, "capital": a.capital,
+                  "out": deps.out, "err": deps.err}
+            return runner.run_each(argv[cut + 1:], runner.read_each(a.each), **kw) if a.each else runner.run(argv[cut + 1:], **kw)
         except Refused as e:
             print(e.text, file=deps.err)
             return e.code
@@ -1046,15 +1057,10 @@ def _kx(a, deps) -> int:
             params = None
         if not isinstance(params, dict):
             raise Refused("--params takes a JSON object, like {\"fast\": 10, \"slow\": 30}. Nothing was frozen.")
-        # The court's block length is fixed here, from --max-hold-days or the --trades holds
         if a.max_hold_days is not None and a.max_hold_days < 0:
             raise Refused("--max-hold-days must be 0 or more. Nothing was frozen.")
-        holds = None
-        if a.trades:
-            tr = card.read_trades(Path(a.trades))
-            holds = ((tr["exit_ts"] - tr["entry_ts"]) / (86400 * card.NS)).tolist()
         from . import courtfreeze  # "Frozen" only after our server's freeze_strategy says so
-        return courtfreeze.run(a, deps, params, holds)
+        return courtfreeze.run(a, deps, params)
     if a.cmd == "pine":
         rec = freeze.find(a.frozen, a.lab)
         code = freeze.render(rec, a.to)
@@ -1316,12 +1322,9 @@ def _other(a, deps) -> int:
         _p(deps, text)
         if not courtintake.was_sent(text):
             return NOT_CHECKED
-        try:  # the server's state from the weeks that arrived
-            st = deps.court_server.court_state(a.freeze_id) if hasattr(deps.court_server, "court_state") else None
-        except (OSError, Refused):
-            st = None
-        if isinstance(st, dict) and isinstance(st.get("line"), str):
-            _p(deps, "State: " + st["line"])
+        line = courtintake.state_line(deps.court_server, a.freeze_id)
+        if line:
+            _p(deps, line)
         return OK
     if a.cmd == "commitment":
         from . import card, commitment, records
@@ -1335,8 +1338,9 @@ def _other(a, deps) -> int:
             srv = deps.commitment_server or commitment.HttpServer(env=deps.env)
             try:
                 out = srv.issue_seed(a.study)
-            except OSError:
-                _p(deps, commitment.UNREACHABLE)
+            except OSError as e:
+                from .server import NoAnswer
+                _p(deps, commitment.NO_ANSWER_SEED if isinstance(e, NoAnswer) else commitment.UNREACHABLE)
                 return NOT_CHECKED
             _p(deps, json.dumps(out, indent=1))
             return OK if out.get("status") == "issued" else PROBLEMS

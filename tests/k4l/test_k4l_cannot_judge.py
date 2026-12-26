@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""The kit's card and court refusals carry the app's `cannot_judge` codes, through a vector
+"""The kit's cards carry the app's `cannot_judge` codes, through a vector
 copied from the app's lib/core/cannotJudge.ts (fixtures/app-cannot-judge.json: the app's own outputs and its sha)."""
 from __future__ import annotations
 
@@ -54,21 +54,18 @@ def _daily_bars(path: Path, start: str = "2024-01-02", n: int = 200) -> Path:
     return path
 
 
-@pytest.mark.parametrize("n, code", [(12, "too_few_trades"), (29, "too_few_trades")])
-def test_the_courts_under_30_refusal_names_the_same_code(tmp_path, n, code):
+@pytest.mark.parametrize("n", [12, 29])
+def test_a_freeze_under_30_trades_is_kept_and_can_get_no_verdict(tmp_path, n):
     t = fx.trades_csv(tmp_path / "t.csv", fx.sim_trades(n=n))
-    with pytest.raises(Refused) as e:
-        courtfreeze.stats_from_files(t, _daily_bars(tmp_path / "b.csv"), "fz-test", 1, 1)
-    assert e.value.text == f"{court.REFUSE_TRADES} Nothing was frozen. cannot_judge: {code}"
-    assert code == FEW[0]["code"]
+    s = courtfreeze.stats_from_files(t, _daily_bars(tmp_path / "b.csv"), "fz-test", 1, 1)["stats"]
+    assert s["n_bt"] == n and court.too_few({"n_bt": n, "B_bt": s["b_bt"]})
 
 
-def test_a_court_refusal_without_an_app_code_carries_none(tmp_path):
+def test_a_court_refusal_says_nothing_was_frozen(tmp_path):
     rows = fx.sim_trades(n=40)
-    days = np.busday_offset(np.datetime64("2024-01-02"), np.arange(40) % 8, roll="forward")
-    for r, d in zip(rows, days):  # 40 trades inside two weeks: refused for weeks, which has no app code
-        r["entry_ts"], r["exit_ts"] = f"{d}T14:30:00", f"{d}T20:00:00"
+    for r in rows:  # every trade makes the same: no spread
+        r.update(rows[0])
     t = fx.trades_csv(tmp_path / "t.csv", rows)
     with pytest.raises(Refused) as e:
         courtfreeze.stats_from_files(t, _daily_bars(tmp_path / "b.csv"), "fz-test", 1, 1)
-    assert e.value.text == f"{court.REFUSE_WEEKS} Nothing was frozen."
+    assert e.value.text == f"{court.REFUSE_SPREAD} Nothing was frozen."

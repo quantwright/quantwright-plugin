@@ -38,7 +38,7 @@ def weekdays(start_ord, n):
     return out
 
 
-def make(with_risk):
+def make(with_risk, in_pieces=False):
     g = Lcg(20261203)
     days = weekdays(__import__("datetime").date(2024, 1, 1).toordinal(), 300)
     bars, px = [], 100.0
@@ -61,7 +61,14 @@ def make(with_risk):
              "entry_price": ep, "exit_price": xp, "pnl": pnl}
         if with_risk:
             t["risk"] = round(0.02 * ep * qty, 4)
-        trades.append(t)
+        if in_pieces and len(trades) % 3 == 0:  # closed in two pieces: a quarter at the next open, the rest at the end
+            half = {"exit": bars[i + 1]["date"], "exit_price": bars[i + 1]["open"], "qty": 2.5}
+            half["pnl"] = round(side * (half["exit_price"] - ep) * 2.5 - 0.125 - 0.0005 * ep * 2.5, 4)
+            rest = {"qty": 7.5, "pnl": round(0.75 * pnl, 4)}
+            for piece in (half, rest):
+                trades.append({**t, **piece, **({"risk": round(0.02 * ep * piece["qty"], 4)} if with_risk else {})})
+        else:
+            trades.append(t)
         i += hold + 1 + int(g.u() * 3)
     return {"bars": bars, "trades": trades}
 
@@ -74,8 +81,8 @@ def main():
     from quantwright import courtfreeze
     from quantwright.court import iso_week  # noqa: F401  (import check only)
     cases = []
-    for cid, with_risk in (("r_mode", True), ("su_mode", False)):
-        d = make(with_risk)
+    for cid, with_risk, in_pieces in (("r_mode", True, False), ("su_mode", False, False), ("r_mode_pieces", True, True), ("su_mode_pieces", False, True)):
+        d = make(with_risk, in_pieces)
         with tempfile.TemporaryDirectory() as tmp:
             tp, bp = Path(tmp, "trades.csv"), Path(tmp, "bars.csv")
             write_files(d, tp, bp)

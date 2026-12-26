@@ -169,12 +169,12 @@ def test_every_reader_command_takes_the_flag(tmp_path):
 
 
 def test_qwk_fills_court_stops_without_the_flag_and_reads_with_it(tmp_path, monkeypatch):
+    from frozen_rule import lab_args
+
     from quantwright import fillscourt
     monkeypatch.setattr(fillscourt, "ruleVsYou", lambda rule, statement: {"weeks": []})
     (tmp_path / "s.csv").write_text(AMBIG)
-    (tmp_path / "rule.json").write_text(json.dumps({"freeze_id": "f-1"}))
-    base = ["fills", "court", "--freeze-id", "f-1", "--rule", str(tmp_path / "rule.json"),
-            "--statement", str(tmp_path / "s.csv")]
+    base = ["fills", "court", *lab_args(tmp_path), "--statement", str(tmp_path / "s.csv")]
 
     def go(*extra):
         out, err = io.StringIO(), io.StringIO()

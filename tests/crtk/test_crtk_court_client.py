@@ -108,15 +108,15 @@ def test_offline_is_unreachable_and_a_refusal_is_passed_on_in_the_servers_words(
 def test_fills_court_send_goes_through_the_default_client(tmp_path, monkeypatch):
     """`qwk fills court --send` with no court_server given: the default client POSTs each week to /api/court/weeks."""
     from pathlib import Path
+    from frozen_rule import lab_args
+
     from quantwright import fillscourt
     statement = Path(__file__).resolve().parents[2] / "vectors/statement/fixtures/check-parsers/ibkr/flex_futures.xml"
     weeks = [{"iso_week": w, "net_sum": 1.0, "k": 2, "baseline_sum": 0.5, "missed": 0, "extra": 0, "early": 0,
               "late_fills": 0, "long_holds": 0} for w in ("2029-W01", "2029-W02")]
     monkeypatch.setattr(fillscourt, "ruleVsYou", lambda r, s: {"weeks": weeks})
-    rule = tmp_path / "rule.json"
-    rule.write_text('{"freeze_id": "f-1"}')
     op = Opener(lambda req: b'{"ok": true}')
-    code, out, err = run(["fills", "court", "--freeze-id", "f-1", "--rule", str(rule), "--statement", str(statement),
+    code, out, err = run(["fills", "court", *lab_args(tmp_path), "--statement", str(statement),
                           "--from-week", "2029-W01", "--to-week", "2029-W02", "--send"],
                          env={courtintake.TOKEN_ENV: KEY}, opener=op)
     assert code == 0, err
@@ -160,7 +160,7 @@ def test_frozen_is_printed_only_after_the_server_confirms_and_its_id_is_kept(tmp
     [(name, args)] = srv.calls
     sid = next(iter(srv.freezes))
     assert out.startswith(f"Frozen {sid} on 2029-01-01 on our server")
-    assert "State: Too early: 391 more trades." in out
+    assert "State: Too early to say. Likely decided within 391 more trades." in out
     rec = freeze.find(sid, tmp_path)                         # found by the server's id
     assert rec["server_freeze_id"] == sid and rec["frozen_at"] == "2029-01-01"
     assert rec["freeze_id"] == args["run_args"]["kit_freeze_id"]  # the local id seeded the baseline draws
@@ -191,6 +191,83 @@ def test_offline_or_refused_nothing_is_frozen_and_the_refusal_code_is_passed_on(
     if code_in_line:
         assert out.rstrip().endswith(code_in_line)
     assert freeze.records(tmp_path) == []
+
+
+class PasskeyServer(Server):
+    """Asks for the passkey first, as the live server does: a freeze needs the id of a confirmed link."""
+
+    def __init__(self):
+        super().__init__()
+        self.links, self.confirmed, self.dead, self.asked = 0, set(), {}, []
+
+    def freeze_strategy(self, args):
+        args = dict(args)
+        cid = args.pop("confirmation_id", None)
+        self.asked.append((cid, args))
+        if cid in self.dead:
+            return {"status": self.dead[cid], "reason": "human_key_used", "message": "gone"}
+        if cid in self.confirmed:
+            return super().freeze_strategy(args)
+        if cid is None:
+            self.links += 1
+        n = cid or f"kc_{self.links}"
+        return {"status": "pending" if cid else "pending_confirmation", "confirmation_id": n, "url": f"https://quantwright.com/confirm/{n}",
+                "expires_at": "2029-01-01T10:15:00.000Z", **({} if cid else {"verdict_estimate": "A verdict would take about 40 weeks."})}
+
+
+def test_the_passkey_link_is_kept_and_the_same_command_finishes_the_freeze(tmp_path):
+    srv = PasskeyServer()
+    code, out, _ = rule_freeze(tmp_path, srv)
+    assert code == 2 and "Frozen" not in out and freeze.records(tmp_path) == []
+    assert out.startswith("A verdict would take about 40 weeks.\nNothing is frozen yet: confirm with your passkey at\nhttps://quantwright.com/confirm/kc_1\n")
+    assert "2029-01-01 10:15 UTC" in out
+    assert rule_freeze(tmp_path, srv)[0] == 2 and srv.links == 1        # not confirmed yet: the same link, no new one
+    srv.confirmed.add("kc_1")
+    code, out, err = rule_freeze(tmp_path, srv)
+    assert code == 0 and out.startswith("Frozen "), err
+    assert [c for c, _ in srv.asked] == [None, "kc_1", "kc_1"]
+    assert srv.asked[0][1] == srv.asked[2][1]                           # the freeze that was confirmed is the one that is made
+    [rec] = freeze.records(tmp_path)
+    assert rec["freeze_id"] == srv.asked[0][1]["run_args"]["kit_freeze_id"]
+    assert list((tmp_path / ".quant" / "pending-freezes").iterdir()) == []
+
+
+@pytest.mark.parametrize("how", ["expired", "refused"])
+def test_a_link_that_is_gone_is_replaced_and_another_freeze_never_takes_it(tmp_path, how):
+    srv = PasskeyServer()
+    rule_freeze(tmp_path, srv)
+    rule_freeze(tmp_path, srv, "--decision", "Drop it on a fail.")       # another freeze: its own link
+    assert [c for c, _ in srv.asked] == [None, None]
+    srv.dead["kc_1"] = how
+    code, out, _ = rule_freeze(tmp_path, srv)
+    assert code == 2 and "confirm/kc_3" in out
+    srv.confirmed.add("kc_3")
+    assert rule_freeze(tmp_path, srv)[0] == 0
+
+
+def test_json_says_what_is_waited_for(tmp_path):
+    code, out, _ = rule_freeze(tmp_path, PasskeyServer(), "--json")
+    assert code == 2 and json.loads(out)["status"] == "pending_confirmation" and json.loads(out)["url"].endswith("kc_1")
+
+
+def test_the_same_freeze_asked_for_again_keeps_its_one_record(tmp_path):
+    class Same(Server):
+        def freeze_strategy(self, args):
+            ans = super().freeze_strategy(args)
+            return ans if len(self.freezes) == 1 else {**ans, "freeze_id": next(iter(self.freezes)), "already_frozen": True}
+    srv = Same()
+    first, again = rule_freeze(tmp_path, srv), rule_freeze(tmp_path, srv)
+    assert first[0] == again[0] == 0 and first[1] == again[1]  # the id on this machine included: it seeded what the server holds
+    [rec] = freeze.records(tmp_path)
+    assert rec["freeze_id"] == srv.calls[0][1]["run_args"]["kit_freeze_id"]
+
+
+def test_a_rule_frozen_before_and_withdrawn_is_not_logged_as_frozen(tmp_path):
+    class Withdrawn(Server):
+        def freeze_strategy(self, args):
+            return {**super().freeze_strategy(args), "already_frozen": True, "withdrawn_at": "2029-02-03"}
+    code, out, err = rule_freeze(tmp_path, Withdrawn())
+    assert code != 0 and "withdrawn on 2029-02-03" in err and freeze.records(tmp_path) == []
 
 
 @pytest.mark.parametrize("refuse", [{"reason": "freeze_off", "message": "freeze_strategy is not offered yet. Nothing was frozen."},

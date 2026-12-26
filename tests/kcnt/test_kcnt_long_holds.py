@@ -15,6 +15,7 @@ import pytest
 from quantwright import court, courtintake, fillscourt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kx"))
+from frozen_rule import UNIT  # noqa: E402
 from test_kx_rule_vs_you import freeze_it, make_bars, trade  # noqa: E402
 
 SHA = "b" * 64
@@ -37,7 +38,7 @@ def _bodies(rec, bars, trades):
 @pytest.fixture
 def setup(tmp_path):
     bars = make_bars()
-    rec = freeze_it(tmp_path)
+    rec = {**freeze_it(tmp_path), **UNIT}
     older = {k: v for k, v in rec.items() if k not in ("block_weeks", "block_basis")}   # a freeze from before block lengths
     return bars, older
 

@@ -11,6 +11,7 @@ not `${CLAUDE_PLUGIN_DATA}`. A guess is looked for in both.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import secrets
@@ -93,6 +94,8 @@ def _post(url: str, body: dict) -> tuple[int, dict]:
             status, raw = r.status, r.read()
     except urllib.error.HTTPError as e:
         status, raw = e.code, e.read()
+    except http.client.HTTPException as e:  # the answer was cut off
+        raise OSError(str(e)) from None
     try:
         doc = json.loads(raw.decode("utf-8") or "{}")
     except ValueError:

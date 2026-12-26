@@ -26,7 +26,7 @@
    "notice": null,
    "code_hash": "c2fbaf4fab41ec3448e12458e77adf4d6279cc21657aceee5015873e6e5d0c48",
    "output": "fixtures/expected/s01_sma_cross.out.pine",
-   "output_sha256": "85f8c8fef0cfbe9b654390f082149498c9ad0a8872233996be03797afda56c71"
+   "output_sha256": "f8866b81226db811bdf74776e22e79bc71054857a0e607e8d69f3c5178cce159"
   },
   {
    "name": "s02_rsi_never",
@@ -40,7 +40,7 @@
    "notice": null,
    "code_hash": "c488cdbcd73b7563dd7bbaca95b80a0b29d51acaa439fe6d7baff6c513e43b93",
    "output": "fixtures/expected/s02_rsi_never.out.pine",
-   "output_sha256": "0f5edb01a8710cc1dfa0deec0cae75348d774a8ce3dc59a87033bc6819bd9181"
+   "output_sha256": "09c6125694dd7343cc2c7812c445fa186d270c3200cceb784b7e2b76474f20fe"
   },
   {
    "name": "s03_bracket",
@@ -69,7 +69,7 @@
    "notice": null,
    "code_hash": "f0fe757deef2853203563fc6e21a4e84516e513bb576441a1f11150660967448",
    "output": "fixtures/expected/s03_bracket.out.pine",
-   "output_sha256": "f76c2f166efc2c8b0f8699e578520b83304ed095a6b7ced2b54fb3c6a5b521ab"
+   "output_sha256": "80da13ff2f22176e960b87dbba4e65ea1de6b927bc8782aa955ebf92deb07d58"
   },
   {
    "name": "s04_magnifier",
@@ -83,7 +83,7 @@
    "notice": null,
    "code_hash": "e35118525a6d6722dad5853803ed500c16811b76044ae22c2707b3398dad97c4",
    "output": "fixtures/expected/s04_magnifier.out.pine",
-   "output_sha256": "aac8c92853419c1f9ad424bf62f3c7765fa7b348139cb4bc8eb93723cf89b2f1"
+   "output_sha256": "4d42588f73c14b854a319c14b997489e77ad0caab67d097debc5bb5e1a085db4"
   },
   {
    "name": "s05_risk_halts",
@@ -109,7 +109,7 @@
    "notice": null,
    "code_hash": "2ca28acedadebe48348dc4b95fe77c211c19d614a54496b56dfca09d4b80c003",
    "output": "fixtures/expected/s05_risk_halts.out.pine",
-   "output_sha256": "2b1cd3acb6584a02b2eff07e1c6a00026719d8f9f7cc360f7db7eba60f05abac"
+   "output_sha256": "d13ea1783b9eb3009483cb38a9014e708e9706152fc9551283313abb48918736"
   },
   {
    "name": "s06_orb",
@@ -142,7 +142,7 @@
    "notice": null,
    "code_hash": "64090b5672915b0cb76151342c8f1332dd1bc95da6de91dcc80c39169de83802",
    "output": "fixtures/expected/s06_orb.out.pine",
-   "output_sha256": "042d956952ee2f5489589d7b5b48404f80c7c4bed0367232f5e94d0d7af64bad"
+   "output_sha256": "c1f2c6c22e49e1a5e5bc3d8c1c153468dc2d64b7b61a6e43daf98b0a4b7701b8"
   },
   {
    "name": "s07_vwap",
@@ -163,7 +163,7 @@
    "notice": null,
    "code_hash": "fdef358d772f765f8cec327e3c054e11d69ca7581818bbfe0f59e423e8e5d534",
    "output": "fixtures/expected/s07_vwap.out.pine",
-   "output_sha256": "2f76c2691839d5091d5fa98e99d3111f55c693f89acfbfbb56cbf0c8f32da8f8"
+   "output_sha256": "82bbee9371ba4335a88778da9f60070d2cfe8add6a24ee2682e532a1faf3d2b1"
   },
   {
    "name": "s08_gap",
@@ -178,7 +178,7 @@
    "notice": null,
    "code_hash": "6c3337b966618e9d37f6139e0fbf527fd7c0c17bdf009749e57be935aa33d0ad",
    "output": "fixtures/expected/s08_gap.out.pine",
-   "output_sha256": "3ca821d37c1beacea4cce26d2bf5f589941b252bbb5dc1655535597e95ec5738"
+   "output_sha256": "a98f0cb9f0b3754636647ef14c506a863550d27c3e659e3f007e4616d83043e9"
   },
   {
    "name": "s09_short_only",
@@ -193,7 +193,7 @@
    "notice": null,
    "code_hash": "65f636178c910e97ca9473809e9975171b985f35cae247f971d18dcd729eda7b",
    "output": "fixtures/expected/s09_short_only.out.pine",
-   "output_sha256": "ba651d0e28022c6dd427242a41fc89cebd35492b95fa0e6be41489800beac7e6"
+   "output_sha256": "9fdfa2fe85a413231e5e211d7a1f250e692f1baa699b4dbfbc1a39be541e460e"
   },
   {
    "name": "s10_crlf",
@@ -206,7 +206,7 @@
    "notice": null,
    "code_hash": "31f60b23c7f37529ac813ccf1ef71a9db1554dac4fd06ff813a34afb5e2878f1",
    "output": "fixtures/expected/s10_crlf.out.pine",
-   "output_sha256": "5f5bc02170b4ed577d1c4a004a395354f9d9653eb9ec83158de9bfd0250c0021"
+   "output_sha256": "479d67b0d80e64a93182f72a72171cb2ba762025091aa281d8e815af7aa49d0b"
   },
   {
    "name": "s11_no_newline",
@@ -220,7 +220,7 @@
    "notice": null,
    "code_hash": "2f2d5769a7c8cf0cb87d1ae910a0840232b115f4aadba5d245ce929858545d49",
    "output": "fixtures/expected/s11_no_newline.out.pine",
-   "output_sha256": "9889de76fbbbab4f1ffe6a86999c93deb9268bb4acc054f4f05cca7cc4ff312a"
+   "output_sha256": "af8779c8759da869355669fc469533b822499edae210c9727015d81178df51df"
   },
   {
    "name": "s12_tv_header",
@@ -234,7 +234,7 @@
    "notice": "This script names another author. The Lens is added for your own private use; if you publish the result, that author's licence and TradingView's House Rules apply.",
    "code_hash": "4a06e0d21d76a3b5b909f651d5301aa63b5bc55dd39efdd93b4ca4d30b22db4c",
    "output": "fixtures/expected/s12_tv_header.out.pine",
-   "output_sha256": "739ec404e08b864205c2bd3c65b1adb1168812824274c59e43f4c12eaf601cf6"
+   "output_sha256": "682821c6a8dbf38bd49600dc93d3dcb77124399d3342b77df0853d9758c60983"
   },
   {
    "name": "s13_two_brackets",
@@ -250,7 +250,7 @@
    "notice": null,
    "code_hash": "dd2ff94fd648b4e8ead8b0adb8813c62c1a4eeef68790529062b224b0fee4cb9",
    "output": "fixtures/expected/s13_two_brackets.out.pine",
-   "output_sha256": "37b40bca0b297a5ebb57aaf3574aaa4788b533babb817ee0808e9a27493cb5ab"
+   "output_sha256": "0ccecf56ec40bfe5dcdb45d5116cc48932435ceda8e3f9157bfe20a10a668e9d"
   },
   {
    "name": "s14_unreadable_levels",
@@ -263,7 +263,7 @@
    "notice": null,
    "code_hash": "7a8af9edf21b382cfcdb895f34cafc2ae9d4070722c780d141ab0aefb0f8d480",
    "output": "fixtures/expected/s14_unreadable_levels.out.pine",
-   "output_sha256": "4f648e6443505fd9dde57d80e6c57b9f1016972b63bde2c07b92b222fb6cace5"
+   "output_sha256": "c9d20b3e0aea76ec537f6326dfa1972034864f93450334f2a6482ab625b80e29"
   },
   {
    "name": "s15_pyramid",
@@ -277,7 +277,7 @@
    "notice": null,
    "code_hash": "757f9c129b8619b5d2926b64ce0f9af6fb7d61382a9313b63af4433b6c6a5dab",
    "output": "fixtures/expected/s15_pyramid.out.pine",
-   "output_sha256": "0532c745ae26b4721f892ec3c42ccc2bd201a25870aab46d191e672f2ceb4051"
+   "output_sha256": "9687e6ba05eef7c0f75ebffd051cb5e7109765ddeb021773fff49bf2be32f2cd"
   },
   {
    "name": "s16_strings",
@@ -292,7 +292,7 @@
    "notice": null,
    "code_hash": "8bc0de2e8d94509525988bb6a80a6861bbef493b3e90342d2219f00918aa4a04",
    "output": "fixtures/expected/s16_strings.out.pine",
-   "output_sha256": "d80a38643fe23054f257ac699a4f121b2afe81e35139c9d9cfa3389fb5d83ac9"
+   "output_sha256": "f06ff95f01828dab16cff33ce2c002fa57cec94ae8b29803abd656fdd5ffeac5"
   },
   {
    "name": "s17_order_fills",
@@ -318,7 +318,7 @@
    "notice": null,
    "code_hash": "556555c154147eb03f3a875c89dbfbeaf01b0e134cedb67ef213dac8128ea5de",
    "output": "fixtures/expected/s17_order_fills.out.pine",
-   "output_sha256": "c1382ee622df2bb400e0e4e6a768958f005c7bf7aa8d9385a363d296bb73a001"
+   "output_sha256": "e6beaa459f053a9b6d36999005fbb9a97b92bf6dcdc3fd3633a94abebd2ae6f0"
   },
   {
    "name": "s18_multiline_decl",
@@ -332,7 +332,7 @@
    "notice": null,
    "code_hash": "4c1456e5f36dd043e07ba4123b6b548713ffcf7fa03d6e4e29805217b294d88b",
    "output": "fixtures/expected/s18_multiline_decl.out.pine",
-   "output_sha256": "34e86b143fea5050a326408d9986b0d94631a5bdcb8dab4ddfba7def6f52f9e7"
+   "output_sha256": "d5dd2a993c303cb4856018386f53e2864cf4462feb5ce3b1cf7441547e6bef9b"
   },
   {
    "name": "s19_unicode",
@@ -352,7 +352,7 @@
    "notice": null,
    "code_hash": "c38a3b6355bc557176c626e56a128690c2ba675902a8883f5590514c9028e893",
    "output": "fixtures/expected/s19_unicode.out.pine",
-   "output_sha256": "a2e795c6b804cc9b6fd01dc6cba74962ee0f8fca17c2ff2d532b6761e9495087"
+   "output_sha256": "f46bd136ceba9f194f7694efda5c366dd7e65751d210ad2774adfe8635038796"
   },
   {
    "name": "s20_minimal",
@@ -365,7 +365,7 @@
    "notice": null,
    "code_hash": "7ac1d12a1cc051656ae620d2af4fd889835607a576b428cb7b0b4d5b6f76c7a2",
    "output": "fixtures/expected/s20_minimal.out.pine",
-   "output_sha256": "a6d82e63faa00997e610dd41fb163535c0a78a9929b9fa0b8b8a3b24d12283e6"
+   "output_sha256": "d0554fa92b5f8464d2dfaf86c113f37bdceea6823db3b243a138146521098ba3"
   },
   {
    "name": "r01_indicator",
@@ -415,9 +415,9 @@
    "status": "refused",
    "message": "This script already has a Lens block (version 1). Paste the strategy without it, or keep the one you have.",
    "notice": null,
-   "code_hash": "85f8c8fef0cfbe9b654390f082149498c9ad0a8872233996be03797afda56c71",
+   "code_hash": "f8866b81226db811bdf74776e22e79bc71054857a0e607e8d69f3c5178cce159",
    "output": "fixtures/expected/r04_wrapped.out.pine",
-   "output_sha256": "85f8c8fef0cfbe9b654390f082149498c9ad0a8872233996be03797afda56c71"
+   "output_sha256": "f8866b81226db811bdf74776e22e79bc71054857a0e607e8d69f3c5178cce159"
   },
   {
    "name": "r05_empty",

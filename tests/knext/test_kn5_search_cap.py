@@ -54,7 +54,7 @@ def test_at_the_cap_claude_code_asks_and_never_denies(tmp_path):
     out = hooks.run("search-cap", call("Bash", lab, {"command": RUN}), env, NOW)[1]
     hso = json.loads(out)["hookSpecificOutput"]
     assert decision(out) == "ask" and hso["permissionDecisionReason"] == hooks.SEARCH_CAP_ASK.format(
-        study="rsi2", n=2, s="s", cap=2)
+        study="rsi2", n=2, s="s", cap=2, reached=" reached")
     assert hso["permissionDecisionReason"].startswith("Search cap reached: study 'rsi2' has 2 versions logged")
     ps = hooks.run("search-cap", call("PowerShell", lab, {"command": RUN.replace("bt.py", ".\\bt.py")}), env, NOW)[1]
     assert decision(ps) == "ask"
@@ -66,6 +66,22 @@ def test_below_the_cap_other_studies_and_direct_calls_get_nothing(tmp_path):
         assert hooks.run("search-cap", call("Bash", lab, {"command": cmd}), env, NOW) == (0, "", ""), cmd
 
 
+def test_many_settings_in_one_command_ask_before_the_cap_is_passed(tmp_path):
+    lab, env = capped(tmp_path, cap=5, runs=("10",)), env_for(tmp_path)
+    say = lambda each: hooks.run("search-cap", call("Bash", lab, {"command": f"qwk run --study rsi2 {each} -- python bt.py {{n}} {{m}}"}), env, NOW)[1]  # noqa: E731
+    assert say("--each n=1,2,3,4") == "" and say("--each n=1,2 --each m=1,2") == ""
+    out = say("--each n=1,2,3 --each 'm=1,2'")
+    assert decision(out) == "ask" and json.loads(out)["hookSpecificOutput"]["permissionDecisionReason"].startswith(
+        "This one command runs 6 settings and would go past your cap. Search cap: study 'rsi2' has 1 version logged and the cap you set is 5.")
+
+
+def test_settings_the_shell_fills_in_ask_whenever_there_is_a_cap(tmp_path):
+    lab, env = capped(tmp_path, cap=500, runs=("10",)), env_for(tmp_path)
+    say = lambda s: hooks.run("search-cap", call("Bash", lab, {"command": f"qwk run --study {s} --each n=$(seq -s, 1 50) -- python bt.py {{n}}"}), env, NOW)[1]  # noqa: E731
+    assert say("other") == "" and json.loads(say("rsi2"))["hookSpecificOutput"]["permissionDecisionReason"].startswith(
+        "This one command runs several settings, how many can't be read from it, and may go past your cap. Search cap: study 'rsi2' has 1 version logged")
+
+
 @pytest.mark.parametrize("how", [{"codex": True}, {"permission_mode": "dontAsk"}, {"permission_mode": "bypassPermissions"}])
 def test_with_nobody_to_ask_it_is_a_note_never_a_block(tmp_path, how):
     lab, env = capped(tmp_path), env_for(tmp_path)
@@ -73,7 +89,7 @@ def test_with_nobody_to_ask_it_is_a_note_never_a_block(tmp_path, how):
     code, out, _ = hooks.run("search-cap", call("Bash", lab, {"command": RUN}, **how), env, NOW, codex=codex)
     hso = json.loads(out)["hookSpecificOutput"]
     assert code == 0 and "permissionDecision" not in hso
-    assert hso["additionalContext"] == hooks.SEARCH_CAP_NOTE.format(study="rsi2", n=2, s="s", cap=2)
+    assert hso["additionalContext"] == hooks.SEARCH_CAP_NOTE.format(study="rsi2", n=2, s="s", cap=2, reached=" reached")
 
 
 def test_wired_into_the_one_shell_launch_and_the_codex_port(tmp_path):

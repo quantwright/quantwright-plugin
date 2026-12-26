@@ -113,7 +113,7 @@ UNNAMED = {
     "calibration": "needs an API key and our server", "pine": "after a freeze",
     "verify-export": "after a freeze", "card-ledger": "after a freeze",
     "unseal": "a paid download's own message names it", "rerun": "errata name it", "rules": "after a freeze",
-    "sim-market": "learn's cases use sim", "settings": "init names the one setting",
+    "court": "`qwk fills court --send` does it", "sim-market": "learn's cases use sim", "settings": "init names the one setting",
 }
 
 

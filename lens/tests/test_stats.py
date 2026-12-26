@@ -215,6 +215,21 @@ def test_an_opened_hold_out_counts_its_trades_beside_the_net():
     assert (out["net"], out["trades"], out["dd_closed"]) == (30.0, 1, 0.0)
 
 
+def test_trades_after_a_past_seal_to_are_in_no_figure():
+    bars = [bar(0, 100), bar(1, 100, equity=10030), bar(2, 100, equity=10030), bar(3, 100, equity=10018)]
+    trades = [{"entry_time": T0 + i * DAY, "exit_time": T0 + i * DAY, "entry_price": 100, "size": 1, "profit": p, "commission": 2.0,
+               "exit_bar": i} for i, p in ((1, 30.0), (3, -12.0))]
+    r = run_of(bars, trades, seal_date=T0 + 2 * DAY, seal_to=T0 + 3 * DAY)
+    out = S.lens_stats(r)
+    assert (out["net"], out["trades"], out["commission"], out["dd_closed"]) == (30.0, 1, 2.0, 0.0)
+    # 50 trades trimmed, 20 of them after the seal: 30 count, and the kept one before it
+    out = S.lens_stats(dict(r, first_index=50, trimmed_before_seal=30))
+    assert out["trades"] == 31
+    # opened: everything
+    out = S.lens_stats(run_of(bars, trades, seal_date=T0 + 2 * DAY, seal_to=T0 + 3 * DAY, seal_open=True))
+    assert (out["net"], out["trades"], out["commission"]) == (18.0, 2, 4.0)
+
+
 # ── same-bar ambiguity and conditions that never fire ───────────────────────────
 def test_ambiguity_counts_exactly_the_planted_trades():
     lv = [[95.0, 110.0]]

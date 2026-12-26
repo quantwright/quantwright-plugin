@@ -20,12 +20,10 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
-import http.client
 import json
 import re
 import shutil
 import tempfile
-import urllib.error
 import urllib.request
 from decimal import Decimal
 from pathlib import Path
@@ -37,6 +35,7 @@ from nacl.utils import random as nacl_random
 from . import commitment
 from .hiddenyears import TWO_SEALS, note_seal
 from .lab.common import find_lab
+from .server import NoAnswer, ask
 from .util import NOT_CHECKED, OK, Refused, file_sha256, in_homes, one_line, qwk_home, qwk_homes, say_once, shown, utcnow
 
 NS = 10**9
@@ -71,7 +70,11 @@ ALREADY_SEALED = "Study {study} already has hidden years from {date}. Nothing wa
 NO_SEAL = "No sealed download for study {study} on this machine. Nothing was opened."
 PENDING = ("pending_confirmation: confirm with your passkey at\n{url}\nthen run `qwk unseal {study}` again. "
            "Nothing was decrypted.")
-UNREACHABLE_OPEN = "Our server didn't answer, so nothing was decrypted here. Run `qwk unseal {study}` again: it says whether these years were opened."
+UNREACHABLE_OPEN = "Our server is unreachable. Nothing was opened, and nothing was spent."
+NO_ANSWER_AT_FETCH = ("Our server's answer didn't arrive, so the hidden years weren't sealed. Nothing after {date} was saved. Our server may hold "
+                      "a key for this study already: if it refuses it next time, use a new study name.")
+NO_ANSWER_OPEN = ("Our server's answer didn't arrive. Nothing was decrypted here, but it may have opened the hidden years, and then they are "
+                  "spent. Run `qwk unseal {study}` again: it says which.")
 KEY_NOT_HERE = ("Our server opened these hidden years on {opened}, but the key never reached this computer. Run `qwk unseal {study}` again with the "
                 "same --code files as that time. If it says this again, write to support@quantwright.com: we still hold the key.")
 RELEASED_BAD = ("The sealed file doesn't match the key QuantWright released. Nothing was opened; the release is recorded "
@@ -193,16 +196,7 @@ class HttpSealServer:
         req = urllib.request.Request(self.base + path, data=json.dumps(body).encode("utf-8"), method="POST", headers={
             "Authorization": "Bearer " + self.env[commitment.TOKEN_ENV], "Content-Type": "application/json",
             "User-Agent": "qwk"})
-        try:
-            with self.opener(req, timeout=20) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:  # a refusal has a body that says why
-            try:
-                return json.loads(e.read().decode("utf-8"))
-            except (ValueError, OSError):
-                raise OSError(f"HTTP {e.code}") from None
-        except ValueError:
-            raise OSError("not an answer from our server") from None
+        return ask(self.opener, req, 20)[1]
 
     def deposit(self, study_id: str, key_hex: str, data_commitment: str, code_hash: str | None = None) -> dict:
         body = {"study_id": study_id, "key": key_hex, "data_commitment": data_commitment}
@@ -320,8 +314,8 @@ def _sealed_download(client, req: dict, date: str, cost, study: str, a, home: Pa
         dc = data_commitment(salt, m["data_root"], hashlib.sha256(sealed).hexdigest())
         try:
             res = server.deposit(study, key.hex(), dc, code)
-        except OSError:
-            raise Refused(UNREACHABLE_AT_FETCH.format(date=date))
+        except OSError as e:
+            raise Refused((NO_ANSWER_AT_FETCH if isinstance(e, NoAnswer) else UNREACHABLE_AT_FETCH).format(date=date))
         finally:
             key = None  # deposited or not, this machine keeps no copy
         if res.get("status") != "deposited":
@@ -371,8 +365,8 @@ def unseal(a, deps) -> int:
         raise Refused(DIFFERS.format(which=" and ".join(which)))
     try:
         res = _server(deps).open(study, data_commitment(salt, root, rec["sealed_sha256"]), code)
-    except (OSError, http.client.HTTPException):  # the second: an answer cut off in the middle
-        raise Refused(UNREACHABLE_OPEN.format(study=study))
+    except OSError as e:
+        raise Refused(NO_ANSWER_OPEN.format(study=study) if isinstance(e, NoAnswer) else UNREACHABLE_OPEN)
     st = res.get("status")
     if st == "pending_confirmation":
         print(PENDING.format(url=res.get("url"), study=study), file=deps.out)
@@ -432,7 +426,8 @@ def add_self_sealed(a, deps, data_fn) -> int:
     note_seal(study)
     if not a.json:
         print(SELF_SEALED.format(date=date), file=deps.out)
-        print(f"Log this study's runs with `qwk run --study {study}`: a run that reads them is told so, and the look is logged.", file=deps.out)
+        print(f"Log this study's runs with `qwk run --study {study}`: a run that reads them is told so, and the look is logged. "
+              "They open once: end every run before that date until the user has said yes to opening them.", file=deps.out)
     return code
 
 

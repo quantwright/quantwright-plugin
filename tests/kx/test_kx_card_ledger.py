@@ -131,3 +131,18 @@ def test_the_row_salt_is_in_the_local_export_only_never_on_the_public_page(made)
     assert SALT not in json.dumps(s.routes)
     attach(tmp, block)
     assert SALT in (tmp / "export.json").read_text()
+
+
+def test_a_row_with_fields_left_out_is_said_not_to_be_rebuilt_and_its_other_fields_are_still_compared(made):
+    tmp, c = made
+    whole = owner_row(c)
+    whole["row"]["c"] = 0.25
+    served = {**whole, "row": {k: v for k, v in whole["row"].items() if k != "c"}, "withheld": ["c"], "withheld_why": "x"}
+    attach(tmp, served)
+    e = json.loads((tmp / "export.json").read_text())
+    assert e["ledger"]["withheld"] == ["c"] and "withheld_why" not in e["ledger"]
+    code, out, _ = run(["verify", URL, "--card", str(tmp / "export.json")], serve(whole))
+    assert code == 2 and out == verify.ROW_NOT_REBUILT.format(n=1, names="c") + "\n"
+    e["title"] = "A better card"
+    (tmp / "export.json").write_text(json.dumps(e))
+    assert run(["verify", URL, "--card", str(tmp / "export.json")], serve(whole))[:2] == (1, "differs at title\n")

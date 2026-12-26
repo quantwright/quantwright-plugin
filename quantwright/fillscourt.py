@@ -1,26 +1,30 @@
 # SPDX-License-Identifier: MIT
-"""Rule vs you in the fills court: the client half.
+"""The weeks since a freeze, for the registered court: the client half.
 
-The registered court takes the user's own weekly numbers (courtintake.py). This fills the four count fields from the
-local rule-vs-you diff, plus the long-hold count, and sends them beside the net sums with the statement's
-hash: counts, sums and a hash, never a trade row or a price. The detail stays on this machine. The court's verdicts are not shown here.
+The registered court takes the user's own weekly numbers (courtintake.py). They are made here from a broker statement
+(`ruleVsYou`, for a rule qwk can replay) or from a trade list on the new bars (`listWeeks`, for any frozen rule): sums, counts
+and the file's hash leave, never a trade row or a price. The detail stays on this machine.
 
-The diff is `ruleVsYou(frozen_rule, statement) -> dict`, the named boundary below, built on `rulevsyou`.
-It returns:
+net_sum and baseline_sum are what the freeze measured, week by week: each trade in the freeze's own unit, and that minus its
+matched random entries (courtfreeze.weekly_sums). The court asks whether the rule beats luck and random entries, so a trade is
+never compared with the rule's own trade there; that comparison is `qwk rule-vs-you` and the four counts.
+
+Both return:
   {"weeks": [{"iso_week", "net_sum", "k", "baseline_sum", "missed", "extra", "early", "late_fills", "long_holds"}, ...]}
-(any other key in a week is detail and is dropped here). A week the diff doesn't report is MISSING: it is listed as
-missing, nothing is sent for it, and it is never turned into a zero row. Our server counts it missing from the calendar.
+(any other key in a week is detail and is dropped here). A week the diff doesn't report, one without bars too, is MISSING: it is
+listed as missing, nothing is sent for it, and it is never turned into a zero row. Our server counts it missing from the calendar.
 """
 from __future__ import annotations
 
 import datetime as _dt
 from pathlib import Path
 
+import numpy as np
+
 from . import court, courtintake
 from .util import Refused, sha256_hex
 
-NO_BARS = ("The rule is replayed on daily bars: give the rule file a \"bars\" path (a session_date column). "
-           "Nothing was compared.")
+NO_BARS = "Give the bars of the rule's market with --bars (daily bars for a statement). Nothing was sent."
 NO_PRICE = ("{w}: your statement doesn't show the entry price, exit price or direction of {n} closed that week, so the week's result "
             "can't be worked out (counted as missing)")
 COUNT_KEYS = ("missed", "extra", "early", "late_fills")
@@ -32,6 +36,7 @@ def _iso_week(day: str) -> str:
     return f"{y:04d}-W{w:02d}"
 
 
+NO_WHOLE_WEEK = "No whole week has passed since the freeze in these bars. Nothing was sent."
 TOLERANCE_BARS = 1  # a fill within one bar of the rule's is on time
 COSTS_NONE = "none_in_statement"
 COSTS_NOTE = "costs not in your statement"
@@ -59,10 +64,26 @@ def _costs_in_r(t: dict, unit: float) -> float:
     return cost / (per_unit * unit)
 
 
-def _in_r(t: dict, unit: float) -> float:
-    """What the trade made in R after its costs: a short earns when the price falls."""
-    side = 1 if t["side"] == "buy" else -1
-    return (t["closePrice"] - t["openPrice"]) * side / unit + _costs_in_r(t, unit)
+def _day_ns(day: str) -> int:
+    return int(np.datetime64(day[:10], "ns").astype(np.int64))
+
+
+def _starts(rec: dict) -> int:
+    """When the forward weeks of a freeze on our server start: the first Monday after its day. A trade opened before that isn't one of
+    them, whatever it made later."""
+    if not rec.get("server_freeze_id"):
+        return -(1 << 63)
+    d = _dt.date.fromisoformat(rec["frozen_at"][:10])
+    return _day_ns((d + _dt.timedelta(days=7 - d.weekday())).isoformat())
+
+
+def _as_freeze(u: dict, params: dict) -> dict:
+    """A statement's trade as the freeze reads one (courtfreeze._freeze_trades): fractions of the entry price, after its costs."""
+    entry, side = u["openPrice"], 1 if u["side"] == "buy" else -1
+    unit = one_r(params, entry)
+    cost = -_costs_in_r(u, unit) * unit / entry
+    return {"entry": _day_ns(u["openTime"]), "exit": _day_ns(u["closeTime"]), "side": side,
+            "ret": side * (u["closePrice"] / entry - 1) - cost, "risk": unit / entry, "cost": cost}
 
 
 def _bars_apart(a: str, b: str) -> int:
@@ -79,11 +100,10 @@ def ruleVsYou(frozen_rule: dict, statement: dict) -> dict:  # noqa: N802
     no `rule` in it the freeze is looked up by `freeze_id` in the lab (`lab`). `statement` is `qwk statement`'s read.
 
     A week is an ISO week; your trade belongs to the week it CLOSED in, a missed signal to the week of its signal date.
-    1R is the freeze's own (`one_r`): the rule's entry for its trades, your entry for an extra trade.
-      net_sum      your R on the trades closed that week, longs and shorts, summed, AFTER the commission, swap and taxes on the fills;
+      net_sum      your trades closed that week, longs and shorts, summed in the freeze's unit, AFTER the commission, swap and
+                   taxes on the fills (in R, 1R is the freeze's own: `one_r`);
       k            the number of those trades;
-      baseline_sum your R minus the rule's R on the matched signals; an extra trade counts in full; a missed signal
-                   counts as minus the rule's R;
+      baseline_sum the same trades, each minus its matched random entries on these bars;
       missed       signals dated in the week that none of your trades matched;
       extra        trades closed in the week that match no signal;
       early        fills (entry or exit) of trades closed in the week that came more than one bar before the rule's;
@@ -91,12 +111,12 @@ def ruleVsYou(frozen_rule: dict, statement: dict) -> dict:  # noqa: N802
       long_holds   your trades closed in the week and held longer than the freeze's block b (`block_weeks`, 1 on
                    older freezes): more than 7 b calendar days. A count only; the server keeps b from the freeze.
     Weeks: every ISO week that has bars, from the first week of your trades to the last. A quiet week (no signal, no
-    fill) is a valid zero row (k = 0, sums 0). A week with no bars (a holiday, a closed market) is not a week and is
-    listed in `no_bars`. A week in which a trade of yours has no entry price, exit price or direction can't be summed: it is left out of
+    fill) is a valid zero row (k = 0, sums 0). A week with no bars (a closed market, or a gap in the file) can't be told
+    from a hidden one: it is left out of `weeks` and listed in `no_bars`. A week in which a trade of yours has no entry price, exit price or direction can't be summed: it is left out of
     `weeks` and listed in `no_price` ({ISO week: number of such trades}). `costs` is "none_in_statement" when no trade
     carries a cost. Only the nine week fields go to the court; mode 2 keeps aggregates only (no date inside a week, no price). The top-level `long_holds`
     ({ISO week: count}, weeks with any) is the same count by week, for the summary."""
-    from . import card, freeze, rulevsyou
+    from . import card, courtfreeze, freeze, rulevsyou
     fr = dict(frozen_rule or {})
     rec = fr if "rule" in fr else freeze.find(fr.get("freeze_id"), fr.get("lab"))
     bars = fr.get("bars")
@@ -137,34 +157,23 @@ def ruleVsYou(frozen_rule: dict, statement: dict) -> dict:  # noqa: N802
     for u in trades:
         if u["side"] is None and u["closeTime"][:10] <= str(max(bars["session_date"])):
             unpriced(u)
-    for s, u in pairs:
-        if unpriced(u):
+    counted = []
+    for s, u in [*pairs, *((None, u) for u in extra)]:
+        if unpriced(u) or _day_ns(u["openTime"]) < _starts(rec):
             continue
-        unit = one_r(params, s["entry"])
         a = wk(_iso_week(u["closeTime"]))
-        yours = _in_r(u, unit)
-        a["net_sum"] += yours
-        a["baseline_sum"] += yours - (s["exit"] - s["entry"]) / unit
-        a["k"] += 1
+        counted.append(_as_freeze(u, params))
         held_long(u)
+        if s is None:
+            a["extra"] += 1
+            continue
         for d in (_bars_apart(s["signal"], u["openTime"]), _bars_apart(s["exit_date"], u["closeTime"])):
             a["early"] += d < -TOLERANCE_BARS
             a["late_fills"] += d > TOLERANCE_BARS
-    for u in extra:
-        if unpriced(u):
-            continue
-        unit = one_r(params, u["openPrice"])
-        a = wk(_iso_week(u["closeTime"]))
-        r = _in_r(u, unit)
-        a["net_sum"] += r
-        a["baseline_sum"] += r
-        a["k"] += 1
-        a["extra"] += 1
-        held_long(u)
+    for w, sums in courtfreeze.weekly_sums(rec, counted, bars).items():
+        wk(w).update(sums)
     for s in missed:
-        a = wk(_iso_week(s["signal"]))
-        a["missed"] += 1
-        a["baseline_sum"] -= (s["exit"] - s["entry"]) / one_r(params, s["entry"])
+        wk(_iso_week(s["signal"]))["missed"] += 1
     out, no_bars = [], []
     if window:
         d, last = _dt.date.fromisoformat(window[0]), _dt.date.fromisoformat(window[1])
@@ -185,6 +194,36 @@ def ruleVsYou(frozen_rule: dict, statement: dict) -> dict:  # noqa: N802
             "block_weeks": b, "long_holds": long_holds}
 
 
+def listWeeks(rec: dict, trades_path: Path, bars: dict, today: str) -> dict:  # noqa: N802
+    """The weeks since the freeze from a trade list of the frozen rule on the new bars: any rule, your own code included. A list has no
+    missed, extra, early or late trades to count. Every whole week since the freeze that the bars cover gets a row, a quiet one too."""
+    from . import card, courtfreeze
+    b = int(rec.get("block_weeks") or 1)
+    listed = card.read_trades(Path(trades_path))
+    every = courtfreeze.trades_of(listed, bars) if len(listed["entry_ts"]) else []
+    start = _starts(rec)
+    trades = [t for t in every if t["entry"] >= start]
+    sums = courtfreeze.weekly_sums(rec, trades, bars)
+    days = sorted({courtfreeze._iso_day(int(v)) for v in card._bar_ts(bars)})
+    last = _dt.date.fromisoformat(days[-1])
+    ends = min(last if last.weekday() >= 4 else last - _dt.timedelta(days=last.weekday() + 1),
+               _dt.date.fromisoformat(today) - _dt.timedelta(days=_dt.date.fromisoformat(today).weekday() + 1))
+    barweeks = {_iso_week(d) for d in days}
+    long_holds: dict[str, int] = {}
+    for t in trades:
+        if t["exit"] - t["entry"] > 7 * b * courtfreeze.DAY_NS:
+            w = _iso_week(courtfreeze._iso_day(t["exit"]))
+            long_holds[w] = long_holds.get(w, 0) + 1
+    first = max(courtfreeze._iso_day(start), days[0]) if rec.get("server_freeze_id") else days[0]
+    between = _weeks_between(_iso_week(first), _iso_week(ends.isoformat())) if first <= ends.isoformat() else []
+    if not between:
+        raise Refused(NO_WHOLE_WEEK)
+    return {"weeks": [{"iso_week": w, "net_sum": 0.0, "k": 0, "baseline_sum": 0.0, "missed": 0, "extra": 0, "early": 0, "late_fills": 0,
+                       **sums.get(w, {}), "long_holds": long_holds.get(w, 0)} for w in between if w in barweeks],
+            "no_bars": [w for w in between if w not in barweeks], "no_price": {}, "costs": "in_list", "block_weeks": b,
+            "long_holds": long_holds, "left_out": len(every) - len(trades)}
+
+
 def _weeks_between(first: str, last: str) -> list[str]:
     a, b = courtintake.week_monday(first), courtintake.week_monday(last)
     out, d = [], a
@@ -200,7 +239,6 @@ def weekly_bodies(freeze_id: str, frozen_rule: dict, statement_read: dict, state
     """{"bodies": [the eleven-field weekly bodies], "missing": [ISO weeks with no numbers]}, over first..last (or over
     the weeks the diff reports, gaps included)."""
     res = (diff or ruleVsYou)(frozen_rule, statement_read)
-    no_bars = set((res or {}).get("no_bars") or [])
     no_price = (res or {}).get("no_price") or {}
     rows = {}
     for w in (res or {}).get("weeks") or []:
@@ -215,8 +253,6 @@ def weekly_bodies(freeze_id: str, frozen_rule: dict, statement_read: dict, state
     bodies, missing = [], []
     for wk in _weeks_between(lo, hi):
         w = rows.get(wk)
-        if w is None and wk in no_bars:
-            continue  # a week with no bars (a holiday, a closed market) is not a week
         if w is None:
             missing.append(wk)  # never skipped, never a zero row
             continue
@@ -224,18 +260,22 @@ def weekly_bodies(freeze_id: str, frozen_rule: dict, statement_read: dict, state
                                             w["missed"], w["extra"], w["early"], w["late_fills"], w["long_holds"]))
     sent = {b["iso_week"] for b in bodies}
     long_holds = {b["iso_week"]: b["long_holds"] for b in bodies if b["long_holds"]}
-    return {"bodies": bodies, "missing": missing, "no_price": no_price, "costs": (res or {}).get("costs"),
-            "block_weeks": int((res or {}).get("block_weeks") or 1), "long_holds": long_holds}
+    return {"bodies": bodies, "missing": missing, "no_price": no_price, "no_bars": [w for w in missing if w in ((res or {}).get("no_bars") or [])], "costs": (res or {}).get("costs"),
+            "block_weeks": int((res or {}).get("block_weeks") or 1), "long_holds": long_holds,
+            "left_out": (res or {}).get("left_out", 0)}
 
 
 def summary(res: dict) -> str:
     lines = []
+    if res.get("left_out"):
+        lines.append(f"{res['left_out']} trade{'s' if res['left_out'] != 1 else ''} opened before the forward weeks began: left out.")
     for b in res["bodies"]:
-        lines.append(f"{b['iso_week']}: net {b['net_sum']:g}, {b['k']} trades; missed {b['missed']}, extra {b['extra']}, "
+        lines.append(f"{b['iso_week']}: net {b['net_sum']:g}, {b['k']} trades, {b['baseline_sum']:g} beyond random entries; missed {b['missed']}, extra {b['extra']}, "
                      f"early {b['early']}, late fills {b['late_fills']}")
     for wk in res["missing"]:
         n = (res.get("no_price") or {}).get(wk)
-        lines.append(NO_PRICE.format(w=wk, n="1 trade" if n == 1 else f"{n} trades") if n else f"{wk}: no numbers (counted as missing)")
+        lines.append(NO_PRICE.format(w=wk, n="1 trade" if n == 1 else f"{n} trades") if n else
+                     f"{wk}: no bars in your file (counted as missing)" if wk in (res.get("no_bars") or []) else f"{wk}: no numbers (counted as missing)")
     if res.get("costs") == COSTS_NONE:
         lines.append(f"Net sums: {COSTS_NOTE}.")
     b = res.get("block_weeks", 1)

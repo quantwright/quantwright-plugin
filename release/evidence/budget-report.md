@@ -2,9 +2,9 @@
 
 ```gate-evidence
 gate: budget_report
-commit: 5d629ed9177dc713b7a933cbfa93b935682f286f
-files_sha256: 12aa312ca4108ca0d835b9172f3e6eb2a8aa926b7ace3aea6652ebc5bb5ad7d7
-date: 2026-12-25
+commit: b7f7ad9ba5d11af3e9bb645f8f4e7f48fea9fbed
+files_sha256: da1afde323ce8693372047681e2fbdb3e4f05d44167ad0246618daacf4808738
+date: 2026-12-26
 result: pass
 ```
 
@@ -35,8 +35,10 @@ It also changed the bodies of `my-trades` and `init` with their records, the `in
 `hooks/README.md`. None of that is loaded at the start either. One description changed at the end, that of `data`: 13 bytes, 3 tokens more by our
 counter. That makes 2,634 off and 3,146 alpha, and by Claude Code's count about 2,694 and 3,206: `off` stays within its limit both ways, `alpha` by our counter.
 
-Last, 25 December: the body of the `tradingview-data` skill, its record, its cases and its six Pine templates. Its description is the same, and nothing
-of that is loaded at the start.
+For 0.1.3, compared with 0.1.2: the CLAUDE.md block, the connector's file, the session start's text and all descriptions but two are the same. Those two didn't grow: `check` is
+2 bytes shorter, `tradingview-data` as long as before. LAB.md was reworded and is 2 bytes longer (6,680), 1 token by our counter: at most 2,635 off and 3,147 alpha.
+Everything else that changed is loaded only when it is used: the bodies of `check`, `idea`, `learn`, `my-trades`, `prop-rules-sim` and `tradingview-data`, TradingView templates, test cases, a row of
+`hooks/README.md`, the words of the `search-cap` hook, the check of figures and the lesson's handling of a cut-off answer. So the measurement was not repeated.
 
 ## History (not evidence)
 

@@ -85,5 +85,6 @@ def test_every_file_reads_on_the_oldest_python_we_name():
     code = ("import pathlib, sys\nfor f in sorted(f for d in sys.argv[1:] for f in pathlib.Path(d).rglob('*.py')):\n"
             "    try: compile(f.read_bytes(), str(f), 'exec')\n    except SyntaxError as e: print(f'{f}:{e.lineno}: {e.msg}')")
     r = subprocess.run([exe, "-I", "-c", code, str(Path(quantwright.__file__).parent),
-                        *(str(ROOT / d) for d in ("hooks", "lockbox", "release", "packaging", "lens", "pine", "futures", "tests"))], capture_output=True, text=True)
+                        *(str(ROOT / d) for d in ("hooks", "lockbox", "release", "packaging", "lens", "pine", "futures", "tests", "templates", "learn", "recipes", "families",
+                                       "combine", "data-adapter", "vectors"))], capture_output=True, text=True)
     assert (r.returncode, r.stdout) == (0, ""), r.stdout + r.stderr

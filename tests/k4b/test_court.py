@@ -93,11 +93,18 @@ def test_day_one_states_and_refusals_equal_section_5():
     assert {r["state"] for r in rows} == {"cant_reach"}
     one = [{"week": f"W{i}", "y": 1.0 + (i % 3), "k": 1} for i in range(40)]
     zs = [dict(b, b=0.0) for b in one]
-    with pytest.raises(Refused, match="fewer than 30 trades"):
-        court.freeze(one[:29], zs[:29], 200, 1)
+    # under 30 trades or 5 weeks the freeze is kept, decided on its first day: it can get no verdict
+    f = court.freeze(one[:29], zs[:29], 200, 1)
+    assert f["day_one"] == "too_few" and f["N0"] is None and court.ledger(f, "SIM-f", _weeks(rng, 1, 0.3))[0]["state"] == "cant_reach"
+    assert court.day_one_text(f) == ("Can't be judged yet: the backtest has 29 trades in 29 weeks, and a verdict needs at least 30 trades in 5 weeks. "
+                                     "The rule and its date are kept; when you have a longer run of it, freeze that one.")
+    assert court.freeze(one[:29], [], 200, 1)["day_one"] == "too_few"  # nothing is tested, so no baseline is needed
+    with pytest.raises(Refused, match="no backtest trade has a matched baseline"):
+        court.freeze(one, [], 200, 1)
+    with pytest.raises(Refused, match="has no trades"):
+        court.freeze([], [], 200, 1)
     four = [{"week": f"W{i}", "y": 3.0 + i, "k": 10} for i in range(4)]
-    with pytest.raises(Refused, match="fewer than 5 weeks"):
-        court.freeze(four, [dict(b, b=0.0) for b in four], 20, 1)
+    assert court.freeze(four, [dict(b, b=0.0) for b in four], 20, 1)["day_one"] == "too_few"
     flat = [{"week": f"W{i}", "y": 0.5 * 6, "k": 6} for i in range(10)]
     with pytest.raises(Refused, match="no spread"):
         court.freeze(flat, [dict(b, b=0.0) for b in flat], 50, 1)
@@ -131,9 +138,18 @@ def test_futility_and_no_trades_lines_are_the_rulings_words():
     r = court.ledger(f, "SIM-f", [{"week": "F0", "settle_date": "2029-01-05", "x_y": 0.0, "x_k": 0, "z_y": 0.0,
                                    "z_k": 0, "z_b": 0.0}])[0]
     d_min = math.ceil(3 / f["r_bt"])
-    assert "No trades since freeze." in court.line(f, r, "2029-01-01", d_min)
-    assert "No trades since freeze." not in court.line(f, r, "2029-01-01", d_min - 1)
-    assert "No trades since freeze." not in court.line(f, dict(r, n=1), "2029-01-01", 10 * d_min)
+    assert "No trades counted since the freeze." in court.line(f, r, "2029-01-01", d_min)
+    assert "No trades counted since the freeze." not in court.line(f, r, "2029-01-01", d_min - 1)
+    assert "No trades counted since the freeze." not in court.line(f, dict(r, n=1), "2029-01-01", 10 * d_min)
+
+
+def test_holding_up_ends_when_what_held_up_is_lost():
+    """80 weeks as the backtest, then its edge the other way round: the flag stands while its evidence does (vectors/court/ledger-turned.json)."""
+    v = json.loads((Path(__file__).resolve().parents[2] / "vectors/court/ledger-turned.json").read_text(encoding="utf-8"))
+    states = [r["state"] for r in v["expected"]["rows"]]
+    total = np.cumsum([w["x_y"] for w in v["input"]["weeks"]])
+    assert "holding_up" in states[:80] and states[-1] == "looks_like_luck"
+    assert all(t > 0 for s, t in zip(states, total) if s == "holding_up") and total[-1] < 0
 
 
 # ---------- section 5.10: leak and determinism ----------

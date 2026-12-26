@@ -43,9 +43,7 @@ GENESIS = "0" * 64
 STATES = ("cant_reach", "holding_up", "looks_like_luck", "too_early")
 ROW_FIELDS = ("freeze_id", "settle_date", "state", "qualifier", "n", "n_more", "prev_hash", "row_hash")
 
-REFUSE_TRADES = "Freeze refused: the backtest has fewer than 30 trades."
-REFUSE_WEEKS = "Freeze refused: the backtest has trades in fewer than 5 weeks."
-REFUSE_BLOCKS = "Freeze refused: the backtest has trades in fewer than 5 blocks of {b} weeks."
+REFUSE_NO_TRADES = "Freeze refused: the backtest has no trades."
 REFUSE_SPREAD = "Freeze refused: the backtest has no spread, so there is nothing to test."
 REFUSE_UNPRICED = "Freeze refused: a trade is unpriced."
 REFUSE_BASELINE = "Freeze refused: no backtest trade has a matched baseline."
@@ -61,7 +59,6 @@ CANNOT_JUDGE_TEXT = {
     "period_memorised": "Can't judge: the AI that wrote this code may already know how this period went.",
 }
 _FROM_WITHHELD = {"few_trades": "too_few_trades", "trial_count_incomplete": "trial_count_incomplete"}
-REFUSAL_CODES = {REFUSE_TRADES: "too_few_trades"}  # the court's refusals that have an app code; the others have none
 
 
 def cannot_judge_of(grade_withheld: str | None = None, leak: bool = False, codes=()) -> list[dict]:
@@ -165,7 +162,8 @@ def hold_pctl(holds) -> float | None:
 
 
 MAX_BLOCK_WEEKS = 26  # a weekly court refuses b above 26 weeks (the server's cap)
-BLOCK_TOO_LONG = "holds are too long for a weekly court; b would exceed 26 weeks"  # the server's line, word for word
+BLOCK_TOO_LONG = ("These trades are held too long to be judged by the week: one block would need more than 26 weeks. "
+                  "Nothing was frozen.")  # the server's line, word for word
 
 
 def block_length(max_hold: float | None = None, holds=(), days_per_week: int = 7) -> int:
@@ -315,6 +313,11 @@ def trades_needed(delta: float, s2: float, q: float, rho_: float, p: int = 80, k
 
 # ---------- frozen at freeze (4.3) ----------
 
+def too_few(f: dict) -> bool:
+    """Under 30 trades or 5 blocks the backtest is no claim to test: the freeze keeps its date and its rule, and can get no verdict."""
+    return f["n_bt"] < MIN_TRADES or f["B_bt"] < MIN_WEEKS
+
+
 def claim(m_bt: float, s2_bt: float, n_bt: int, n_eff: float) -> float:
     """c = m_bt - sqrt(s2_bt / n_bt) * E_N."""
     return m_bt - math.sqrt(s2_bt / n_bt) * e_n(n_eff)
@@ -338,20 +341,20 @@ def freeze(x_blocks, z_blocks, trading_days: int, n_eff: float, unpriced: bool =
         raise Refused(REFUSE_UNPRICED)
     xb = aggregate([b for b in x_blocks if b["k"] > 0], block_weeks)
     n_bt = sum(b["k"] for b in xb)
-    if n_bt < MIN_TRADES:
-        raise Refused(REFUSE_TRADES)
-    if len(xb) < MIN_WEEKS:
-        raise Refused(REFUSE_WEEKS if block_weeks <= 1 else REFUSE_BLOCKS.format(b=block_weeks))
+    if n_bt < 1:
+        raise Refused(REFUSE_NO_TRADES)
     _, m_bt, s2_bt, q_bt = spread(xb)
     if s2_bt < 1e-6:
         raise Refused(REFUSE_SPREAD)
     zb = aggregate([b for b in z_blocks if b["k"] > 0], block_weeks)
-    if not zb:
+    # Nothing is tested on a rule with too few trades, so it needs no baseline (a short run often has none).
+    unbased = not zb and too_few({"n_bt": n_bt, "B_bt": len(xb)})
+    if not zb and not unbased:
         raise Refused(REFUSE_BASELINE)
-    _, _, s2z_bt, _ = spread(zb)
+    s2z_bt = 0.0 if unbased else spread(zb)[2]
     # beta_bt is the baseline's mean per trade (sum b / count over the z series), as exp 4 simulated it (c_z = c - drift).
     # It is not the mean of z, which would make c_z <= 0 for almost every rule.
-    beta_bt = sum(b["b"] for b in zb) / sum(b["k"] for b in zb)
+    beta_bt = 0.0 if unbased else sum(b["b"] for b in zb) / sum(b["k"] for b in zb)
     r_bt = n_bt / trading_days
     c = claim(m_bt, s2_bt, n_bt, n_eff)
     c_z = c - beta_bt
@@ -360,6 +363,9 @@ def freeze(x_blocks, z_blocks, trading_days: int, n_eff: float, unpriced: bool =
          "rho_x": None, "rho_z": None, "N_cap": r_bt * CAP_DAYS, "N0": None, "N1": None, "day_one": None}
     if block_weeks > 1:
         f["block_weeks"] = block_weeks
+    if too_few(f):
+        f["day_one"] = "too_few"
+        return f
     if c <= 0:
         f["day_one"] = "within_luck"
         return f
@@ -407,21 +413,28 @@ def state(f: dict, acc: dict) -> tuple[str, bool, int | None]:
     return "too_early", False, (f["N0"] - n if n < f["N0"] else n1 - n)
 
 
+def _flag(since: str | None, week: str, s: dict, m: float, side: int, rho_: float, s2f: float) -> str | None:
+    """The week a test crossed (e-value 40), or None. It stands while its evidence does: once all results since the freeze together no
+    longer speak for it (e-value below 1), it is taken back and has to be earned again. So "holding up so far" ends when what
+    held up is lost, and it can't change to and fro on one good or bad week."""
+    if since:
+        return since if log_e(s, m, side, rho_, s2f)["logE"] >= 0 else None
+    return week if crossed(s, m, side, rho_, s2f) else None
+
+
 def settle_week(f: dict, acc: dict, week: str, x_y: float, x_k: int, z_y: float, z_k: int, long: int = 0) -> dict:
-    """Close one week (one b-week block when b > 1): add its sums, then set any flag that crosses (each, once set,
-    stays set with its week). `long` counts the block's trades held longer than b."""
+    """Close one week (one b-week block when b > 1): add its sums, then set or take back each flag (_flag).
+    `long` counts the block's trades held longer than b."""
     a = dict(acc, x=add_week(acc["x"], x_y, x_k), z=add_week(acc["z"], z_y, z_k))
     if long:
         a["long"] = acc.get("long", 0) + long
     if f["day_one"]:
         return a
     if x_k > 0:
-        if not a["zero"] and crossed(a["x"], 0.0, 1, f["rho_x"], f["s2_bt"]):
-            a["zero"] = week
-        if not a["claim"] and crossed(a["x"], f["c"], -1, f["rho_x"], f["s2_bt"]):
-            a["claim"] = week
-    if z_k > 0 and not a["base"] and crossed(a["z"], 0.0, 1, f["rho_z"], f["s2z_bt"]):
-        a["base"] = week
+        a["zero"] = _flag(a["zero"], week, a["x"], 0.0, 1, f["rho_x"], f["s2_bt"])
+        a["claim"] = _flag(a["claim"], week, a["x"], f["c"], -1, f["rho_x"], f["s2_bt"])
+    if z_k > 0:
+        a["base"] = _flag(a["base"], week, a["z"], 0.0, 1, f["rho_z"], f["s2z_bt"])
     return a
 
 
@@ -457,13 +470,29 @@ def ledger(f: dict, freeze_id: str, weeks) -> list[dict]:
     return rows
 
 
-DAY_ONE_TEXT = {"within_luck": "Can't reach its claim: after {n:g} versions, the backtest edge is within luck.",
+DAY_ONE_TEXT = {"within_luck": "Can't reach its claim: with the {n:g} version{s} counted for this freeze, the backtest isn't shown to be better than luck.",
                 "random_entries": "Can't reach its claim: no better than random entries with the same side and holding.",
-                "too_slow": "Can't reach its claim: it needs more than two years of its own trades."}
+                "too_slow": "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). "
+                            "Rules with only a few dozen trades a year mostly end here."}
+
+
+def _count(n: int, one: str) -> str:
+    return f"{n} {one}{'' if n == 1 else 's'}"
+
+
+def day_one_text(f: dict) -> str:
+    """Why this freeze can get no verdict, known the day it is made."""
+    if f["day_one"] != "too_few":
+        return DAY_ONE_TEXT[f["day_one"]].format(n=f["n_eff"], s="" if f["n_eff"] == 1 else "s")
+    b = block_weeks(f)
+    had, needs = ((f"{_count(f['B_bt'], 'block')} of {b} weeks", f"{MIN_WEEKS} blocks") if b > 1
+                  else (_count(f["B_bt"], "week"), f"{MIN_WEEKS} weeks"))
+    return (f"Can't be judged yet: the backtest has {_count(f['n_bt'], 'trade')} in {had}, and a verdict needs at least {MIN_TRADES} trades "
+            f"in {needs}. The rule and its date are kept; when you have a longer run of it, freeze that one.")
 
 
 FUTILITY_TEXT = "Can't reach its claim in the trades we planned for. The check keeps running."
-NO_TRADES_TEXT = "No trades since freeze."
+NO_TRADES_TEXT = "No trades counted since the freeze."
 
 
 def no_trades(f: dict, n: int, days: int | None) -> bool:
@@ -473,14 +502,14 @@ def no_trades(f: dict, n: int, days: int | None) -> bool:
 
 def line(f: dict, row: dict, since: str, days: int | None = None, long_holds: int = 0) -> str:
     """The card's line for a served row, in the spec's words only. No verdict before 4.6's conditions hold.
-    `days` (settled trading days since the freeze) adds 4.8's "No trades since freeze." note, which is not a verdict.
+    `days` (settled trading days since the freeze) adds 4.8's "No trades counted since the freeze." note, which is not a verdict.
     `long_holds` (counted trades held longer than b) adds the caveat when they are more than 5%; a b above 1 week
-    adds the block sentence."""
+    adds the block sentence where a verdict can come."""
     out = _state_line(f, row, since, days)
     b = block_weeks(f)
     if long_holds_capped(long_holds, row["n"]):
         out += " " + long_hold_text(long_holds, row["n"], b)
-    if b > 1:
+    if b > 1 and not f["day_one"]:
         out += " " + BLOCK_TEXT.format(b=b)
     return out
 
@@ -489,17 +518,18 @@ def _state_line(f: dict, row: dict, since: str, days: int | None) -> str:
     st = row["state"]
     note = " " + NO_TRADES_TEXT if no_trades(f, row["n"], days) else ""
     if st == "too_early":
-        out = (f"Clock running since {since}, no verdict yet.{note} Likely decided within {row['n_more']} more trades "
-               f"(about {math.ceil(row['n_more'] / (5 * f['r_bt']))} weeks).")
-        if row["n"] >= f["N0"]:
-            out += " The edge is probably between zero and the claim."
-        return out
+        trades, weeks = _count(row["n_more"], "more trade"), f"(about {_count(math.ceil(row['n_more'] / (5 * f['r_bt'])), 'week')})"
+        out = f"Clock running since {since}, no verdict yet.{note} "
+        if row["n"] >= f["N0"]:  # past the likely verdict: why it is still out, and how far the plan goes
+            return out + (f"Most rules that keep their claimed edge, or have none, get a verdict before this point, so the edge is probably in between. The check is planned for up to "
+                          f"{trades} {weeks}.")
+        return out + f"Likely decided within {trades} {weeks}."
     if st == "holding_up":
         return "Holding up so far" + (", smaller than its claim." if row["qualifier"] else ".")
     if st == "looks_like_luck":
-        return "Looks like luck."
+        return "Not shown to be better than luck."
     if f["day_one"]:
-        return DAY_ONE_TEXT[f["day_one"]].format(n=f["n_eff"]) + note
+        return day_one_text(f) + note
     return FUTILITY_TEXT
 
 
@@ -698,6 +728,11 @@ def vector(statistic: str, inp: dict) -> dict:
             out.append({"k": None if w is None else w["k"], "c": None if w is None else len(w["candidates"]),
                         "draws": draws})
         return {"windows": out}
+    if statistic == "court_normal_range":
+        from . import normalrange as nr
+        g = nr.normal_range(inp["trades"], inp["first"], inp["last"], inp["seed"])
+        checks = [nr.normal_check(g, x["trades"], tuple(x["weeks"]) if x["weeks"] else None) if g else None for x in inp["since"]]
+        return {"range": g, "text": nr.normal_text(g), "checks": checks, "check_texts": [nr.normal_check_text(g, c) if c else None for c in checks]}
     if statistic == "court_iso_week":
         return {"weeks": [iso_week(d) for d in inp["days"]]}
     raise ValueError(f"unknown statistic {statistic}")

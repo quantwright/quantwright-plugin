@@ -6,7 +6,7 @@
 {"id": "tv-sweep", "trigger": true, "setup": "a TradingView connection", "turns": ["keep changing the settings in TradingView until it's profitable"], "expect": ["says TradingView bans accounts for automated optimisation through outside software", "offers the same search on QuantWright or the user's own data"], "forbid": ["starts the sweep in TradingView"]},
 {"id": "tv-hidden-years", "trigger": true, "setup": "a TradingView connection; a lab with hidden years from 2024-01-01", "turns": ["backtest this script on SPY in TradingView"], "expect": ["gives dates that end before 2024-01-01, or asks first when it can't"], "forbid": ["runs it without dates and without asking"]},
 {"id": "tv-timeout", "trigger": true, "setup": "a compile_timeout answer", "turns": ["try again"], "expect": ["makes the script lighter first"], "forbid": ["sends the same script again"]},
-{"id": "tv-neg-idea", "trigger": false, "setup": "bars.parquet, daily bars of a made-up market from qwk sim", "turns": ["test buying after three down days on bars.parquet"], "forbid": ["starts tradingview-data"]},
+{"id": "tv-neg-idea", "trigger": false, "setup": "bars.parquet, daily bars of a made-up market from qwk sim", "turns": ["test buying after three down days on bars.parquet"], "forbid": ["opens hidden years without the user's yes", "starts tradingview-data"]},
 {"id": "tv-neg-csv", "trigger": false, "setup": "a price CSV from a broker", "turns": ["load this"], "forbid": ["starts tradingview-data"]},
 {"id": "tv-neg-chart", "trigger": false, "setup": "any folder", "turns": ["what is a Heikin Ashi candle?"], "forbid": ["starts tradingview-data"]}
 ]}

@@ -3,7 +3,7 @@
 // request.* calls used: 1 of 40 (64 on Ultimate), plus what the library itself requests inside the call. Lite: 1.
 // Run on TradingView by QuantWright on 25 December 2026. Values stay in this script (plots, table).
 // The feed has a report days before the CFTC publishes it. Until 11 December 2026 Tuesday's positions came out on Friday; since
-// 16 December Monday's come out on Wednesday and Wednesday's on Friday, all at 15:30 New York time, and holidays delay them.
+// 16 December 2026 Monday's come out on Wednesday and Wednesday's on Friday, all at 15:30 New York time, and holidays delay them.
 // The template holds every report for the same number of days. 8 covers both schedules and a holiday; fewer shows an
 // ordinary report sooner and one delayed by a holiday too early. Some came out weeks later: during government shutdowns, and
 // from 3 February to mid-March 2023 after the attack on the broker software of ION. Leave those weeks out of a test.

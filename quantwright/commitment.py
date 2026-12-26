@@ -19,14 +19,15 @@ import hashlib
 import json
 import os
 import secrets
-import urllib.error
 import urllib.request
 from pathlib import Path
 
 from . import __version__
+from .server import ask
 from .util import Refused, canonical, file_sha256, lab_dir
 
 UNREACHABLE = "Our server is unreachable. Nothing was committed; your local results are below and are yours only."
+NO_ANSWER_SEED = "Our server's answer didn't arrive. It may have issued a seed that you haven't seen; run the command again for a new one."
 SALT_LOST = ("The salt for this study is missing from .quant/, so the fingerprint can't be checked. "
              "Nothing was opened.")
 TV_REFUSED = "No commitment over a TradingView export (TradingView's terms). Nothing was made."
@@ -178,14 +179,7 @@ class HttpServer:
         req = urllib.request.Request(f"{self.base}/api/studies/{study_id}/seeds", data=b"{}", method="POST", headers={
             "Authorization": "Bearer " + self._token(), "Content-Type": "application/json",
             "User-Agent": "qwk"})  # the server refuses Python-urllib's own agent
-        try:
-            with self.opener(req, timeout=20) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:  # a refusal has a body that says why
-            try:
-                return json.loads(e.read().decode("utf-8"))
-            except (ValueError, OSError):
-                raise OSError(f"HTTP {e.code}") from None
+        return ask(self.opener, req, 20)[1]
 
     def register(self, payload: dict) -> None:
         raise Refused(REGISTERED_BY_TEST)

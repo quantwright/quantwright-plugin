@@ -13,7 +13,25 @@
    27
   ],
   "frozen": {
-   "refused": "Freeze refused: the backtest has trades in fewer than 5 blocks of 4 weeks."
+   "B_bt": 4,
+   "E_N": 0.8528044961482965,
+   "N0": null,
+   "N1": null,
+   "N_cap": 1050.0,
+   "beta_bt": -0.014955541849599999,
+   "block_weeks": 4,
+   "c": 0.6935966945905581,
+   "c_z": 0.7085522364401581,
+   "day_one": "too_few",
+   "m_bt": 0.7259461063768,
+   "n_bt": 125,
+   "n_eff": 3,
+   "q_bt": 35.672,
+   "r_bt": 2.0833333333333335,
+   "rho_x": null,
+   "rho_z": null,
+   "s2_bt": 0.17986382575588505,
+   "s2z_bt": 0.16990623773040353
   }
  },
  "generator": {
@@ -21,7 +39,7 @@
   "block_weeks": 4,
   "method": "_court_weeks, rounded to 1e-10"
  },
- "id": "court-freeze-b4-refused",
+ "id": "court-freeze-b4-few",
  "input": {
   "block_length": [
    {

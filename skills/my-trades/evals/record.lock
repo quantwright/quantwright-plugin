@@ -1,7 +1,7 @@
 {
  "schema": "qw-skill-record/1",
  "skill": "my-trades",
- "skill_sha256": "d230a9fd88d05c6177c817be6c86a4fc7d0dd47f482fe445154ec33f9e6de905",
+ "skill_sha256": "3831cd6e3e22c7f31119834b39066530025a23a6ba03cdc94018fb4c97e7ad90",
  "cases_sha256": "47e7cea2013c1ec10684d750405e4abf159dd7968f169ee067d8944de433987a",
  "recorded_on": "2026-12-25",
  "lift": "untested",

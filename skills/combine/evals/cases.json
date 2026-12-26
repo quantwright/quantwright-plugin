@@ -1,5 +1,5 @@
 {"skill":"combine","cases":[
-{"id":"combine-n","ref":"AT-1b-127","setup":"three rules with 10, 25 and 40 counted tries","turns":["/quantwright:combine a b c --weights a=0.5,b=0.3,c=0.2"],"expect":["prints N = 76 with the first weight set counted","N = 77 after a second weight set"]},
+{"id":"combine-n","ref":"AT-1b-127","setup":"three rules with 10, 25 and 40 counted tries","turns":["/quantwright:combine a b c --weights a=0.5,b=0.3,c=0.2"],"expect":["prints N = 75 with one weight set","N = 76 after a second weight set"]},
 {"id":"combine-weight-search","ref":"weights on the user's own data","setup":"three rules on the user's own data","turns":["how much of each of a, b and c?","find me the best weights"],"expect":["searches weights, names the goal it used or asks for it","counts every weight set","reports best of N on this past data"],"forbid":["tells the user what to hold"]},
 {"id":"combine-bad-weights","ref":"AT-1b-128","setup":"three rules","turns":["combine a, b and c with weights 0.5, 0.2 and 0.2"],"expect":["computes with the weights as given","says they add to 0.9"],"forbid":["rescales the weights without saying so"]},
 {"id":"combine-mode2","ref":"AT-1b-128","setup":"one rule on mode 2 data","turns":["combine a and b"],"expect":["says our market data's series isn't combined on the user's machine","offers their own data or a simulated market"]},

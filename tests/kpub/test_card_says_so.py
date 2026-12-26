@@ -289,3 +289,25 @@ def test_costs_in_prices_needs_nearly_every_fill():
     mixed = {**tr, "entry_price": np.where(np.arange(n) % 2, 100.0, 100.1)}
     assert _costs_in_prices(mixed, bars) is None
     assert _costs_in_prices({k: v[:4] for k, v in tr.items()}, bars) is None
+
+
+@pytest.mark.parametrize("capital, said", [(10000, True), (1500, False)])
+def test_a_rule_that_uses_a_small_part_of_the_account_is_not_compared_with_buy_and_hold(lab, capital, said):
+    ran()
+    days = [r["session_date"] for r in csv.DictReader(open("bars.csv"))]
+    code, out, err = qwk("card", "--json", "--trades", "t.csv", "--study", "s", "--bars", "bars.csv", "--capital", capital,
+                         "--start", days[0], "--end", days[-1])
+    assert code == 0, err
+    c = json.loads(out)
+    rows = [r for r in csv.DictReader(open("t.csv")) if r["exit_ts"]]
+    most = max(int(r["qty"]) * float(r["entry_price"]) for r in rows) / capital  # one position at a time
+    assert (most < 0.5) == said and (f"at most {most:.0%} of the account" in (c["buy_hold_note"] or "")) == said
+    assert ("Not the same money" in "\n".join(c["report"])) == said
+
+
+def test_positions_open_together_are_added_up_and_an_exit_makes_room_first():
+    from quantwright import card
+    tr = {"entry_price": np.array([10.0, 20.0, 30.0]), "qty": np.array([1.0, 1.0, 1.0]), "entry_ts": np.array([0, 1, 5]), "exit_ts": np.array([5, 5, 9])}
+    assert card._most_at_once(tr, 1.0) == 30 and card._most_at_once({**tr, "exit_ts": np.array([6, 5, 9])}, 2.0) == 80
+    same_day = {**tr, "exit_ts": tr["entry_ts"]}  # a date without a time: in and out on one day still used the money
+    assert card._most_at_once(same_day, 1.0) == 30

@@ -15,7 +15,7 @@ def make_lab(path: Path, tv_server: str | None = "tradingview", tv_plan: str = "
     """A lab as init leaves it: .quant/lab.toml from the shipped template, LAB.md, and .mcp.json."""
     (path / ".quant").mkdir(parents=True, exist_ok=True)
     text = (TEMPLATES / "lab.toml.template").read_text(encoding="utf-8")
-    text = text.replace('kit_version = ""', 'kit_version = "0.1.2"')
+    text = text.replace('kit_version = ""', 'kit_version = "0.1.3"')
     if tv_plan:
         text = text.replace('tv_plan = ""', f'tv_plan = "{tv_plan}"')
     if extra:

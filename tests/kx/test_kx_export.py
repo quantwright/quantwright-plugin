@@ -144,3 +144,10 @@ def test_exports_hold_no_webhook_or_broker_connection(lab):
     for fmt in FORMATS:
         low = export(lab, rec, fmt).read_text().lower()
         assert not any(w in low for w in ("webhook", "alert(", "alertcondition", "http", "api_key", "apikey"))
+
+
+def test_the_ninjatrader_file_names_what_it_uses_and_holds_past_the_session(lab):
+    """MarketPosition lives in NinjaTrader.Cbi, and NinjaTrader closes every trade at the session's end unless told not to."""
+    text = export(lab, frozen(lab), "ninjascript").read_text()
+    assert "MarketPosition." in text and "using NinjaTrader.Cbi;" in text.partition("namespace")[0]
+    assert "IsExitOnSessionCloseStrategy = false;" in text

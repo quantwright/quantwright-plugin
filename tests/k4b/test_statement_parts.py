@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from frozen_rule import frozen
 
 from quantwright import card, cli, fillscourt, freeze, rulevsyou, tradelist
 from quantwright.statement import debrief as D
@@ -426,7 +427,7 @@ def _bars():
 def test_rule_vs_you_and_the_court_use_the_weighted_price(tmp_path):
     """Half out 100 points up and half 100 down is a flat exit: the last fill alone would read as a loss of 100."""
     (tmp_path / ".quant").mkdir()
-    rec, bars = freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), _bars()
+    rec, bars = frozen(tmp_path, params=PARAMS), _bars()
     sig = [s for s in rulevsyou.replay(rec["rule"], bars) if s["signal"] > "2026-08-20"][0]
     d0 = f"{sig['signal'][5:7]}/{sig['signal'][8:]}/{sig['signal'][:4]}"
     e = int(sig["entry"])
@@ -451,7 +452,7 @@ IN_R = {"a short that won": ([("Short", 2, 20000, 19800, 8000)], 200 / 200 - 0.0
 @pytest.mark.parametrize("names", [[k] for k in IN_R] + [list(IN_R)], ids=lambda n: n[0] if len(n) == 1 else "all in one week")
 def test_the_courts_sums_follow_the_side_of_the_trade(names, tmp_path):
     (tmp_path / ".quant").mkdir()
-    rec, bars = freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), _bars()
+    rec, bars = frozen(tmp_path, params=PARAMS), _bars()
     text = "Trade number,Instrument,Account,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Profit,Commission\n"
     for h, name in enumerate(names):  # Wednesday 7 October 2026: no signal of the rule that week
         rows = IN_R[name][0]
@@ -460,7 +461,7 @@ def test_the_courts_sums_follow_the_side_of_the_trade(names, tmp_path):
     [week] = fillscourt.ruleVsYou({**rec, "bars": bars}, read(text.encode())["statement"])["weeks"]
     want = sum(IN_R[n][1] for n in names)
     assert (week["k"], week["extra"], week["missed"]) == (len(names), len(names), 0)
-    assert week["net_sum"] == pytest.approx(want, abs=1e-12) and week["baseline_sum"] == pytest.approx(want, abs=1e-12)
+    assert week["net_sum"] == pytest.approx(want, abs=1e-12)
 
 
 HEAD = "Trade number,Instrument,Account,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Profit,Commission\n"
@@ -470,7 +471,7 @@ HEAD = "Trade number,Instrument,Account,Market pos.,Qty,Entry price,Exit price,E
 def test_a_week_with_a_blank_price_is_missing_and_says_why(a, b, tmp_path):
     """Three weeks of one short each. In the second a part has no price: that week has no sums, the others keep theirs."""
     (tmp_path / ".quant").mkdir()
-    rec, bars = freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), _bars()
+    rec, bars = frozen(tmp_path, params=PARAMS), _bars()
     text = HEAD + "".join(f"1,NQ 12-26,S,Short,1,20000,{20000 - pts},{d} 09:30:00,{d} 1{k}:00:00,{20 * pts},0\n"
                           for k, (d, pts) in enumerate([("10/07/2026", 200), ("10/14/2026", 100), ("10/21/2026", -100)]))
     text += f"1,NQ 12-26,S,Short,1,{a},{b},10/14/2026 09:30:00,10/14/2026 12:00:00,4000,0\n"
@@ -478,14 +479,14 @@ def test_a_week_with_a_blank_price_is_missing_and_says_why(a, b, tmp_path):
     assert len(s["statement"]["trades"]) == 3
     res = fillscourt.weekly_bodies("f-1", {**rec, "bars": bars}, s, b"x")
     net = {w["iso_week"]: w["net_sum"] for w in res["bodies"]}
-    assert net["2026-W41"] == 1.0 and net["2026-W43"] == -0.5 and res["missing"] == ["2026-W42"]
+    assert (net["2026-W41"], net["2026-W43"]) == pytest.approx((1.0, -0.5)) and res["missing"] == ["2026-W42"]
     assert ("2026-W42: your statement doesn't show the entry price, exit price or direction of 1 trade closed that week, so the week's result "
             "can't be worked out (counted as missing)") in fillscourt.summary(res)
 
 
 def test_a_statement_whose_only_trade_has_no_price_sends_no_week(tmp_path):
     (tmp_path / ".quant").mkdir()
-    rec = {**freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), "bars": _bars()}
+    rec = {**frozen(tmp_path, params=PARAMS), "bars": _bars()}
     s = read((HEAD + "1,NQ 12-26,S,Short,1,20000,,10/14/2026 09:30:00,10/14/2026 12:00:00,4000,0\n").encode())
     res = fillscourt.weekly_bodies("f-1", rec, s, b"x")
     assert "2026-W42" in res["missing"] and "2026-W42" not in [b["iso_week"] for b in res["bodies"]]
@@ -559,7 +560,7 @@ def test_a_direction_the_file_does_not_show_is_not_guessed_and_the_money_stays(r
 
 def test_a_trade_without_a_direction_is_left_out_of_what_uses_one(tmp_path):
     (tmp_path / ".quant").mkdir()
-    rec = {**freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), "bars": _bars()}
+    rec = {**frozen(tmp_path, params=PARAMS), "bars": _bars()}
     r = read(performance(("", "", *SAME[2:]), AFTER).encode())
     doc = rulevsyou.compare(rec, rec["bars"], r["statement"]["trades"])
     assert doc["trades_the_rule_didnt_make"] == 1 and "whether 1 trade opened long or short" in doc["text"]
@@ -573,11 +574,11 @@ def test_a_trade_without_a_direction_is_left_out_of_what_uses_one(tmp_path):
 @pytest.mark.parametrize("edge", ["first", "last"])
 def test_a_trade_without_a_direction_at_the_edge_still_counts_for_the_days_the_statement_covers(edge, tmp_path):
     """One trade on 5 October (W41) and one on 2 November (W45), one of them bought and sold in the same second; the market was closed in W43.
-    Only that trade's own week can't be worked out, and the rule's signals from 5 October on count."""
+    Only that trade's own week and the one without bars can't be worked out, and the rule's signals from 5 October on count."""
     (tmp_path / ".quant").mkdir()
     keep = [np.datetime64(d).astype(object).isocalendar()[1] != 43 for d in _bars()["session_date"]]
     bars = {k: v[keep] for k, v in _bars().items()}
-    rec = {**freeze.freeze_rule("ma_cross", PARAMS, 3, tmp_path), "bars": bars}
+    rec = {**frozen(tmp_path, params=PARAMS), "bars": bars}
     whole, same = ("09:30:00", "09:45:00"), ("09:30:00", "09:30:00")
     a, b = (same, whole) if edge == "first" else (whole, same)
     text = ("symbol,qty,buyPrice,sellPrice,pnl,boughtTimestamp,soldTimestamp\n"
@@ -586,7 +587,7 @@ def test_a_trade_without_a_direction_at_the_edge_still_counts_for_the_days_the_s
     assert [t["side"] for t in r["statement"]["trades"]] == ([None, "buy"] if edge == "first" else ["buy", None])
     res = fillscourt.weekly_bodies("f-1", rec, r, b"x")
     own, other = ("2026-W41", "2026-W45") if edge == "first" else ("2026-W45", "2026-W41")
-    assert res["missing"] == [own] and sorted(w["iso_week"] for w in res["bodies"]) == sorted(["2026-W42", "2026-W44", other])
+    assert sorted(res["missing"]) == sorted(["2026-W43", own]) and sorted(w["iso_week"] for w in res["bodies"]) == sorted(["2026-W42", "2026-W44", other])
     doc = rulevsyou.compare(rec, bars, r["statement"]["trades"])
     sigs = [s["signal"] for s in rulevsyou.replay(rec["rule"], bars) if "2026-10-02" <= s["signal"] <= "2026-11-02"]
     assert doc["window"] == {"from": "2026-10-05", "to": "2026-11-02"} and sigs

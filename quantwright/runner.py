@@ -41,12 +41,16 @@ server's count is one others can rely on.
 from __future__ import annotations
 
 import datetime as dt
+import itertools
 import json
+import math
 import os
 import re
 import secrets
 import shlex
+import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 from . import hiddenyears, records
@@ -157,6 +161,11 @@ def stat_of(p: Path | None) -> tuple | None:
 RESULTS = "results.json"  # read without a setting when a run writes it
 NO_RESULTS = ('have the backtest write `results.json` in this folder on each run, such as {"net": 0.12, "hold": 0.08, "trades": 31, "start": '
               '"2015-01-02", "end": "2022-12-30", "tries": 1}, or set `runner_results = "<its own file>"` in .quant/lab.toml')
+
+
+def close_output() -> None:
+    """Send what is still to come on stdout nowhere, its unwritten rest included."""
+    os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 def results_path(cfg: dict, where: Path) -> Path | None:
@@ -361,7 +370,8 @@ def facts(*, logged: bool, new: bool, n: int, study: str, runs: tuple[int, str] 
 
 def run(argv: list[str], *, study: str = "default", label: str | None = None, lab: str | None = None,
         code: list[str] | None = None, trades: str | None = None, bars: str | None = None, capital: float | None = None,
-        out=None, err=None) -> int:
+        out=None, err=None, setting: dict | None = None, got: dict | None = None) -> int:
+    """One run. For `run_each`: `setting` is this run's values by name, and `got` takes what is otherwise printed."""
     cwd = Path.cwd()
     root = Path(lab).resolve() if lab else (find_lab(cwd) or cwd)
     cfg = config(root)
@@ -382,17 +392,22 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     if lacking:
         raise Refused(f"No code file at {lacking[0]}. Nothing was run or logged.")
     outside = script_outside(argv, cwd, root)
-    if outside:
+    if outside and got is None:
         print(outside, file=out, flush=True)
     drop_doubtful_copies(argv, cwd, root)
     try:
         proc = subprocess.Popen(argv, stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     except OSError as e:
         raise Refused(f"Couldn't start `{argv[0]}` ({e.strerror or e}). Nothing was run or logged.")
-    lines = []
+    lines, shown = [], got is None
     for line in proc.stdout:
         lines.append(line)
-        print(line, end="", file=out, flush=True)
+        if shown:
+            try:
+                print(line, end="", file=out, flush=True)
+            except BrokenPipeError:  # nobody reads on (`| head`): the script still runs to its end, and what qwk says goes to stderr
+                close_output()
+                out, shown = err or sys.stderr, False
     rc = proc.wait()
     stdout = "".join(lines)
     no_bars = f"there is no bars file at {bars}: --bars was left out" if bars and not Path(bars).is_file() else None
@@ -403,6 +418,9 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     if rc != 0:  # no version, but what it put out before it stopped may have shown the hidden years
         hidden = hiddenyears.note_trades(study, trades_path if traded else None, end=(figs.get("tested") or (None, None))[1], bars=bars,
                                          lab=root, run=f"failed-{secrets.token_hex(6)}", what="what it wrote before that reaches")
+        if got is not None:
+            got.update(code=rc, last=next((x.strip() for x in reversed(lines) if x.strip()), ""), hidden=hidden, outside=outside)
+            return rc
         print(facts(logged=False, new=False, n=0, study=study, runs=turn_runs(root, since), figs={}, why=None,
                     code=rc, hidden=hidden, also=[no_bars]), file=out)
         return rc
@@ -416,15 +434,18 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     by_trades = traded is not None and has_trades(trades_path)
     key = ({"code": None, "settings": {"settings": settings_of(argv, cwd)},
             "output": output_id(sha256_hex(canonical({k: figs.get(k) for k in (*FIGURES, "tested", "tries")})), traded)} if by_trades else
-           {"code": sorted(set(files)) or None, "output": output_id(seen, traded)})
+           {"code": sorted(set(files)) or None, "settings": {"runner": list(argv)}, "output": output_id(seen, traded)})
     before_22_dec = records.run_key(sorted(set(files)) or None, {"runner": list(argv)}, None, None, output_id(seen, traded))
     known = {e.get("run_id") for e in records.read(root)}
-    run_id, hit = records.record_hit(label or records.tidy("qwk run " + " ".join(argv), root)[:120], study, params={"runner": list(argv)},
+    run_id, hit = records.record_hit(label or records.tidy("qwk run " + " ".join(argv), root)[:120], study, params={"runner": list(argv), **({"each": setting} if setting else {})},
                             trades=trades, bars=bars, capital=capital, lab=root, source="qwk run", tested=figs.get("tested"),
-                            tries=figs.get("tries", 1), older=before_22_dec, **key)
+                            tries=figs.get("tries", 1), figures={k: figs[k] for k in FIGURES if k in figs} or None, older=before_22_dec, **key)
     ev = records.find(run_id, root)
     newest = records.find("latest", root).get("run_id") if hit else run_id
     hidden = hiddenyears.note_run(ev, root)
+    if got is not None:
+        got.update(code=0, run_id=run_id, new=not hit, figs=figs, why=why, hidden=hidden, no_bars=no_bars, outside=outside)
+        return 0
     n = records.logged_tries(study, root)  # with runs in parallel, N may already include another run's version
     print(facts(logged=True, new=not hit, n=n, study=study, runs=turn_runs(root, since), figs=figs, why=why,
                 code=rc, cap=search_cap(study, root), same_as=run_id, same_in=compared(seen, traded), hidden=hidden,
@@ -434,12 +455,145 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     return 0
 
 
+# ---- many settings, one run each (`qwk run --each`) ----
+
+EACH_MAX = 500
+
+
+def read_each(texts: list[str]) -> dict[str, list[str]]:
+    """`--each fast=10,20,30` as {"fast": ["10", "20", "30"]}."""
+    out: dict[str, list[str]] = {}
+    for t in texts:
+        name, _, values = t.partition("=")
+        name, vals = name.strip(), [v.strip() for v in values.split(",")]
+        if not re.fullmatch(r"[A-Za-z_]\w*", name) or not all(vals):
+            raise Refused(f"--each takes a name and its values, like `--each fast=10,20,30`, not {t[:60]!r}. Nothing was run.")
+        if name in out or len(set(vals)) != len(vals):
+            raise Refused(f"--each {name}: {'the name' if name in out else 'a value'} is there twice. Nothing was run.")
+        out[name] = vals
+    return out
+
+
+def _named(setting: dict) -> str:
+    """`fast=10 slow=50`: no comma, so that a list of such names can be read apart."""
+    return " ".join(f"{k}={v}" for k, v in setting.items())
+
+
+def _filled(text: str, setting: dict) -> str:
+    """The text with each `{name}` of the setting put in; any other braces stay."""
+    return re.sub(r"\{(\w+)\}", lambda m: setting.get(m[1], m[0]), text)
+
+
+def _by_size(vals: list[str]) -> list[str]:
+    """Numbers from small to large; anything else in the order it was given."""
+    try:
+        return sorted(vals, key=float) if all(math.isfinite(float(v)) for v in vals) else vals
+    except ValueError:
+        return vals
+
+
+def _neighbours(each: dict[str, list[str]], best: dict, nets: dict) -> list[float]:
+    """The nets one step from the best setting, along one name at a time."""
+    out = []
+    for name, vals in each.items():
+        vals = _by_size(vals)
+        i = vals.index(best[name])
+        out += [nets[k] for j in (i - 1, i + 1) if 0 <= j < len(vals) and (k := _named({**best, name: vals[j]})) in nets]
+    return out
+
+
+def run_each(argv: list[str], each: dict[str, list[str]], *, study: str = "default", lab: str | None = None, out=None,
+             code: list[str] | None = None, trades: str | None = None, bars: str | None = None, label: str | None = None, **kw) -> int:
+    """`run` once for every combination of the values, put in where `{name}` stands (in the command, --trades, --code and --bars).
+    Each is a version of its own in the log, exactly as if it had been run alone; the runs go one after another, because they may write
+    the same files. The first that opens the hidden years ends it: the rest would choose a setting by them. Exit 1 when some stopped."""
+    root = Path(lab).resolve() if lab else (find_lab(Path.cwd()) or Path.cwd())
+    argv = argv or split_command(config(root)["runner"])
+    if not argv:
+        raise Refused(NO_COMMAND)
+    lost = [n for n in each if not any(f"{{{n}}}" in w for w in argv)]
+    if lost:
+        raise Refused(f"The command has no {{{lost[0]}}}, so every value of {lost[0]} would run the same: "
+                      f"`qwk run --each {lost[0]}={','.join(each[lost[0]])} -- python3 rule.py {{{lost[0]}}}`. Nothing was run.")
+    if (total := math.prod(map(len, each.values()))) > EACH_MAX:
+        raise Refused(f"That is {total:,} settings; {EACH_MAX} is the most in one go. Nothing was run.")
+    settings = [dict(zip(each, v)) for v in itertools.product(*each.values())]
+    lacking = [f for s in settings for c in code or [] if not Path(f := _filled(c, s)).is_file()]
+    if lacking:
+        raise Refused(f"No code file at {lacking[0]}. Nothing was run or logged.")
+    since, cap, had = turn_start(root), search_cap(study, root), records.logged_tries(study, root)
+    note = f". Your search cap is {cap}, with {had} used" if cap is not None and had + total > cap else ""
+    print(f"qwk run: {total} settings, one after another; each new one counts as a try{note}", file=out, flush=True)
+    wide, done, stopped, said, code_ = max(len(_named(s)) for s in settings), [], 0, {}, None
+    for i, s in enumerate(settings, 1):
+        name, got, looks = _named(s), {}, hiddenyears.logged(root)
+        try:
+            run([_filled(w, s) for w in argv], study=study, lab=lab, out=out, setting=s, got=got, label=f"{label}: {name}" if label else name,
+                code=[_filled(c, s) for c in code or []], trades=trades and _filled(trades, s), bars=bars and _filled(bars, s), **kw)
+        except Refused as e:
+            if i == 1:
+                raise
+            got.update(code=None, last=e.text)
+        except KeyboardInterrupt:
+            print(f"qwk run: broken off after {i - 1} of {total} settings · {records.logged_tries(study, root)} tries so far in study '{study}' "
+                  "(logged on your machine). The same command again goes on; a setting that gives the same figures isn't counted twice.", file=out)
+            return 130
+        if got["code"] == 0:
+            f = got["figs"]
+            done.append((s, got))
+            what = [f"net {_pct(f['net'])}" if "net" in f else "", f"{int(f['trades'])} trades" if "trades" in f else "",
+                    f"{f['tries']} settings tried in this run" if f.get("tries", 1) > 1 else "", *f.get("notes", []),
+                    f"results not read: {got['why']}" if got["why"] else "", got["run_id"], "" if got["new"] else "logged before"]
+            print(f"  {name:<{wide}}  " + " · ".join(x for x in what if x), file=out, flush=True)
+        else:
+            stopped += 1
+            how = "not run" if got["code"] is None else f"stopped with code {got['code']}, not logged"
+            print(f"  {name:<{wide}}  {how}" + (f": {got['last'][:160]}" if got["last"] else ""), file=out, flush=True)
+        for x in (got.get("outside"), got.get("no_bars"), got.get("hidden")):  # each once, at once; of the looks, the last one again at the end
+            if x and (key := re.sub(r"look \d+", "look", x)) not in said:
+                print(f"  {x}", file=out, flush=True)
+                said[key] = [x, x]
+            elif x:
+                said[key][1] = x
+        if i < total and hiddenyears.logged(root) > looks and re.search(r": look 1\b", got.get("hidden") or ""):
+            print(f"qwk run: {name} opened the hidden years, so the other {total - i} settings weren't started: picking a setting by them "
+                  "uses them up. End the runs before that date. To go on all the same, run this command again; every look is logged.", file=out)
+            code_ = 1
+            break
+        if not done and stopped == 3 and i < total:
+            print(f"qwk run: the first 3 settings stopped, so the other {total - i} weren't started", file=out)
+            break
+    for first, last in said.values():
+        if last != first:
+            print(last, file=out)
+    if done:
+        new, runs, nets = sum(g["new"] for _, g in done), turn_runs(root, since), {_named(s): g["figs"]["net"] for s, g in done if "net" in g["figs"]}
+        parts = [f"{len(done)} settings run, {new} of them new" + (f", {stopped} stopped" if stopped else ""),
+                 f"{records.logged_tries(study, root)} tries so far in study '{study}' (logged on your machine)"]
+        parts += [f"{runs[0]} version{'s' if runs[0] != 1 else ''} logged by qwk run since {_since(runs[1])}"] if runs else []
+        holds = {g["figs"]["hold"] for _, g in done if "hold" in g["figs"]}
+        parts += [f"holding {_pct(min(holds))}" + (f" to {_pct(max(holds))}" if len(holds) > 1 else "")] if holds else []
+        if len(nets) > 1:
+            best, figs = max(((s, g["figs"]) for s, g in done if "net" in g["figs"]), key=lambda x: x[1]["net"])
+            near = _neighbours(each, best, nets)
+            parts += [f"best net {_pct(figs['net'])} at {_named(best)}" + (", still under holding" if figs["net"] < figs.get("hold", figs["net"]) else "")
+                      + (f" (one step beside it: {', '.join(_pct(x) for x in near)})" if near else ""),
+                      f"median net {_pct(statistics.median(nets.values()))}", f"{sum(x < 0 for x in nets.values())} of {len(nets)} lost money"]
+        print("qwk run: " + " · ".join(parts), file=out)
+        if len(nets) > 1:
+            print("The best of many looks better than it is. `qwk card --json <its run>` sets its Sharpe against all the tries in the study, and "
+                  f"`qwk snooping grid --study {shlex.quote(study)} --capital <amount>` says whether it beats its siblings by more than luck.", file=out)
+    return code_ or (1 if stopped else 0)
+
+
 # ---- the direct-call note (the run-note hook) ----
 
 INTERPRETERS = {"python", "python3", "py", "pythonw", "uv", "poetry", "pipenv", "conda", "hatch", "pdm", "rye",
                 "bash", "sh", "zsh", "pwsh", "powershell", "node", "deno", "bun", "rscript", "julia", "cmd", "&",
                 "run", "exec", "time", "nice", "nohup", "env", "call", "start"}
 SEGMENT = re.compile(r"&&|\|\||[;|\n]")
+CONTINUED = re.compile(r"[\\`]\r?\n")  # a command that goes on in the next line, in a shell or in PowerShell
+EACH = re.compile(r"""--each(?:\s+|=)((?:"[^"]*"|'[^']*'|[^\s"'])+)""")
 WORD = re.compile(r'"[^"]*"|\'[^\']*\'|\S+')
 LEAD = re.compile(r"^\s*(?:(?:do|then|else|if|while|until|!|\{|\()\s+)*\(?")  # a loop's or a condition's own words before the command
 VIA_QWK = re.compile(r"(?:^|\s)(?:qwk|quantwright(?:\.cli)?)\s+run(?:\s|$)")
@@ -487,7 +641,7 @@ def direct_call(command: str, runner: str) -> bool:
     want = runner_key(_words(runner))
     if not want:
         return False
-    for seg in SEGMENT.split(command or ""):
+    for seg in SEGMENT.split(CONTINUED.sub(" ", command or "")):
         if VIA_QWK.search(seg.replace("\\", "/")):
             continue
         if _same(runner_key(_words(LEAD.sub("", seg))), want):
@@ -495,13 +649,16 @@ def direct_call(command: str, runner: str) -> bool:
     return False
 
 
-def runs_via_qwk(command: str) -> list[str]:
-    """The study each `qwk run` in a shell command logs to (`--study`, else default)."""
+def runs_via_qwk(command: str) -> list[tuple[str, int | None]]:
+    """For each `qwk run` in a shell command: the study it logs to (`--study`, else default) and how many settings it runs (`--each`);
+    None when the shell only fills the values in as it runs."""
     out = []
-    for seg in SEGMENT.split(command or ""):
+    for seg in SEGMENT.split(CONTINUED.sub(" ", command or "")):
         if not VIA_QWK.search(seg.replace("\\", "/")):
             continue
         opts = seg.split(" -- ", 1)[0]
         m = re.search(r"--study(?:\s+|=)(\"[^\"]+\"|'[^']+'|\S+)", opts)
-        out.append(m.group(1).strip("\"'") if m else "default")
+        each = EACH.findall(opts)
+        settings = None if any(re.search(r"[$`(]", v) for v in each) else math.prod(v.count(",") + 1 for v in each)
+        out.append((m.group(1).strip("\"'") if m else "default", settings))
     return out

@@ -16,7 +16,7 @@ CLAUSE = ("If you can't get a figure from any source, you may still give it from
 # The wording in both places
 RULES_BEFORE = [  # two former rules are in the command table now
     '**Run every check the question needs; every version run through `qwk` or our server is counted.** When the user asks for a test or a search, take '
-    'the stated defaults, say what you chose, and run: do not stop for a "go".',
+    'the stated defaults, say what you chose, and run: do not stop for a "go". Only opening hidden years waits for the user\'s yes.',
     "Give a count next to any best-of result: the best of N tries is not the same as one try.",
     "In anything shared, aggregates only: no prices and no per-trade rows from a vendor file.",
     "Never run a paid download. `qwk` asks the user to approve spend on a page the agent cannot open.",

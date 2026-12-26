@@ -102,7 +102,8 @@ def record_hit(label: str, study: str = "default", *, params: dict | None = None
                bars: str | Path | None = None, capital: float | None = None, mode: int | None = None,
                dataset: str | None = None, source: str | None = None, lab=None, kind: str = "version",
                code: list | None = None, output: str | None = None, settings: dict | None = None, older: str | None = None,
-               tested: tuple[str, str] | None = None, tries: int = 1) -> tuple[str, bool]:
+               tested: tuple[str, str] | None = None, tries: int = 1,
+               figures: dict | None = None) -> tuple[str, bool]:
     """Log one version. Returns (its run id, whether it hit the cache: an earlier version with the same key, so
     nothing new was logged). Raises Refused if the lab's log can't be written.
 
@@ -151,6 +152,8 @@ def record_hit(label: str, study: str = "default", *, params: dict | None = None
             body["tested"] = {"start": tested[0], "end": tested[1]}
         if tries > 1:
             body["tries"] = tries
+        if figures or old.get("figures"):  # net, hold and trades as the run gave them, for the figures check
+            body["figures"] = figures or old["figures"]
         body["run_id"] = "run-" + secrets.token_hex(6)
         graph.append(_root(lab), _KIND_TO_TYPE.get(kind, "run"), body)
         return body["run_id"], bool(same)

@@ -33,6 +33,7 @@ The key is read by its environment variable's name only and never printed.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import math
 import os
@@ -61,6 +62,11 @@ def _fetch_failed(reason: str) -> Refused:
 
 def _send_failed(reason: str) -> Refused:
     return Refused(f"Couldn't send the predictions ({reason}). Nothing was scored.")
+
+
+def _send_unanswered(reason: str) -> Refused:
+    return Refused(f"Our server's answer didn't arrive ({reason}). It may have your predictions already. Send the same file again: the same "
+                   "numbers get the same answer, changed ones are refused.")
 
 
 # ---- the hashes ----
@@ -98,7 +104,8 @@ def _token(env) -> str:
     return t
 
 
-def _request(url: str, opener, env, body: dict | None = None, fail=_fetch_failed) -> bytes:
+def _request(url: str, opener, env, body: dict | None = None, fail=_fetch_failed, lost=_fetch_failed) -> bytes:
+    """One request; `lost` is what to say when it was sent and no whole answer came."""
     headers = {"Authorization": "Bearer " + _token(env), "User-Agent": "qwk"}  # the server refuses Python-urllib's own agent
     data = None
     if body is not None:
@@ -111,11 +118,13 @@ def _request(url: str, opener, env, body: dict | None = None, fail=_fetch_failed
     except urllib.error.HTTPError as e:
         try:
             why = json.loads(e.read().decode("utf-8")).get("error")
-        except (ValueError, OSError, AttributeError):
+        except (ValueError, OSError, AttributeError, http.client.HTTPException):
             why = None
-        raise fail(f"HTTP {e.code}" + (f": {why}" if isinstance(why, str) and why else ""))
-    except (urllib.error.URLError, OSError) as e:
-        raise fail(str(getattr(e, "reason", None) or e))
+        raise (lost if e.code >= 500 else fail)(f"HTTP {e.code}" + (f": {why}" if isinstance(why, str) and why else ""))
+    except urllib.error.URLError as e:
+        raise fail(str(e.reason))
+    except (OSError, http.client.HTTPException) as e:
+        raise lost(str(e) or type(e).__name__)
 
 
 def _json(raw: bytes, fail):
@@ -265,8 +274,8 @@ def send(d: Path, predictions: Path, opener=None, env=None, base: str | None = N
     preds = _predictions(Path(predictions), ids)
     sent = body(doc["set_id"], preds, ids)
     raw = _request(f"{(base or server_base(env)).rstrip('/')}/api/calibration/sets/{doc['set_id']}/predictions", opener, env, sent,
-                   fail=_send_failed)
+                   fail=_send_failed, lost=_send_unanswered)
     (Path(d) / "sent.json").write_text(json.dumps(sent, indent=1), encoding="utf-8")
-    ans = _json(raw, _send_failed)
+    ans = _json(raw, _send_unanswered)
     (Path(d) / "score.json").write_text(json.dumps(ans, indent=1), encoding="utf-8")
     return check_answer(ms, preds, ans)

@@ -65,7 +65,7 @@ def _looks(study: str | None, lab) -> list[dict]:
     return [e for e in records.read(lab) if e.get("kind") == "holdout_look" and study in (None, e.get("study"))]
 
 
-def _home_looks(study: str, lab=None) -> list[dict]:
+def _home_looks(study: str | None, lab=None) -> list[dict]:
     """The looks at a study's sealed years kept beside the seals, so the same study in another folder goes on counting."""
     lines = []
     for h in qwk_homes(lab=lab):
@@ -79,9 +79,14 @@ def _home_looks(study: str, lab=None) -> list[dict]:
             e = json.loads(ln)
         except ValueError:
             continue
-        if isinstance(e, dict) and e.get("study") == study:
+        if isinstance(e, dict) and study in (None, e.get("study")):
             out.append(e)
     return out
+
+
+def logged(lab=None) -> int:
+    """How many lines on looks there are, in the lab's log and beside the seals. More after a run than before: it was a new look."""
+    return len(_looks(None, lab)) + len(_home_looks(None, records._root(lab)))
 
 
 def _what(params: dict) -> str | None:
@@ -222,6 +227,138 @@ def of(study: str, lab=None, symbol: str | None = None, bars: str | Path | None 
     if rec and study and under != study:
         text += matched or f" (set for study '{under}')"
     return {"date": date, "looks": n, "text": text, "study": under, "matched": matched}
+
+
+DAY = r"(?:19|20)\d\d-?[01]\d-?[0-3]\d"
+_FROM = r"(?:start|begin|since|from)"
+WHICH = re.compile(rf"((?<![a-z]){_FROM}|(?<!-)>)|(?<![a-z])(?:end|until|stop|to(?![a-z_]))|<", re.I)  # what stands before a date in code: a start, or an end
+QUOTED = re.compile(r"""["']([^"'\n]+\.(?:parquet|csv|txt|feather|gz|zip))["']""", re.I)
+IN_CODE = re.compile(rf"""["']({DAY})(?=["'T ])|\bdate(?:time)?\((\d{{4}}),\s*(\d\d?),\s*(\d\d?)""")
+NOT_BARS = re.compile(r"out|trade|result|fill|cost|order|signal|equity|save|write|log", re.I)
+OPTION = re.compile(r"""["'](--?[A-Za-z][\w-]*)["']""")
+FALLBACK = re.compile(r"\belse\b|\bdefault\b|\bor\b|\.get\(|\bgetenv\(|^\s*def\s")
+OTHERWISE = re.compile(r"\s*(?:else|except\b[^:]*):\s*(?:#.*)?$")  # the line above a fallback
+SCRIPT = (".py", ".r", ".jl", ".js", ".ts", ".rb")
+TAKES = {"-w", "-x", "-p", "--python", "--with", "--directory", "--project", "--env-file", "-n"}  # an interpreter's options that take the next word
+BEFORE = {"timeout", "gtimeout", "sudo", "stdbuf", "caffeinate"}  # programs that run the command after them
+
+
+def _script(words: list[str]) -> int | None:
+    """Where in a command's words the script stands that an interpreter runs, or that is run itself; None for any other program."""
+    from .runner import INTERPRETERS
+    k = 0
+    while k < len(words):
+        w = words[k].lower()
+        base = re.sub(r"(?:\.exe)?$", "", re.split(r"[/\\]", w)[-1])
+        if w.endswith(SCRIPT):
+            return k
+        if w in ("-c", "-m", "-"):
+            return None
+        if w in TAKES:
+            k += 1
+        elif not (w.startswith("-") or base in INTERPRETERS | BEFORE or k and re.fullmatch(r"\d+(?:\.\d+)?[smhd]?", w) or re.fullmatch(r"python[\d.]+", base) or re.fullmatch(r"[a-z_$][\w:]*=.*", w)):
+            return None
+        k += 1
+    return None
+
+
+def _is_bars(word: str, before: str, at: Path) -> bool:
+    """Whether an argument is a file of bars to read: not one the script writes, nor a trade list or a costs file."""
+    opt, _, name = word.rpartition("=")
+    f = at / name
+    if NOT_BARS.search(opt or (before if before.startswith("-") else "")) or NOT_BARS.search(f.name) or not QUOTED.match(f'"{f.name}"') or not f.is_file():
+        return False
+    if f.suffix.lower() not in (".csv", ".txt"):
+        return True
+    with open(f, encoding="utf-8", errors="replace") as lines:
+        return "close" in lines.readline(2000).lower()
+
+
+def _read_in(code: str, words: list[str], given: bool) -> list[str]:
+    """The data files a script names. `given`: the command names one itself; then a name the script only falls back to (`else "bars.csv"`, a
+    default) isn't read, whether it stands on that line or in a variable used there. A default of an option the command leaves out is."""
+    lines = code.splitlines()
+    options = {w.partition("=")[0] for w in words}
+    falls = [x for above, x in zip(["", *lines], lines) if (FALLBACK.search(x.partition("#")[0]) or OTHERWISE.match(above))
+             and (not (o := OPTION.findall(x)) or options & set(o))] if given else []
+    out = []
+    for x in lines:
+        for m in QUOTED.finditer(x):
+            var = re.match(r"\s*(\w+)\s*(?::[^=]*)?=\s*$", re.sub(r"(?:pathlib\.)?Path\(\s*$", "", x[:m.start()]))
+            used = [y for y in lines if var and y is not x and re.search(rf"\b{var[1]}\b", y.partition("#")[0])]
+            if not (given and (x in falls or used and all(y in falls for y in used))):
+                out.append(m[1])
+    return out
+
+
+def _day(text: str) -> str:
+    d = text.replace("-", "")
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def _typed_days(words: list[str]) -> tuple[list[str], bool]:
+    """The days a command names as words of their own (never one inside a file's name), and whether one of them may be an end:
+    not when it stands behind a start option."""
+    days, stops = [], False
+    for before, word in zip(["", *words], words):
+        name, _, value = word.rpartition("=")
+        for part in value.split(","):
+            if m := re.match(rf"({DAY})(?=$|[T :/])", part):
+                days.append(_day(m[1]))
+                stops |= not re.match(rf"--?{_FROM}(?![a-z])", name or before, re.I)
+    return days, stops
+
+
+def _may_open(words: list[str], code: str, seal: str) -> bool:
+    """Whether a run may read the days from `seal` on: the command names one; or it names no end, and the script names one, or no end either."""
+    days, stops = _typed_days(words)
+    if stops or any(d >= seal for d in days):
+        return any(d >= seal for d in days)
+    ends = []
+    for line in code.splitlines():
+        for m in IN_CODE.finditer(line):
+            said = [w[1] for w in WHICH.finditer(line[:m.start()])]
+            name = re.match(r"\s*(\w+)\s*=[^=]", line)  # `HIDDEN_FROM = ...` is an end when the code only keeps what is before it
+            before = name and re.search(rf"<=?\s*{name[1]}\b", code) and not re.search(rf">=?\s*{name[1]}\b", code)
+            if before or not (said and said[-1]):  # the nearest word or sign before the date isn't one for a start
+                ends.append(_day(m[1]) if m[1] else f"{int(m[2]):04d}-{int(m[3]):02d}-{int(m[4]):02d}")
+    return not ends or any(d > seal for d in ends)
+
+
+def opens(command: str, lab=None) -> dict | None:
+    """{study, date, logged} when a shell command runs a script over the file whose last years a study hides, those years are still unopened, and
+    nothing shows that the run stops before them (_may_open). The file is known by its content, as an argument or as a name written in the
+    script. `logged`: the command goes through `qwk run`. A guess from the command and the script's text: the limits are in hooks/README.md."""
+    from .lab.hooks import _files_named, _segments, _split
+    from .runner import LEAD, VIA_QWK
+    root = records._root(lab)
+    seals = [r for r in _seals(root) if r.get("kind") == "self" and r.get("file_sha256") and not r.get("opened_on")]
+    if not seals:
+        return None
+    at = Path()
+    command = re.sub(r"\\(?=[\w.])", "/", command)  # PowerShell's paths
+    for seg in (part for s in _segments(command) for part in re.split(r"\$\(|`", s)):
+        seg = LEAD.sub("", seg)
+        seg = re.sub(r"\)[\"']?\s*$", "", seg) if seg.count(")") > seg.count("(") else seg  # the end of `(cd data && ...)` or `$(...)`
+        words = _split(seg)
+        if words[:1] == ["cd"] and len(words) == 2:
+            at = at / Path(words[1]).expanduser()
+        logged, whole = VIA_QWK.search(seg.split(" -- ", 1)[0]) is not None, words
+        if logged:
+            words = words[words.index("--") + 1:] if "--" in words else []
+        k = _script(words)
+        if k is None or not (at / words[k]).is_file():
+            continue
+        code = (at / words[k]).read_text(encoding="utf-8", errors="replace")[:1_000_000]
+        files = set(_files_named([x for w in words[k + 1:] for x in {w, w.rpartition("=")[2]}], at))
+        given = any(_is_bars(w, before, at) for before, w in zip(words[k:], words[k + 1:]))
+        files |= {f for n in _read_in(code, words[k + 1:], given) if (f := at / n).is_file()}
+        for rec in seals:
+            raw = next((f for h in qwk_homes(lab=root) if (f := h / "raw" / rec["file_sha256"]).is_file()), None)  # its size spares reading a big file
+            if (any((raw is None or f.name == "bars.parquet" or f.stat().st_size == raw.stat().st_size) and _is_file(f, rec, root) for f in files)
+                    and _may_open(whole, code, rec["seal_date"]) and not _seen(rec["study"], lab, True)):
+                return {"study": rec["study"], "date": rec["seal_date"], "logged": logged}
+    return None
 
 
 def days_of(tr) -> dict:

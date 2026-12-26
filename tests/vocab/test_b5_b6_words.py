@@ -34,6 +34,7 @@ ALLOWED = {
     "quantwright/court.py": "court",
     "skills/check/SKILL.md": "court: `qwk rule-freeze`, in the user's own word",
     "quantwright/courtfreeze.py": "court",
+    "quantwright/normalrange.py": "court",
     "quantwright/courtintake.py": "court",
     "quantwright/fillscourt.py": "court",
     "quantwright/forwardcheck.py": "court: a frozen rule's forward trades",

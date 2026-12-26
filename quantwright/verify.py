@@ -36,13 +36,15 @@ which is how the read-only bundle checker gets the answer.
 export keeps the private half in a `ledger` block (`qw-owner-row-1`): {"schema": "qw-owner-row-1", "table", "row",
 "row_salt"}, as the owner's account route returns it. The leaf is recomputed (SHA-256(table || 0x00 ||
 row_salt || canonical row)) and must equal the public leaf ("differs at leaf"); then each row field the card also
-shows must hold the same value ("differs at <field>").
+shows must hold the same value ("differs at <field>"). A freeze on QuantWright's data comes with fields left out under the price
+licence and named in `withheld`: its leaf can't be rebuilt from the row, so the line says that it wasn't and the exit code is 2.
 
 Two requests only: the record link and /api/ledger.
 """
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import math
 import urllib.error
@@ -423,7 +425,7 @@ def _get_json(url: str, opener):
             return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         raise _fetch_failed(f"HTTP {e.code}")
-    except (urllib.error.URLError, OSError) as e:
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
         raise _fetch_failed(str(getattr(e, "reason", None) or e))
     except ValueError:
         raise _fetch_failed("the answer isn't JSON")
@@ -432,6 +434,8 @@ def _get_json(url: str, opener):
 PRIVATE = ("This record page carries private fields; QuantWright's record pages never do. Nothing was "
            "compared.")
 OWNER_ROW = "qw-owner-row-1"
+ROW_NOT_REBUILT = ("the fingerprint is in the published root; it was NOT rebuilt from your row, because QuantWright left {n} of its fields "
+                   "out under the data's licence: {names}")
 
 
 def _has_key(v, key: str) -> bool:
@@ -501,11 +505,14 @@ def verify_record(url: str, opener=None, base: str | None = None, card_export: P
         except (TypeError, ValueError):
             raise Refused(f"Couldn't read the card export {Path(card_export).name} (its row_salt or row can't be "
                           "hashed). Nothing was compared.")
-        if mine != leaf:
+        withheld = own.get("withheld") or []
+        if mine != leaf and not withheld:
             return _differs(["leaf"])
         fields = _field_diffs(own["row"], {k: v for k, v in c.items() if k != "ledger"})
         if fields:
             return _differs(_first(fields))
+        if withheld:
+            return NOT_CHECKED, ROW_NOT_REBUILT.format(n=len(withheld), names=", ".join(plain_name(str(w)) for w in withheld))
     return OK, MATCHES + (" (its timestamp anchor is not checked yet)" if led.get("anchor") else " (not anchored yet)")
 
 

@@ -10,6 +10,7 @@ import sys
 import numpy as np
 import pytest
 import side_signs as S
+from frozen_rule import UNIT
 
 from quantwright import card, cli, courtfreeze, fillscourt, rulevsyou, tradelist
 from quantwright.data import convert, verify
@@ -177,7 +178,7 @@ def court_inputs():
     """A rule that never signals (flat bars), so each trade is an extra one and counts in full."""
     days = np.array([np.datetime64(d) for d in S.weekdays(16)])
     flat = np.full(16, 20000.0)
-    rec = {"freeze_id": "fz-x", "data_mode": 3, "rule": {"family": "ma_cross", "params": {"fast": 2, "slow": 3, "r_pct": 1.0, "qty": 1}}}
+    rec = {**UNIT, "freeze_id": "fz-x", "data_mode": 3, "rule": {"family": "ma_cross", "params": {"fast": 2, "slow": 3, "r_pct": 1.0, "qty": 1}}}
     return rec, {"session_date": days, "open": flat, "high": flat, "low": flat, "close": flat, "volume": np.ones(16)}
 
 
@@ -186,7 +187,7 @@ def test_the_weekly_sums_for_the_court(name):
     rec, bars = court_inputs()
     weeks = {w["iso_week"]: w for w in fillscourt.ruleVsYou({**rec, "bars": bars}, read(S.READERS[name]().encode()))["weeks"]}
     for k, want in S.COURT.items():
-        assert weeks[k]["net_sum"] == near(want) and weeks[k]["baseline_sum"] == near(want) and (weeks[k]["k"], weeks[k]["extra"]) == (1, 1), k
+        assert weeks[k]["net_sum"] == near(want) and (weeks[k]["k"], weeks[k]["extra"]) == (1, 1), k
 
 
 def test_rule_vs_you_never_pairs_a_short_with_a_long_rule():

@@ -12,7 +12,7 @@ import pytest
 
 import k4_fixtures as fx
 import quantwright
-from quantwright import card, cli, records, sim, stats
+from quantwright import card, cardrows, cli, records, sim, stats
 from quantwright.util import Refused
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -166,6 +166,26 @@ def test_dsr_uses_n_and_matches_the_formula(tmp_path, trades):
     assert abs(c["metrics"]["dsr"] - s["dsr"]) <= 1e-9
     i = c["series"]["dsr_vs_n"]["x"].index(7)
     assert abs(c["series"]["dsr_vs_n"]["y"][i] - s["dsr"]) <= 1e-9
+
+
+def test_the_card_says_what_the_luck_figures_mean(tmp_path, trades):
+    cd = json.loads(_cli(["card", "--json", "--trades", str(trades), "--capital", "10000", "--tries-declared", "12"], tmp_path)[1])
+    dsr, psr = cd["metrics"]["dsr"], cd["metrics"]["psr"]
+    def share(x):
+        return "Under 1%" if x < 0.01 else "Over 99%" if x > 0.99 else f"{x * 100:.0f}%"
+    end = "over as many trades. That is not how likely the rule is to have an edge or to make money."
+    assert cd["luck"]["dsr"] == (f"{share(dsr)} of rules with a true Sharpe as high as luck alone gives the top one of 12 tries "
+                                 f"would look worse than this, {end}")
+    assert cd["luck"]["psr"] == f"{share(psr)} of rules with no edge would look worse than this by luck alone, {end}"
+    assert any(cd["luck"]["dsr"] in line for line in cd["report"]) == ("cannot_judge" not in cd)
+    alone = json.loads(_cli(["card", "--json", "--trades", str(trades), "--capital", "10000"], tmp_path)[1])  # no tries logged: no Deflated Sharpe, so no sentence
+    assert alone["metrics"]["dsr"] is None and "dsr" not in alone["luck"]
+
+
+@pytest.mark.parametrize("share,says", [(0.004, "Under 1% of"), (0.406, "41% of"), (0.996, "Over 99% of")])
+def test_a_luck_figure_never_reads_as_certain(share, says):
+    assert cardrows.luck_words(share, 40).startswith(says)
+    assert "luck alone gives the top one of 40 tries" in cardrows.luck_words(share, 40) and "no edge" in cardrows.luck_words(share, 1)
 
 
 def test_variants_pbo_and_plateau_from_recorded_runs(tmp_path):

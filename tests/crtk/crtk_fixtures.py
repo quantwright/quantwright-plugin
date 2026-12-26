@@ -97,7 +97,7 @@ class Server:
                              "first_at": "2029-01-01T09:00:00Z"}
         return {"status": "frozen", "freeze_id": fid, "study_id": args["study_id"], "run_id": None, "mode": 3,
                 "frozen_at": "2029-01-01", "fingerprint": args["trades_sha256"][:12], "state": "too_early",
-                "state_text": "Too early: 391 more trades.", "message": "Frozen 2029-01-01."}
+                "state_text": "Too early to say. Likely decided within 391 more trades.", "message": "Frozen 2029-01-01."}
 
     def court_week(self, body: dict) -> dict:
         self.calls.append(("court_week", body))

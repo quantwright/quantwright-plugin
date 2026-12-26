@@ -147,7 +147,7 @@ def compare(rec: dict, bars: dict, trades: list[dict], tolerance_days: int = TOL
     aggregate_only = rec.get("data_mode") == 2
     users, window, pairs, missed, extra, notes = match(rec, bars, trades, tolerance_days)
     if not users:
-        return _doc(rec, aggregate_only, None, [], notes, 0, 0, [], p)
+        return _doc(rec, aggregate_only, None, [], notes, [], [], p)
     start, end = window
     rows = []
 
@@ -165,10 +165,10 @@ def compare(rec: dict, bars: dict, trades: list[dict], tolerance_days: int = TOL
         rows.append({"signal": s["signal"], "exit_date": s["exit_date"], "timing": timing, "entry_slip_r": e_slip,
                      "exit_slip_r": x_slip, "r_difference": None if e_slip is None or x_slip is None else -(e_slip + x_slip),
                      "exit_difference_r": less(u["closePrice"], s["exit"], unit), "lots": u["lots"]})
-    return _doc(rec, aggregate_only, (start, end), rows, notes, len(missed), len(extra), missed, p)
+    return _doc(rec, aggregate_only, (start, end), rows, notes, missed, extra, p)
 
 
-def _doc(rec, aggregate_only, window, rows, notes, missed, extra, missed_rows, p) -> dict:
+def _doc(rec, aggregate_only, window, rows, notes, missed, extra, p) -> dict:
     n = len(rows)
     early = [r for r in rows if r["timing"] == "earlier"]
     later = [r for r in rows if r["timing"] == "later"]
@@ -180,7 +180,7 @@ def _doc(rec, aggregate_only, window, rows, notes, missed, extra, missed_rows, p
     sizes = sum(1 for r in rows if r["lots"] != p["qty"])
     doc = {"schema": SCHEMA, "freeze_id": rec["freeze_id"], "data_mode": rec.get("data_mode"),
            "window": None if window is None else {"from": window[0], "to": window[1]},
-           "signals_not_taken": missed, "trades_the_rule_didnt_make": extra, "matched": n,
+           "signals_not_taken": len(missed), "trades_the_rule_didnt_make": len(extra), "matched": n,
            "exits": {"earlier": len(early), "later": len(later), "on_time": n - len(early) - len(later)},
            "slippage_r": {"entry_mean": mean([r["entry_slip_r"] for r in rows]),
                           "exit_mean": mean([r["exit_slip_r"] for r in rows])},
@@ -194,7 +194,8 @@ def _doc(rec, aggregate_only, window, rows, notes, missed, extra, missed_rows, p
                         "r_difference": r["r_difference"],
                         "size": f"{r['lots']:g} contracts; your rule says {p['qty']}" if r["lots"] != p["qty"] else None}
                        for r in rows]
-        doc["signals_not_taken_on"] = [s["signal"] for s in missed_rows]
+        doc["signals_not_taken_on"] = [s["signal"] for s in missed]
+        doc["trades_the_rule_didnt_make_on"] = [{"opened": u["openTime"][:10], "side": "long" if u["side"] == "buy" else "short"} for u in extra]
     doc["text"] = text(doc, aggregate_only)
     return doc
 
@@ -218,6 +219,11 @@ def text(doc: dict, aggregate_only: bool = False) -> str:
         if doc["size_differs"]:
             s += f"; your size differs from the rule's on {_plural(doc['size_differs'], 'trade', 'trades')}"
     s += "."
+    if doc.get("trades_the_rule_didnt_make_on"):
+        s += " Trades the rule didn't make, by the day they opened: " + ", ".join(
+            x["opened"] + (" (short)" if x["side"] == "short" else "") for x in doc["trades_the_rule_didnt_make_on"]) + "."
+    if doc.get("signals_not_taken_on"):
+        s += f" Signals not taken: {', '.join(doc['signals_not_taken_on'])}."
     if aggregate_only:
         s += " The rule ran on our data, so only these totals are shown."
     return " ".join([s] + doc["notes"])

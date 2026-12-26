@@ -15,6 +15,7 @@ import json
 import re
 import sys
 import tomllib
+import urllib.error
 from pathlib import Path
 
 import numpy as np
@@ -190,7 +191,7 @@ def test_at_1b_103_offline_the_card_has_no_seed_sentence_and_nothing_is_register
     rec = commitment.make("s", cd, [(a, m)], [code], lab=tmp_path)
     assert commitment.send(rec, None) == commitment.UNREACHABLE
     out = io.StringIO()
-    flaky = commitment.HttpServer(env={commitment.TOKEN_ENV: "k"}, opener=lambda *a, **k: (_ for _ in ()).throw(OSError("offline")))
+    flaky = commitment.HttpServer(env={commitment.TOKEN_ENV: "k"}, opener=lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("offline")))
     assert cli.main(["commitment", "seed", "st_1"], cli.Deps(out=out, err=out, home=tmp_path, commitment_server=flaky)) == 2
     assert out.getvalue().strip() == commitment.UNREACHABLE
 

@@ -24,9 +24,9 @@ A question worth keeping a record of gets a folder: `qwk study new <idea>` write
 - The server says whether a run beat buy-and-hold, not by how much. A figure you work out is "yours, from public data, not counted".
 
 ## On the user's own data
-- Hide the last years first: `qwk data add <file> --recipe auto --seal <date> --study <idea>`. End every version's dates before it. A run that reads them goes ahead and is logged as a look.
-- Have the backtest write `results.json` with `{"start", "end", "net", "hold", "trades", "tries"}` (`tries` is how many settings it went through inside; for a search done outside a run, `qwk tries-declared <n> --study <idea>`) and a trade list `entry_ts,exit_ts,side,qty,entry_price,exit_price`, with the real number of shares in `qty`. `runner_results = "results.json"` in `.quant/lab.toml` makes qwk read it (`qwk lab init-file` creates the file).
-- Run each version through `qwk run --study <idea> --trades <trades.csv> -- python3 <strategy.py>`. It counts the version and keeps its trades.
+- Hide the last years first: `qwk data add <file> --recipe auto --seal <date> --study <idea>`. End every version's dates before it. Opening them works once and needs the user's yes: give the result so far, say what opening costs, and stop there. After the yes, `check` says what comes first. A run that reads them is logged as a look.
+- Have the backtest write `results.json` with `{"start", "end", "net", "hold", "trades", "tries"}` (`tries` is how many settings it went through inside; for a search done outside a run, `qwk tries-declared <n> --study <idea>`) and a trade list `entry_ts,exit_ts,side,qty,entry_price,exit_price`, with the real number of shares in `qty`: enough to use the account, or `net` and `hold` aren't the same money and say nothing about which is better. `runner_results = "results.json"` in `.quant/lab.toml` makes qwk read it (`qwk lab init-file` creates the file).
+- Run each version through `qwk run --study <idea> --trades <trades.csv> -- python3 <strategy.py>`. It counts the version and keeps its trades. Several settings at once: `--each fast=10,20,30` with `{fast}` in the command. It runs one after another, and each counts.
 - Figures: `qwk card --json latest --study <idea> --capital <amount> --bars <bars file>`. Without bars, Sharpe and drawdown come "from closed trades only; the real drawdown is deeper".
 
 Is the result real? The `check` skill has the command for each question.

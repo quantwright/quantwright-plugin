@@ -1,15 +1,15 @@
 {
   "gate": "lens_verified",
   "file": "lens/fixtures/expected/s01_sma_cross.out.pine",
-  "file_sha256": "85f8c8fef0cfbe9b654390f082149498c9ad0a8872233996be03797afda56c71",
-  "kit_sha": "acbf10577296ce455298db9121123ee6ddf0661a",
+  "file_sha256": "f8866b81226db811bdf74776e22e79bc71054857a0e607e8d69f3c5178cce159",
+  "kit_sha": "39bff7104fb19b51cac42099c7c2ef4942bdf1fb",
   "symbol": "SP:SPX 1D",
   "plan": "pro",
   "result": "compiled",
   "errors": 0,
-  "warnings": "1: barstate.islast without calc_on_every_tick. The table is also drawn on barstate.islastconfirmedhistory, so it is there on an unfinished bar; seen on COINBASE:BTCUSD 5m with the market open.",
+  "warnings": "1: barstate.islast without calc_on_every_tick. The table is also drawn on barstate.islastconfirmedhistory, so it is there on an unfinished bar.",
   "table_drawn": true,
   "checked_on": "2026-12-25",
   "checked_by": "QuantWright",
-  "note": "Net profit and trade count equal TradingView's own report, with the hold-out sealed and opened. No margin calls."
+  "note": "As shipped, and with seal_to 2025-01-01: the table's net and trade count equal TradingView's own report up to the seal, and the later trades are left out. An open hold-out together with an end date was not tried."
 }

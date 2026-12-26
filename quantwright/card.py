@@ -54,9 +54,12 @@ COSTS_TWICE = ("These costs look charged twice: on {n} of {of} fills your trade 
                "{ref}, and {path} takes costs off again. If the list's prices carry your costs, set `costs_included = true` in {path}.")
 FILLED_AGAIN = ("`fill = \"{fill}\"` in {path} filled every entry and exit again, at {at}, whatever price and time your trade list gives. At the list's own "
                 "prices and times, with the same costs, the return is {own:+.1%}. That is the figure to use only if the list holds your fills and the "
-                "rule knew each one before it happened: then take `fill` out of {path}.")
+                "rule knew each one before it happened: then take `fill` out of {path}. "
+                "A rule that uses a bar's close can't be filled at that bar's open.")
 FILLED_PAST = " Filled again, the trades no longer fit your bars. That is why the daily drawdown and buy-and-hold are missing here."
 NOT_ALL_DATES = ", so the figures run from the first entry"
+OTHER_MONEY = (" Not the same money: these trades put at most {share} of the account into the market at once, buy-and-hold puts in all of it. So don't say "
+               "from these two returns which did better. Give the account size this rule really needs (--capital), or size the trades up.")
 HOLD_FROM = "Buy-and-hold: from the first tested bar's close to the last one's. Counted from the first open, as some backtests do, it is another figure."
 NO_HOLD = {"dates": "the first and last date tested aren't stated. Give both: `start` and `end` in results.json, or --start and --end",
            "bars": "it needs your bars (--bars)", "unused": "your bars weren't used"}
@@ -379,6 +382,15 @@ def _dates(tr: dict, start, end) -> tuple[tuple | None, dict]:
                           "figure"}
 
 
+def _most_at_once(tr: dict, mult: float) -> float:
+    """The largest sum of open positions, each at its entry price, in account money. Trades that open and close at one moment (dates
+    without a time) count as open together."""
+    size = np.abs(tr["entry_price"] * tr["qty"] * mult)
+    at = np.concatenate([tr["entry_ts"], tr["exit_ts"]])
+    order = np.lexsort((np.concatenate([np.ones(len(size)), 2 * (tr["entry_ts"] == tr["exit_ts"])]), at))  # at one moment: exits, entries, then what opened there
+    return float(np.cumsum(np.concatenate([size, -size])[order]).max(initial=0.0))
+
+
 def _exposure(tr: dict, bars: dict | None, tested: tuple | None = None) -> float | None:
     """The share of the bars a trade was open on; without bars, of the time from the first to the last tested date (the first
     entry to the last exit when no dates are stated)."""
@@ -658,6 +670,7 @@ def build(trades_path: Path, *, capital: float | None, bars_path: Path | None = 
         a, b = curve["days"][0], curve["days"][-1]
         if max(a - np.datetime64(tested[0]), np.datetime64(tested[1]) - b).astype(int) > 7:  # more than a holiday week
             dates["text"] += f"; your bars hold {a} to {b} of them, and the figures cover those days"
+    share = _most_at_once(everything, mult) / capital
     variants, read = _variant_returns(study, lab, capital, bars, tested) if logged else ({}, None)
     from . import leakprobe
     probed = leakprobe.said_of(everything, lab)
@@ -697,13 +710,15 @@ def build(trades_path: Path, *, capital: float | None, bars_path: Path | None = 
                         f"{' Account' if costs is None or costs.costs_included else '; account'} size {capital:g} (yours)"},
         "cost_flags": costs.flags() if costs else [],
         **({"costs_note": n} if (n := _costs_note(everything, costs, costs_path, bars)) else {}),
-        **({"buy_hold_note": n} if (n := _hold_note(bh, dates, bool(start or end), curve, bars)) else {}),
+        **({"buy_hold_note": n + (OTHER_MONEY.format(share=f"{share:.0%}" if share >= 0.01 else "under 1%") if bh is not None and share < 0.5 else "")}
+           if (n := _hold_note(bh, dates, bool(start or end), curve, bars)) else {}),
         **({"look_ahead": n} if (n := LEAK.format(**probed) if leak else
                                  LEAK_NONE.format(cuts=probed["cuts"], s="s" if probed["cuts"] != 1 else "") if probed else
                                  LEAK_UNCHECKED if run_id else None) else {}),
         **(({"qwk_took_no_costs": OWN_PNL_COSTS.format(path=checked)} if "pnl" in tr else
             {"before_costs": BEFORE_COSTS.format(path=checked)}) if costs is None else {}),
         "metrics": metrics,
+        "luck": {k: cardrows.luck_words(metrics[k], n) for k, n in (("psr", 1), ("dsr", int(n_used or 1))) if metrics[k] is not None},
         "sharpe_year_days": year,
         "drawdown_basis": MARKED if curve["marked"] else CLOSED_ONLY,
         "notes": everything.notes + filled + ([PART_READ.format(n=unread)] if unread else []) + _about_the_days(curve, everything),
@@ -785,6 +800,8 @@ def report_lines(card: dict) -> list[str]:
         notes.append(f"Dates: {card['dates']['text']}.")
     if trades and card.get("buy_hold_note"):
         notes.append(card["buy_hold_note"])
+    if trades and not card.get("cannot_judge") and (card.get("luck") or {}).get("dsr"):
+        notes.append(f"Deflated Sharpe {card['metrics']['dsr']:.2f}: {card['luck']['dsr']}")
     if trades:
         notes += card.get("notes") or []
     return [f"Tries: {card['tries']['text']}", *trades, *before, costs, f"Hold-out: {card['holdout']}", *notes]
@@ -1013,7 +1030,7 @@ def apply_mode(card: dict) -> dict:
             card.pop("verdict", None)
     if card.get("metrics") is None:  # no figures, no "before costs"
         card.pop("before_costs", None)
-        for k in ("qwk_took_no_costs", "costs_note", "buy_hold_note", "look_ahead"):
+        for k in ("qwk_took_no_costs", "costs_note", "buy_hold_note", "look_ahead", "luck"):
             card.pop(k, None)
     return card
 
@@ -1027,7 +1044,7 @@ def attach_owner_row(card: dict, block) -> dict:
 
     The block is what the owner's account route returns once a card is made: {schema, table, row, row_salt}. It is
     private: `row_salt` and `row` stay in this local export and never go on a public page. Anything else in the answer
-    is dropped; a block of another shape is refused and the card is left as it was."""
+    is dropped, except `withheld`, the names of the row's fields the server left out; a block of another shape is refused and the card is left as it was."""
     ok = (isinstance(block, dict) and block.get("schema") == OWNER_ROW and isinstance(block.get("table"), str)
           and isinstance(block.get("row"), dict) and isinstance(block.get("row_salt"), str))
     if ok:
@@ -1038,7 +1055,8 @@ def attach_owner_row(card: dict, block) -> dict:
     if not ok:
         raise Refused(f"That isn't a {OWNER_ROW} block (it needs schema, table, row and a 64-character row_salt). "
                       "The card export was left as it was.")
-    return {**card, "ledger": {k: block[k] for k in OWNER_ROW_KEYS}}
+    return {**card, "ledger": {**{k: block[k] for k in OWNER_ROW_KEYS},
+                               **({"withheld": [str(x) for x in block["withheld"]]} if isinstance(block.get("withheld"), list) and block["withheld"] else {})}}
 
 
 def dumps(card: dict) -> str:

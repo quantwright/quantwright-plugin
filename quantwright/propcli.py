@@ -36,7 +36,7 @@ def rules_from_args(a) -> propreplay.Rules:
     return propreplay.rules_from(firm=a.prop, account=a.prop_account,
                                  rules_file=Path(a.prop_rules) if a.prop_rules else None,
                                  drawdown=a.prop_drawdown, target=a.prop_target, trailing=a.prop_trailing,
-                                 lock=a.prop_lock, lab=getattr(a, "lab", None))
+                                 lock=a.prop_lock, daily=getattr(a, "prop_daily", None), lab=getattr(a, "lab", None))
 
 
 def run(a, deps) -> int:
@@ -54,8 +54,10 @@ def run(a, deps) -> int:
         fut = specs.future(tr["symbol"][0]) if tr["symbol"] else None
         mult = a.multiplier if a.multiplier else (fut[1] if fut else 1.0)
         costs = load_costs_from(a.costs, a.lab)  # a missing --costs file is refused
-        tr = whole(tr, card.net_pnl(tr, costs, card.read_bars(Path(a.bars)) if a.bars else None, mult))
-        print(json.dumps(propreplay.grid(tr["parts"], rules, levels), indent=1), file=out)
+        net = card.net_pnl(tr, costs, card.read_bars(Path(a.bars)) if a.bars else None, mult)
+        closed = whole(tr, net)
+        days, tied = propreplay.by_day(tr, net) if rules.daily else (closed["parts"], False)
+        print(json.dumps(propreplay.grid(days, rules, levels, len(closed["parts"]), tied), indent=1), file=out)
         return OK
     if a.cmd == "card":
         from . import card

@@ -136,6 +136,16 @@ def test_h1_repeat_within_an_hour_warns_about_compile_timeout(lab, env):
     assert "Same script" not in reason(run("h1-pre", other, env, NOW + dt.timedelta(minutes=5))[1])
 
 
+def test_h1_asks_before_a_free_tool_gets_the_same_script_twice(lab, env):
+    raw = call("mcp__tradingview__validate_pine_script", lab, {"source": PINE})
+    def answer(minutes):
+        out = run("h1-pre", raw, env, NOW + dt.timedelta(minutes=minutes))[1]
+        return json.loads(out)["hookSpecificOutput"].get("permissionDecision") if out else None
+    assert answer(0) is None
+    run("h1-post", raw, env, NOW)
+    assert answer(12) == "ask" and answer(61) is None
+
+
 def test_h1_ignores_other_servers(lab, env):
     assert run("h1-pre", call(QW + "run_backtest", lab, {}), env)[1] == ""
     assert run("h1-pre", call("mcp__github__create_issue", lab, {}), env)[1] == ""
