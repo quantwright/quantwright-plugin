@@ -138,7 +138,7 @@ def _ratio(warnings: list[str]) -> float:
 def _volume_warnings(tmp_path, volume):
     r, _ = _verify(_daily_with_volume(volume), tmp_path, bar="1d", venue="XNYS", symbol="SIMSTOCK")
     assert r.ok, r.refusals  # a warning never refuses
-    return r.warnings
+    return [w for w in r.warnings if "dated on days" not in w]  # the made-up bars have every weekday, holidays too
 
 
 def test_at_1b_93_a_100x_volume_step_is_flagged_and_the_clean_twin_and_a_5x_step_are_not(tmp_path):
@@ -164,7 +164,7 @@ def test_at_1b_93_the_warning_reaches_the_manifest_report(tmp_path):
     fx.write_bars(a, tmp_path / "d")
     fx.sidecar(tmp_path / "d", bar="1d", venue="XNYS", symbol="SIMSTOCK")
     m = convert.add(recipe="contract", out_dir=tmp_path / "d", home=tmp_path / "h")
-    assert m["created"] and _ratio(m["report"]["warnings"]) == pytest.approx(100, rel=0.1)
+    assert m["created"] and _ratio([w for w in m["report"]["warnings"] if "dated on days" not in w]) == pytest.approx(100, rel=0.1)
 
 
 def test_at_1b_93_must_fail_a_volume_check_with_no_threshold(tmp_path, monkeypatch):

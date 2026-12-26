@@ -5,11 +5,10 @@
    "E_N": 0.0,
    "N0": 705,
    "N1": 1519,
-   "N_cap": 88.032,
    "beta_bt": 0.0009801011854961837,
    "c": 0.16363207321679396,
    "c_z": 0.16265197203129778,
-   "day_one": "too_slow",
+   "day_one": null,
    "m_bt": 0.16363207321679396,
    "n_bt": 131,
    "n_eff": 1,
@@ -21,117 +20,117 @@
    "s2z_bt": 1.4229018814059324
   },
   "lines": [
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here.",
-   "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). Rules with only a few dozen trades a year mostly end here."
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 704 more trades (about 16 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 703 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 701 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 701 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 699 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 699 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 696 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 693 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 689 more trades (about 15 years at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 687 more trades (about 15 years at its backtest pace; it can come earlier)."
   ],
   "rows": [
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 1,
-    "n_more": null,
+    "n_more": 704,
     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
     "qualifier": false,
-    "row_hash": "d2ed252c1af5e3a3094c676557c3100bed9b77b95544d461a426623b9c5a77f2",
+    "row_hash": "879344306e80136ac236e27636c2d57240a506aee55a1c9ec2f8d9dd99fef28c",
     "settle_date": "2029-01-05",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 2,
-    "n_more": null,
-    "prev_hash": "d2ed252c1af5e3a3094c676557c3100bed9b77b95544d461a426623b9c5a77f2",
+    "n_more": 703,
+    "prev_hash": "879344306e80136ac236e27636c2d57240a506aee55a1c9ec2f8d9dd99fef28c",
     "qualifier": false,
-    "row_hash": "f712c1c7d252bb670369666de8e66e2d6c04163a67a542e3d284cc62c6f458e5",
+    "row_hash": "2ed3a38df35e2d8fc9334a615431e1339bd000d53a04c49daaf0e7e883bdfa2e",
     "settle_date": "2029-01-12",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 4,
-    "n_more": null,
-    "prev_hash": "f712c1c7d252bb670369666de8e66e2d6c04163a67a542e3d284cc62c6f458e5",
+    "n_more": 701,
+    "prev_hash": "2ed3a38df35e2d8fc9334a615431e1339bd000d53a04c49daaf0e7e883bdfa2e",
     "qualifier": false,
-    "row_hash": "cc98307ead7a73f9830a9d054e69c2ebe5e19e7da4e9021b84eb0ae35c56739b",
+    "row_hash": "3d06c48dd8479fc04b083c3959edb2171a7fa452937b4bc234317c83cf0050a5",
     "settle_date": "2029-01-19",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 4,
-    "n_more": null,
-    "prev_hash": "cc98307ead7a73f9830a9d054e69c2ebe5e19e7da4e9021b84eb0ae35c56739b",
+    "n_more": 701,
+    "prev_hash": "3d06c48dd8479fc04b083c3959edb2171a7fa452937b4bc234317c83cf0050a5",
     "qualifier": false,
-    "row_hash": "b9318419fc125c5b8d888cf39f6f39206078d555b87b69d6bd909a11048a07b3",
+    "row_hash": "0a63a920e54510135076ce4c7c3d14c96fdfa49f41092508eb6b5e4b74811dbf",
     "settle_date": "2029-01-26",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 6,
-    "n_more": null,
-    "prev_hash": "b9318419fc125c5b8d888cf39f6f39206078d555b87b69d6bd909a11048a07b3",
+    "n_more": 699,
+    "prev_hash": "0a63a920e54510135076ce4c7c3d14c96fdfa49f41092508eb6b5e4b74811dbf",
     "qualifier": false,
-    "row_hash": "9ad32d6625fd6f009acd93aa5a2efbd31daef66cd1ac756d000dfa0a47034421",
+    "row_hash": "c86ffea024f15de88ff6d6770b2363fac72fbc10fe0c219d6eb6ede66e52884a",
     "settle_date": "2029-02-02",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 6,
-    "n_more": null,
-    "prev_hash": "9ad32d6625fd6f009acd93aa5a2efbd31daef66cd1ac756d000dfa0a47034421",
+    "n_more": 699,
+    "prev_hash": "c86ffea024f15de88ff6d6770b2363fac72fbc10fe0c219d6eb6ede66e52884a",
     "qualifier": false,
-    "row_hash": "5192e215dd40fff5d71347bc5cc01c9377065ba4cb5fc8d5b15e0b9bc5f21249",
+    "row_hash": "323c1952cc1e699f143e016155476dc0f843a6057008ef942c8d14322e8f090e",
     "settle_date": "2029-02-09",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 9,
-    "n_more": null,
-    "prev_hash": "5192e215dd40fff5d71347bc5cc01c9377065ba4cb5fc8d5b15e0b9bc5f21249",
+    "n_more": 696,
+    "prev_hash": "323c1952cc1e699f143e016155476dc0f843a6057008ef942c8d14322e8f090e",
     "qualifier": false,
-    "row_hash": "19d7b6a6cc8ec3b105a038179325872d1f5927dd8b53ccfa4f34091a12cc4778",
+    "row_hash": "38957031f2dd562068eff1ab8237f8ee012c5e434db752dfb3834ce613721183",
     "settle_date": "2029-02-16",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 12,
-    "n_more": null,
-    "prev_hash": "19d7b6a6cc8ec3b105a038179325872d1f5927dd8b53ccfa4f34091a12cc4778",
+    "n_more": 693,
+    "prev_hash": "38957031f2dd562068eff1ab8237f8ee012c5e434db752dfb3834ce613721183",
     "qualifier": false,
-    "row_hash": "0d4cc6cc60e8cc7d59bd77cf1fcd532da7041567c9abe4e3900207768d301014",
+    "row_hash": "24fcc73ca92fb943fa0c208a49ccab618825fb17ee57a32487390cd396c007f5",
     "settle_date": "2029-02-23",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 16,
-    "n_more": null,
-    "prev_hash": "0d4cc6cc60e8cc7d59bd77cf1fcd532da7041567c9abe4e3900207768d301014",
+    "n_more": 689,
+    "prev_hash": "24fcc73ca92fb943fa0c208a49ccab618825fb17ee57a32487390cd396c007f5",
     "qualifier": false,
-    "row_hash": "4291136785fcc7a96d23103f55393e0cdded16112e5daec0d990f723bf20ccee",
+    "row_hash": "4322a7a3da8f494e594081571465176782794d38133f8a631451a4a94b5222d8",
     "settle_date": "2029-03-02",
-    "state": "cant_reach"
+    "state": "too_early"
    },
    {
-    "freeze_id": "SIM-ledger-day-one-slow",
+    "freeze_id": "SIM-ledger-slow",
     "n": 18,
-    "n_more": null,
-    "prev_hash": "4291136785fcc7a96d23103f55393e0cdded16112e5daec0d990f723bf20ccee",
+    "n_more": 687,
+    "prev_hash": "4322a7a3da8f494e594081571465176782794d38133f8a631451a4a94b5222d8",
     "qualifier": false,
-    "row_hash": "32f3a96092a7a50b886ac3e782cf0cba5f1e9263a9b137fdf18e4da3f42507cc",
+    "row_hash": "b5805815c036137f4ca4b1b56eaa4378bc04335ce7b9240032e069e8cc8b21e5",
     "settle_date": "2029-03-09",
-    "state": "cant_reach"
+    "state": "too_early"
    }
   ]
  },
@@ -150,9 +149,9 @@
   "method": "_court_weeks: Poisson(5 rate) trades a week, t3 shape, b = beta + 0.12 N(0,1); rounded to 1e-10",
   "n_eff": 1
  },
- "id": "court-ledger-day-one-slow",
+ "id": "court-ledger-slow",
  "input": {
-  "freeze_id": "SIM-ledger-day-one-slow",
+  "freeze_id": "SIM-ledger-slow",
   "n_eff": 1,
   "since": "2029-01-01",
   "trading_days": 750,

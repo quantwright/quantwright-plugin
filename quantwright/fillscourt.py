@@ -24,6 +24,7 @@ import numpy as np
 from . import court, courtintake
 from .util import Refused, sha256_hex
 
+AS_GIVEN = "The trades are taken as your list gives them: whether the frozen code made them isn't checked."
 NO_BARS = "Give the bars of the rule's market with --bars (daily bars for a statement). Nothing was sent."
 NO_PRICE = ("{w}: your statement doesn't show the entry price, exit price or direction of {n} closed that week, so the week's result "
             "can't be worked out (counted as missing)")

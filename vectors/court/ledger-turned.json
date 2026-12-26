@@ -5,7 +5,6 @@
    "E_N": 1.5745983018542213,
    "N0": 552,
    "N1": 1020,
-   "N_cap": 1021.44,
    "beta_bt": 0.0007854786494243421,
    "c": 0.21350093056735378,
    "c_z": 0.21271545191792943,
@@ -21,8 +20,8 @@
    "s2z_bt": 1.471472870608094
   },
   "lines": [
-   "Clock running since 2029-01-01, no verdict yet. Likely decided within 543 more trades (about 54 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. Likely decided within 533 more trades (about 53 weeks).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 543 more trades (about 54 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 533 more trades (about 53 weeks at its backtest pace; it can come earlier).",
    "Clock running since 2029-01-01, no verdict yet. Likely decided within 525 more trades (about 52 weeks).",
    "Clock running since 2029-01-01, no verdict yet. Likely decided within 518 more trades (about 52 weeks).",
    "Clock running since 2029-01-01, no verdict yet. Likely decided within 509 more trades (about 51 weeks).",

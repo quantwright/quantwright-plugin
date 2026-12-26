@@ -60,6 +60,11 @@ def test_each_version_keeps_its_own_trades(lab):
     assert kept == {"115", "145", "110", "140"}
 
 
+def test_a_label_takes_the_setting_too(lab):
+    each(["fast=5,10"], "{fast}", "50", label="entry {fast} of 50")
+    assert [e["label"] for e in records.read(lab)] == ["entry 5 of 50: fast=5", "entry 10 of 50: fast=10"]
+
+
 def test_a_setting_that_stops_is_not_counted_and_the_others_go_on(lab):
     rc, out = each(["fast=20,5", "slow=20,50"])
     assert rc == 1 and records.logged_tries("s", lab) == 3

@@ -80,15 +80,22 @@ def _freeze(weeks, n_eff=1, days=None):
     return court.freeze(xb, zb, days or 5 * len(weeks), n_eff)
 
 
+def test_a_slow_rule_waits_for_years_and_only_a_hopeless_one_is_refused():
+    f = _freeze(_weeks(np.random.default_rng(42107), 150, 0.12), n_eff=1)
+    slow = dict(f, r_bt=0.05)  # a trade a month
+    assert f["day_one"] is None and f["N0"] / 0.05 > 504
+    st, _, more = court.state(slow, dict(court.new_acc(), x=dict(court.empty_sums(), sk=60)))
+    assert st == "too_early" and more == f["N0"] - 60
+    assert " years at its backtest pace; it can come earlier)." in court.line(dict(slow, r_bt=0.5), {"state": st, "qualifier": False, "n": 60, "n_more": more}, "2026-12-28")
+    assert [court.about_time(w) for w in (1, 104, 105, 260, 1040, 1041)] == ["about 1 week", "about 104 weeks", "about 2 years", "about 5 years", "about 20 years", "more than 20 years"]
+
+
 def test_day_one_states_and_refusals_equal_section_5():
     rng = np.random.default_rng(5)
     f = _freeze(_weeks(rng, 60, 0.0), n_eff=100)
     assert f["c"] <= 0 and f["day_one"] == "within_luck"
     f = _freeze(_weeks(rng, 60, 0.3, beta=0.4), n_eff=2)
     assert f["c"] > 0 and f["c_z"] <= 0 and f["day_one"] == "random_entries"
-    # r_bt = 0.2 a day, c = 0.1, s2 = 1.5: N0 > N_cap = 100.8 at any q
-    for q in (1, 2, 5, 10):
-        assert court.trades_needed(0.1, 1.5, q, court.rho(0.1, 1.5)) > 0.2 * 504
     rows = court.ledger(f, "SIM-f", _weeks(rng, 3, 0.3))
     assert {r["state"] for r in rows} == {"cant_reach"}
     one = [{"week": f"W{i}", "y": 1.0 + (i % 3), "k": 1} for i in range(40)]

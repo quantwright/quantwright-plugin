@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import urllib.error
 
 import pytest
 from crtk_fixtures import Server, freeze_args
 
 from quantwright import cli, courtfreeze, courtintake, freeze
+from quantwright.data import catalog
 
 SHA = "a" * 64
 KEY = "qw-test-key-0123456789"
@@ -230,6 +232,41 @@ def test_the_passkey_link_is_kept_and_the_same_command_finishes_the_freeze(tmp_p
     [rec] = freeze.records(tmp_path)
     assert rec["freeze_id"] == srv.asked[0][1]["run_args"]["kit_freeze_id"]
     assert list((tmp_path / ".quant" / "pending-freezes").iterdir()) == []
+
+
+def test_prices_whose_weeks_must_stay_here_are_named_before_the_passkey(tmp_path, monkeypatch):
+    """A customer froze a rule on a file whose source nobody had named and learned five weeks later that no week could be sent. The real
+    commands from the file to the freeze; naming the source later counts without a new fingerprint."""
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".quant").mkdir()
+    args = freeze_args(tmp_path)
+    bars, trades, code = args[args.index("--bars") + 1], args[args.index("--trades") + 1], tmp_path / "rule.py"
+    code.write_text("# buys every fifth session\n", encoding="utf-8")
+    home = tmp_path / "home"
+
+    def add(*extra):
+        c, out, err = run(["data", "add", bars, "--recipe", "auto", "--answer", "symbol=SIMSTOCK", "--answer", "venue=TEST", *extra], home=home)
+        assert c == 0, out + err
+    add()
+    [ds] = catalog.ids(home)
+    c, out, err = run(["record", "--label", "fifth", "--trades", trades, "--bars", bars, "--capital", "10000", "--code", str(code)], home=home)
+    assert c == 0, out + err
+    rid = re.search(r"^(\S+): logged on your machine", out, re.M)[1]
+    c, out, err = run(["commitment", "make", "--run", rid, "--dataset", ds, "--code", str(code)], home=home)
+    assert c == 0, out + err
+    args[args.index("--commitment") + 1] = rid
+    c, out, _ = run(["rule-freeze", *args], court_server=PasskeyServer(), home=home)
+    assert c == 2 and f"for {ds} (unknown) keeps" in out and courtfreeze.WEEKS_SOURCE in out and courtfreeze.WEEKS_STATEMENT not in out
+    assert out.index("can't be sent to our server") < out.index("confirm with your passkey")
+    assert f"for {ds} (unknown) keeps" in json.loads(run(["rule-freeze", *args, "--json"], court_server=PasskeyServer(), home=home)[1])["weeks_note"]
+    add("--licence", "firstrate")
+    c, out, _ = run(["rule-freeze", *args], court_server=PasskeyServer(), home=home)
+    assert c == 2 and "can't be sent" not in out
+    add("--licence", "yahoo")
+    rec = courtfreeze.read_commitment(rid)
+    said = courtfreeze.weeks_note(rec, "ma_cross", home)                # a known rule can send what was really traded
+    assert "(yahoo)" in said and said.endswith(courtfreeze.WEEKS_STATEMENT)
+    assert courtfreeze.weeks_note(rec, freeze.OWN, tmp_path / "elsewhere") is None
 
 
 @pytest.mark.parametrize("how", ["expired", "refused"])

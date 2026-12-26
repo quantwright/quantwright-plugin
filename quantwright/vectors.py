@@ -341,7 +341,7 @@ COURT_LEDGERS = [
      dict(weeks=10, rate=1.0, mean=0.0, sd=1.2, beta=0.0, gap_every=0), {}),
     ("ledger-day-one-random", 42106, dict(weeks=60, rate=1.0, mean=0.3, sd=1.0, beta=0.3), 2,
      dict(weeks=10, rate=1.0, mean=0.3, sd=1.0, beta=0.3, gap_every=0), {}),
-    ("ledger-day-one-slow", 42107, dict(weeks=150, rate=0.2, mean=0.12, sd=1.2, beta=0.0), 1,
+    ("ledger-slow", 42107, dict(weeks=150, rate=0.2, mean=0.12, sd=1.2, beta=0.0), 1,
      dict(weeks=10, rate=0.2, mean=0.1, sd=1.2, beta=0.0, gap_every=0), {}),
     ("ledger-few-trades", 42108, dict(weeks=8, rate=0.7, mean=0.3, sd=1.2, beta=0.0), 1,
      dict(weeks=1, rate=1.0, mean=0.0, sd=1.0, beta=0.0, gap_every=0), {"take_trades": 29}),
@@ -475,6 +475,17 @@ def generate_court(d: Path, prov: dict) -> list[Path]:
             {"trades": tr, "first": first.isoformat(), "last": last, "seed": 4_000_000_000 + n,
              "since": [{"trades": tr[-m:], "weeks": wk} for m, wk in ((5, None), (12, [w - 14, w]), (min(n, 34), [w - 60, w]))]
              + [{"trades": [dict(t, ret=-0.03, account=-0.03 if known else None) for t in tr[-10:]], "weeks": [w + 20, w + 40]}]})
+    # A fast rule: 40 trades a week and one quiet week of 14, so only a few futures ever look at their last 10 trades.
+    rng, first, tr = np.random.default_rng(42604), _dt.date(2022, 1, 3), []
+    for w in range(18):
+        for k in range(14 if w == 9 else 40):
+            ret = round(float(rng.normal(0.0002, 0.002)), 10)
+            tr.append({"exit": f"{(first + _dt.timedelta(days=7 * w + k % 5)).isoformat()}T{k // 5 + 8:02d}:00:00Z", "ret": ret, "account": ret})
+    ten = [dict(t, ret=abs(t["ret"]) + 1e-4, account=abs(t["ret"]) + 1e-4) for t in tr[-12:]]
+    ten[6] = dict(ten[6], ret=-0.001, account=-0.001)
+    put("normal-range-fast", "court_normal_range", 42604, {"trades": len(tr), "method": "40 trades a week, one week of 14, normal returns"},
+        {"trades": tr, "first": first.isoformat(), "last": (first + _dt.timedelta(days=7 * 18)).isoformat(), "seed": 4_000_000_604,
+         "since": [{"trades": ten, "weeks": None}, {"trades": tr[-34:], "weeks": None}]})
     put("iso-week", "court_iso_week", 0, {"case": "year edges (ISO weeks 1, 52, 53)"},
         {"days": ["2026-01-01", "2026-12-28", "2026-12-31", "2027-01-03", "2027-01-04", "2020-12-31", "2021-01-03",
                   "2024-12-30", "2029-01-05"]})
@@ -485,7 +496,7 @@ def _intake_row(f: dict) -> dict:
     """A court_freezes row's statistics from a frozen dict (the columns the intake reads); block_weeks when b > 1."""
     return {"n_eff": int(f["n_eff"]), "n_bt": f["n_bt"], "b_bt": f["B_bt"], "m_bt": f["m_bt"], "s2_bt": f["s2_bt"],
             "q_bt": f["q_bt"], "r_bt": f["r_bt"], "beta_bt": f["beta_bt"], "s2z_bt": f["s2z_bt"], "c": f["c"],
-            "n_cap": max(1, int(round(f["N_cap"]))), **({"block_weeks": f["block_weeks"]} if "block_weeks" in f else {})}
+            **({"block_weeks": f["block_weeks"]} if "block_weeks" in f else {})}
 
 
 def generate_lifetime(d: Path, prov: dict) -> list[Path]:

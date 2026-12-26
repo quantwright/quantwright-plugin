@@ -2,8 +2,8 @@
 
 ```gate-evidence
 gate: hooks_reference_reread
-commit: b7f7ad9ba5d11af3e9bb645f8f4e7f48fea9fbed
-files_sha256: 4e2315c372e019c0147fec3bb05df6cd922f2b2a47e261050933c37dcf0d59cb
+commit: e3ba3e4cdf0e9fa607e6e96137d50646292d395c
+files_sha256: 731c93284858b16610878144225e5be5630fe7ee6f0d0d6bcae3b4ce7cc8e46f
 date: 2026-12-26
 result: pass
 ```
@@ -34,3 +34,4 @@ For 0.1.3, compared with 0.1.2: the `search-cap` hook counts the settings of `qw
 figures at a reply's end also knows the runs of `qwk run`. Both read the same input fields and answer with the same `ask`, note and `block` as before, so nothing new from either page is used.
 The `run-note` hook now asks before `qwk run` opens hidden years, and denies such a run outside `qwk run`. It reads `permission_mode` and answers `ask` or `deny`,
 as `search-cap` and `inbox` do.
+For 0.1.4, compared with 0.1.3: only the words the `h8` hook prints at a session's start have one more sentence.

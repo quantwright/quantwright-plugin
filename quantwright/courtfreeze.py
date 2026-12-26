@@ -45,6 +45,12 @@ NO_COMMITMENT = ("No commitment record {run} in .quant/commitments/ (qwk commitm
                  "Nothing was frozen.")
 NOT_THAT_RULE = ("These trades aren't {family} {params} on these bars: {other}. Leave --family out to freeze them as your own "
                  "code. Nothing was frozen.")
+WEEKS_STAY = ("The weeks after this freeze can't be sent to our server as a trade list on these prices: the licence on file for {files} keeps "
+              "even weekly sums on your machine. So our server gives no verdict from them. After the freeze, `qwk forward-check run "
+              "--freeze-id <id>` says here whether the new trades look normal for the rule.")
+WEEKS_STATEMENT = " What you really traded can be sent: `qwk fills court --statement <broker statement>`."
+WEEKS_SOURCE = (" 'unknown' means nobody has said where the prices come from. If they are FirstRate's, add your newest file again with "
+                "`--licence firstrate`: then the weeks can be sent.")
 CONFIRM = ("Nothing is frozen yet: confirm with your passkey at\n{url}\nthen run the same command again. "
            "The link works until {until}.")
 WITHDRAWN = "This rule was frozen before and withdrawn on {on}. It stays on your record. Nothing was frozen."
@@ -324,6 +330,31 @@ def read_commitment(run: str, lab=None) -> dict:
     return rec
 
 
+def weeks_note(rec: dict, family: str, home=None) -> str | None:
+    """Said before the passkey: the weeks after this freeze can't be sent, because the licence row of a dataset the run was fingerprinted
+    over keeps sums on this machine. The rows are read from the catalogue as it is today, so a source named since counts. None where
+    the weeks may go, or where the catalogue no longer has a dataset."""
+    from . import freeze
+    from .courtintake import check_sources
+    from .data import catalog
+    leaves = (rec.get("manifest") or {}).get("leaves_used") or []
+    rows = {}
+    for ds in sorted({str(x).split(":", 1)[0] for x in leaves}):
+        vs = catalog.versions(ds, home)
+        if vs:
+            rows[ds] = str(vs[-1].get("licence_row", "unknown"))
+    kept = {}
+    for ds, row in rows.items():
+        try:
+            check_sources([row])
+        except Refused:
+            kept[ds] = row
+    if not kept:
+        return None
+    return (WEEKS_STAY.format(files=", ".join(f"{ds} ({row})" for ds, row in kept.items()))
+            + (WEEKS_STATEMENT if family != freeze.OWN else "") + (WEEKS_SOURCE if set(kept.values()) == {"unknown"} else ""))
+
+
 def normal_of(trades: list[dict], bars: dict, seed_sha: str) -> dict | None:
     """What normal looks like for the rule (normalrange.py), worked out and kept on this machine. The list doesn't say what a trade
     did to the account, so the range has no fall from a high."""
@@ -355,7 +386,7 @@ def _ask(server, args: dict, confirmation_id: str | None) -> dict:
 
 
 def run(a, deps, params: dict) -> int:
-    """`qwk rule-freeze`: b first (the kit's cap), then the statistics, then the server; the local record only after it
+    """`qwk rule-freeze`: b first, then the statistics, then the server; the local record only after it
     says "frozen"."""
     from . import card, freeze, normalrange
     p = freeze.norm_params(a.family, params)
@@ -364,8 +395,6 @@ def run(a, deps, params: dict) -> int:
     trades = trades_of(listed, bars) if bars else []
     holds = [(t["exit"] - t["entry"]) / DAY_NS for t in trades]
     b = court.block_length(a.max_hold_days, list(holds or ()))
-    if b > court.MAX_BLOCK_WEEKS:  # the server's cap and its exact line; nothing is logged
-        raise Refused(court.BLOCK_TOO_LONG)
     if not all((a.study, a.commitment, a.trades, a.bars, a.symbol, a.timeframe)):
         raise Refused(NEEDS_INPUTS)
     if a.family != freeze.OWN:
@@ -375,6 +404,7 @@ def run(a, deps, params: dict) -> int:
             raise Refused(NOT_THAT_RULE.format(family=a.family, params=json.dumps(p), other=other))
     basis = "max_hold" if a.max_hold_days is not None else ("p95_hold" if holds else "no holds given")
     commitment = read_commitment(a.commitment, a.lab)
+    stay = weeks_note(commitment, a.family, deps.home)
     n_eff = max(1, int(a.versions or 1))
     waiting = _pending_file(a, {"study": a.study, "commitment": commitment["run_commitment"], "trades": file_sha256(Path(a.trades)),
                                 "bars": file_sha256(Path(a.bars)), "symbol": a.symbol, "timeframe": a.timeframe, "family": a.family,
@@ -401,10 +431,12 @@ def run(a, deps, params: dict) -> int:
         waiting.parent.mkdir(parents=True, exist_ok=True)
         waiting.write_text(json.dumps({"local_id": local_id, "confirmation_id": ans["confirmation_id"]}) + "\n", encoding="utf-8")
         if a.json:
-            print(json.dumps({k: ans.get(k) for k in ("status", "url", "expires_at", "verdict_estimate")}, indent=1), file=deps.out)
+            print(json.dumps({**{k: ans.get(k) for k in ("status", "url", "expires_at", "verdict_estimate")}, "weeks_note": stay}, indent=1), file=deps.out)
             return NOT_CHECKED
         if ans.get("verdict_estimate"):
             print(ans["verdict_estimate"], file=deps.out)
+        if stay:
+            print(stay, file=deps.out)
         until = str(ans.get("expires_at") or "")[:16].replace("T", " ")
         print(CONFIRM.format(url=ans.get("url"), until=f"{until} UTC"), file=deps.out)
         return NOT_CHECKED
@@ -428,13 +460,15 @@ def run(a, deps, params: dict) -> int:
     waiting.unlink(missing_ok=True)
     note = freeze.NO_HOLDS_LINE if rec["block_basis"] == "no holds given" else None
     if a.json:
-        print(json.dumps(dict(rec, block_note=note, server_state=ans.get("state_text"), normal_text=normalrange.normal_text(normal)), indent=1), file=deps.out)
+        print(json.dumps(dict(rec, block_note=note, weeks_note=stay, server_state=ans.get("state_text"), normal_text=normalrange.normal_text(normal)), indent=1), file=deps.out)
         return OK
     print(f"Frozen {ans['freeze_id']} on {rec['frozen_at']} on our server; the forward clock started there. "
           f"Your machine keeps its hashes as {rec['freeze_id']} "
           + ("(your own code: qwk verify-export)." if a.family == freeze.OWN else "(qwk pine render, qwk verify-export)."), file=deps.out)
     if ans.get("state_text"):
         print(f"State: {ans['state_text']}", file=deps.out)
+    if stay:
+        print(stay, file=deps.out)
     if note:
         print(note, file=deps.out)
     print(normalrange.normal_text(normal), file=deps.out)

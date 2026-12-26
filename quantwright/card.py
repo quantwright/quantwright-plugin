@@ -12,6 +12,7 @@ import dataclasses
 import datetime as dt
 import json
 import math
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from .costs import Costs
 from .costs import load as load_costs  # noqa: F401  (tests and callers read card.load_costs)
 from .costs import load_from as load_costs_from
 from .data import contract, peek, specs
+from .data.calendars import rows_while_shut
 from .tradelist import OPEN, by_trade, read_trades, whole
 from .util import Refused, file_sha256, lab_dir, test_dates, utc_ns, utcnow
 
@@ -199,6 +201,7 @@ def net_pnl(tr: dict, costs: Costs | None, bars: dict | None, mult: float, scale
 DAY = 86400 * NS
 CLOSED_ONLY = "from closed trades only; the real drawdown is deeper"
 MARKED = "marked daily"
+NO_COSTS_IN_FALL = {"before_costs": ", before costs", "qwk_took_no_costs": ", qwk took no costs off"}  # beside the drawdown, as the card says it of all
 GIVE_BARS = "Give your bars (--bars) to value open trades each day."
 OWN_TIMES = "Time in market is from your trades' own times."
 YEAR_365 = "Sharpe: over a year of 365 days, because this market trades every day (252 days for the others)."
@@ -524,13 +527,26 @@ def _converted_bars(raw: str) -> dict | None:
     return read_bars(made[-1][1] / "bars.parquet") if len({m["ds_id"] for m, _ in made}) == 1 else None
 
 
+def _venue_of(bars_path: Path) -> str | None:
+    """The exchange named when this file, or the vendor's file it is, was added to the catalogue; None when it wasn't, or two were."""
+    from .data import catalog
+    beside = Path(bars_path).resolve().parent / "manifest.json"
+    try:
+        made = [json.loads(beside.read_text(encoding="utf-8"))] if beside.is_file() else [m for m, _ in catalog.made_from(file_sha256(Path(bars_path)))]
+        venues = {m.get("venue") for m in made}
+        return venues.pop() if len(venues) == 1 else None
+    except (OSError, ValueError, AttributeError, Refused):
+        return None
+
+
 def _variant_returns(study: str, lab, capital_default, bars: dict | None = None,
                      tested: tuple | None = None) -> tuple[dict, dict]:
     """({run id: (days, daily returns, params, label)}, how many of the study's versions that is, and why not the rest).
 
     Versions are compared over the same tested dates only: the card's, else the dates most versions state. A version
     that states other dates (the one hidden-years run, say) is left out. One version is what the try count counts once."""
-    latest = {records.version_key(e): e for e in records.read(lab) if e.get("study") == study and e.get("kind") == "version"}
+    latest = {records.version_key(e): e for e in records.read(lab) if e.get("study") == study and e.get("kind") == "version"
+              and e.get("counted") is not False}
     stated = {k: test_dates(t.get("start"), t.get("end")) for k, e in latest.items() if (t := e.get("tested") or {})}
     if tested is None and stated:
         tested = max(stated.values(), key=list(stated.values()).count)
@@ -679,6 +695,9 @@ def build(trades_path: Path, *, capital: float | None, bars_path: Path | None = 
     if n_used and len(variants) >= stats.PBO_MIN_VERSIONS:
         pbo = stats.pbo_cscv(variant_matrix(variants))
 
+    while_shut = []
+    if mode != 4 and curve["marked"] and "session_date" in curve["bars"] and (said := rows_while_shut(_venue_of(bars_path), curve["days"], sym)):
+        while_shut = [said]
     last = (curve["days"][-1].astype(np.int64) + 1) * DAY  # an open trade counts up to the last tested day
     metrics = {
         "sharpe": _r(sharpe), "max_dd": _r(min(dd)), "trades": int(len(pnl)),
@@ -720,8 +739,9 @@ def build(trades_path: Path, *, capital: float | None, bars_path: Path | None = 
         "metrics": metrics,
         "luck": {k: cardrows.luck_words(metrics[k], n) for k, n in (("psr", 1), ("dsr", int(n_used or 1))) if metrics[k] is not None},
         "sharpe_year_days": year,
-        "drawdown_basis": MARKED if curve["marked"] else CLOSED_ONLY,
-        "notes": everything.notes + filled + ([PART_READ.format(n=unread)] if unread else []) + _about_the_days(curve, everything),
+        "drawdown_basis": (MARKED if curve["marked"] else CLOSED_ONLY)
+                          + (NO_COSTS_IN_FALL["qwk_took_no_costs" if "pnl" in tr else "before_costs"] if costs is None else ""),
+        "notes": everything.notes + filled + ([PART_READ.format(n=unread)] if unread else []) + _about_the_days(curve, everything) + while_shut,
         **({"open_at_end": _open_text(left_open, curve["marked"], partly)} if still.any() else {}),
         **({"bars_not_used": BARS_NOT_USED.format(why=curve["bars_not_used"])} if curve["bars_not_used"] else {}),
         "rule_sheet": _rule_sheet(rule_sheet, pnl) if rule_sheet else None,
@@ -789,7 +809,7 @@ def report_lines(card: dict) -> list[str]:
     if trades and card.get("look_ahead"):
         before.insert(0, card["look_ahead"])
     notes = [card["costs_note"]] if trades and card.get("costs_note") else []
-    if trades and card.get("drawdown_basis") == CLOSED_ONLY:
+    if trades and str(card.get("drawdown_basis")).startswith(CLOSED_ONLY):
         notes.append(f"Sharpe and drawdown: {CLOSED_ONLY}. {card.get('bars_not_used') or GIVE_BARS} {OWN_TIMES}")
     if trades and card.get("open_at_end"):
         notes.append(card["open_at_end"])
@@ -1030,6 +1050,8 @@ def apply_mode(card: dict) -> dict:
             card.pop("verdict", None)
     if card.get("metrics") is None:  # no figures, no "before costs"
         card.pop("before_costs", None)
+        if card.get("drawdown_basis"):
+            card["drawdown_basis"] = re.sub(f"({'|'.join(NO_COSTS_IN_FALL.values())})$", "", card["drawdown_basis"])
         for k in ("qwk_took_no_costs", "costs_note", "buy_hold_note", "look_ahead", "luck"):
             card.pop(k, None)
     return card

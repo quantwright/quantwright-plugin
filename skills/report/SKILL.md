@@ -7,6 +7,8 @@ description: "Use when the user wants a result as a file: a tear sheet, a report
 
 The kit's page fills every figure from the card, so what is shared can be traced to a run. Your own charts and pages are fine too: take the figures from the card.
 
+A script you hand over ("run it yourself") names in its first lines what it needs: the Python version, the packages with their install line, the data files. When one is missing it says which and how to get it, instead of a traceback. Run it once in a fresh environment (`uv run --no-project --with <packages> python <script>`) before you call it ready.
+
 ## A tear sheet (one HTML file, prints to PDF)
 1. `qwk card --json <run> --capital <amount> --bars <bars file> > card.json`. Without bars its Sharpe and drawdown come "from closed trades only; the real drawdown is deeper"; keep that line with them. How each figure is worked out: `$(qwk path quantwright/DATA-CONTRACT.md)`, "The card's figures".
 2. `qwk artifact footer card.json > footer.html`, then `qwk mode2-preview card.json > preview.html`, then `qwk artifact join footer.html card.json out.html preview.html`.

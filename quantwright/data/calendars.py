@@ -105,6 +105,35 @@ def days_missing(venue: str | None, before, after) -> np.ndarray:
     return between[~closed_in_most_places(between)] if due is None else due
 
 
+def rows_while_shut(venue: str | None, days: np.ndarray, symbol: str | None = None) -> str | None:
+    """What to say of daily bars dated on days the exchange was shut, or None. By the exchange's calendar where it is known. Where it isn't, only
+    of 25 December and 1 January, when nearly every stock exchange is shut, and not of a file with weekends, a future or a currency pair."""
+    from . import specs
+    days = np.unique(days.astype("datetime64[D]"))
+    if not len(days) or str(symbol or "").upper().startswith(specs.SIM_PREFIX):
+        return None
+    due = trading_days(venue, days[0], days[-1])
+    if due is not None:
+        shut, whose, then = np.setdiff1d(days, due), f"days {venue} was shut", "No trade could be filled then"
+    else:
+        if (~np.is_busday(days)).any() or specs.future(symbol or "") or _is_pair(symbol):
+            return None
+        shut = np.array([d for d in days if (d.astype(object).month, d.astype(object).day) in ((12, 25), (1, 1))], dtype="datetime64[D]")
+        whose, then = "25 December or 1 January, when nearly every stock exchange is shut", "If this one was too, no trade could be filled then"
+    if not len(shut):
+        return None
+    named = ", ".join(map(str, shut[:3])) + (f" and {len(shut) - 3} more" if len(shut) > 3 else "")
+    return (f"{len(shut)} daily price row{'s are' if len(shut) > 1 else ' is'} dated on {whose} ({named}). {then}, and "
+            "each such row counts as a trading day in the figures.")
+
+
+def _is_pair(symbol: str | None) -> bool:
+    """Whether a name is two currency, metal or coin codes: EURUSD, XAU/USD, BTC-USD."""
+    import re
+    s = re.sub(r"[^A-Z]", "", str(symbol or "").upper().rpartition(":")[2])
+    return len(s) >= 6 and s[-3:] in {"USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD", "SEK", "NOK", "DKK", "SDT", "SDC", "BTC"}
+
+
 class _Fixed(dt.tzinfo):
     def __init__(self, hours: int, name: str):
         self._o, self._n = dt.timedelta(hours=hours), name

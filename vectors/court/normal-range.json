@@ -4,7 +4,7 @@
    null,
    "Since the freeze it looks normal: its last 10 trades and its last 13 weeks stayed inside those limits. That is about how often it trades, its losses in a row and its falls, not about whether it beats luck.",
    "Since the freeze it looks normal: its last 30 trades and its last 26 weeks stayed inside those limits. That is about how often it trades, its losses in a row and its falls, not about whether it beats luck.",
-   "Since the freeze something is unusual for this rule: a fall of more than 10% from a high within its last 10 trades; fewer than 12 trades in its last 13 weeks. A rule that hasn't changed can get this sentence too: of the made-up rules in our tests about 1 in 10 did at least once within two years, about 3 in 10 of those that trade in bursts, and more of the very active ones. So it is a reason to look, not a verdict."
+   "Since the freeze something is unusual for this rule: a fall of more than 10% from a high within its last 10 trades; fewer than 12 trades in its last 13 weeks. A rule that hasn't changed can get this sentence too: of the made-up rules in our tests about 1 in 10 did at least once within two years, about 3 in 10 of those that trade in bursts, and more of the very active ones; over a longer time it happens more often. So it is a reason to look, not a verdict."
   ],
   "checks": [
    null,

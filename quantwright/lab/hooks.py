@@ -73,6 +73,7 @@ INBOX_BLOCK = ("Blocked: this file comes from {vendor}, and we haven't read that
                "shows its columns and dates, and a script can work with the rows without printing them.")
 REPEAT = ("Same script as {m} minutes ago. If it hit compile_timeout, don't retry: repeats can block your Pine "
           "for an hour.")
+LOOK_FIRST = "If a request doesn't name its file, market or rule, look in this folder before you ask."
 OFFER = ("This folder isn't a QuantWright lab. To set one up, run /quantwright:init ($quantwright:init in Codex): it "
          "shows a plan and writes nothing until you say yes. (Shown once per folder.)")
 REMINDER = ("Reminder: TradingView's terms (§27.3) require you to switch off model training in this assistant, where "
@@ -515,10 +516,10 @@ def h8(ev: dict, env: dict, now: dt.datetime, home: Path | None = None, codex: b
         if key in shown or ev.get("source") not in (None, "startup"):
             return Result()
         write_json(shown_path, shown + [key])
-        return Result(0, OFFER)
+        return Result(0, f"{OFFER}\n{LOOK_FIRST}")
     cfg = _cfg(lab)
     lines = [f"QuantWright lab (kit {KIT_VERSION}). Local counts are self-reported; only the server's count is one "
-             "others can rely on.", graph.count_line(lab)]
+             "others can rely on.", LOOK_FIRST, graph.count_line(lab)]
     gdir = lab / EVENTS.parent
     writable = os.access(gdir if gdir.exists() else lab, os.W_OK)
     lines.append("local logging: " + ("on" if writable and cfg.get("local_logging", True) is not False else "off"))

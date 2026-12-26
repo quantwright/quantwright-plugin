@@ -68,7 +68,8 @@ A converter gets a key only through `qwk`'s secrets helper (`--key <vendor>` put
 - **Costs:** charged on the day of the fill they belong to; borrow and financing evenly over the days held. A net `pnl` column doesn't say when its costs were paid, so they fall on the exit day.
 - **Daily return:** the day's equity over the day before's, minus 1. The first tested day is measured against the account size. The account size stays fixed.
 - **Sharpe:** the mean of the daily returns over their sample standard deviation, times the square root of 252.
-- **Max drawdown:** the lowest day-end equity against the highest one before it, starting from the account size. A dip inside a day isn't in it.
+- **Max drawdown:** the lowest day-end equity against the highest one before it, starting from the account size. A dip inside a day isn't in it. Without a costs file the card says beside it that no costs are in it.
+- **Rows on days the exchange was shut:** they count like any day; the card names them. The exchange is the one you gave with the file (`--venue`); without one, only rows on 25 December and 1 January are named, and not for currencies and futures.
 - **Still open at the end:** a trade with a blank exit, or one that exits after the last tested date, is valued at the last tested close with no exit cost, and counted apart from the closed trades.
 - **Buy and hold:** the close of the first tested bar to the close of the last one. No test dates, no figure.
 - **Without bars:** profit and loss is booked on the exit day, on every weekday from the first to the last date. The card labels its Sharpe and drawdown "from closed trades only; the real drawdown is deeper". Bars that don't fit the trades aren't used, and the card says why.

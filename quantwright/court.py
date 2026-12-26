@@ -35,7 +35,6 @@ MIN_WEEKS = 5
 Z_END = {50: -0.25, 80: 0.50, 90: 0.90}
 Z_MID = {50: -0.90, 80: -0.50, 90: -0.30}
 TN_CAP = 10 ** 7
-CAP_DAYS = 504                              # N_cap = r_bt x 504: two years of the rule's own trades
 BASELINE_DRAWS = 100
 BASELINE_MIN = 20
 GENESIS = "0" * 64
@@ -161,15 +160,10 @@ def hold_pctl(holds) -> float | None:
     return h[math.ceil(HOLD_PCTL * len(h) / 100) - 1] if h else None
 
 
-MAX_BLOCK_WEEKS = 26  # a weekly court refuses b above 26 weeks (the server's cap)
-BLOCK_TOO_LONG = ("These trades are held too long to be judged by the week: one block would need more than 26 weeks. "
-                  "Nothing was frozen.")  # the server's line, word for word
-
-
 def block_length(max_hold: float | None = None, holds=(), days_per_week: int = 7) -> int:
     """b in whole weeks. Holds are in days: calendar days with days_per_week = 7, sessions with 5. The frozen rule's
-    maximum hold wins; else the in-sample 95th-percentile hold; with neither, 1 week. Uncapped: a freeze refuses b above
-    MAX_BLOCK_WEEKS with BLOCK_TOO_LONG."""
+    maximum hold wins; else the in-sample 95th-percentile hold; with neither, 1 week. No upper end: a rule
+    that holds for a year is judged in blocks of a year, so its verdict takes at least five of them."""
     h = max_hold if max_hold is not None else hold_pctl(holds)
     if h is None:
         return 1
@@ -360,7 +354,7 @@ def freeze(x_blocks, z_blocks, trading_days: int, n_eff: float, unpriced: bool =
     c_z = c - beta_bt
     f = {"n_bt": n_bt, "B_bt": len(xb), "m_bt": m_bt, "s2_bt": s2_bt, "q_bt": q_bt, "r_bt": r_bt,
          "beta_bt": beta_bt, "s2z_bt": s2z_bt, "n_eff": n_eff, "E_N": e_n(n_eff), "c": c, "c_z": c_z,
-         "rho_x": None, "rho_z": None, "N_cap": r_bt * CAP_DAYS, "N0": None, "N1": None, "day_one": None}
+         "rho_x": None, "rho_z": None, "N0": None, "N1": None, "day_one": None}
     if block_weeks > 1:
         f["block_weeks"] = block_weeks
     if too_few(f):
@@ -377,7 +371,7 @@ def freeze(x_blocks, z_blocks, trading_days: int, n_eff: float, unpriced: bool =
     n1 = [trades_needed(c, s2_bt, q_bt, f["rho_x"], 80, "mid"), trades_needed(c_z, s2z_bt, q_bt, f["rho_z"], 80, "mid")]
     f["N0"] = None if None in n0 else max(n0)
     f["N1"] = None if None in n1 else max(n1)
-    if f["N0"] is None or f["N0"] > f["N_cap"]:
+    if f["N0"] is None:
         f["day_one"] = "too_slow"
     return f
 
@@ -408,7 +402,8 @@ def state(f: dict, acc: dict) -> tuple[str, bool, int | None]:
     if acc["claim"]:
         return "looks_like_luck", False, None
     n1 = math.inf if f["N1"] is None else f["N1"]
-    if n >= n1 or n >= f["N_cap"]:
+    # No end by the calendar: the bar holds however many weeks are looked at (4.4), so a slow rule waits instead of being refused.
+    if n >= n1:
         return "cant_reach", False, None
     return "too_early", False, (f["N0"] - n if n < f["N0"] else n1 - n)
 
@@ -472,12 +467,25 @@ def ledger(f: dict, freeze_id: str, weeks) -> list[dict]:
 
 DAY_ONE_TEXT = {"within_luck": "Can't reach its claim: with the {n:g} version{s} counted for this freeze, the backtest isn't shown to be better than luck.",
                 "random_entries": "Can't reach its claim: no better than random entries with the same side and holding.",
-                "too_slow": "Too slow to judge: a verdict would need more trades than it makes in 504 trading days (two years on the stock market). "
-                            "Rules with only a few dozen trades a year mostly end here."}
+                "too_slow": "Too slow to judge: what it makes per trade is so small beside how much its trades swing that no number of trades "
+                            "it could make would show it."}
 
 
 def _count(n: int, one: str) -> str:
     return f"{n} {one}{'' if n == 1 else 's'}"
+
+
+def about_time(weeks: int) -> str:
+    """A wait in words: weeks up to two years, then whole years, and past 20 years only that."""
+    if weeks <= 104:
+        return f"about {_count(weeks, 'week')}"
+    return f"about {math.floor(weeks / 52 + 0.5)} years" if weeks <= 20 * 52 else "more than 20 years"
+
+
+def wait_text(more: int, per_week: float) -> str:
+    """The wait for the trades still needed at the backtest's pace; past a year it says that it can be shorter."""
+    weeks = math.ceil(more / per_week)
+    return about_time(weeks) + (" at its backtest pace; it can come earlier" if weeks > 52 else "")
 
 
 def day_one_text(f: dict) -> str:
@@ -518,7 +526,7 @@ def _state_line(f: dict, row: dict, since: str, days: int | None) -> str:
     st = row["state"]
     note = " " + NO_TRADES_TEXT if no_trades(f, row["n"], days) else ""
     if st == "too_early":
-        trades, weeks = _count(row["n_more"], "more trade"), f"(about {_count(math.ceil(row['n_more'] / (5 * f['r_bt'])), 'week')})"
+        trades, weeks = _count(row["n_more"], "more trade"), f"({wait_text(row['n_more'], 5 * f['r_bt'])})"
         out = f"Clock running since {since}, no verdict yet.{note} "
         if row["n"] >= f["N0"]:  # past the likely verdict: why it is still out, and how far the plan goes
             return out + (f"Most rules that keep their claimed edge, or have none, get a verdict before this point, so the edge is probably in between. The check is planned for up to "

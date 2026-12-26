@@ -103,7 +103,7 @@ def record_hit(label: str, study: str = "default", *, params: dict | None = None
                dataset: str | None = None, source: str | None = None, lab=None, kind: str = "version",
                code: list | None = None, output: str | None = None, settings: dict | None = None, older: str | None = None,
                tested: tuple[str, str] | None = None, tries: int = 1,
-               figures: dict | None = None) -> tuple[str, bool]:
+               figures: dict | None = None, rule: str | None = None, same_rule_as: str | None = None) -> tuple[str, bool]:
     """Log one version. Returns (its run id, whether it hit the cache: an earlier version with the same key, so
     nothing new was logged). Raises Refused if the lab's log can't be written.
 
@@ -112,7 +112,8 @@ def record_hit(label: str, study: str = "default", *, params: dict | None = None
     tried itself (a sweep inside the backtest); the version counts that many. With an `output` (`qwk run`), the bars and the
     account are what the checks need beside the version, not part of its key: naming new ones on a re-run logs the version
     again with them (`updates` says what they were) and counts nothing. `settings` stand for `params` in the key; `older` is the
-    key an earlier qwk gave the same run, so a repeat after an upgrade is no new try."""
+    key an earlier qwk gave the same run, so a repeat after an upgrade is no new try. `rule`: the run's rule without its dates
+    (samerule.rule_id); `same_rule_as`: the counted run whose rule this one opens the hidden years with, so it counts nothing."""
     if not label or not str(label).strip():
         raise Refused("A record needs a --label naming the version you tried. Nothing was logged.")
     if mode is not None and mode not in (3, 4):
@@ -154,6 +155,10 @@ def record_hit(label: str, study: str = "default", *, params: dict | None = None
             body["tries"] = tries
         if figures or old.get("figures"):  # net, hold and trades as the run gave them, for the figures check
             body["figures"] = figures or old["figures"]
+        if rule or old.get("rule"):
+            body["rule"] = rule or old["rule"]
+        if same_rule_as := old.get("same_rule_as") if same else None if exit_test else same_rule_as:
+            body.update(same_rule_as=same_rule_as, counted=False)
         body["run_id"] = "run-" + secrets.token_hex(6)
         graph.append(_root(lab), _KIND_TO_TYPE.get(kind, "run"), body)
         return body["run_id"], bool(same)
@@ -189,7 +194,8 @@ def logged_tries(study: str, lab=None) -> int:
     under an old label is a new one (it counts more, never fewer). qwk's own checks of a version count nothing (robustness
     variants logged before 22 Dec 2026 keep their count). Each erased line of the log
     is one more in every study: what it was is gone, and erasing never lowers N. A tested
-    exit (`tested_exit`) is one more per distinct set of exits, even under a label or code key already counted."""
+    exit (`tested_exit`) is one more per distinct set of exits, even under a label or code key already counted. The first look at the
+    hidden years with a rule already counted, unchanged, is none (`same_rule_as`, runner.run)."""
     return sum(tries_of(e for e in read(lab) if e.get("study") == study).values()) + graph.erased_count(_root(lab))
 
 

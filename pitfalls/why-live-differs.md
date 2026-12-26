@@ -4,7 +4,7 @@ Common causes, roughly in the order worth checking.
 
 1. **Fills.** A backtest fills at the bar's price. Live fills happen at a worse price when the market moves, the size is large or the book is thin.
 2. **Costs.** Spread, commission, financing, borrow and data fees are often lower in the test than in the account.
-3. **Delay.** The signal is seen after the bar closes, the order is sent after that, and it fills after that. The test often acts on the same bar.
+3. **Delay.** The signal is seen after the bar closes, the order is sent after that, and it fills after that. Many backtests act on the same bar.
 4. **Tries.** The rule you run live was picked from many. The best of many versions overstates the next stretch even with no mistake in the code.
 5. **Data differences.** The live feed, session times, adjusted history and roll rules are not identical to the history you tested on.
 6. **Rule changes.** A filter added after a bad stretch fits that stretch. It was not tested forward.

@@ -299,7 +299,7 @@ def test_h8_outside_a_lab_offers_once(tmp_path, env):
     folder = tmp_path / "plain"
     folder.mkdir()
     raw = json.dumps({"cwd": str(folder), "source": "startup"})
-    assert run("h8", raw, env)[1] == hooks.OFFER
+    assert run("h8", raw, env)[1] == f"{hooks.OFFER}\n{hooks.LOOK_FIRST}"
     assert run("h8", raw, env)[1] == ""
     assert snapshot(folder) == {}
 

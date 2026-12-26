@@ -79,7 +79,7 @@ def _ledger(inp: dict, b: int) -> dict:
 def test_one_week_blocks_are_byte_identical_on_every_shipped_court_fixture():
     files = sorted(p for p in (ROOT / "vectors/court").glob("*.json") if not p.name.startswith("freeze-b")) \
         + [ROOT / "vectors/court-intake/intake.json"]                 # freeze-b*: b > 1 by design
-    assert len(files) == 31
+    assert len(files) == 32
     for p in files:
         v = json.loads(p.read_text(encoding="utf-8"))
         inp = v["input"]
@@ -308,27 +308,11 @@ def test_rule_freeze_with_no_holds_says_so_and_uses_one_week(tmp_path):
     assert (rec["block_weeks"], rec["block_basis"]) == (1, "no holds given")
 
 
-def test_rule_freeze_refuses_b_above_26_weeks_with_the_servers_line_and_freezes_nothing(tmp_path):
-    """The kit caps b as the server does. 26 weeks (182 days) freezes; 27 weeks is refused, word for
-    word the server's line, and no freeze is logged. Red once: with the cap taken out, b = 27 was frozen."""
-    assert court.BLOCK_TOO_LONG == ("These trades are held too long to be judged by the week: one block would need more than "
-                                    "26 weeks. Nothing was frozen.")
-    code, out = _freeze_cli(tmp_path, "--max-hold-days", "182", "--json")
-    assert code == 0 and json.loads(out)["block_weeks"] == 26
-    before = len(freeze.records(tmp_path))
-    import io
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crtk"))
-    from crtk_fixtures import Server, freeze_args
-    from quantwright import cli
-    for extra, sessions in ((["--max-hold-days", "183"], 20), ([], 140)):
-        out, err = io.StringIO(), io.StringIO()
-        srv = Server()
-        code = cli.main(["rule-freeze", "--lab", str(tmp_path), *freeze_args(tmp_path, sessions=sessions), *extra,
-                         "--json"], cli.Deps(out=out, err=err, court_server=srv))
-        assert code != 0 and out.getvalue() == "" and err.getvalue().strip() == court.BLOCK_TOO_LONG
-        assert srv.calls == []
-    with pytest.raises(Refused) as e:
-        freeze.freeze_rule("ma_cross", {}, 3, tmp_path, holds_days=[200] * 30)
-    assert e.value.text == court.BLOCK_TOO_LONG
-    assert len(freeze.records(tmp_path)) == before
+def test_a_rule_that_holds_for_a_year_is_frozen_in_blocks_as_long_as_its_holds(tmp_path):
+    """No upper end: a 200-day average holds for most of a year, and until 0.1.4 it was refused above 26 weeks."""
+    code, out = _freeze_cli(tmp_path, "--max-hold-days", "300", "--json")
+    rec = json.loads(out)
+    assert code == 0 and (rec["block_weeks"], rec["block_basis"]) == (43, "max_hold")
+    assert freeze.find(rec["freeze_id"], tmp_path)["block_weeks"] == 43
+    rec = freeze.freeze_rule("ma_cross", {}, 3, tmp_path, holds_days=[200] * 30)
+    assert (rec["block_weeks"], rec["block_basis"]) == (29, "p95_hold")

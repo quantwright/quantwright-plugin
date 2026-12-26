@@ -105,6 +105,24 @@ def test_bad_tables_are_refused(tmp_path):
         actions.read_actions(_table(tmp_path, ["2023-02-01,merger,,"]))
 
 
+@pytest.mark.parametrize("given, ratio", [("4", 4), ("4-for-1", 4), ("3 for 2", 1.5), ("1-for-10", 0.1)])
+def test_a_split_reads_as_people_write_it(tmp_path, given, ratio):
+    assert actions.read_actions(_table(tmp_path, [f"2024-01-02,split,{given},"]))[0]["ratio"] == pytest.approx(ratio)
+
+
+@pytest.mark.parametrize("given, said", [("1:4", "became 4, write 4; if 4 old shares became one, write 0.25"), ("10:1", "written for both directions"), ("4/1", "written for both directions"), ("four", "ratio above 0"), ("4:0", "ratio above 0"), ("nan", "ratio above 0"), ("", "ratio above 0")])
+def test_a_ratio_that_could_mean_two_things_or_nothing_is_refused(tmp_path, given, said):
+    with pytest.raises(Refused, match=said):
+        actions.read_actions(_table(tmp_path, [f"2024-01-02,split,{given},"]))
+
+
+def test_a_table_with_other_column_names_is_told_which_it_has(tmp_path):
+    p = tmp_path / "a.csv"
+    p.write_text("date,action,ratio\n2024-01-02,split,4\n")
+    with pytest.raises(Refused, match="Your file has `date`, `action`, `ratio`"):
+        actions.read_actions(p)
+
+
 def test_a_stock_card_says_dividends_unknown(tmp_path):
     p = tmp_path / "t.csv"
     p.write_text("entry_ts,exit_ts,side,qty,entry_price,exit_price,symbol\n" + "".join(

@@ -5,7 +5,6 @@
    "E_N": 0.0,
    "N0": 177,
    "N1": 339,
-   "N_cap": 211.67999999999998,
    "beta_bt": -0.0011352283365079366,
    "c": 0.3039681660646825,
    "c_z": 0.30510339440119044,
@@ -21,12 +20,12 @@
    "s2z_bt": 0.9916264606126812
   },
   "lines": [
-   "Clock running since 2029-01-01, no verdict yet. Likely decided within 177 more trades (about 85 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks).",
-   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks)."
+   "Clock running since 2029-01-01, no verdict yet. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier).",
+   "Clock running since 2029-01-01, no verdict yet. No trades counted since the freeze. Likely decided within 177 more trades (about 85 weeks at its backtest pace; it can come earlier)."
   ],
   "rows": [
    {

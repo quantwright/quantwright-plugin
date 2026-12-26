@@ -3,13 +3,14 @@
 
 The contract takes unadjusted prices plus a corporate-actions table beside them; qwk builds the adjusted series itself.
 Columns (CSV or Parquet): `ex_date` (YYYY-MM-DD), `type` (split | dividend), `ratio` (a split's new shares per old:
-2 for 2-for-1, 1.5 for 3-for-2) and `amount` (a cash dividend per share). Ratio adjustment: every price before an
+2 for 2-for-1, 1.5 for 3-for-2; "2-for-1" is read too) and `amount` (a cash dividend per share). Ratio adjustment: every price before an
 ex-date is multiplied by 1/ratio for a split, and by (1 - amount / the last close before the ex-date) for a dividend;
 volume before a split is multiplied by the ratio. `splits` adjusts splits only (dividends stay unknown); `total`
 adjusts both. Without a table, nothing is adjusted and the card says "dividends unknown".
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -23,12 +24,30 @@ DIVIDENDS_UNKNOWN = "dividends unknown: no corporate-actions table"
 SPLIT_RATIOS = (2.0, 1.5, 4 / 3, 3.0, 4.0, 5.0, 10.0)
 
 
+def _ratio(given, row: int) -> float:
+    """A split's new shares per old: 4 or "4-for-1". "4:1" is refused: people write it for both directions."""
+    text = str(given if given is not None else "").strip().lower()
+    pair = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(:|/|-?\s*for\s*-?)\s*(\d+(?:\.\d+)?)", text)
+    try:
+        r = float(pair[1]) / float(pair[3]) if pair else float(text)
+    except (ValueError, ZeroDivisionError):
+        r = 0.0
+    if not 0 < r < float("inf"):
+        raise Refused(f"Row {row}: a split needs a ratio above 0: the new shares per old one, 4 for a 4-for-1 split. Nothing was adjusted.")
+    if pair and "for" not in pair[2] and r != 1:
+        n = max(r, 1 / r)
+        raise Refused(f"Row {row}: {text} is written for both directions. If one old share became {n:g}, write {n:g}; if {n:g} old shares became "
+                      f"one, write {1 / n:g}. The prices before and after the day show which. Nothing was adjusted.")
+    return r
+
+
 def read_actions(path: Path) -> list[dict]:
     t = contract.read_table(Path(path))
     need = {"ex_date", "type"}
     if not need <= set(t.column_names):
         raise Refused("The corporate-actions table needs `ex_date` and `type` columns, with `ratio` for splits and "
-                      "`amount` for dividends (DATA-CONTRACT.md). Nothing was adjusted.")
+                      "`amount` for dividends (DATA-CONTRACT.md). Your file has "
+                      + ", ".join(f"`{c}`" for c in t.column_names) + ": rename them in a copy. Nothing was adjusted.")
     cols = {c: t.column(c).to_pylist() for c in t.column_names}
     out = []
     for i in range(t.num_rows):
@@ -38,10 +57,8 @@ def read_actions(path: Path) -> list[dict]:
         except ValueError:
             raise Refused(f"Row {i + 1}: ex_date must be YYYY-MM-DD. Nothing was adjusted.")
         if kind == "split":
-            r = cols.get("ratio", [None] * t.num_rows)[i]
-            if r is None or not float(r) > 0:
-                raise Refused(f"Row {i + 1}: a split needs a ratio above 0 (2 for 2-for-1). Nothing was adjusted.")
-            out.append({"ex_date": ex, "type": "split", "ratio": float(r)})
+            r = _ratio(cols.get("ratio", [None] * t.num_rows)[i], i + 1)
+            out.append({"ex_date": ex, "type": "split", "ratio": r})
         elif kind == "dividend":
             amt = cols.get("amount", [None] * t.num_rows)[i]
             if amt is None or float(amt) < 0:

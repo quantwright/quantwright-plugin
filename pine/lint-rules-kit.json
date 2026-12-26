@@ -15,6 +15,18 @@
    "must_pass": "for i in range(60, len(c)):\n    w = X[i - 60:i + 1, 0]\n    if c[i] > max(h[i - 20:i]) or c[i] > sum(c[i - 6:i + 1]) / 7:\n        buy(i)\n"
   },
   {
+   "id": "PY-LA-102",
+   "group": "look-ahead",
+   "catches": "A trade at a bar's open, or from the close before it, decided by a signal that uses that bar's close.",
+   "limits": "It follows plain pandas and numpy columns and loops over an index or over rows. It doesn't follow functions of your own, merges, or a condition made of highs and lows only.",
+   "language": "python",
+   "kind": "same_bar",
+   "pattern": "",
+   "message": "this trade is priced at or before this bar's open, but its signal uses this bar's close, which isn't known yet then. Trade one bar later: shift the signal by 1. Right only if this line describes bars and trades nothing.",
+   "must_catch": "m = d.Close.rolling(20).mean()\nlong = d.Close > m\nret = d.Close / d.Open - 1\nnet = (ret - 0.0002).where(long, 0)\n",
+   "must_pass": "m = d.Close.rolling(20).mean()\nlong = (d.Close > m).shift(1, fill_value=False)\nret = d.Close / d.Open - 1\nnet = (ret - 0.0002).where(long, 0)\n"
+  },
+  {
    "id": "PY-DEF-001",
    "group": "definitions",
    "catches": "A Sharpe ratio written by hand: one line with a mean, a standard deviation and a square root of a number of periods (mean / std x sqrt(252)).",

@@ -15,7 +15,7 @@ try:
 except ModuleNotFoundError:  # Python < 3.11: the hooks fail open
     tomllib = None
 
-KIT_VERSION = "0.1.3"
+KIT_VERSION = "0.1.4"
 LAB_TOML = Path(".quant") / "lab.toml"
 EVENTS = Path("research") / "graph" / "events.jsonl"
 SERVER_STATE = Path(".quant") / "state" / "server.json"

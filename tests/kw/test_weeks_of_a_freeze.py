@@ -75,7 +75,7 @@ def verdict(tmp_path, seed, edge_ends):
     res = fillscourt.weekly_bodies("s-1", {}, {}, b"x", diff=lambda *_: fillscourt.listWeeks(rec, tmp_path / "new.csv", bars, "2026-06-29"))
     now = "2026-06-29T00:00:00Z"
     assert [b["iso_week"] for b in res["bodies"]] == courtintake.expected_weeks("2025-01-03T12:00:00Z", now)  # every week, a quiet one too
-    row = {**st, "c": court.claim(st["m_bt"], st["s2_bt"], st["n_bt"], 3), "n_eff": 3, "n_cap": round(st["r_bt"] * 504), "block_weeks": 1}
+    row = {**st, "c": court.claim(st["m_bt"], st["s2_bt"], st["n_bt"], 3), "n_eff": 3, "block_weeks": 1}
     return courtintake.intake_state(row, [{**b, "late": False} for b in res["bodies"]], "2025-01-03T12:00:00Z", now)["state"]
 
 

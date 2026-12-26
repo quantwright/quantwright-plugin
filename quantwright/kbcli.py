@@ -86,6 +86,8 @@ def _court(a, deps) -> int:
     res = fillscourt.weekly_bodies(rec.get("server_freeze_id") or rec["freeze_id"], {**rec, "bars": bars, "instrument": a.instrument},
                                    read_as, raw, a.from_week, a.to_week, weeks)
     print(fillscourt.summary(res), file=deps.out)
+    if a.trades:
+        print(fillscourt.AS_GIVEN, file=deps.out)
     if not a.send:
         print("Not sent. Add --send to send these counts and sums (never trades or prices).", file=deps.out)
         return OK

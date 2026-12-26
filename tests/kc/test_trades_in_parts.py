@@ -78,7 +78,8 @@ def made(p: Path, tmp_path: Path, bars: Path | None = None, **kw) -> dict:
 
 def digest(x) -> str:
     text = json.dumps(x, sort_keys=True, default=str)
-    for now, was in ((propreplay.READ_ON, "The rules are read on closed trades: a dip inside a trade isn't seen."), (". " + propreplay.CHECKED, "")):
+    for now, was in ((propreplay.READ_ON, "The rules are read on closed trades: a dip inside a trade isn't seen."), (". " + propreplay.CHECKED, ""),
+                     *((x, "") for x in card.NO_COSTS_IN_FALL.values())):
         text = text.replace(now, was)  # sentences added or changed since
     text = re.sub(r'"text": \["x[^]]*\], ', "", text)  # so are the rows' sentences beside the card's `prop_pass`
     return hashlib.sha256(text.encode()).hexdigest()[:16]

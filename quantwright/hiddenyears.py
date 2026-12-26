@@ -529,6 +529,16 @@ def note_run(event: dict, lab=None) -> str | None:
                 fills=got.get("fills"), same=tuple(same))
 
 
+def first_look(study: str, trades: str | Path | None, *, end: str | None, bars: str | None = None, lab=None) -> bool:
+    """Whether a run that isn't logged yet reached hidden years nobody has looked at. Logs nothing."""
+    got = _list(trades)
+    hidden = of(study, lab, got.get("symbol"), bars, got.get("fills"))
+    if not hidden or hidden["looks"] or got.get("refused"):
+        return False
+    last, stray = reached(hidden["date"], got.get("days") or {}, end, bars)
+    return not stray and (last or "") >= hidden["date"]
+
+
 def note_trades(study: str, trades: str | Path | None, *, end: str | None = None, bars: str | Path | None = None, lab=None,
                 run: str | None = None, what: str = "these trades reach") -> str | None:
     """The note for a trade list a command describes, with the last date it was asked for."""

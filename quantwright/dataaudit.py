@@ -88,6 +88,8 @@ def audit(path: Path, venue: str | None = None, session: str = "rth", known: boo
     unit = 86400 if daily else NS
     out["gaps"] = _gaps(u, ud, unit, daily)
     out["trading_days"], holes = _trading_days(u, daily, venue)
+    if daily and (said := cal.rows_while_shut(venue, _dates(u, daily, venue))):
+        out["trading_days"]["rows_while_shut"] = said
 
     # Prices.
     px = {c: a[c] for c in ("open", "high", "low", "close") if c in a}
@@ -221,7 +223,7 @@ def render(r: dict) -> str:
     """The same facts as the JSON, as lines for a person."""
     L = [f"{r['file']}: {r['rows']} {r['kind']} bars, {r['first']} to {r['last']}"]
     f = r["findings"]
-    if not f:
+    if not f and not r["trading_days"].get("rows_while_shut"):
         L.append("Found none of: duplicates, backwards time, gaps inside a day, bad prices, jumps, out-of-session bars "
                  "(in what was checked).")
     for k, c in f.items():
@@ -232,6 +234,8 @@ def render(r: dict) -> str:
     td = r["trading_days"]
     if td.get("missing"):
         L.append(f"  trading days with no bar, longest stretch first: {'; '.join(td['longest'])}")
+    if td.get("rows_while_shut"):
+        L.append(f"  {td['rows_while_shut']}")
     if td.get("long_breaks"):
         L.append(f"  breaks that no usual holiday explains, longest first: {'; '.join(td['long_breaks'])}")
     if not td["checked"]:

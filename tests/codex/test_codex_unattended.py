@@ -40,4 +40,5 @@ def test_a_study_runs_unattended_and_a_destructive_call_does_not(tmp_path, monke
     assert r.returncode == 0, r.stderr[-2000:]
     got = [json.loads(x)["tool"] for x in calls.read_text().splitlines()] if calls.exists() else []
     assert got == ([] if destructive else ["create_study"]), r.stdout
-    assert ("requires approval" in r.stdout) is destructive
+    # Codex 0.163 says "requires approval", 0.180 "interactive approval is unavailable in exec mode".
+    assert any(words in r.stdout for words in ("requires approval", "approval is unavailable")) is destructive

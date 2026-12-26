@@ -2,7 +2,7 @@
  "schema": "qw-skill-record/1",
  "skill": "prop-rules-sim",
  "skill_sha256": "cde82c2372401928bc2ba6660f29cbd1926936a8e43341ae6676699008ed7507",
- "cases_sha256": "8b4d6f562be030ea91bdb94104dbf4e968b8cac91b5d4345de54246998839bac",
+ "cases_sha256": "3850f483ed624089aa2c4b3a2dbcdeb7fc2d3348a81b0eb7d40db4e9cce2eadc",
  "recorded_on": "2026-12-26",
  "lift": "untested",
  "result": null

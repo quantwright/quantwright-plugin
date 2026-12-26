@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """What normal looks like for a frozen rule, from its own backtest, worked out the day it is frozen.
 
-Most rules trade too seldom for a verdict within two years, so for a long time the useful question is another one: is what I see
+Most rules need years for a verdict, so for a long time the useful question is another one: is what I see
 since the freeze ordinary for this rule? The range answers it with what a trader notices: how often it trades, how many losses come
 in a row, and (where each trade's effect on the account is known) how far the account falls from a high. It is a description, never a
 verdict, and says nothing about what to do. On your own data it stays on this machine: the freeze's local record holds it, and
@@ -88,7 +88,13 @@ def _worst(trades: list[dict], per: list[int], first: int, seed: int, account: b
     counts = np.array(per)[futures]
     done = np.cumsum(counts, axis=1)
     pace = [h for h in PACE_WEEKS if weeks >= 2 * h]
-    ahead = [h for h in NEXT_TRADES if h <= len(trades) and 2 * int((done[:, -1] >= h).sum()) >= PATHS]
+    # A window of trades needs a look at it in at least half the futures. One that trades fast is past its 10th or 30th trade before the
+    # first look, and a limit nothing was read for would stay at zero and call a single loss unusual.
+    ahead: list[int] = []
+    for h in reversed(NEXT_TRADES):
+        seen = (counts > 0) & (done >= h) & ((done < ahead[0]) if ahead else True)
+        if h <= len(trades) and 2 * int(seen.any(axis=1).sum()) >= PATHS:
+            ahead.insert(0, h)
     worst: dict = {}
     since = np.concatenate([np.zeros((PATHS, 1), dtype=done.dtype), done], axis=1)
     for h, longer in zip(pace, [*pace[1:], AHEAD + 1]):
@@ -200,7 +206,7 @@ NO_NORMAL_TEXT = "What normal looks like: not said, because the backtest has too
 
 NOT_AN_EDGE = "That is about how often it trades, its losses in a row and its falls, not about whether it beats luck."
 STILL_UNCHANGED = ("A rule that hasn't changed can get this sentence too: of the made-up rules in our tests about 1 in 10 did at least once within two "
-                   "years, about 3 in 10 of those that trade in bursts, and more of the very active ones. So it is a reason to look, not a verdict.")
+                   "years, about 3 in 10 of those that trade in bursts, and more of the very active ones; over a longer time it happens more often. So it is a reason to look, not a verdict.")
 
 
 def _s(n: int, one: str, many: str) -> str:

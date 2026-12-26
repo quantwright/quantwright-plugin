@@ -475,7 +475,8 @@ def test_other_programs_lines_are_the_known_ones():
     assert other_program_spans() == {
         "claude --plugin-dir <that folder>", "claude -p",
         "codex plugin add quantwright@quantwright", "codex plugin marketplace add quantwright/quantwright-plugin",
-        "uv", "uv tool install quantwright", 'uv tool install "quantwright[data]"', 'uv tool install "quantwright[methods]"'}
+        "uv", "uv tool install quantwright", 'uv tool install "quantwright[data]"', 'uv tool install "quantwright[methods]"',
+        "uv run --no-project --with <packages> python <script>"}
 
 
 def doc_line(skill: str, prefix: str) -> str:

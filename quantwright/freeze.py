@@ -108,7 +108,6 @@ def freeze_rule(family: str, params: dict | None = None, data_mode: int = 3, lab
     The court's block length b is fixed here: the rule's maximum hold if it has one (`max_hold_days`),
     else the 95th-percentile of the in-sample holds (`holds_days`), in calendar days, rounded up to whole weeks and at
     least 1. `block_basis` says which was used; with neither, b is 1 week ("no holds given"), as for older freezes.
-    b above 26 weeks is refused with the server's line, court.BLOCK_TOO_LONG, and nothing is frozen.
     `qwk rule-freeze` logs this only after the server's freeze_strategy said "frozen" (courtfreeze.py),
     with the server's freeze id and date in `server` and `frozen_at`, and its own id chosen before the call."""
     if data_mode not in (2, 3, 4):
@@ -118,8 +117,6 @@ def freeze_rule(family: str, params: dict | None = None, data_mode: int = 3, lab
     holds = list(holds_days or ())
     basis = "max_hold" if max_hold_days is not None else ("p95_hold" if holds else "no holds given")
     b = court.block_length(max_hold_days, holds)
-    if b > court.MAX_BLOCK_WEEKS:  # the server's cap and its exact line; nothing is logged
-        raise Refused(court.BLOCK_TOO_LONG)
     body = {"by": BY, "freeze_id": freeze_id or "fz-" + secrets.token_hex(6), "rule": {"family": family, "params": p},
             "structure_hash": structure_hash(family, code_hash), "parameter_hash": parameter_hash(p),
             "frozen_at": frozen_at or iso(now)[:10], "data_mode": data_mode,

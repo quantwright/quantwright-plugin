@@ -21,13 +21,13 @@ description: "Use when a backtest or result needs testing: \"is this real\", \"t
 | Do small changes break it? | `qwk robustness rows <run> --json` | A bar, an hour or 30 days off. Logged, not a try. The run needs its bars: `--bars` on `qwk run`, or `qwk record --label <version> --study <idea> --trades <trades.csv> --bars <bars file> --start <first date> --end <last date> --capital <amount> --code <strategy.py>`. Versions that differ only by a setting need `--params '{"stop": 2}'`, or they count as one |
 | Does it survive costs? | `series.cost_ladder` on the card, once `.quant/costs.toml` exists (`qwk card` finds it) | At 0, 1, 1.5 and 2 times the costs, never on prices that already carry them. Layout: `costs.md` here |
 | Does one weekday, hour or setup carry it? | `qwk slices --trades <trades.csv>` | Tested against shuffles |
-| How long can it lose for? | `qwk band --trades <trades.csv>`; how far trades went against it: `qwk mae --trades <trades.csv> --bars <bars file>` | Real losing streaks run longer: shuffling breaks clusters |
-| How many more trades until I know? | The card's `series.trades_needed` | By size of true edge. Usually hundreds. No capital given? Take a round amount and say so |
+| How long can it lose for? | `qwk band --trades <trades.csv>`; how far trades went against it: `qwk mae --trades <trades.csv> --bars <bars file>` | Real losing streaks run longer |
+| How many more trades until I know? | The card's `series.trades_needed` | By size of true edge. Usually hundreds. No capital given? Take a round amount, say so |
 | How small a leak would these checks catch? | `qwk floor look-ahead <bars file>`; `qwk sim --leak --check` catches a planted leak | Smaller can pass |
-| Hidden years used up? | `qwk forward-check run --trades <trades.csv> --registered-at <date>` | Only trades after that date count |
-| Freeze a rule before trading it | `qwk rule-freeze`, then `qwk fills court --send` each week | `docs/freeze-a-rule.md` in the plugin says how, also to make the API key it needs. No `freeze_strategy` in the tools? Freezing is off for now: offer `qwk forward-check run` from today, which proves nothing to others |
-| Is a result someone sent (a `qwk` zip) true? | `qwk verify bundle.zip --data <their copy>`, then run its rule yourself | Its `log.json` lists the versions they tried |
-| Is this data on QuantWright too? | `qwk route <symbol> <bar size> <first date>:<last date>` | Then `idea` runs it there, with a grade |
+| Hidden years used up? | `qwk forward-check run`, as below | Only trades after that date count |
+| Freeze a rule before trading it | `qwk rule-freeze`, then `qwk fills court --send` each week | How: `docs/freeze-a-rule.md`. Needs an API key. Most own prices get no verdict; say so. **No `freeze_strategy` in the tools?** Say freezing is off for now, and offer: note today's date, then `qwk forward-check run --trades <trades.csv> --registered-at <date>` judges what follows; it proves nothing to others |
+| Is a `qwk` zip someone sent true? | `qwk verify bundle.zip --data <their copy>`, then run its rule yourself | Its `log.json` lists the versions they tried |
+| Is this data on QuantWright too? | `qwk route <symbol> <bar size> <first date>:<last date>` | Then `idea` runs it there |
 
 No lint sees: a fill at the close of the bar that gave the signal, a pivot used before the bar that confirms it, a report used from its period instead of its release, a scaler fitted on the whole sample.
 

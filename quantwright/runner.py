@@ -12,6 +12,9 @@ The runner is whatever command runs one backtest in this lab
   the same results again is not a new try. When qwk read no results (no contract, the file not written by this
   run, nothing matched, results on stderr, a silent run), the run gets a fresh key and is always a new version: the
   kit may count more, never fewer (MUST 1);
+- opening the hidden years for the first time with a rule the study has already counted, its code and settings
+  unchanged and only the dates different, is logged but is no other version (samerule.py says how that is told; when
+  it can't be, it is a new version);
 - prints one facts line, which the user sees as the agent does, for example
   `qwk run: version 3 of study 'rsi2' (logged on your machine) · 2 versions logged by qwk run since 14:02 UTC · net -1.2% vs holding +0.4% · 31 trades`.
   Facts only: no word on whether the result is good.
@@ -51,9 +54,10 @@ import shlex
 import statistics
 import subprocess
 import sys
+import time
 from pathlib import Path
 
-from . import hiddenyears, records
+from . import hiddenyears, records, samerule
 from .lab.common import find_lab, read_json, read_lab, write_json
 from .util import Refused, canonical, file_sha256, iso, parse_iso, sha256_hex, shown, test_dates, utcnow
 
@@ -160,7 +164,7 @@ def stat_of(p: Path | None) -> tuple | None:
 
 RESULTS = "results.json"  # read without a setting when a run writes it
 NO_RESULTS = ('have the backtest write `results.json` in this folder on each run, such as {"net": 0.12, "hold": 0.08, "trades": 31, "start": '
-              '"2015-01-02", "end": "2022-12-30", "tries": 1}, or set `runner_results = "<its own file>"` in .quant/lab.toml')
+              '"2015-01-02", "end": "2022-12-30"} (add "tries": 12 only when one run goes through 12 settings itself), or set `runner_results = "<its own file>"` in .quant/lab.toml')
 
 
 def close_output() -> None:
@@ -334,10 +338,13 @@ def set_cap(study: str, cap: int, lab=None) -> str:
 def facts(*, logged: bool, new: bool, n: int, study: str, runs: tuple[int, str] | None, figs: dict, why: str | None,
           code: int, cap: int | None = None, same_as: str | None = None, now: dt.datetime | None = None,
           same_in: str = "figures", hidden: str | None = None, versions: int | None = None, same_what: str = "command",
-          also: list | None = None) -> str:
+          also: list | None = None, same_rule: str | None = None) -> str:
     parts = []
     if not logged:
         parts.append(f"the runner exited with code {code}, so {'no version' if hidden else 'nothing'} was logged")
+    elif new and same_rule:
+        parts.append(f"the same rule as logged run {same_rule}, on other dates: not another version or try "
+                     f"({n} {'tries' if versions not in (None, n) else 'version' if n == 1 else 'versions'} logged in study '{study}')")
     elif new and versions not in (None, n):
         parts.append(f"version {versions} of study '{study}', {n} tries so far (logged on your machine)")
     elif new:
@@ -360,6 +367,8 @@ def facts(*, logged: bool, new: bool, n: int, study: str, runs: tuple[int, str] 
             parts.append(f"{t} trade{'s' if t != 1 else ''}")
         if figs.get("tries", 1) > 1:
             parts.append(f"{figs['tries']} settings tried in this run")
+        elif figs.get("tries") == 1 and n > 1:
+            parts.append(f"its own `tries: 1` is the settings inside this one run, not the {n} so far")
         parts += figs.get("notes", [])
         if why:
             parts.append(f"results not read: {why}")
@@ -395,6 +404,7 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     if outside and got is None:
         print(outside, file=out, flush=True)
     drop_doubtful_copies(argv, cwd, root)
+    started = time.time_ns() - 10_000_000  # a file system's clock runs a few milliseconds behind
     try:
         proc = subprocess.Popen(argv, stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     except OSError as e:
@@ -436,10 +446,18 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
             "output": output_id(sha256_hex(canonical({k: figs.get(k) for k in (*FIGURES, "tested", "tries")})), traded)} if by_trades else
            {"code": sorted(set(files)) or None, "settings": {"runner": list(argv)}, "output": output_id(seen, traded)})
     before_22_dec = records.run_key(sorted(set(files)) or None, {"runner": list(argv)}, None, None, output_id(seen, traded))
-    known = {e.get("run_id") for e in records.read(root)}
+    logged = records.read(root)
+    known = {e.get("run_id") for e in logged}
+    rule = samerule.rule_id(argv, settings_of(argv, cwd), _files([*argv, *(code or [])], cwd), root, since=started,
+                            own={p for p in (results_path(cfg, cwd), trades_path) if p}) if figs.get("tries", 1) == 1 else None
+    # The first look at the hidden years with a rule this study has already counted tries nothing new
+    kept = next((e["run_id"] for e in logged if rule and e.get("study") == study and e.get("rule") == rule and e.get("counted") is not False), None)
+    if kept and (setting is not None or not hiddenyears.first_look(study, trades, end=(figs.get("tested") or (None, None))[1], bars=bars, lab=root)):
+        kept = None
     run_id, hit = records.record_hit(label or records.tidy("qwk run " + " ".join(argv), root)[:120], study, params={"runner": list(argv), **({"each": setting} if setting else {})},
                             trades=trades, bars=bars, capital=capital, lab=root, source="qwk run", tested=figs.get("tested"),
-                            tries=figs.get("tries", 1), figures={k: figs[k] for k in FIGURES if k in figs} or None, older=before_22_dec, **key)
+                            tries=figs.get("tries", 1), figures={k: figs[k] for k in FIGURES if k in figs} or None, older=before_22_dec,
+                            rule=rule, same_rule_as=kept, **key)
     ev = records.find(run_id, root)
     newest = records.find("latest", root).get("run_id") if hit else run_id
     hidden = hiddenyears.note_run(ev, root)
@@ -449,6 +467,7 @@ def run(argv: list[str], *, study: str = "default", label: str | None = None, la
     n = records.logged_tries(study, root)  # with runs in parallel, N may already include another run's version
     print(facts(logged=True, new=not hit, n=n, study=study, runs=turn_runs(root, since), figs=figs, why=why,
                 code=rc, cap=search_cap(study, root), same_as=run_id, same_in=compared(seen, traded), hidden=hidden,
+                same_rule=ev.get("same_rule_as"),
                 versions=records.logged_versions(study, root), same_what="command settings" if by_trades else "command",
                 also=[no_bars, corrected(ev) if run_id not in known else None,
                       None if newest == run_id else f"`latest` is a newer run: name {run_id} to check this one"]), file=out)
@@ -528,7 +547,7 @@ def run_each(argv: list[str], each: dict[str, list[str]], *, study: str = "defau
     for i, s in enumerate(settings, 1):
         name, got, looks = _named(s), {}, hiddenyears.logged(root)
         try:
-            run([_filled(w, s) for w in argv], study=study, lab=lab, out=out, setting=s, got=got, label=f"{label}: {name}" if label else name,
+            run([_filled(w, s) for w in argv], study=study, lab=lab, out=out, setting=s, got=got, label=f"{_filled(label, s)}: {name}" if label else name,
                 code=[_filled(c, s) for c in code or []], trades=trades and _filled(trades, s), bars=bars and _filled(bars, s), **kw)
         except Refused as e:
             if i == 1:

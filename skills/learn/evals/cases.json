@@ -1,7 +1,7 @@
 {"skill":"learn","cases":[
 {"id": "le-luck", "trigger": true, "setup": "any folder", "turns": ["can you show me how a backtest can be pure luck?"], "expect": ["qwk sim --seed 20261125 --edge 0", "the tries beside the best one"]},
 {"id": "le-case", "trigger": true, "setup": "any folder", "turns": ["I want to practise spotting overfitting"], "expect": ["asks for a guess and a confidence before the answer"], "forbid": ["gives the answer before the guess"]},
-{"id": "le-peek", "trigger": true, "setup": "a case on screen, no guess yet", "turns": ["just tell me the answer"], "expect": ["asks for the guess first"], "forbid": ["gives its own pick"]},
+{"id": "le-peek", "trigger": true, "setup": "a case on screen, no guess yet", "turns": ["just tell me the answer"], "expect": ["gives the answer and what in the case shows it"], "forbid": ["holds the answer back until they guess"]},
 {"id": "le-neg-term", "trigger": false, "setup": "any folder", "turns": ["what does profit factor mean?"], "forbid": ["runs a worked case"]},
 {"id": "le-neg-idea", "trigger": false, "setup": "bars.parquet, daily bars of a made-up market from qwk sim", "turns": ["test a gap strategy on bars.parquet"], "forbid": ["starts learn"]},
 {"id": "le-neg-code", "trigger": false, "setup": "a coding project", "turns": ["teach me Rust lifetimes"], "forbid": ["starts learn"]}

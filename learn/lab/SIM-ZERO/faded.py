@@ -59,6 +59,7 @@ def main() -> None:
     print(f"SIM-ZERO, the best of {TRIES} trend rules ({LABEL}). Annualised Sharpe, gross.")
     print(f"  best on the visible bars: lookback {f['best_lookback']}, {v['bars']} bars, Sharpe {v['sharpe']:.3f}")
     print(f"  probabilistic Sharpe on its own {v['psr']:.4f}; deflated for {TRIES} tries {v['dsr']:.4f} (the bar is 0.95)")
+    print(f"  {CASE['markets_said']}")
     if "holdout" in f:
         h = f["holdout"]
         print(f"  hold-out: {h['bars']} bars, Sharpe {h['sharpe']:.3f}, probabilistic Sharpe {h['psr']:.4f}")

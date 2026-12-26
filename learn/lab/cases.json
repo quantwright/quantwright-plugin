@@ -25,6 +25,7 @@
       "holdout": "qwk sim --seed 1104 --edge 0 --bars 2000 --out lab/SIM-ZERO/market --holdout",
       "rule": "One family of 40 trend rules: for lookback n from 1 to 40, for bar t, long if close[t-1] is above close[t-1-n], short if it is below, flat if equal. The best is the one with the highest annualised Sharpe on the visible bars.",
       "rules_tried": 40,
+   "markets_said": "Looked through for this example: 2 made-up markets without an edge, 40 rules on each. The second one showed this; about 4 in 10 such markets do.",
       "question": "The best of 40 trend rules looks strong on the visible bars. Is it luck, and what will it do on the hold-out?",
       "seed_choice": "Seed 1104 is the first seed from 1102 up (1103 is SIM-REPLICATE's) where the best of the 40, on its own, clears the kit's probabilistic Sharpe of 0.95 on the visible bars, as the question says. It was chosen on the visible bars only; the hold-out played no part. In 400 other zero-edge seeds (50000 to 50399) 40% did the same, so this is a common draw, not a rare one.",
       "steps": "worked",

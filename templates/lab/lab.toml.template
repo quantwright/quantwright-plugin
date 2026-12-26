@@ -9,8 +9,8 @@ debrief_count = false     # default No
 # runner = "python backtest.py"     # the command that runs one backtest here; `qwk run` alone runs it, and the run-note
 #                                   # hook notes a direct call of it ("not logged")
 # runner_results = "results.json"   # a JSON file the runner writes on every run: {"net": -0.012, "hold": 0.004,
-#                                   # "trades": 31, "start": "2015-01-02", "end": "2022-12-30", "tries": 1};
-#                                   # tries = how many settings this run tried itself; net after the run's costs,
+#                                   # "trades": 31, "start": "2015-01-02", "end": "2022-12-30"}; add
+#                                   # "tries": 12 only when one run goes through 12 settings itself; net after the run's costs,
 #                                   # hold = holding the same market over the same dates, both fractions (or text
 #                                   # ending in %); start and end = the first and last date the run tested
 # runner_stdout = 'net=(?P<net>\S+) hold=(?P<hold>\S+) trades=(?P<trades>\d+)'   # or a pattern on the runner's output

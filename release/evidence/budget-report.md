@@ -2,8 +2,8 @@
 
 ```gate-evidence
 gate: budget_report
-commit: b7f7ad9ba5d11af3e9bb645f8f4e7f48fea9fbed
-files_sha256: da1afde323ce8693372047681e2fbdb3e4f05d44167ad0246618daacf4808738
+commit: e3ba3e4cdf0e9fa607e6e96137d50646292d395c
+files_sha256: 379fdac52d29658b40b0ccae85ff0223571b34cdc7776c0b5e18c75dd57cd3e8
 date: 2026-12-26
 result: pass
 ```
@@ -39,6 +39,9 @@ For 0.1.3, compared with 0.1.2: the CLAUDE.md block, the connector's file, the s
 2 bytes shorter, `tradingview-data` as long as before. LAB.md was reworded and is 2 bytes longer (6,680), 1 token by our counter: at most 2,635 off and 3,147 alpha.
 Everything else that changed is loaded only when it is used: the bodies of `check`, `idea`, `learn`, `my-trades`, `prop-rules-sim` and `tradingview-data`, TradingView templates, test cases, a row of
 `hooks/README.md`, the words of the `search-cap` hook, the check of figures and the lesson's handling of a cut-off answer. So the measurement was not repeated.
+
+For 0.1.4, compared with 0.1.3: the session start says one sentence more, to look in the folder before asking (87 bytes, 28 tokens by our counter), and the description of `idea` is 27 bytes
+longer (9 tokens). That makes at most 2,672 off and 3,184 alpha by our counter, within both limits. LAB.md and CLAUDE.md are the same. The measurement was not repeated.
 
 ## History (not evidence)
 

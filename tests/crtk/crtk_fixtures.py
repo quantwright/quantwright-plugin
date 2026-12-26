@@ -86,14 +86,14 @@ class Server:
         s = args["stats"]
         assert all(isinstance(s[k], (int, float)) for k in STAT_KEYS)
         assert isinstance(s["n_bt"], int) and isinstance(s["b_bt"], int) and s["r_bt"] > 0
-        assert isinstance(s.get("block_weeks", 1), int) and 1 <= s.get("block_weeks", 1) <= 26
+        assert isinstance(s.get("block_weeks", 1), int) and 1 <= s.get("block_weeks", 1) <= 5200
         assert s.get("block_basis") in (None, "max_hold", "p95_hold", "no holds given")
         if self.refuse:
             return self.refuse
         fid = str(uuid.UUID(int=len(self.freezes) + 1))
         c = courtintake.court.claim(s["m_bt"], s["s2_bt"], s["n_bt"], args.get("n_eff", 1))
         self.freezes[fid] = {"row": {**{k: s[k] for k in STAT_KEYS}, "c": c, "n_eff": args.get("n_eff", 1),
-                                     "n_cap": s["r_bt"] * 504, "block_weeks": s.get("block_weeks", 1)},
+                                     "block_weeks": s.get("block_weeks", 1)},
                              "first_at": "2029-01-01T09:00:00Z"}
         return {"status": "frozen", "freeze_id": fid, "study_id": args["study_id"], "run_id": None, "mode": 3,
                 "frozen_at": "2029-01-01", "fingerprint": args["trades_sha256"][:12], "state": "too_early",

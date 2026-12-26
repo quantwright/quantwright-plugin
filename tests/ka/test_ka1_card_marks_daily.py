@@ -79,7 +79,7 @@ def test_without_bars_every_figure_is_shown_and_labelled(tmp_path):
     bars = ka.daily_bars()
     trades = _full(bars)
     c, marked = _card(tmp_path, trades), _card(tmp_path, trades, bars)
-    assert c["drawdown_basis"] == LABEL and marked["drawdown_basis"] == "marked daily"
+    assert c["drawdown_basis"].startswith(LABEL) and marked["drawdown_basis"] == "marked daily, before costs"
     assert c["metrics"]["sharpe"] is not None and marked["metrics"]["max_dd"] < c["metrics"]["max_dd"] < 0
     assert {"equity", "drawdown", "outcome_calendar", "regime_year"} <= set(c["series"])
     assert any(LABEL in x and "--bars" in x for x in c["report"])
@@ -91,7 +91,7 @@ def test_without_bars_day_trades_have_the_same_day_end_figures(tmp_path):
     trades = [{"entry_ts": f"{b['session_date']}T14:30:00", "exit_ts": f"{b['session_date']}T20:00:00", "side": "long",
                "qty": 100, "entry_price": b["open"], "exit_price": b["close"], "symbol": "AAA"} for b in bars]
     c = _card(tmp_path, trades)
-    assert c["drawdown_basis"] == LABEL
+    assert c["drawdown_basis"].startswith(LABEL)
     ref = ka.reference(bars, trades)
     assert c["metrics"]["max_dd"] == pytest.approx(ref["max_dd"], abs=1e-9)
     assert c["metrics"]["sharpe"] == pytest.approx(ref["sharpe"], abs=1e-9)
@@ -109,14 +109,14 @@ def test_bars_that_do_not_fit_the_trades_are_not_used_and_the_card_says_why(tmp_
     change(trades)
     c = _card(tmp_path, trades, bars)
     assert c["metrics"]["sharpe"] is not None and c["metrics"]["buy_hold_return"] is None
-    assert c["drawdown_basis"] == LABEL and words in c["bars_not_used"]
+    assert c["drawdown_basis"].startswith(LABEL) and words in c["bars_not_used"]
     assert any(LABEL in x and words in x for x in c["report"])
 
 
 def test_a_pnl_column_in_other_units_is_not_marked(tmp_path):
     bars = ka.daily_bars()
     c = _card(tmp_path, ka.swing_trades(bars, lots=100, pnl_bp=1), bars)  # qty in lots of 100: pnl is 100 x price x qty
-    assert "pnl column doesn't match" in c["bars_not_used"] and c["drawdown_basis"] == LABEL
+    assert "pnl column doesn't match" in c["bars_not_used"] and c["drawdown_basis"].startswith(LABEL)
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node needed to run the template script")

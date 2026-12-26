@@ -96,21 +96,6 @@
    "method": "chosen by the kit authors for coverage (no market source)",
    "n_eff": "chosen by the kit authors for coverage (no market source)"
   },
-  "court-ledger-day-one-slow": {
-   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
-   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
-   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
-   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
-   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
-   "forward_beta": "chosen by the kit authors for coverage (no market source)",
-   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
-   "forward_mean": "chosen by the kit authors for coverage (no market source)",
-   "forward_rate": "chosen by the kit authors for coverage (no market source)",
-   "forward_sd": "chosen by the kit authors for coverage (no market source)",
-   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
-   "method": "chosen by the kit authors for coverage (no market source)",
-   "n_eff": "chosen by the kit authors for coverage (no market source)"
-  },
   "court-ledger-drift": {
    "backtest_beta": "chosen by the kit authors for coverage (no market source)",
    "backtest_mean": "chosen by the kit authors for coverage (no market source)",
@@ -246,6 +231,21 @@
    "method": "chosen by the kit authors for coverage (no market source)",
    "n_eff": "chosen by the kit authors for coverage (no market source)"
   },
+  "court-ledger-slow": {
+   "backtest_beta": "chosen by the kit authors for coverage (no market source)",
+   "backtest_mean": "chosen by the kit authors for coverage (no market source)",
+   "backtest_rate": "chosen by the kit authors for coverage (no market source)",
+   "backtest_sd": "chosen by the kit authors for coverage (no market source)",
+   "backtest_weeks": "chosen by the kit authors for coverage (no market source)",
+   "forward_beta": "chosen by the kit authors for coverage (no market source)",
+   "forward_gap_every": "chosen by the kit authors for coverage (no market source)",
+   "forward_mean": "chosen by the kit authors for coverage (no market source)",
+   "forward_rate": "chosen by the kit authors for coverage (no market source)",
+   "forward_sd": "chosen by the kit authors for coverage (no market source)",
+   "forward_weeks": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "n_eff": "chosen by the kit authors for coverage (no market source)"
+  },
   "court-ledger-true": {
    "backtest_beta": "chosen by the kit authors for coverage (no market source)",
    "backtest_mean": "chosen by the kit authors for coverage (no market source)",
@@ -274,6 +274,10 @@
   },
   "court-normal-range": {
    "days_between": "chosen by the kit authors for coverage (no market source)",
+   "method": "chosen by the kit authors for coverage (no market source)",
+   "trades": "chosen by the kit authors for coverage (no market source)"
+  },
+  "court-normal-range-fast": {
    "method": "chosen by the kit authors for coverage (no market source)",
    "trades": "chosen by the kit authors for coverage (no market source)"
   },

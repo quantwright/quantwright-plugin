@@ -14,10 +14,11 @@ scripts/syncLintRules.mjs; pine/lint-rules.SOURCE holds its SHA-256. Never edit 
      "id": "PINE-LA-001",            unique
      "catches": "<what it finds>", "limits": "<what it does not check>"?     documentation, not read by the lint
      "language": "pine" | "python",
-     "kind": "regex" | "call" | "never_true",
+     "kind": "regex" | "call" | "never_true" | "same_bar",
         regex:      `pattern` is searched on each line (comments removed)
         call:       `pattern` names a function; each call's text plus the rest of its line is the context
         never_true: `pattern` is an impossible comparison on a line; the message names entry/exit from the if-block
+        same_bar:   Python only: a trade priced before the close its condition knows (pine/samebar.py); `pattern` is empty
      "pattern": "<Python/JS-compatible regex>",
      "require": "<regex>"?,           call only: flag only when the context matches it
      "unless": "<regex>"?,            the finding is cleared when the line (regex) or context (call) matches it
@@ -31,6 +32,7 @@ No data from banned third-party Pine tooling, no --tv. The language server (pine
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import re
 import sys
@@ -111,6 +113,14 @@ def _block_kind(lines: list[str], i: int) -> str:
     return "a"
 
 
+def _same_bar(src: str) -> list[int]:
+    spec = importlib.util.spec_from_file_location("qw_pine_samebar", HERE / "samebar.py")
+    found = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = found  # its dataclass looks its own module up
+    spec.loader.exec_module(found)
+    return found.find(ast.parse(src))
+
+
 def lint_text(src: str, language: str, rules: list[dict]) -> dict:
     """{status: checked|not_checked, reason, findings: [{id, line, message}], checked: n, groups: {group: n}}"""
     rules = [r for r in rules if r["language"] == language]
@@ -157,6 +167,8 @@ def lint_text(src: str, language: str, rules: list[dict]) -> dict:
                     continue
                 findings.append({"id": r["id"], "line": line_of(m.start()), "message": r["message"],
                                  "group": r.get("group", "look-ahead")})
+        elif r["kind"] == "same_bar":
+            findings += [{"id": r["id"], "line": n, "message": r["message"], "group": r.get("group", "look-ahead")} for n in _same_bar(src)]
         else:
             raise ValueError(f"unknown rule kind {r['kind']}")
     findings.sort(key=lambda f: (f["line"], f["id"]))

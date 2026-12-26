@@ -112,7 +112,7 @@ def verify_bars(a: dict, sc: dict, roll_table: dict | None = None, trades: dict 
     _check_multiplier(r, sym, trades, multiplier_override)
 
     _check_adjustment(r, a, sc, sym, daily)
-    _check_gaps(r, a, daily, venue)
+    _check_gaps(r, a, daily, venue, sym)
 
     # ---- rolls ----
     if sc.get("continuous"):
@@ -128,13 +128,15 @@ def verify_bars(a: dict, sc: dict, roll_table: dict | None = None, trades: dict 
 GAP_DAYS = 5  # a longer stretch with no bars at all (a long holiday weekend is 4 days)
 
 
-def _check_gaps(r: Report, a: dict, daily: bool, venue: str | None = None) -> None:
+def _check_gaps(r: Report, a: dict, daily: bool, venue: str | None = None, symbol: str | None = None) -> None:
     """A dataset with a stretch of more than GAP_DAYS without bars is marked partial, never plain 'checked'; so is one in which the exchange's
     calendar, where there is one, has a trading day without a bar. A stretch in which the exchange was closed (Christmas, Easter) is no hole."""
     have = np.unique(a["session_date"].astype("datetime64[D]") if daily else cal.trading_day_of(venue, np.asarray(a["ts"], dtype=np.int64)))
     gaps = [(x, y) for x, y in zip(have, have[1:]) if (y - x).astype(int) > GAP_DAYS and len(cal.days_missing(venue, x, y))]
     due = cal.trading_days(venue, have[0], have[-1])
     miss = np.setdiff1d(due, have) if due is not None else have[:0]
+    if daily and (said := cal.rows_while_shut(venue, have, symbol)):
+        r.warnings.append(said)
     r.derived["coverage"] = "partial" if gaps or len(miss) else "complete"
     marked = ". The file may be partial: this dataset is marked partial, not complete."
     if gaps:

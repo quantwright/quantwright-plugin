@@ -33,7 +33,7 @@ LATE_AFTER = _dt.timedelta(days=7)
 TV_REFUSED = ("Nothing was sent: these numbers are from a TradingView export. The kit is built to keep TradingView's results off "
               "our server (our rule).")
 LICENCE_REFUSED = ("Nothing was sent: a dataset's licence row doesn't let weekly sums, counts and hashes leave your "
-                   "machine (qwk data ls shows the row).")
+                   "machine (qwk data show <dataset> shows the row).")
 NEEDS_SOURCE = "Say which dataset or licence row the numbers come from (--dataset or --licence-row). Nothing was sent."
 UNREACHABLE = "Our server is unreachable. Nothing was sent; your numbers stay on this machine."
 NO_ANSWER = "Our server's answer didn't arrive. It may have the week already; run the command again, a week it has is never counted twice."
@@ -252,7 +252,7 @@ def frozen_from_row(row: dict) -> dict:
     cz = c - row["beta_bt"]
     f = {"n_bt": row["n_bt"], "B_bt": row["b_bt"], "m_bt": row["m_bt"], "s2_bt": row["s2_bt"], "q_bt": row["q_bt"],
          "r_bt": row["r_bt"], "beta_bt": row["beta_bt"], "s2z_bt": row["s2z_bt"], "n_eff": row["n_eff"],
-         "E_N": court.e_n(row["n_eff"]), "c": c, "c_z": cz, "rho_x": None, "rho_z": None, "N_cap": row["n_cap"],
+         "E_N": court.e_n(row["n_eff"]), "c": c, "c_z": cz, "rho_x": None, "rho_z": None,
          "N0": None, "N1": None, "day_one": None}
     if int(row.get("block_weeks") or 1) > 1:
         f["block_weeks"] = int(row["block_weeks"])
@@ -272,7 +272,7 @@ def frozen_from_row(row: dict) -> dict:
           court.trades_needed(cz, row["s2z_bt"], row["q_bt"], f["rho_z"], 80, "mid")]
     f["N0"] = None if None in n0 else max(n0)
     f["N1"] = None if None in n1 else max(n1)
-    if f["N0"] is None or f["N0"] > f["N_cap"]:
+    if f["N0"] is None:
         f["day_one"] = "too_slow"
     return f
 

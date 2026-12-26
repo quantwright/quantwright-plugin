@@ -93,7 +93,7 @@ You need it there only to run the checks by hand (`qwk doctor`, `qwk card --json
 ## Good to know
 - Without an agent you keep the maths, `qwk card --json`, `qwk record` and the recipes. Charts, the report, combine statistics, the luck demo and the starter set of public data need one.
 - `learn` has three worked cases on made-up markets: `SIM-PLANTED`, `SIM-ZERO` and `SIM-REPLICATE`.
-- To put a rule on record before you trade it (a freeze), see `docs/freeze-a-rule.md`. It works only while QuantWright's connector lists `freeze_strategy`; until then `qwk rule-freeze` says that nothing was frozen. It needs an API key from quantwright.com, read only by `qwk` as `QUANTWRIGHT_API_KEY`.
+- To put a rule on record before you trade it (a freeze), see `docs/freeze-a-rule.md`. It works only while QuantWright's connector lists `freeze_strategy`; until then `qwk rule-freeze` says that nothing was frozen. With most price vendors' data the freeze gives a date but no verdict from us, because their licences keep even weekly sums on your machine. It needs an API key from quantwright.com, read only by `qwk` as `QUANTWRIGHT_API_KEY`.
 - For a headless run (`claude -p`), pass `--strict-mcp-config` with `--mcp-config <file>`, so the run loads only the servers in that file.
 - If you also copy the plugin's hooks into your own settings file, each hook runs twice (`hooks/README.md` lists them).
 - What our engine and your agent can test, for each of 27 kinds of strategy: `families/families.md`.
